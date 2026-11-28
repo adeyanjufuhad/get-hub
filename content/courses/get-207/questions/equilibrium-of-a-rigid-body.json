@@ -2,216 +2,47 @@
   "topicSlug": "equilibrium-of-a-rigid-body",
   "questions": [
     {
-      "key": "prob-4-1-truck-rear-reaction",
+      "key": "hibbeler-f5-1",
       "type": "mcq",
-      "prompt": "Two crates, each of mass $350\\,\\text{kg}$, are placed as shown in the bed of a $1400\\text{-kg}$ pickup truck. Determine the vertical reaction at **each** of the two rear wheels $A$ (in $\\text{kN}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-1.png",
-      "solution": "Weights: $W_C = W_D = (350)(9.81) = 3433.5\\,\\text{N}$ and $W_G = (1400)(9.81) = 13\\,734\\,\\text{N}$. Taking moments about the front axle $B$ (distance $3.0\\,\\text{m}$ from $A$, $1.2\\,\\text{m}$ from $G$, $2.05\\,\\text{m}$ from $D$, and $3.75\\,\\text{m}$ from $C$):\n\n$$\\sum M_B = 0: \\quad -2R_A(3.0) + 13\\,734(1.2) + 3433.5(2.05) + 3433.5(3.75) = 0$$\n\n$$6 R_A = 16\\,480.8 + 7038.7 + 12\\,875.6 = 36\\,395.1\\,\\text{N}\\cdot\\text{m} \\implies R_A = 6066\\,\\text{N} = 6.07\\,\\text{kN}\\uparrow.$$",
+      "prompt": "Determine the horizontal and vertical components of reaction at the supports. Neglect the thickness of the beam.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-1.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–1",
+      "solution": "The 500-lb force has components $\\tfrac{3}{5}(500) = 300\\,\\text{lb}$ horizontal and $\\tfrac{4}{5}(500) = 400\\,\\text{lb}$ vertical.\n$$\\xrightarrow{+}\\Sigma F_x = 0:\\quad -A_x + 300 = 0 \\Rightarrow A_x = 300\\,\\text{lb}$$\n$$\\circlearrowleft +\\Sigma M_A = 0:\\quad B_y(10) - 400(5) - 600 = 0 \\Rightarrow B_y = 260\\,\\text{lb}$$\n$$+\\uparrow\\Sigma F_y = 0:\\quad A_y + 260 - 400 = 0 \\Rightarrow A_y = 140\\,\\text{lb}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–1.*",
       "difficulty": "easy",
       "tags": [
         "2d-equilibrium",
-        "free-body-diagram",
-        "wheel-reactions"
+        "beam-reactions"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$6.07\\,\\text{kN}$",
+          "text": "$A_x = 300\\,\\text{lb}$, $A_y = 140\\,\\text{lb}$, $B_y = 260\\,\\text{lb}$",
           "correct": true
         },
         {
           "label": "B",
-          "text": "$6.92\\,\\text{kN}$",
+          "text": "$A_x = 400\\,\\text{lb}$, $A_y = 110\\,\\text{lb}$, $B_y = 190\\,\\text{lb}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$8.01\\,\\text{kN}$",
+          "text": "$A_x = 300\\,\\text{lb}$, $A_y = 260\\,\\text{lb}$, $B_y = 140\\,\\text{lb}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$9.47\\,\\text{kN}$",
+          "text": "$A_x = 300\\,\\text{lb}$, $A_y = 20\\,\\text{lb}$, $B_y = 380\\,\\text{lb}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-4-2-truck-front-reaction",
+      "key": "hibbeler-f5-2",
       "type": "mcq",
-      "prompt": "In a pickup truck ($1400\\text{-kg}$ truck, $350\\text{-kg}$ crate at $C$), assume that crate $D$ is **removed** and that the position of crate $C$ is unchanged. Determine the reaction at **each** of the two front wheels $B$ (in $\\text{kN}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-1.png",
-      "solution": "With crate $D$ removed, $W_C = 3433.5\\,\\text{N}$ and $W_G = 13\\,734\\,\\text{N}$. Summing moments about rear axle $A$ ($G$ is $1.8\\,\\text{m}$ right of $A$, $C$ is $0.75\\,\\text{m}$ left of $A$, and $B$ is $3.0\\,\\text{m}$ right of $A$):\n\n$$\\sum M_A = 0: \\quad 2R_B(3.0) - 13\\,734(1.8) + 3433.5(0.75) = 0$$\n\n$$6 R_B = 24\\,721.2 - 2575.1 = 22\\,146.1 \\implies R_B = 3691\\,\\text{N} = 3.69\\,\\text{kN}\\uparrow.$$",
-      "difficulty": "easy",
-      "tags": [
-        "2d-equilibrium",
-        "moments"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$2.88\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$3.69\\,\\text{kN}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$4.35\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$5.24\\,\\text{kN}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-4-8-beam-cable-tension",
-      "type": "mcq",
-      "prompt": "For the beam and loading shown (pin support at $A$ and vertical cable $BC$ attached at $B$), determine the tension in cable $BC$ (in $\\text{lb}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-8.png",
-      "solution": "Taking moments about pin $A$ eliminates $A_x$ and $A_y$. Distances from $A$: $15\\,\\text{lb}$ at $22\\,\\text{in.}$ left, $20\\,\\text{lb}$ at $16\\,\\text{in.}$ left, $35\\,\\text{lb}$ at $8\\,\\text{in.}$ left, $20\\,\\text{lb}$ at $A$, and $15\\,\\text{lb} + T_{BC}$ downward at $6\\,\\text{in.}$ right:\n\n$$+\\!\\!\\circlearrowleft \\sum M_A = 0: \\quad 15(22) + 20(16) + 35(8) - (15 + T_{BC})(6) = 0$$\n\n$$330 + 320 + 280 - 90 = 6 T_{BC} \\implies T_{BC} = \\frac{840}{6} = 140.0\\,\\text{lb}.$$",
-      "difficulty": "easy",
-      "tags": [
-        "2d-equilibrium",
-        "pin-and-cable"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$73\\,\\text{lb}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$101\\,\\text{lb}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$120\\,\\text{lb}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$140\\,\\text{lb}$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "prob-4-9-beam-range-a",
-      "type": "mcq",
-      "prompt": "For the beam and loading shown (pin at $D$ and roller slot at $B$), what is the allowable range of distance $a$ for which the vertical reaction at $B$ does not exceed $100\\,\\text{lb}$ downward or $200\\,\\text{lb}$ upward?",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-9.png",
-      "options": [
-        {
-          "label": "A",
-          "text": "$1.00\\,\\text{in.} \\le a \\le 8.00\\,\\text{in.}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$2.00\\,\\text{in.} \\le a \\le 10.00\\,\\text{in.}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$3.00\\,\\text{in.} \\le a \\le 12.00\\,\\text{in.}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$4.00\\,\\text{in.} \\le a \\le 10.00\\,\\text{in.}$",
-          "correct": false
-        }
-      ],
-      "solution": "Sum moments about pin $D$ ($x_D = 8\\,\\text{in.}$ from $A$, $DB = 16\\,\\text{in.}$):\n\n$$+\\!\\!\\circlearrowleft \\sum M_D = 0: \\quad 300(8 - a) - 300(a - 2) - 50(4) + 16 B_y = 0 \\implies 16 B_y = 600 a - 2800.$$\n\n\nSetting $B_y = -100\\,\\text{lb}$ gives $600 a = 1200 \\implies a = 2.00\\,\\text{in.}$; setting $B_y = +200\\,\\text{lb}$ gives $600 a = 6000 \\implies a = 10.00\\,\\text{in.}$ Thus $2.00\\,\\text{in.} \\le a \\le 10.00\\,\\text{in.}$",
-      "difficulty": "medium",
-      "tags": [
-        "2d-equilibrium",
-        "design-range"
-      ]
-    },
-    {
-      "key": "prob-4-10-beam-max-d",
-      "type": "mcq",
-      "prompt": "The maximum allowable value of each of the reactions at roller $A$ and pin $B$ is $180\\,\\text{N}$. Neglecting the weight of the beam, determine the **largest** safe distance $d$ (in $\\text{mm}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-10.png",
-      "solution": "Total downward load is $50 + 100 + 150 = 300\\,\\text{N}$, so $A + B_y = 300\\,\\text{N}$. For both $A \\le 180\\,\\text{N}$ and $B_y \\le 180\\,\\text{N}$, we need $120\\,\\text{N} \\le A \\le 180\\,\\text{N}$. Taking moments about $B$ ($900\\,\\text{mm}$ from the left end):\n\n$$50(900) + 100(450) - A(900 - d) = 0 \\implies A(900 - d) = 90\\,000\\,\\text{N}\\cdot\\text{mm}.$$\n\n\nThe largest $d$ occurs when $A$ reaches its upper limit $180\\,\\text{N}$: $900 - d = 90\\,000 / 180 = 500\\,\\text{mm} \\implies d = 400\\,\\text{mm}$.",
-      "difficulty": "medium",
-      "tags": [
-        "2d-equilibrium",
-        "allowable-reaction"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$208\\,\\text{mm}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$288\\,\\text{mm}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$344\\,\\text{mm}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$400\\,\\text{mm}$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "prob-4-15-bracket-cable-tension",
-      "type": "mcq",
-      "prompt": "The bracket $BCD$ is hinged at $C$ and attached to a control cable at $B$ ($a = 0.18\\,\\text{m}$). For the loading shown, determine the tension in cable $AB$ (in $\\text{kN}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-15.png",
-      "solution": "The cable length is $AB = \\sqrt{0.24^2 + 0.18^2} = 0.30\\,\\text{m}$, so its horizontal component is $T_x = \\frac{0.24}{0.30}T = 0.8 T$ to the left at $0.18\\,\\text{m}$ above $C$. Summing moments about hinge $C$:\n\n$$+\\!\\!\\circlearrowleft \\sum M_C = 0: \\quad (0.8 T)(0.18) - 240(0.4) - 240(0.8) = 0$$\n\n$$0.144 T = 288 \\implies T = 2000\\,\\text{N} = 2.00\\,\\text{kN}.$$",
-      "difficulty": "easy",
-      "tags": [
-        "2d-equilibrium",
-        "bracket"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$2\\,\\text{kN}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$3\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$4\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$5\\,\\text{kN}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-4-19-bell-crank-tension",
-      "type": "mcq",
-      "prompt": "Two links $AB$ and $DE$ are connected by a bell crank pivoted at $C$. Knowing that the tension in link $AB$ is $720\\,\\text{N}$ and $\\angle ABC = 90^\\circ$, determine the tension in link $DE$ (in $\\text{N}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-19.png",
-      "solution": "Distance $BC = \\sqrt{80^2 + 60^2} = 100\\,\\text{mm}$, and because link $AB$ is perpendicular to $BC$, its perpendicular moment arm about $C$ is $BC = 100\\,\\text{mm}$. Summing moments about $C$:\n\n$$+\\!\\!\\circlearrowleft \\sum M_C = 0: \\quad (720\\,\\text{N})(100\\,\\text{mm}) - T_{DE}(120\\,\\text{mm}) = 0 \\implies T_{DE} = 600\\,\\text{N}.$$",
+      "prompt": "Determine the horizontal and vertical components of reaction at the pin $A$ and the reaction on the beam at $C$.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-2.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–2",
+      "solution": "Member $CD$ is a two-force member acting at $45^\\circ$.\n$$\\circlearrowleft +\\Sigma M_A = 0:\\quad F_{CD}\\sin 45^\\circ(1.5) - 4(3) = 0 \\Rightarrow F_{CD} = 11.31\\,\\text{kN}$$\n$$\\xrightarrow{+}\\Sigma F_x = 0:\\quad A_x + 11.31\\cos 45^\\circ = 0 \\Rightarrow A_x = -8\\,\\text{kN}$$\n$$+\\uparrow\\Sigma F_y = 0:\\quad A_y + 11.31\\sin 45^\\circ - 4 = 0 \\Rightarrow A_y = -4\\,\\text{kN}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–2.*",
       "difficulty": "easy",
       "tags": [
         "2d-equilibrium",
@@ -220,135 +51,69 @@
       "options": [
         {
           "label": "A",
-          "text": "$384\\,\\text{N}$",
-          "correct": false
+          "text": "$F_{CD} = 11.3\\,\\text{kN}$, $A_x = 8\\,\\text{kN}\\ (\\leftarrow)$, $A_y = 4\\,\\text{kN}\\ (\\downarrow)$",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$504\\,\\text{N}$",
+          "text": "$F_{CD} = 8.00\\,\\text{kN}$, $A_x = 5.66\\,\\text{kN}\\ (\\leftarrow)$, $A_y = 1.66\\,\\text{kN}\\ (\\downarrow)$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$600\\,\\text{N}$",
-          "correct": true
+          "text": "$F_{CD} = 11.3\\,\\text{kN}$, $A_x = 8\\,\\text{kN}\\ (\\rightarrow)$, $A_y = 4\\,\\text{kN}\\ (\\uparrow)$",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$744\\,\\text{N}$",
+          "text": "$F_{CD} = 5.66\\,\\text{kN}$, $A_x = 4\\,\\text{kN}\\ (\\leftarrow)$, $A_y = 0$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-4-23-plate-roller-reaction",
+      "key": "hibbeler-f5-3",
       "type": "mcq",
-      "prompt": "A rectangular plate is supported by a pin at $A$ and a roller at $B$ resting on a $60^\\circ$ incline, and carries a $150\\text{-N}$ vertical load at $G$. Determine the magnitude of the reaction at $B$ (in $\\text{N}$) when $h = 200\\,\\text{mm}$.",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-23.png",
-      "solution": "The roller reaction $\\mathbf{B}$ acts normal to the $60^\\circ$ surface (at $30^\\circ$ above the $-x$ axis), so $B_x = -B\\cos 30^\\circ$ and $B_y = +B\\sin 30^\\circ$. Relative to $A$, $B$ is $500\\,\\text{mm}$ to the right and $h = 200\\,\\text{mm}$ below. Summing moments about $A$:\n\n$$+\\!\\!\\circlearrowleft \\sum M_A = 0: \\quad B\\sin 30^\\circ (500) - B\\cos 30^\\circ (200) - 150(250) = 0$$\n\n$$B(250 - 173.21) = 37\\,500 \\implies B = \\frac{37\\,500}{76.795} = 488\\,\\text{N}.$$",
+      "prompt": "The truss is supported by a pin at $A$ and a roller at $B$. Determine the support reactions.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-3.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–3",
+      "solution": "$$\\circlearrowleft +\\Sigma M_A = 0:\\quad N_B\\left[6 + 6\\cos 45^\\circ\\right] - 10\\left[2 + 6\\cos 45^\\circ\\right] - 5(4) = 0 \\Rightarrow N_B = 8.05\\,\\text{kN}$$\n$$\\xrightarrow{+}\\Sigma F_x = 0:\\quad 5\\cos 45^\\circ - A_x = 0 \\Rightarrow A_x = 3.54\\,\\text{kN}$$\n$$+\\uparrow\\Sigma F_y = 0:\\quad A_y + 8.047 - 5\\sin 45^\\circ - 10 = 0 \\Rightarrow A_y = 5.49\\,\\text{kN}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–3.*",
       "difficulty": "medium",
       "tags": [
         "2d-equilibrium",
-        "inclined-roller"
+        "support-reactions"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$381\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$488\\,\\text{N}$",
+          "text": "$N_B = 8.05\\,\\text{kN}$, $A_x = 3.54\\,\\text{kN}$, $A_y = 5.49\\,\\text{kN}$",
           "correct": true
         },
         {
+          "label": "B",
+          "text": "$N_B = 5.49\\,\\text{kN}$, $A_x = 3.54\\,\\text{kN}$, $A_y = 8.05\\,\\text{kN}$",
+          "correct": false
+        },
+        {
           "label": "C",
-          "text": "$576\\,\\text{N}$",
+          "text": "$N_B = 8.05\\,\\text{kN}$, $A_x = 0$, $A_y = 6.95\\,\\text{kN}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$693\\,\\text{N}$",
+          "text": "$N_B = 9.33\\,\\text{kN}$, $A_x = 3.54\\,\\text{kN}$, $A_y = 4.21\\,\\text{kN}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-4-31-bent-lever-tension",
+      "key": "hibbeler-f5-4",
       "type": "mcq",
-      "prompt": "Neglecting friction at pulley $B$ and hinge $C$, determine the tension in cable $ABD$ (in $\\text{N}$) needed to support the $120\\text{-N}$ vertical load at $E$.",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-31.png",
-      "solution": "Because the cable passes over a frictionless pulley at $B$, its tension $T$ is uniform throughout $AB$ and $BD$, pulling upward at $A$ ($100\\,\\text{mm}$ left of $C$) and to the left at $D$ ($250\\,\\text{mm}$ above $C$). Taking moments about hinge $C$:\n\n$$+\\!\\!\\circlearrowleft \\sum M_C = 0: \\quad T(250) - T(100) - 120(100) = 0$$\n\n$$150 T = 12\\,000 \\implies T = 80.0\\,\\text{N}.$$",
+      "prompt": "Determine the components of reaction at the fixed support $A$. Neglect the thickness of the beam.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-4.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–4",
+      "solution": "$$\\xrightarrow{+}\\Sigma F_x = 0:\\quad -A_x + 400\\cos 30^\\circ = 0 \\Rightarrow A_x = 346\\,\\text{N}$$\n$$+\\uparrow\\Sigma F_y = 0:\\quad A_y - 3(200) - 400\\sin 30^\\circ = 0 \\Rightarrow A_y = 800\\,\\text{N}$$\n$$\\circlearrowleft +\\Sigma M_A = 0:\\quad M_A - 200(2.5) - 200(3.5) - 200(4.5) - 400\\sin 30^\\circ(4.5) - 400\\cos 30^\\circ(3\\sin 60^\\circ) = 0$$\n$$M_A = 3.90\\,\\text{kN}\\cdot\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–4.*",
       "difficulty": "medium",
-      "tags": [
-        "2d-equilibrium",
-        "pulley"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$51\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$67\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$80\\,\\text{N}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$99\\,\\text{N}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-4-35-movable-bracket-roller",
-      "type": "mcq",
-      "prompt": "A movable bracket is held at rest by a vertical cable attached at $C$ and by frictionless rollers at $A$ and $B$ in a vertical guide. For the $600\\text{-N}$ vertical load shown, determine the magnitude of the horizontal reaction at roller $A$ (in $\\text{kN}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-35.png",
-      "solution": "Vertical equilibrium gives $T = 600\\,\\text{N}$. Summing moments about roller $B$ ($475 + 75 = 550\\,\\text{mm}$ right of the $600\\text{-N}$ load, $50\\,\\text{mm}$ left of cable $C$, and $90\\,\\text{mm}$ above $A$):\n\n$$+\\!\\!\\circlearrowleft \\sum M_B = 0: \\quad 600(550) + 600(50) - A(90) = 0$$\n\n$$90 A = 360\\,000 \\implies A = 4000\\,\\text{N} = 4.00\\,\\text{kN}\\leftarrow.$$",
-      "difficulty": "medium",
-      "tags": [
-        "2d-equilibrium",
-        "rollers"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$3\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$4\\,\\text{kN}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$5\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$6\\,\\text{kN}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-4-50-telephone-pole-moment",
-      "type": "mcq",
-      "prompt": "A $6\\text{-m}$ telephone pole weighing $1600\\,\\text{N}$ supports two wires forming angles of $10^\\circ$ and $20^\\circ$ with the horizontal, with tensions $T_1 = 600\\,\\text{N}$ and $T_2 = 375\\,\\text{N}$. Determine the magnitude of the couple moment $M_A$ at the fixed end $A$ (in $\\text{N}\\cdot\\text{m}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-50.png",
-      "solution": "Taking moments about the base $A$ (vertical forces—the pole weight and the vertical components of $T_1, T_2$—pass through $A$):\n\n$$+\\!\\!\\circlearrowleft \\sum M_A = 0: \\quad (600\\cos 10^\\circ)(6) - (375\\cos 20^\\circ)(6) - M_A = 0$$\n\n$$M_A = 3545.3 - 2114.3 = 1431\\,\\text{N}\\cdot\\text{m}.$$",
-      "difficulty": "easy",
       "tags": [
         "2d-equilibrium",
         "fixed-support"
@@ -356,193 +121,300 @@
       "options": [
         {
           "label": "A",
-          "text": "$916\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$A_x = 200\\,\\text{N}$, $A_y = 946\\,\\text{N}$, $M_A = 3.90\\,\\text{kN}\\cdot\\text{m}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$1202\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$A_x = 346\\,\\text{N}$, $A_y = 800\\,\\text{N}$, $M_A = 3.00\\,\\text{kN}\\cdot\\text{m}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$1431\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$A_x = 346\\,\\text{N}$, $A_y = 800\\,\\text{N}$, $M_A = 3.90\\,\\text{kN}\\cdot\\text{m}$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$1774\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$A_x = 346\\,\\text{N}$, $A_y = 600\\,\\text{N}$, $M_A = 2.10\\,\\text{kN}\\cdot\\text{m}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-4-59-constraint-classification",
+      "key": "hibbeler-f5-5",
       "type": "mcq",
-      "prompt": "In the eight rectangular plate support arrangements shown in the diagram (each plate of mass $40\\,\\text{kg}$ in a vertical plane), which plate is **partially constrained**, **statically determinate**, and **maintains equilibrium** in the position shown?",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-59.png",
-      "options": [
-        {
-          "label": "A",
-          "text": "Plate 3",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "Plate 4",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "Plate 5",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "Plate 7",
-          "correct": false
-        }
-      ],
-      "solution": "Plate 5 is supported by two vertical short links at $C$ and $D$, introducing only $2$ vertical unknown reactions ($C$ and $D$). Because $< 3$ unknowns exist, it is partially constrained (free to sway horizontally); however, because the only applied load is its vertical weight $W = 392.4\\,\\text{N}$, $\\sum F_x = 0$ is satisfied and $C = D = 196.2\\,\\text{N}$ are statically determinate. (Plate 3 has $4$ unknowns and is statically indeterminate; Plate 4 has $3$ concurrent reactions at $D$ and cannot maintain equilibrium; Plate 7 cannot resist the vertical weight.)",
+      "prompt": "The 25-kg bar has a center of mass at $G$. If it is supported by a smooth peg at $C$, a roller at $A$, and cord $AB$, determine the reactions at these supports.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-5.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–5",
+      "solution": "The peg reaction $N_C$ is perpendicular to the bar ($60^\\circ$ from the horizontal).\n$$\\circlearrowleft +\\Sigma M_A = 0:\\quad N_C(0.7) - 25(9.81)(0.5)\\cos 30^\\circ = 0 \\Rightarrow N_C = 151.7\\,\\text{N}$$\n$$\\xrightarrow{+}\\Sigma F_x = 0:\\quad T_{AB}\\cos 15^\\circ - 151.7\\cos 60^\\circ = 0 \\Rightarrow T_{AB} = 78.5\\,\\text{N}$$\n$$+\\uparrow\\Sigma F_y = 0:\\quad F_A + 78.53\\sin 15^\\circ + 151.7\\sin 60^\\circ - 245.25 = 0 \\Rightarrow F_A = 93.5\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–5.*",
       "difficulty": "medium",
       "tags": [
-        "constraints",
-        "static-determinacy"
-      ]
-    },
-    {
-      "key": "prob-4-64-tank-cable-tension",
-      "type": "mcq",
-      "prompt": "A $500\\text{-lb}$ cylindrical tank, $8\\,\\text{ft}$ in diameter, is to be raised over a $2\\text{-ft}$ obstruction. A cable is wrapped around the tank and pulled horizontally as shown. Knowing that the corner of the obstruction at $A$ is rough, find the required tension $T$ in the cable (in $\\text{lb}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-64.png",
-      "solution": "The tank radius is $R = 4\\,\\text{ft}$, and corner $A$ lies $4 - 2 = 2\\,\\text{ft}$ below the center $G$, so radius $GA$ makes $\\sin\\theta = 2/4 = 0.5 \\implies \\theta = 30^\\circ$ below the horizontal ($60^\\circ$ from the vertical). At lift-off, only three forces act: $W = 500\\,\\text{lb}$ downward at $G$, horizontal tension $T$ at the top ($6\\,\\text{ft}$ above $A$), and reaction $R_A$ at $A$. Summing moments about $A$:\n\n$$+\\!\\!\\circlearrowleft \\sum M_A = 0: \\quad T(6\\,\\text{ft}) - 500(4\\cos 30^\\circ\\,\\text{ft}) = 0 \\implies T = \\frac{1000\\sqrt{3}}{6} = 289\\,\\text{lb}.$$",
-      "difficulty": "medium",
-      "tags": [
-        "three-force-body",
-        "moments"
+        "2d-equilibrium",
+        "smooth-peg"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$289\\,\\text{lb}$",
-          "correct": true
+          "text": "$N_C = 175\\,\\text{N}$, $T_{AB} = 90.6\\,\\text{N}$, $F_A = 71.2\\,\\text{N}$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$329\\,\\text{lb}$",
+          "text": "$N_C = 152\\,\\text{N}$, $T_{AB} = 93.5\\,\\text{N}$, $F_A = 78.5\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$381\\,\\text{lb}$",
+          "text": "$N_C = 106\\,\\text{N}$, $T_{AB} = 54.9\\,\\text{N}$, $F_A = 140\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$451\\,\\text{lb}$",
-          "correct": false
+          "text": "$N_C = 152\\,\\text{N}$, $T_{AB} = 78.5\\,\\text{N}$, $F_A = 93.5\\,\\text{N}$",
+          "correct": true
         }
       ]
     },
     {
-      "key": "prob-4-81-member-abc-pulley",
+      "key": "hibbeler-f5-6",
       "type": "mcq",
-      "prompt": "Member $ABC$ is supported by a pin and bracket at $B$ ($a = 12\\,\\text{in.}$) and by an inextensible cord attached at $A$ and $C$ passing over a frictionless pulley at $D$. Neglecting the size of the pulley, determine the tension in the cord (in $\\text{lb}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-81.png",
-      "solution": "Since $AC = 24\\,\\text{in.}$ and $AD = 7\\,\\text{in.}$, length $CD = \\sqrt{7^2 + 24^2} = 25\\,\\text{in.}$, so the vertical component of cord tension at $C$ is $\\frac{7}{25}T$ upward. At $A$, the cord pulls vertically upward with force $T$. Summing moments about pin $B$ ($12\\,\\text{in.}$ from both $A$ and $C$):\n\n$$+\\!\\!\\circlearrowleft \\sum M_B = 0: \\quad 72(12) - T(12) + \\left(\\frac{7}{25}T\\right)(12) = 0 \\implies \\frac{18}{25}T = 72 \\implies T = 100.0\\,\\text{lb}.$$",
-      "difficulty": "medium",
+      "prompt": "Determine the reactions at the smooth contact points $A$, $B$, and $C$ on the bar.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-6.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–6",
+      "solution": "$$\\xrightarrow{+}\\Sigma F_x = 0:\\quad N_C\\sin 30^\\circ - 250\\sin 60^\\circ = 0 \\Rightarrow N_C = 433.0\\,\\text{N}$$\n$$\\circlearrowleft +\\Sigma M_B = 0:\\quad -N_A\\sin 30^\\circ(0.15) - 433.0(0.2) + (250\\cos 30^\\circ)(0.6) = 0 \\Rightarrow N_A = 577\\,\\text{N}$$\n$$+\\uparrow\\Sigma F_y = 0:\\quad N_B - 577.4 + 433.0\\cos 30^\\circ - 250\\cos 60^\\circ = 0 \\Rightarrow N_B = 327\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–6.*",
+      "difficulty": "hard",
       "tags": [
-        "three-force-body",
-        "pulley"
+        "2d-equilibrium",
+        "smooth-contact"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$52\\,\\text{lb}$",
+          "text": "$N_A = 433\\,\\text{N}$, $N_B = 327\\,\\text{N}$, $N_C = 577\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$72\\,\\text{lb}$",
+          "text": "$N_A = 577\\,\\text{N}$, $N_B = 125\\,\\text{N}$, $N_C = 250\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$86\\,\\text{lb}$",
+          "text": "$N_A = 289\\,\\text{N}$, $N_B = 327\\,\\text{N}$, $N_C = 433\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$100\\,\\text{lb}$",
+          "text": "$N_A = 577\\,\\text{N}$, $N_B = 327\\,\\text{N}$, $N_C = 433\\,\\text{N}$",
           "correct": true
         }
       ]
     },
     {
-      "key": "prob-4-91-lever-pulley-3d",
+      "key": "hibbeler-f5-7",
       "type": "mcq",
-      "prompt": "A $200\\text{-mm}$ lever and a $240\\text{-mm}$-diameter pulley are welded to the axle $BE$ that is supported by bearings at $C$ and $D$. If a $720\\text{-N}$ vertical load is applied at $A$ when the lever is horizontal, determine the tension $T$ in the cord (in $\\text{N}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-91.png",
-      "solution": "The bearings at $C$ and $D$ lie along the $z$ axis and exert no moments about the $z$ axis. Summing moments about the $z$ axis ($r_{\\text{pulley}} = 120\\,\\text{mm}$):\n\n$$\\sum M_z = 0: \\quad (720\\,\\text{N})(200\\,\\text{mm}) - T(120\\,\\text{mm}) = 0 \\implies T = 1200\\,\\text{N}.$$",
+      "prompt": "The uniform plate has a weight of $500\\,\\text{lb}$. Determine the tension in each of the supporting cables.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-7.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–7",
+      "solution": "The 500-lb weight acts at the centre of the plate. Taking moments about the $x$ and $y$ axes:\n$$\\Sigma F_z = 0:\\quad T_A + T_B + T_C - 200 - 500 = 0$$\n$$\\Sigma M_x = 0:\\quad T_A(3) + T_C(3) - 500(1.5) - 200(3) = 0$$\n$$\\Sigma M_y = 0:\\quad -T_B(4) - T_C(4) + 500(2) + 200(2) = 0$$\nSolving: $T_A = 350\\,\\text{lb}$, $T_B = 250\\,\\text{lb}$, $T_C = 100\\,\\text{lb}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–7.*",
       "difficulty": "easy",
       "tags": [
-        "3d-equilibrium",
-        "bearings"
+        "3d-equilibrium"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$624\\,\\text{N}$",
+          "text": "$T_A = 233\\,\\text{lb}$, $T_B = 233\\,\\text{lb}$, $T_C = 233\\,\\text{lb}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$864\\,\\text{N}$",
-          "correct": false
+          "text": "$T_A = 350\\,\\text{lb}$, $T_B = 250\\,\\text{lb}$, $T_C = 100\\,\\text{lb}$",
+          "correct": true
         },
         {
           "label": "C",
-          "text": "$1032\\,\\text{N}$",
+          "text": "$T_A = 250\\,\\text{lb}$, $T_B = 350\\,\\text{lb}$, $T_C = 100\\,\\text{lb}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$1200\\,\\text{N}$",
-          "correct": true
+          "text": "$T_A = 350\\,\\text{lb}$, $T_B = 100\\,\\text{lb}$, $T_C = 250\\,\\text{lb}$",
+          "correct": false
         }
       ]
     },
     {
-      "key": "prob-4-108-pole-cable-tension",
+      "key": "hibbeler-f5-8",
       "type": "mcq",
-      "prompt": "A $12\\text{-m}$ pole supports a horizontal cable $CD$ and is held by a ball-and-socket joint at $A$ and two cables $BE$ and $BF$. Knowing that the tension in cable $CD$ is $14\\,\\text{kN}$ and that $CD$ is parallel to the $x$ axis ($\\phi = 0$), determine the tension in cable $BE$ (in $\\text{kN}$).",
-      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-prob-4-108.png",
-      "solution": "From the geometry, $B(0, 8, 0)\\,\\text{m}$, $E(7.5, 0, 6)\\,\\text{m}$, and $F(7.5, 0, -6)\\,\\text{m}$, giving cable length $BE = BF = \\sqrt{7.5^2 + (-8)^2 + 6^2} = 12.5\\,\\text{m}$. By symmetry ($\\phi = 0$), $T_{BE} = T_{BF}$. Summing moments about the $z$ axis through $A$:\n\n$$\\sum M_z = 0: \\quad (14\\,\\text{kN})(12\\,\\text{m}) - 2\\left(\\frac{7.5}{12.5} T_{BE}\\right)(8\\,\\text{m}) = 0$$\n\n$$168 = 9.6 T_{BE} \\implies T_{BE} = 17.50\\,\\text{kN}.$$",
+      "prompt": "Determine the reactions at the roller support $A$, the ball-and-socket joint $D$, and the tension in cable $BC$ for the plate.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-8.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–8",
+      "solution": "$$\\Sigma M_y = 0:\\quad 600(0.2) + 900(0.6) - F_A(1) = 0 \\Rightarrow F_A = 660\\,\\text{N}$$\n$$\\Sigma M_x = 0:\\quad D_z(0.8) - 600(0.5) - 900(0.1) = 0 \\Rightarrow D_z = 487.5\\,\\text{N}$$\n$$\\Sigma F_x = 0:\\ D_x = 0,\\qquad \\Sigma F_y = 0:\\ D_y = 0$$\n$$\\Sigma F_z = 0:\\quad T_{BC} + 660 + 487.5 - 900 - 600 = 0 \\Rightarrow T_{BC} = 352.5\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–8.*",
+      "difficulty": "medium",
+      "tags": [
+        "3d-equilibrium"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F_A = 487.5\\,\\text{N}$, $D_x = D_y = 0$, $D_z = 660\\,\\text{N}$, $T_{BC} = 352.5\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$F_A = 660\\,\\text{N}$, $D_x = D_y = 0$, $D_z = 487.5\\,\\text{N}$, $T_{BC} = 1500\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$F_A = 660\\,\\text{N}$, $D_x = D_y = 0$, $D_z = 487.5\\,\\text{N}$, $T_{BC} = 352.5\\,\\text{N}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$F_A = 500\\,\\text{N}$, $D_x = D_y = 0$, $D_z = 500\\,\\text{N}$, $T_{BC} = 500\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f5-9",
+      "type": "mcq",
+      "prompt": "The rod is supported by smooth journal bearings at $A$, $B$, and $C$ and is subjected to the two forces. Determine the reactions at these supports.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-9.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–9",
+      "solution": "$$\\Sigma F_y = 0:\\quad 400 + C_y = 0 \\Rightarrow C_y = -400\\,\\text{N}$$\n$$\\Sigma M_y = 0:\\quad -C_x(0.4) - 600(0.6) = 0 \\Rightarrow C_x = -900\\,\\text{N}$$\n$$\\Sigma M_x = 0:\\quad B_z(0.6) + 600(1.2) + (-400)(0.4) = 0 \\Rightarrow B_z = -933.3\\,\\text{N}$$\n$$\\Sigma M_z = 0:\\quad -B_x(0.6) - (-900)(1.2) + (-400)(0.6) = 0 \\Rightarrow B_x = 1400\\,\\text{N}$$\n$$\\Sigma F_x = 0:\\ A_x = -500\\,\\text{N},\\qquad \\Sigma F_z = 0:\\ A_z - 933.3 + 600 = 0 \\Rightarrow A_z = 333.3\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–9.*",
       "difficulty": "hard",
       "tags": [
         "3d-equilibrium",
-        "ball-and-socket",
-        "cables"
+        "journal-bearings"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$11.2\\,\\text{kN}$",
+          "text": "$A_x = 500\\,\\text{N}$, $A_z = -333\\,\\text{N}$; $B_x = -1.40\\,\\text{kN}$, $B_z = 933\\,\\text{N}$; $C_x = 900\\,\\text{N}$, $C_y = 400\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$14.7\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$17.5\\,\\text{kN}$",
+          "text": "$A_x = -500\\,\\text{N}$, $A_z = 333\\,\\text{N}$; $B_x = 1.40\\,\\text{kN}$, $B_z = -933\\,\\text{N}$; $C_x = -900\\,\\text{N}$, $C_y = -400\\,\\text{N}$",
           "correct": true
         },
         {
+          "label": "C",
+          "text": "$A_x = -500\\,\\text{N}$, $A_z = 333\\,\\text{N}$; $B_x = 1.40\\,\\text{kN}$, $B_z = -933\\,\\text{N}$; $C_x = -600\\,\\text{N}$, $C_y = -400\\,\\text{N}$",
+          "correct": false
+        },
+        {
           "label": "D",
-          "text": "$21.7\\,\\text{kN}$",
+          "text": "$A_x = 0$, $A_z = 300\\,\\text{N}$; $B_x = 0$, $B_z = 300\\,\\text{N}$; $C_x = 0$, $C_y = -400\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f5-10",
+      "type": "mcq",
+      "prompt": "Determine the support reactions at the smooth journal bearings $A$, $B$, and $C$ of the pipe assembly.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-10.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–10",
+      "solution": "$$\\Sigma F_x = 0:\\ B_x = 0,\\qquad \\Sigma M_z = 0:\\ C_y(1.0) = 0 \\Rightarrow C_y = 0,\\qquad \\Sigma F_y = 0:\\ A_y = 0$$\n$$\\Sigma M_x = 0:\\quad 1.2C_z + 0.6B_z - 450(1.2) = 0$$\n$$\\Sigma M_y = 0:\\quad -1.0C_z - 0.6B_z + 450(0.6) = 0$$\nSolving: $C_z = 1350\\,\\text{N}$, $B_z = -1800\\,\\text{N}$.\n$$\\Sigma F_z = 0:\\quad A_z + 1350 - 1800 - 450 = 0 \\Rightarrow A_z = 900\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–10.*",
+      "difficulty": "hard",
+      "tags": [
+        "3d-equilibrium",
+        "journal-bearings"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$A_y = 0$, $A_z = 150\\,\\text{N}$; $B_x = 0$, $B_z = 150\\,\\text{N}$; $C_y = 0$, $C_z = 150\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$A_y = 0$, $A_z = 900\\,\\text{N}$; $B_x = 0$, $B_z = -1.80\\,\\text{kN}$; $C_y = 0$, $C_z = 1.35\\,\\text{kN}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$A_y = 0$, $A_z = -900\\,\\text{N}$; $B_x = 0$, $B_z = 1.80\\,\\text{kN}$; $C_y = 0$, $C_z = -1.35\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$A_y = 0$, $A_z = 900\\,\\text{N}$; $B_x = 0$, $B_z = -1.35\\,\\text{kN}$; $C_y = 0$, $C_z = 900\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f5-11",
+      "type": "mcq",
+      "prompt": "Determine the force developed in the short link $BD$, and the tension in the cords $CE$ and $CF$, and the reactions of the ball-and-socket joint $A$ on the block.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-11.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–11",
+      "solution": "$$\\Sigma F_y = 0:\\ A_y = 0$$\n$$\\Sigma M_x = 0:\\quad -9(3) + F_{CE}(3) = 0 \\Rightarrow F_{CE} = 9\\,\\text{kN}$$\n$$\\Sigma M_z = 0:\\quad F_{CF}(3) - 6(3) = 0 \\Rightarrow F_{CF} = 6\\,\\text{kN}$$\n$$\\Sigma M_y = 0:\\quad 9(4) - A_z(4) - 6(1.5) = 0 \\Rightarrow A_z = 6.75\\,\\text{kN}$$\n$$\\Sigma F_x = 0:\\ A_x + 6 - 6 = 0 \\Rightarrow A_x = 0,\\qquad \\Sigma F_z = 0:\\ F_{BD} + 9 - 9 + 6.75 = 0 \\Rightarrow F_{BD} = -6.75\\,\\text{kN}$$\nThe negative sign means link $BD$ is in compression.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–11.*",
+      "difficulty": "hard",
+      "tags": [
+        "3d-equilibrium",
+        "ball-and-socket"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F_{BD} = 6.75\\,\\text{kN}$, $F_{CE} = 9\\,\\text{kN}$, $F_{CF} = 6\\,\\text{kN}$, $A_x = A_y = 0$, $A_z = -6.75\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$F_{BD} = -6.75\\,\\text{kN}$, $F_{CE} = 9\\,\\text{kN}$, $F_{CF} = 6\\,\\text{kN}$, $A_x = A_y = 0$, $A_z = 6.75\\,\\text{kN}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$F_{BD} = -6.75\\,\\text{kN}$, $F_{CE} = 6\\,\\text{kN}$, $F_{CF} = 9\\,\\text{kN}$, $A_x = A_y = 0$, $A_z = 6.75\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$F_{BD} = 0$, $F_{CE} = 9\\,\\text{kN}$, $F_{CF} = 6\\,\\text{kN}$, $A_x = 6\\,\\text{kN}$, $A_y = 0$, $A_z = 0$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f5-12",
+      "type": "mcq",
+      "prompt": "Determine the components of reaction that the thrust bearing $A$ and cable $BC$ exert on the bar.",
+      "image": "/diagrams/get-207/equilibrium-of-a-rigid-body-hibbeler-f5-12.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–12",
+      "solution": "$$\\Sigma F_x = 0:\\ A_x = 0,\\qquad \\Sigma F_y = 0:\\ A_y = 0$$\n$$\\Sigma M_y = 0:\\quad 3F_{BC} - 80(1.5) = 0 \\Rightarrow F_{BC} = 40\\,\\text{lb}$$\n$$\\Sigma F_z = 0:\\quad A_z + 40 - 80 = 0 \\Rightarrow A_z = 40\\,\\text{lb}$$\n$$\\Sigma M_x = 0:\\quad (M_A)_x + 6(40) - 80(6) = 0 \\Rightarrow (M_A)_x = 240\\,\\text{lb}\\cdot\\text{ft},\\qquad \\Sigma M_z = 0:\\ (M_A)_z = 0$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F5–12.*",
+      "difficulty": "medium",
+      "tags": [
+        "3d-equilibrium",
+        "thrust-bearing"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F_{BC} = 80\\,\\text{lb}$, $A_x = A_y = 0$, $A_z = 0$, $(M_A)_x = 0$, $(M_A)_z = 0$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$F_{BC} = 40\\,\\text{lb}$, $A_x = A_y = 0$, $A_z = 40\\,\\text{lb}$, $(M_A)_x = 240\\,\\text{lb}\\cdot\\text{ft}$, $(M_A)_z = 0$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$F_{BC} = 40\\,\\text{lb}$, $A_x = A_y = 0$, $A_z = 40\\,\\text{lb}$, $(M_A)_x = 480\\,\\text{lb}\\cdot\\text{ft}$, $(M_A)_z = 0$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$F_{BC} = 60\\,\\text{lb}$, $A_x = A_y = 0$, $A_z = 20\\,\\text{lb}$, $(M_A)_x = 120\\,\\text{lb}\\cdot\\text{ft}$, $(M_A)_z = 0$",
           "correct": false
         }
       ]

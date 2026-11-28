@@ -4,8 +4,8 @@
     {
       "key": "ex-1-3-q4-reciprocal-partials",
       "type": "mcq",
-      "prompt": "If $f(x, y) = x^3 y - x y^3$, evaluate $\\left[\\dfrac{1}{\\partial f / \\partial x} + \\dfrac{1}{\\partial f / \\partial y}\\right]_{x=1,\\,y=2}$. Give your answer to 4 decimal places.",
-      "solution": "Compute the first-order partial derivatives: $\\dfrac{\\partial f}{\\partial x} = 3x^2 y - y^3$ and $\\dfrac{\\partial f}{\\partial y} = x^3 - 3x y^2$. At $(x, y) = (1, 2)$, $\\dfrac{\\partial f}{\\partial x} = 3(1)^2(2) - 2^3 = 6 - 8 = -2$ and $\\dfrac{\\partial f}{\\partial y} = 1^3 - 3(1)(2)^2 = 1 - 12 = -11$. Therefore, $\\dfrac{1}{-2} + \\dfrac{1}{-11} = -\\dfrac{13}{22} \\approx -0.5909$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.3, Q4.*",
+      "prompt": "If $f(x, y) = x^3 y - x y^3$, evaluate $\\left[\\dfrac{1}{\\partial f / \\partial x} + \\dfrac{1}{\\partial f / \\partial y}\\right]_{x=1,\\,y=2}$.",
+      "solution": "Compute the first-order partial derivatives: $\\dfrac{\\partial f}{\\partial x} = 3x^2 y - y^3$ and $\\dfrac{\\partial f}{\\partial y} = x^3 - 3x y^2$. At $(x, y) = (1, 2)$, $\\dfrac{\\partial f}{\\partial x} = 3(1)^2(2) - 2^3 = 6 - 8 = -2$ and $\\dfrac{\\partial f}{\\partial y} = 1^3 - 3(1)(2)^2 = 1 - 12 = -11$. Therefore, $\\dfrac{1}{-2} + \\dfrac{1}{-11} = -\\dfrac{13}{22}$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.3, Q4.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 1.3, Q4",
       "difficulty": "easy",
       "tags": [
@@ -15,22 +15,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$-0.7209$",
+          "text": "$\\dfrac{13}{22}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$-0.5909$",
+          "text": "$-\\dfrac{13}{22}$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$-0.4609$",
+          "text": "$-\\dfrac{9}{22}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$0.5909$",
+          "text": "$-\\dfrac{1}{13}$",
           "correct": false
         }
       ]
@@ -39,7 +39,7 @@
       "key": "ex-1-3-q5-heat-kernel-exponent",
       "type": "mcq",
       "prompt": "If $\\theta = t^n e^{-r^2/(4t)}$, find the value of $n$ that satisfies the spherical diffusion equation $\\dfrac{1}{r^2}\\dfrac{\\partial}{\\partial r}\\left(r^2\\dfrac{\\partial \\theta}{\\partial r}\\right) = \\dfrac{\\partial \\theta}{\\partial t}$.",
-      "solution": "Differentiate with respect to $r$: $\\dfrac{\\partial \\theta}{\\partial r} = -\\dfrac{r}{2} t^{n-1} e^{-r^2/(4t)}$, so $r^2\\dfrac{\\partial \\theta}{\\partial r} = -\\dfrac{1}{2} r^3 t^{n-1} e^{-r^2/(4t)}$. Differentiating again w.r.t. $r$ and dividing by $r^2$ gives $\\left(-\\dfrac{3}{2} t^{n-1} + \\dfrac{r^2}{4} t^{n-2}\\right)e^{-r^2/(4t)}$. Meanwhile, $\\dfrac{\\partial \\theta}{\\partial t} = \\left(n t^{n-1} + \\dfrac{r^2}{4} t^{n-2}\\right)e^{-r^2/(4t)}$. Equating the two expressions gives $n = -\\dfrac{3}{2} = -1.5$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.3, Q5.*",
+      "solution": "Differentiate with respect to $r$: $\\dfrac{\\partial \\theta}{\\partial r} = -\\dfrac{r}{2} t^{n-1} e^{-r^2/(4t)}$, so $r^2\\dfrac{\\partial \\theta}{\\partial r} = -\\dfrac{1}{2} r^3 t^{n-1} e^{-r^2/(4t)}$. Differentiating again w.r.t. $r$ and dividing by $r^2$ gives $\\left(-\\dfrac{3}{2} t^{n-1} + \\dfrac{r^2}{4} t^{n-2}\\right)e^{-r^2/(4t)}$. Meanwhile, $\\dfrac{\\partial \\theta}{\\partial t} = \\left(n t^{n-1} + \\dfrac{r^2}{4} t^{n-2}\\right)e^{-r^2/(4t)}$. Equating the two expressions gives $n = -\\dfrac{3}{2}$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.3, Q5.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 1.3, Q5",
       "difficulty": "hard",
       "tags": [
@@ -49,22 +49,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$-1.8$",
+          "text": "$\\dfrac{3}{2}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$-1.2$",
+          "text": "$-\\dfrac{1}{2}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$-1.5$",
+          "text": "$-\\dfrac{3}{2}$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$1.5$",
+          "text": "$-1$",
           "correct": false
         }
       ]
@@ -107,7 +107,7 @@
       "key": "ex-1-3-q10-inverse-r-squared-laplacian",
       "type": "mcq",
       "prompt": "If $u(x, y, z) = \\dfrac{1}{x^2 + y^2 + z^2}$, find the numerical value of $\\dfrac{\\partial^2 u}{\\partial x^2} + \\dfrac{\\partial^2 u}{\\partial y^2} + \\dfrac{\\partial^2 u}{\\partial z^2}$ at the point $(1, 1, 0)$.",
-      "solution": "Write $u = (x^2+y^2+z^2)^{-1} = r^{-2}$, which corresponds to $m = -2$ in $\\nabla^2(r^m) = m(m+1)r^{m-2}$. Thus $\\nabla^2 u = (-2)(-1)(x^2+y^2+z^2)^{-2} = \\dfrac{2}{(x^2+y^2+z^2)^2}$. At $(1, 1, 0)$, $x^2+y^2+z^2 = 2$, giving $\\dfrac{2}{2^2} = \\dfrac{1}{2} = 0.5$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.3, Q10 (adapted).*",
+      "solution": "Write $u = (x^2+y^2+z^2)^{-1} = r^{-2}$, which corresponds to $m = -2$ in $\\nabla^2(r^m) = m(m+1)r^{m-2}$. Thus $\\nabla^2 u = (-2)(-1)(x^2+y^2+z^2)^{-2} = \\dfrac{2}{(x^2+y^2+z^2)^2}$. At $(1, 1, 0)$, $x^2+y^2+z^2 = 2$, giving $\\dfrac{2}{2^2} = \\dfrac{1}{2}$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.3, Q10 (adapted).*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 1.3, Q10 (adapted)",
       "difficulty": "medium",
       "tags": [
@@ -117,22 +117,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$0.3$",
+          "text": "$-\\dfrac{1}{2}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$0.4$",
+          "text": "$1$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$0.5$",
+          "text": "$\\dfrac{1}{2}$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$1.0$",
+          "text": "$\\dfrac{3}{2}$",
           "correct": false
         }
       ]
@@ -175,7 +175,7 @@
       "key": "ex-1-10-homogeneous-degree-radical",
       "type": "mcq",
       "prompt": "Determine the degree (order) $n$ of the homogeneous function $f(x, y) = \\dfrac{\\sqrt{x} + \\sqrt{y}}{x^2 + y^2}$.",
-      "solution": "Factor out leading powers of $x$: $f(x, y) = \\dfrac{x^{1/2}[1 + \\sqrt{y/x}]}{x^2[1 + (y/x)^2]} = x^{1/2 - 2}\\varphi(y/x) = x^{-3/2}\\varphi(y/x)$. Hence the degree is $n = -\\dfrac{3}{2} = -1.5$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, §1.10, Homogeneous Function.*",
+      "solution": "Factor out leading powers of $x$: $f(x, y) = \\dfrac{x^{1/2}[1 + \\sqrt{y/x}]}{x^2[1 + (y/x)^2]} = x^{1/2 - 2}\\varphi(y/x) = x^{-3/2}\\varphi(y/x)$. Hence the degree is $n = -\\dfrac{3}{2}$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, §1.10, Homogeneous Function.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, §1.10, Homogeneous Function",
       "difficulty": "easy",
       "tags": [
@@ -184,22 +184,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$-1.1$",
+          "text": "$\\dfrac{5}{2}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$-0.8$",
+          "text": "$-\\dfrac{1}{2}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$1.5$",
+          "text": "$\\dfrac{3}{2}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$-1.5$",
+          "text": "$-\\dfrac{3}{2}$",
           "correct": true
         }
       ]

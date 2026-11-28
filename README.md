@@ -23,6 +23,7 @@ A mobile-first, 3G-friendly study platform built for **200-level engineering stu
 │   ├── queries/              # SQL definitions for sqlc
 │   └── internal/             # config, db/sqlc, auth, access, questions, progress, http, server
 ├── frontend/                 # Next.js (App Router) + TypeScript strict + Tailwind v4 + KaTeX
+├── admin/                    # Separate admin console (Next.js): analytics, users, tests
 └── DESIGN.md                 # Light-mode design tokens & emilkowalski/skills UI rules
 ```
 
@@ -156,6 +157,31 @@ You never need to touch SQL manually to promote yourself to `admin`:
    ```
 
 Then log in and open **`/admin`** to create, edit, upload SVGs for, and publish/unpublish questions.
+
+---
+
+## Admin Console (`admin/`)
+
+A separate Next.js app for site owners: who is online right now, registered users, daily active users, sign-ups, visitors and page views, tests (mock exams) taken and their grades, practice accuracy per course and topic, departments, devices, and peak study hours. It has its own favicon and can be installed on a phone or desktop like an app.
+
+- **Data:** the student site sends a small heartbeat (`POST /api/v1/presence`) once per page view and once a minute while a tab is visible. "Online" means a heartbeat in the last 2 minutes. Tables come from migration `202611280011_site_analytics.sql`; run `go run ./cmd/migrate` before deploying the API. Days are counted in WAT (Africa/Lagos).
+- **API:** `GET /api/v1/admin/analytics/overview?days=30`, `/admin/analytics/online`, `/admin/users`, `/admin/users/{id}`, `/admin/tests` (admin role required).
+- **Sign in:** email and password of an `admin` user. Promote an account (and, for a Google-only account, give it a password) with:
+  ```bash
+  cd backend
+  go run ./cmd/seed-admin -email you@example.com -password "a-strong-password"
+  ```
+- **Run locally:** `cd admin && npm install && npm run dev` (port 3002). Set `API_INTERNAL_URL` in `admin/.env.local` (see `admin/.env.example`).
+- **Deploy (Vercel):** create a new project from this repository with **Root Directory** `admin`, set `API_INTERNAL_URL` to the API origin, and optionally `NEXT_PUBLIC_STUDENT_SITE_URL` (used for the "Question bank" link). The console sends `noindex` headers.
+
+## Installable apps (PWA) & icons
+
+Both apps ship a web app manifest (`app/manifest.ts`), a service worker (`public/sw.js`, production builds only) and full icon sets. The student site shows an "Install GET Hub" card when the browser offers installation (Android, Chrome, Edge), and Share → Add to Home Screen steps on iPhone/iPad Safari. Pages already opened keep working on weak connections, with an offline page for the rest. Icons are generated from `frontend/public/logo-get.svg`:
+
+```bash
+cd frontend
+node scripts/generate-icons.mjs   # writes favicons + install icons for frontend/ and admin/
+```
 
 ---
 

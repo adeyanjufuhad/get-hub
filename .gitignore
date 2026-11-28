@@ -45,3 +45,10 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 .claude/
+
+# Admin console (Next.js)
+admin/.next/
+admin/out/
+admin/next-env.d.ts
+admin/tsconfig.tsbuildinfo
+admin/.vercel/

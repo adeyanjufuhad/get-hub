@@ -577,6 +577,24 @@ button,
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* "Install GET Hub" card: rises in once, never loops */
+.install-card {
+  animation: install-card-in 320ms var(--ease-out) both;
+}
+
+@keyframes install-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-card {
+    animation: none;
+  }
+}
+
 /* Landing department marquee loop (GPU-only translate3d, hover-gated pause) */
 @keyframes rb-marquee {
   from {

@@ -14,6 +14,7 @@ import (
 	"golang.org/x/time/rate"
 
 	"github.com/adeyanjufuhad/get-hub/backend/internal/access"
+	"github.com/adeyanjufuhad/get-hub/backend/internal/analytics"
 	"github.com/adeyanjufuhad/get-hub/backend/internal/auth"
 	"github.com/adeyanjufuhad/get-hub/backend/internal/config"
 	"github.com/adeyanjufuhad/get-hub/backend/internal/db/sqlc"
@@ -39,6 +40,10 @@ func NewRouter(cfg config.Config, pool *pgxpool.Pool, logger *slog.Logger) http.
 	examsH := handlers.NewExamsHandler(queries, cfg, policy)
 	dashboardH := handlers.NewDashboardHandler(queries, cfg)
 	adminH := handlers.NewAdminHandler(queries, cfg)
+	analyticsH := handlers.NewAnalyticsHandler(analytics.NewRepo(pool), logger)
+	// Presence heartbeats arrive about once a minute per open tab; campus networks put
+	// many students behind one IP, so this limit is generous and only stops floods.
+	presenceLimiter := auth.NewIPRateLimiter(rate.Limit(5), 120)
 
 	// Notes library: the catalogue always loads; downloads need object storage configured.
 	var libraryStorage library.Storage
@@ -99,6 +104,9 @@ func NewRouter(cfg config.Config, pool *pgxpool.Pool, logger *slog.Logger) http.
 			r.With(auth.RequireAuth(tokenMgr)).Delete("/me/avatar", avatarH.Delete)
 		})
 
+		// Site presence heartbeat (guests and signed-in students) for admin analytics.
+		r.With(presenceLimiter.Middleware, auth.OptionalAuth(tokenMgr)).Post("/presence", analyticsH.Heartbeat)
+
 		// Profile photos: any signed-in user can load one (they appear next to names).
 		r.With(auth.RequireAuth(tokenMgr)).Get("/users/{id}/avatar", avatarH.Serve)
 
@@ -148,6 +156,13 @@ func NewRouter(cfg config.Config, pool *pgxpool.Pool, logger *slog.Logger) http.
 			r.Patch("/questions/{questionId}/status", adminH.UpdateStatus)
 			r.Delete("/questions/{questionId}", adminH.DeleteQuestion)
 			r.Post("/uploads", adminH.UploadImage)
+
+			// Analytics for the admin console
+			r.Get("/analytics/overview", analyticsH.Overview)
+			r.Get("/analytics/online", analyticsH.Online)
+			r.Get("/users", analyticsH.ListUsers)
+			r.Get("/users/{userId}", analyticsH.GetUser)
+			r.Get("/tests", analyticsH.ListTests)
 		})
 	})
 

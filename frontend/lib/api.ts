@@ -127,6 +127,14 @@ export const api = {
     );
   },
 
+  presence(input: { visitor_id: string; path: string; installed: boolean; page_view: boolean }) {
+    return request<{ signed_in: boolean }>(
+      "/api/v1/presence",
+      { method: "POST", body: JSON.stringify(input), keepalive: true },
+      false
+    );
+  },
+
   authProviders() {
     return request<{ google_enabled: boolean }>("/api/v1/auth/providers", {}, false);
   },

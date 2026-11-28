@@ -29,7 +29,7 @@ func main() {
 
 	emailFlag := flag.String("email", "", "Email address to promote or create as admin")
 	nameFlag := flag.String("name", "GET Hub Admin", "Full name (used only if creating a new account)")
-	passFlag := flag.String("password", "", "Password (required only if the account does not exist yet)")
+	passFlag := flag.String("password", "", "Password: required to create a new account; for an existing account it sets a new password (e.g. so a Google-only account can sign in to the admin console)")
 	deptFlag := flag.String("department", "Computer Engineering", "OAU engineering department")
 	flag.Parse()
 
@@ -55,6 +55,19 @@ func main() {
 	user, err := q.PromoteUserToAdmin(ctx, email)
 	if err == nil {
 		fmt.Printf("Promoted existing user %s (%s) to admin.\n", user.Email, user.ID)
+		if *passFlag != "" {
+			if len(*passFlag) < 8 {
+				log.Fatal("password must be at least 8 characters")
+			}
+			hash, err := auth.HashPassword(*passFlag)
+			if err != nil {
+				log.Fatalf("hash password: %v", err)
+			}
+			if _, err := pool.Exec(ctx, `UPDATE users SET password_hash = $1, updated_at = NOW() WHERE id = $2`, hash, user.ID); err != nil {
+				log.Fatalf("set password: %v", err)
+			}
+			fmt.Println("Password set: this account can now sign in to the admin console with email and password.")
+		}
 		return
 	}
 	if !errors.Is(err, pgx.ErrNoRows) {

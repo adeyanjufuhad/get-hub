@@ -335,7 +335,7 @@
       "key": "ex-3-5-q14-linear-ivp",
       "type": "mcq",
       "prompt": "Solve the linear initial value problem $\\dfrac{dy}{dx} + y\\tan x = \\cos x$ with $y(0) = 0$, and compute the value of $y\\!\\left(\\dfrac{\\pi}{3}\\right)$.",
-      "solution": "Here $P = \\tan x$ and $Q = \\cos x$. The integrating factor is:\n\n$$\\text{I.F.} = e^{\\int \\tan x\\,dx} = e^{\\log\\sec x} = \\sec x.$$\n\nHence $y\\sec x = \\int \\cos x\\cdot\\sec x\\,dx + C = \\int 1\\,dx + C = x + C$. Using $y(0) = 0$ gives $0 = 0 + C \\implies C = 0$, so $y = x\\cos x$. Evaluating at $x = \\pi/3$:\n\n$$y\\!\\left(\\frac{\\pi}{3}\\right) = \\frac{\\pi}{3}\\cos\\frac{\\pi}{3} = \\frac{\\pi}{3}\\cdot\\frac{1}{2} = \\frac{\\pi}{6} \\approx 0.5236.$$\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 3.5, Q14 (adapted).*",
+      "solution": "Here $P = \\tan x$ and $Q = \\cos x$. The integrating factor is:\n\n$$\\text{I.F.} = e^{\\int \\tan x\\,dx} = e^{\\log\\sec x} = \\sec x.$$\n\nHence $y\\sec x = \\int \\cos x\\cdot\\sec x\\,dx + C = \\int 1\\,dx + C = x + C$. Using $y(0) = 0$ gives $0 = 0 + C \\implies C = 0$, so $y = x\\cos x$. Evaluating at $x = \\pi/3$:\n\n$$y\\!\\left(\\frac{\\pi}{3}\\right) = \\frac{\\pi}{3}\\cos\\frac{\\pi}{3} = \\frac{\\pi}{3}\\cdot\\frac{1}{2} = \\frac{\\pi}{6}.$$\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 3.5, Q14 (adapted).*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 3.5, Q14 (adapted)",
       "difficulty": "medium",
       "tags": [
@@ -344,22 +344,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$0.2723$",
+          "text": "$\\dfrac{\\pi}{3}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$0.5236$",
+          "text": "$\\dfrac{\\pi}{6}$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$0.3770$",
+          "text": "$\\dfrac{\\sqrt{3}\\,\\pi}{6}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$0.4503$",
+          "text": "$\\dfrac{\\pi}{12}$",
           "correct": false
         }
       ]
@@ -368,7 +368,7 @@
       "key": "ex-3-5-q18-if-parameter-alpha",
       "type": "mcq",
       "prompt": "Find the value of $\\alpha$ so that $e^{\\alpha y^2}$ is an integrating factor of the differential equation $\\left(e^{-y^2/2} - xy\\right)dy - dx = 0$.",
-      "solution": "Rewrite the equation as a first-order linear ODE in $x$:\n\n$$\\frac{dx}{dy} + y x = e^{-y^2/2}.$$\n\nHere $P(y) = y$, so the integrating factor is:\n\n$$\\text{I.F.} = e^{\\int y\\,dy} = e^{y^2/2}.$$\n\nComparing with $e^{\\alpha y^2}$ gives $\\alpha = \\dfrac{1}{2} = 0.5$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 3.5, Q18.*",
+      "solution": "Rewrite the equation as a first-order linear ODE in $x$:\n\n$$\\frac{dx}{dy} + y x = e^{-y^2/2}.$$\n\nHere $P(y) = y$, so the integrating factor is:\n\n$$\\text{I.F.} = e^{\\int y\\,dy} = e^{y^2/2}.$$\n\nComparing with $e^{\\alpha y^2}$ gives $\\alpha = \\dfrac{1}{2}$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 3.5, Q18.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 3.5, Q18",
       "difficulty": "medium",
       "tags": [
@@ -378,22 +378,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$0.5$",
+          "text": "$\\dfrac{1}{2}$",
           "correct": true
         },
         {
           "label": "B",
-          "text": "$0.3$",
+          "text": "$-\\dfrac{1}{2}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$0.4$",
+          "text": "$1$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$1.0$",
+          "text": "$-1$",
           "correct": false
         }
       ]

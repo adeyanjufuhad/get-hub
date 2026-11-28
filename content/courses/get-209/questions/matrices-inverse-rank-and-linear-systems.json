@@ -274,7 +274,7 @@
       "key": "ex-4-12-q8-singular-k",
       "type": "mcq",
       "prompt": "Find the value of $k$ for which the matrix $A = \\begin{bmatrix} 1 & 3 & 4 \\\\ 3 & k & 6 \\\\ -1 & 5 & 1 \\end{bmatrix}$ fails to have an inverse (is singular).",
-      "solution": "$A$ fails to have an inverse when $|A| = 0$. Expanding along Row 1: $|A| = 1(k - 30) - 3(3 + 6) + 4(15 + k) = k - 30 - 27 + 60 + 4k = 5k + 3$. Setting $5k + 3 = 0$ gives $k = -\\frac{3}{5} = -0.6$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 4.12, Q8 (adapted).*",
+      "solution": "$A$ fails to have an inverse when $|A| = 0$. Expanding along Row 1: $|A| = 1(k - 30) - 3(3 + 6) + 4(15 + k) = k - 30 - 27 + 60 + 4k = 5k + 3$. Setting $5k + 3 = 0$ gives $k = -\\frac{3}{5}$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 4.12, Q8 (adapted).*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 4.12, Q8 (adapted)",
       "difficulty": "medium",
       "tags": [
@@ -284,22 +284,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$-0.6$",
+          "text": "$-\\dfrac{3}{5}$",
           "correct": true
         },
         {
           "label": "B",
-          "text": "$-0.8$",
+          "text": "$\\dfrac{3}{5}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$-0.7$",
+          "text": "$-\\dfrac{5}{3}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$0.6$",
+          "text": "$-\\dfrac{1}{5}$",
           "correct": false
         }
       ]
@@ -478,7 +478,7 @@
       "key": "ex-4-16-q4-unique-lambda",
       "type": "mcq",
       "prompt": "Find the excluded value of $\\lambda$ (i.e., the value for which the system does NOT have a unique solution) for $x + y + 4z = 1$, $x + 2y - 2z = 1$, $\\lambda x + y + z = 1$.",
-      "solution": "A $3\\times 3$ system has a unique solution iff $|A| \\ne 0$. Compute $|A| = \\begin{vmatrix} 1 & 1 & 4 \\\\ 1 & 2 & -2 \\\\ \\lambda & 1 & 1 \\end{vmatrix} = 1(2+2) - 1(1+2\\lambda) + 4(1-2\\lambda) = 4 - 1 - 2\\lambda + 4 - 8\\lambda = 7 - 10\\lambda$. Setting $|A| = 0$ gives $\\lambda = \\frac{7}{10} = 0.7$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 4.16, Q4.*",
+      "solution": "A $3\\times 3$ system has a unique solution iff $|A| \\ne 0$. Compute $|A| = \\begin{vmatrix} 1 & 1 & 4 \\\\ 1 & 2 & -2 \\\\ \\lambda & 1 & 1 \\end{vmatrix} = 1(2+2) - 1(1+2\\lambda) + 4(1-2\\lambda) = 4 - 1 - 2\\lambda + 4 - 8\\lambda = 7 - 10\\lambda$. Setting $|A| = 0$ gives $\\lambda = \\frac{7}{10}$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 4.16, Q4.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 4.16, Q4",
       "difficulty": "medium",
       "tags": [
@@ -488,22 +488,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$0.4$",
+          "text": "$\\dfrac{10}{7}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$0.5$",
+          "text": "$-\\dfrac{7}{10}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$0.7$",
+          "text": "$\\dfrac{7}{10}$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$0.6$",
+          "text": "$\\dfrac{3}{10}$",
           "correct": false
         }
       ]
@@ -546,7 +546,7 @@
       "key": "ex-4-16-q6-consistent-lambda",
       "type": "mcq",
       "prompt": "Find the value of $\\lambda$ that makes the linear system $x + y - z + t = 2$, $2y + 4z + 2t = 3$, $x + 2y + z + 2t = \\lambda$ consistent.",
-      "solution": "Form $C = \\begin{bmatrix} 1 & 1 & -1 & 1 & 2 \\\\ 0 & 2 & 4 & 2 & 3 \\\\ 1 & 2 & 1 & 2 & \\lambda \\end{bmatrix}$. Apply $R_3 \\to R_3 - R_1$: $R_3 = [0, 1, 2, 1, \\lambda - 2]$. Then $R_3 \\to 2R_3 - R_2$: $R_3 = [0, 0, 0, 0, 2\\lambda - 7]$. For consistency ($R(A) = R(C) = 2$), $2\\lambda - 7 = 0 \\implies \\lambda = \\frac{7}{2} = 3.5$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 4.16, Q6.*",
+      "solution": "Form $C = \\begin{bmatrix} 1 & 1 & -1 & 1 & 2 \\\\ 0 & 2 & 4 & 2 & 3 \\\\ 1 & 2 & 1 & 2 & \\lambda \\end{bmatrix}$. Apply $R_3 \\to R_3 - R_1$: $R_3 = [0, 1, 2, 1, \\lambda - 2]$. Then $R_3 \\to 2R_3 - R_2$: $R_3 = [0, 0, 0, 0, 2\\lambda - 7]$. For consistency ($R(A) = R(C) = 2$), $2\\lambda - 7 = 0 \\implies \\lambda = \\frac{7}{2}$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 4.16, Q6.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 4.16, Q6",
       "difficulty": "medium",
       "tags": [
@@ -556,22 +556,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$1.8$",
+          "text": "$\\dfrac{5}{2}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$3.5$",
+          "text": "$\\dfrac{7}{2}$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$2.5$",
+          "text": "$\\dfrac{3}{2}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$3.0$",
+          "text": "$\\dfrac{9}{2}$",
           "correct": false
         }
       ]

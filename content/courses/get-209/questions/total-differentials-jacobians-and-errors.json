@@ -275,7 +275,7 @@
       "key": "ex-1-21-ex53-pendulum-max-error",
       "type": "mcq",
       "prompt": "The period $T$ of a simple pendulum is given by $T = 2\\pi\\sqrt{\\dfrac{l}{g}}$. Find the maximum possible percentage error in $T$ due to possible errors of up to $1\\%$ in $l$ and $2\\%$ in $g$.",
-      "solution": "Taking logarithms: $\\log T = \\log(2\\pi) + \\dfrac{1}{2}\\log l - \\dfrac{1}{2}\\log g$.\nDifferentiating: $\\dfrac{\\delta T}{T} = \\dfrac{1}{2}\\dfrac{\\delta l}{l} - \\dfrac{1}{2}\\dfrac{\\delta g}{g}$.\nFor the **maximum possible** percentage error, add the magnitudes:\n$$\\left(100\\frac{\\delta T}{T}\\right)_{\\max} = \\frac{1}{2}(1\\% + 2\\%) = 1.5\\%.$$\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Ch. 1, Example 53.*",
+      "solution": "Taking logarithms: $\\log T = \\log(2\\pi) + \\dfrac{1}{2}\\log l - \\dfrac{1}{2}\\log g$.\nDifferentiating: $\\dfrac{\\delta T}{T} = \\dfrac{1}{2}\\dfrac{\\delta l}{l} - \\dfrac{1}{2}\\dfrac{\\delta g}{g}$.\nFor the **maximum possible** percentage error, add the magnitudes:\n$$\\left(100\\frac{\\delta T}{T}\\right)_{\\max} = \\frac{1}{2}(1\\% + 2\\%) = \\frac{3}{2}\\%.$$\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Ch. 1, Example 53.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Ch. 1, Example 53",
       "difficulty": "easy",
       "tags": [
@@ -285,22 +285,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$1.5\\%$",
+          "text": "$\\dfrac{3}{2}\\%$",
           "correct": true
         },
         {
           "label": "B",
-          "text": "$0.8\\%$",
+          "text": "$\\dfrac{1}{2}\\%$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$1.1\\%$",
+          "text": "$3\\%$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$1.3\\%$",
+          "text": "$\\dfrac{5}{2}\\%$",
           "correct": false
         }
       ]
@@ -343,7 +343,7 @@
       "key": "ex-1-9-q7-bricks-cost",
       "type": "mcq",
       "prompt": "A pile of bricks is measured as $2\\,\\text{m} \\times 15\\,\\text{m} \\times 1.2\\,\\text{m}$ with a tape stretched $1\\%$ beyond its standard length. If the count is $450$ bricks per $\\text{m}^3$ and bricks cost ₹ $1300$ per $1000$, find the approximate error in the cost (in rupees).",
-      "solution": "For $V = xyz$, $\\dfrac{\\delta V}{V} = \\dfrac{\\delta x}{x} + \\dfrac{\\delta y}{y} + \\dfrac{\\delta z}{z}$. Since each linear measurement has a $1\\%$ error, $100\\dfrac{\\delta V}{V} = 1 + 1 + 1 = 3\\%$.\nThe measured volume is $V = 2 \\times 15 \\times 1.2 = 36\\,\\text{m}^3$, so $\\delta V = 0.03 \\times 36 = 1.08\\,\\text{m}^3$.\nThe error in brick count is $1.08 \\times 450 = 486$ bricks, and the cost error is\n$$486 \\times \\frac{1300}{1000} = 631.80.$$\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.9, Q7.*",
+      "solution": "For $V = xyz$, $\\dfrac{\\delta V}{V} = \\dfrac{\\delta x}{x} + \\dfrac{\\delta y}{y} + \\dfrac{\\delta z}{z}$. Since each linear measurement has a $1\\%$ error, $100\\dfrac{\\delta V}{V} = 1 + 1 + 1 = 3\\%$.\nThe measured volume is $V = 2 \\times 15 \\times 1.2 = 36\\,\\text{m}^3$, so $\\delta V = 0.03 \\times 36 = 1.08\\,\\text{m}^3$.\nThe error in brick count is $1.08 \\times 450 = 486$ bricks, and the cost error is\n$$486 \\times \\frac{1300}{1000} = \\frac{3159}{5} = 631\\tfrac{4}{5}\\ \\text{rupees}.$$\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.9, Q7.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 1.9, Q7",
       "difficulty": "medium",
       "tags": [
@@ -353,22 +353,22 @@
       "options": [
         {
           "label": "A",
-          "text": "₹$492.8$",
+          "text": "₹$210\\tfrac{3}{5}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "₹$745.5$",
+          "text": "₹$421\\tfrac{1}{5}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "₹$631.8$",
+          "text": "₹$631\\tfrac{4}{5}$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "₹$897.2$",
+          "text": "₹$1263\\tfrac{3}{5}$",
           "correct": false
         }
       ]
@@ -411,7 +411,7 @@
       "key": "ex-1-21-ex61-fifth-root-approx",
       "type": "mcq",
       "prompt": "Using the total differential, compute an approximate value of $\\left[(3.82)^2 + 2(2.1)^3\\right]^{1/5}$.",
-      "solution": "Let $f(x, y) = (x^2 + 2y^3)^{1/5}$ at $x = 4, y = 2$ with $\\delta x = -0.18, \\delta y = 0.1$.\nThen $f(4, 2) = (16 + 16)^{1/5} = 32^{1/5} = 2$, and\n$$f_x(4, 2) = \\frac{1}{5}(32)^{-4/5}(2\\cdot 4) = \\frac{8}{80} = 0.1, \\qquad f_y(4, 2) = \\frac{1}{5}(32)^{-4/5}(6\\cdot 4) = \\frac{24}{80} = 0.3.$$\nThus $df = 0.1(-0.18) + 0.3(0.1) = -0.018 + 0.03 = 0.012$, giving $f(3.82, 2.1) \\approx 2 + 0.012 = 2.012$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Ch. 1, Example 61.*",
+      "solution": "Let $f(x, y) = (x^2 + 2y^3)^{1/5}$ at $x = 4, y = 2$ with $\\delta x = -0.18, \\delta y = 0.1$.\nThen $f(4, 2) = (16 + 16)^{1/5} = 32^{1/5} = 2$, and\n$$f_x(4, 2) = \\frac{1}{5}(32)^{-4/5}(2\\cdot 4) = \\frac{8}{80} = 0.1, \\qquad f_y(4, 2) = \\frac{1}{5}(32)^{-4/5}(6\\cdot 4) = \\frac{24}{80} = 0.3.$$\nThus $df = 0.1(-0.18) + 0.3(0.1) = -0.018 + 0.03 = 0.012$, giving $f(3.82, 2.1) \\approx 2 + 0.012 = 2 + \\dfrac{3}{250} = 2\\tfrac{3}{250}$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Ch. 1, Example 61.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Ch. 1, Example 61",
       "difficulty": "medium",
       "tags": [
@@ -421,22 +421,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$1.569$",
+          "text": "$2\\tfrac{3}{50}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$2.012$",
+          "text": "$2\\tfrac{3}{250}$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$2.374$",
+          "text": "$2\\tfrac{6}{125}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$2.857$",
+          "text": "$1\\tfrac{247}{250}$",
           "correct": false
         }
       ]

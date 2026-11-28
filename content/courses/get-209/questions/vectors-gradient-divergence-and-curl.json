@@ -140,8 +140,8 @@
     {
       "key": "ex-5-6-q1-particle-speed",
       "type": "mcq",
-      "prompt": "The coordinates of a moving particle are $x = 4t - \\dfrac{t^2}{2}$ and $y = 3 + 6t - \\dfrac{t^3}{6}$. Find the magnitude of the velocity of the particle at $t = 2$ s (to two decimal places).",
-      "solution": "Differentiate each coordinate with respect to $t$:\n$$v_x = \\frac{dx}{dt} = 4 - t, \\qquad v_y = \\frac{dy}{dt} = 6 - \\frac{t^2}{2}.$$\nAt $t = 2$: $v_x = 4 - 2 = 2$ and $v_y = 6 - 2 = 4$.\nHence the speed is $|\\vec{v}| = \\sqrt{2^2 + 4^2} = \\sqrt{20} = 2\\sqrt{5} \\approx 4.47$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 5.6, Q1 (adapted).*",
+      "prompt": "The coordinates of a moving particle are $x = 4t - \\dfrac{t^2}{2}$ and $y = 3 + 6t - \\dfrac{t^3}{6}$. Find the magnitude of the velocity of the particle at $t = 2$ s.",
+      "solution": "Differentiate each coordinate with respect to $t$:\n$$v_x = \\frac{dx}{dt} = 4 - t, \\qquad v_y = \\frac{dy}{dt} = 6 - \\frac{t^2}{2}.$$\nAt $t = 2$: $v_x = 4 - 2 = 2$ and $v_y = 6 - 2 = 4$.\nHence the speed is $|\\vec{v}| = \\sqrt{2^2 + 4^2} = \\sqrt{20} = 2\\sqrt{5}$.\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 5.6, Q1 (adapted).*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 5.6, Q1 (adapted)",
       "difficulty": "easy",
       "tags": [
@@ -151,22 +151,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$2.86$",
+          "text": "$2\\sqrt{2}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$4.47$",
+          "text": "$2\\sqrt{5}$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$3.75$",
+          "text": "$2\\sqrt{10}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$5.54$",
+          "text": "$6$",
           "correct": false
         }
       ]

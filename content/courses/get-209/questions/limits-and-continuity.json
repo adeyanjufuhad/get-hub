@@ -39,7 +39,7 @@
       "key": "ex-1-1-q1-direct-sub",
       "type": "mcq",
       "prompt": "Evaluate the limit:\n\n$$\\lim_{\\substack{x \\to 1 \\\\ y \\to 2}} \\frac{2x^2 + y^2}{2xy}$$",
-      "solution": "At $(1, 2)$, the denominator is $2(1)(2) = 4 \\neq 0$. Taking the limit directly (or iterating $x \\to 1$ and $y \\to 2$ in either order):\n\n$$\\lim_{\\substack{x \\to 1 \\\\ y \\to 2}} \\frac{2x^2 + y^2}{2xy} = \\frac{2(1)^2 + 2^2}{2(1)(2)} = \\frac{2 + 4}{4} = \\frac{6}{4} = \\frac{3}{2} = 1.5.$$\n\n*Note: the book prints $3/4$ as the answer; direct substitution gives $\\tfrac{3}{2}$, so the printed answer is a misprint.*\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.1, Q1.*",
+      "solution": "At $(1, 2)$, the denominator is $2(1)(2) = 4 \\neq 0$. Taking the limit directly (or iterating $x \\to 1$ and $y \\to 2$ in either order):\n\n$$\\lim_{\\substack{x \\to 1 \\\\ y \\to 2}} \\frac{2x^2 + y^2}{2xy} = \\frac{2(1)^2 + 2^2}{2(1)(2)} = \\frac{2 + 4}{4} = \\frac{6}{4} = \\frac{3}{2}.$$\n\n*Note: the book prints $3/4$ as the answer; direct substitution gives $\\tfrac{3}{2}$, so the printed answer is a misprint.*\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.1, Q1.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 1.1, Q1",
       "difficulty": "easy",
       "tags": [
@@ -49,22 +49,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$0.8$",
+          "text": "$\\dfrac{3}{4}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$1.1$",
+          "text": "$1$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$1.3$",
+          "text": "$3$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$1.5$",
+          "text": "$\\dfrac{3}{2}$",
           "correct": true
         }
       ]
@@ -107,7 +107,7 @@
       "key": "ex-1-1-q10-direct-sub",
       "type": "mcq",
       "prompt": "Evaluate the limit:\n\n$$\\lim_{\\substack{x \\to 1 \\\\ y \\to 1}} \\frac{3x(y - 2)}{2y(x - 2)}$$",
-      "solution": "At $(1, 1)$, the denominator is $2(1)(1 - 2) = -2 \\neq 0$. Evaluating directly gives:\n\n$$\\lim_{\\substack{x \\to 1 \\\\ y \\to 1}} \\frac{3x(y - 2)}{2y(x - 2)} = \\frac{3(1)(1 - 2)}{2(1)(1 - 2)} = \\frac{-3}{-2} = \\frac{3}{2} = 1.5.$$\n\n*Note: the book prints $1/2$ as the answer; direct substitution gives $\\tfrac{3}{2}$, so the printed answer is a misprint.*\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.1, Q10.*",
+      "solution": "At $(1, 1)$, the denominator is $2(1)(1 - 2) = -2 \\neq 0$. Evaluating directly gives:\n\n$$\\lim_{\\substack{x \\to 1 \\\\ y \\to 1}} \\frac{3x(y - 2)}{2y(x - 2)} = \\frac{3(1)(1 - 2)}{2(1)(1 - 2)} = \\frac{-3}{-2} = \\frac{3}{2}.$$\n\n*Note: the book prints $1/2$ as the answer; direct substitution gives $\\tfrac{3}{2}$, so the printed answer is a misprint.*\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Exercise 1.1, Q10.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Exercise 1.1, Q10",
       "difficulty": "easy",
       "tags": [
@@ -117,22 +117,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$1.0$",
+          "text": "$\\dfrac{1}{2}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$1.3$",
+          "text": "$-\\dfrac{3}{2}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$1.5$",
+          "text": "$\\dfrac{3}{2}$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$1.9$",
+          "text": "$\\dfrac{2}{3}$",
           "correct": false
         }
       ]
@@ -141,7 +141,7 @@
       "key": "example-3-rational-limit",
       "type": "mcq",
       "prompt": "Evaluate the limit:\n\n$$\\lim_{\\substack{x \\to 1 \\\\ y \\to 2}} \\frac{3x^2 y}{x^2 + y^2 + 5}$$",
-      "solution": "At $(1, 2)$, the denominator is $1^2 + 2^2 + 5 = 10 \\neq 0$. Evaluating sequentially:\n\n$$\\lim_{x \\to 1}\\left[\\lim_{y \\to 2} \\frac{3x^2 y}{x^2 + y^2 + 5}\\right] = \\lim_{x \\to 1} \\frac{6x^2}{x^2 + 9} = \\frac{6(1)^2}{1 + 9} = \\frac{6}{10} = \\frac{3}{5} = 0.6.$$\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Ch. 1, Example 3.*",
+      "solution": "At $(1, 2)$, the denominator is $1^2 + 2^2 + 5 = 10 \\neq 0$. Evaluating sequentially:\n\n$$\\lim_{x \\to 1}\\left[\\lim_{y \\to 2} \\frac{3x^2 y}{x^2 + y^2 + 5}\\right] = \\lim_{x \\to 1} \\frac{6x^2}{x^2 + 9} = \\frac{6(1)^2}{1 + 9} = \\frac{6}{10} = \\frac{3}{5}.$$\n\n*Source: H. K. Dass, Advanced Engineering Mathematics, Ch. 1, Example 3.*",
       "source": "H. K. Dass, Advanced Engineering Mathematics, Ch. 1, Example 3",
       "difficulty": "easy",
       "tags": [
@@ -151,22 +151,22 @@
       "options": [
         {
           "label": "A",
-          "text": "$0.7$",
+          "text": "$\\dfrac{6}{5}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$0.8$",
+          "text": "$\\dfrac{3}{10}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$0.6$",
+          "text": "$\\dfrac{3}{5}$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$0.9$",
+          "text": "$\\dfrac{2}{5}$",
           "correct": false
         }
       ]

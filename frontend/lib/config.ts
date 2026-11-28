@@ -30,6 +30,7 @@ export const OAU_FACULTIES = [
   {
     name: "Faculty of Technology",
     departments: [
+      "Aerospace Engineering",
       "Agricultural and Environmental Engineering",
       "Chemical Engineering",
       "Civil Engineering",

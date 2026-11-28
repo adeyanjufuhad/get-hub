@@ -41,6 +41,7 @@ func IsValidEmail(raw string) bool {
 // stored. Keep in sync with OAU_FACULTIES in frontend/lib/config.ts.
 var FacultyDepartments = map[string][]string{
 	"Faculty of Technology": {
+		"Aerospace Engineering",
 		"Agricultural and Environmental Engineering",
 		"Chemical Engineering",
 		"Civil Engineering",

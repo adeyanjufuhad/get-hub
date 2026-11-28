@@ -2,207 +2,116 @@
   "topicSlug": "work-energy-and-impulse-momentum",
   "questions": [
     {
-      "key": "cq-13-1-stopping-distance-double-speed",
+      "key": "hibbeler-f14-2",
       "type": "mcq",
-      "prompt": "Block $A$ is traveling with a speed $v_0$ on a smooth surface when the surface suddenly becomes rough with a coefficient of friction $\\mu$, causing the block to stop after a distance $d$. If block $A$ were traveling twice as fast ($2v_0$), how far would it travel on the rough surface before stopping?",
-      "options": [
-        {
-          "label": "A",
-          "text": "$d/2$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$\\sqrt{2}\\,d$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$2d$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$4d$",
-          "correct": true
-        }
-      ],
-      "solution": "Work and energy: $T_1 + U_{1\\to2} = T_2$ gives $\\tfrac12 m v_0^2 - \\mu m g\\,d = 0$, so $d = \\dfrac{v_0^2}{2\\mu g}$. The stopping distance is proportional to $v_0^2$: doubling the speed multiplies the kinetic energy (and hence the distance) by $4$, giving $4d$.",
-      "difficulty": "easy",
+      "prompt": "If the motor exerts a constant force of $300\\,\\text{N}$ on the cable, determine the speed of the 20-kg crate when it travels $s = 10\\,\\text{m}$ up the plane, starting from rest. The coefficient of kinetic friction between the crate and the plane is $\\mu_k = 0.3$.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-2.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–2",
+      "solution": "$N_A = 20(9.81)\\cos 30^\\circ = 169.91\\,\\text{N}$.\n$$T_1 + \\Sigma U_{1-2} = T_2:\\quad 0 + 300(10) - 0.3(169.91)(10) - 20(9.81)(10)\\sin 30^\\circ = \\tfrac{1}{2}(20)v^2$$\n$$v = 12.3\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–2.*",
+      "difficulty": "medium",
       "tags": [
-        "work-energy",
-        "friction"
-      ]
-    },
-    {
-      "key": "prob-13-1-satellite-kinetic-energy",
-      "type": "mcq",
-      "prompt": "A $400\\text{-kg}$ satellite was placed in a circular orbit $1500\\,\\text{km}$ above the surface of the earth, where the acceleration of gravity is $6.43\\,\\text{m/s}^2$. Knowing that its orbital speed is $25.6\\times10^3\\,\\text{km/h}$, determine the kinetic energy of the satellite (in GJ).",
-      "solution": "The mass is $400\\,\\text{kg}$ regardless of the local $g$. $v = 25.6\\times10^6\\,\\text{m}/3600\\,\\text{s} = 7111\\,\\text{m/s}$.\n\n$$T = \\tfrac12 mv^2 = \\tfrac12(400)(7111)^2 = 10.11\\times10^9\\,\\text{J} = 10.11\\,\\text{GJ}.$$",
-      "difficulty": "easy",
-      "tags": [
-        "kinetic-energy"
+        "work-energy"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$5.26\\,\\text{GJ}$",
+          "text": "$v = 17.3\\,\\text{m/s}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$7.28\\,\\text{GJ}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$8.69\\,\\text{GJ}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$10.11\\,\\text{GJ}$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "prob-13-2-moon-drop-height",
-      "type": "mcq",
-      "prompt": "A $1\\text{-lb}$ stone is dropped down a hole on the moon ($g_{\\text{moon}} = 5.31\\,\\text{ft/s}^2$) and strikes the bottom with a speed of $95\\,\\text{ft/s}$. Neglecting air resistance, determine the height $h$ from which it was dropped (in ft). (The stone's mass is that of a stone weighing $1\\,\\text{lb}$ on earth.)",
-      "solution": "$m = 1/32.2\\,\\text{lb}\\cdot\\text{s}^2/\\text{ft}$, so $T_2 = \\tfrac12(1/32.2)(95)^2 = 140.1\\,\\text{ft}\\cdot\\text{lb}$. On the moon the stone's weight is $mg_{\\text{moon}}$, and $T_1 + U_{1\\to2} = T_2$ gives $0 + m g_{\\text{moon}} h = \\tfrac12 m v^2$:\n\n$$h = \\frac{v^2}{2g_{\\text{moon}}} = \\frac{95^2}{2(5.31)} = 850\\,\\text{ft}.$$",
-      "difficulty": "easy",
-      "tags": [
-        "work-energy",
-        "gravity"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$663\\,\\text{ft}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$850\\,\\text{ft}$",
+          "text": "$v = 12.3\\,\\text{m/s}$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$1003\\,\\text{ft}$",
+          "text": "$v = 14.2\\,\\text{m/s}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$1207\\,\\text{ft}$",
+          "text": "$v = 8.71\\,\\text{m/s}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-13-11-package-incline-distance",
+      "key": "hibbeler-f14-3",
       "type": "mcq",
-      "prompt": "Packages are thrown down a $30^\\circ$ incline at $A$ with a velocity of $1\\,\\text{m/s}$ and slide along the surface $ABC$ (incline $AB$ of length $d$, then horizontal $BC = 7\\,\\text{m}$) to a conveyor belt. Knowing that $\\mu_k = 0.25$ between the packages and the surface, determine the distance $d$ (in m) if the packages are to arrive at $C$ with a velocity of $2\\,\\text{m/s}$.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-p13-11.png",
-      "solution": "Per unit mass, $T_A = \\tfrac12(1)^2 = 0.5$, $T_C = \\tfrac12(2)^2 = 2$. On $AB$: gravity does $+g d\\sin 30^\\circ$, friction $-0.25\\,g\\cos 30^\\circ\\,d$. On $BC$: friction $-0.25\\,g(7)$.\n\n$$0.5 + 9.81d(0.5 - 0.25\\cos 30^\\circ) - 0.25(9.81)(7) = 2$$\n\n$$2.781d = 1.5 + 17.17 = 18.67 \\implies d = 6.71\\,\\text{m}.$$",
+      "prompt": "If the motor exerts a force of $F = (600 + 2s^2)\\,\\text{N}$ on the cable, determine the speed of the 100-kg crate when it rises to $s = 15\\,\\text{m}$. The crate is initially at rest on the ground.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-3.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–3",
+      "solution": "Two cable segments pull on the pulley at the crate, so the work of the cable force is doubled:\n$$0 + 2\\int_0^{15}(600 + 2s^2)\\,ds - 100(9.81)(15) = \\tfrac{1}{2}(100)v^2$$\n$$2(9000 + 2250) - 14\\,715 = 50v^2 \\Rightarrow v = 12.5\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–3.*",
       "difficulty": "medium",
       "tags": [
         "work-energy",
-        "friction"
+        "variable-force"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$4.29\\,\\text{m}$",
-          "correct": false
+          "text": "$v = 12.5\\,\\text{m/s}$",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$5.64\\,\\text{m}$",
+          "text": "$v = 7.38\\,\\text{m/s}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$6.71\\,\\text{m}$",
-          "correct": true
+          "text": "$v = 15.0\\,\\text{m/s}$",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$8.32\\,\\text{m}$",
+          "text": "$v = 21.2\\,\\text{m/s}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-13-15-car-trailer-braking-distance",
+      "key": "hibbeler-f14-5",
       "type": "mcq",
-      "prompt": "A $1200\\text{-kg}$ trailer is hitched to a $1400\\text{-kg}$ car. The car and trailer are traveling at $72\\,\\text{km/h}$ when the driver applies the brakes on both. Knowing that the braking forces exerted on the car and the trailer are $5000\\,\\text{N}$ and $4000\\,\\text{N}$, respectively, determine the distance traveled before they come to a stop (in m).",
-      "solution": "Treat car + trailer as one system (the hitch forces cancel). $v_1 = 72\\,\\text{km/h} = 20\\,\\text{m/s}$, $T_1 = \\tfrac12(2600)(20)^2 = 520\\,000\\,\\text{J}$, $T_2 = 0$.\n\n$$T_1 + U_{1\\to2} = T_2: \\quad 520\\,000 - (5000 + 4000)x = 0 \\implies x = 57.8\\,\\text{m}.$$\n\n(For the car alone: $280\\,000 - 5000(57.8) + H(57.8) = 0$ gives a hitch force $H = 154\\,\\text{N}$.)",
-      "difficulty": "easy",
+      "prompt": "When $s = 0.6\\,\\text{m}$, the spring is unstretched and the 10-kg block has a speed of $5\\,\\text{m/s}$ down the smooth plane. Determine the distance $s$ when the block stops.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-5.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–5",
+      "solution": "Let $s'$ be the further distance travelled beyond $s = 0.6\\,\\text{m}$; this is also the spring's stretch. The 100-N force acts down the plane:\n$$\\tfrac{1}{2}(10)(5)^2 + 100s' + 10(9.81)s'\\sin 30^\\circ - \\tfrac{1}{2}(200)s'^2 = 0$$\n$$100s'^2 - 149.05s' - 125 = 0 \\Rightarrow s' = 2.09\\,\\text{m}$$\n$$s = 0.6 + 2.09 = 2.69\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–5.*",
+      "difficulty": "hard",
       "tags": [
         "work-energy",
-        "system-of-particles"
+        "springs"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$45.1\\,\\text{m}$",
+          "text": "$s = 2.09\\,\\text{m}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$57.8\\,\\text{m}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$68.2\\,\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$82.1\\,\\text{m}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-13-37-weight-error-1000km",
-      "type": "mcq",
-      "prompt": "Using $g_h = g_0R^2/(R+h)^2$ with $R = 6370\\,\\text{km}$, determine the percent error if the weight that an object has on the surface of the earth is used as its weight at an altitude of $1000\\,\\text{km}$.",
-      "solution": "$$\\frac{g_h}{g_0} = \\left(\\frac{6370}{6370 + 1000}\\right)^2 = (0.8643)^2 = 0.7470.$$\n\nThe true weight is $0.747$ of the surface weight, so using the surface weight overestimates by $1 - 0.747 = 0.253$ of the surface weight: error $= 25.3\\%$.",
-      "difficulty": "easy",
-      "tags": [
-        "gravitational-force"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$13.2\\%$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$18.2\\%$",
+          "text": "$s = 1.72\\,\\text{m}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$21.8\\%$",
+          "text": "$s = 3.19\\,\\text{m}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$25.3\\%$",
+          "text": "$s = 2.69\\,\\text{m}$",
           "correct": true
         }
       ]
     },
     {
-      "key": "prob-13-52-two-tugboats-speed",
+      "key": "hibbeler-f14-7",
       "type": "mcq",
-      "prompt": "The frictional resistance of a ship varies directly as the $1.75$ power of its speed. A single tugboat at full power tows the ship at $4.5\\,\\text{km/h}$ by exerting a constant force of $300\\,\\text{kN}$. Determine the maximum speed (in km/h) at which two tugboats, each capable of delivering the same power, can tow the ship.",
-      "solution": "One tug: $P = Fv = (300\\,\\text{kN})(1.25\\,\\text{m/s}) = 375\\,\\text{kW}$. With $F = Kv^{1.75}$, the towing power is $P = Fv = Kv^{2.75}$. Doubling the power:\n\n$$\\left(\\frac{v_2}{v_1}\\right)^{2.75} = 2 \\implies v_2 = 4.5(2)^{1/2.75} = 4.5(1.2867) = 5.79\\,\\text{km/h}.$$",
+      "prompt": "If the contact surface between the 20-kg block and the ground is smooth, determine the power of force $\\mathbf{F}$ when $t = 4\\,\\text{s}$. Initially, the block is at rest.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-7.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–7",
+      "solution": "$$\\Sigma F_x = ma_x:\\quad 30\\left(\\tfrac{4}{5}\\right) = 20a \\Rightarrow a = 1.2\\,\\text{m/s}^2,\\qquad v = 1.2(4) = 4.8\\,\\text{m/s}$$\n$$P = \\mathbf{F}\\cdot\\mathbf{v} = 30\\left(\\tfrac{4}{5}\\right)(4.8) = 115\\,\\text{W}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–7.*",
       "difficulty": "medium",
       "tags": [
         "power"
@@ -210,296 +119,206 @@
       "options": [
         {
           "label": "A",
-          "text": "$5.79\\,\\text{km/h}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$6.60\\,\\text{km/h}$",
+          "text": "$P = 144\\,\\text{W}$",
           "correct": false
         },
         {
+          "label": "B",
+          "text": "$P = 115\\,\\text{W}$",
+          "correct": true
+        },
+        {
           "label": "C",
-          "text": "$7.64\\,\\text{km/h}$",
+          "text": "$P = 24.0\\,\\text{W}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$9.03\\,\\text{km/h}$",
+          "text": "$P = 86.4\\,\\text{W}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-13-40-rope-minimum-speed",
+      "key": "hibbeler-f14-9",
       "type": "mcq",
-      "prompt": "The sphere at $A$ (level with $O$) is given a downward velocity $v_0$ and swings in a vertical circle of radius $l$ about $O$. If $AO$ is a **rope**, what is the smallest $v_0$ for which the sphere reaches point $B$ directly above $O$?",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-p13-39.png",
+      "prompt": "If the motor winds in the cable with a constant speed of $v = 3\\,\\text{ft/s}$, determine the power supplied to the motor. The load weighs $100\\,\\text{lb}$ and the efficiency of the motor is $\\epsilon = 0.8$. Neglect the mass of the pulleys.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-9.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–9",
+      "solution": "The load is constant-velocity, so the pulley analysis gives $T_1 = 100\\,\\text{lb}$ and the cable to the motor carries $T_2 = 200\\,\\text{lb}$.\n$$P_{out} = (200)(3) = 600\\,\\text{ft}\\cdot\\text{lb/s} = 1.091\\,\\text{hp}$$\n$$P_{in} = \\frac{P_{out}}{\\epsilon} = \\frac{1.091}{0.8} = 1.36\\,\\text{hp}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–9.*",
+      "difficulty": "medium",
+      "tags": [
+        "power",
+        "efficiency"
+      ],
       "options": [
         {
           "label": "A",
-          "text": "$\\sqrt{gl}$",
+          "text": "$P_{in} = 1.09\\,\\text{hp}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$\\sqrt{2gl}$",
+          "text": "$P_{in} = 1.36\\,\\text{hp}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$P_{in} = 0.682\\,\\text{hp}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$P_{in} = 0.545\\,\\text{hp}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f14-10",
+      "type": "mcq",
+      "prompt": "The coefficient of kinetic friction between the 20-kg block and the inclined plane is $\\mu_k = 0.2$. If the block is traveling up the inclined plane with a constant velocity $v = 5\\,\\text{m/s}$, determine the power of force $\\mathbf{F}$.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-10.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–10",
+      "solution": "$$N = 20(9.81)\\cos 30^\\circ = 169.91\\,\\text{N}$$\n$$F - 20(9.81)\\sin 30^\\circ - 0.2(169.91) = 0 \\Rightarrow F = 132.08\\,\\text{N}$$\n$$P = Fv = 132.08(5) = 660\\,\\text{W}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–10.*",
+      "difficulty": "medium",
+      "tags": [
+        "power"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$P = 490\\,\\text{W}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$P = 830\\,\\text{W}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$\\sqrt{3gl}$",
+          "text": "$P = 660\\,\\text{W}$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$\\sqrt{5gl}$",
+          "text": "$P = 981\\,\\text{W}$",
           "correct": false
         }
-      ],
-      "solution": "At $B$ a rope can only pull, so $T \\ge 0$; with $T = 0$, $\\sum F_n = ma_n$ gives $mg = mv_B^2/l$, i.e. $v_B^2 = gl$. Conservation of energy from $A$ to $B$ (rise $l$): $\\tfrac12 mv_0^2 = \\tfrac12 mv_B^2 + mgl \\implies v_0^2 = gl + 2gl = 3gl$, so $v_0 = \\sqrt{3gl}$. ($\\sqrt{2gl}$ is the answer for a massless **rod**, which can have $v_B = 0$.)",
-      "difficulty": "medium",
-      "tags": [
-        "conservation-of-energy",
-        "normal-force"
       ]
     },
     {
-      "key": "prob-13-39-rope-break-angle",
+      "key": "hibbeler-f14-13",
       "type": "mcq",
-      "prompt": "The sphere at $A$ is given a downward velocity $v_0 = 5\\,\\text{m/s}$ and swings in a vertical plane at the end of a rope of length $l = 2\\,\\text{m}$ attached to a support at $O$ ($OA$ horizontal). Determine the angle $\\theta$ (below the horizontal, in degrees) at which the rope will break, knowing that it can withstand a maximum tension equal to twice the weight of the sphere.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-p13-39.png",
-      "solution": "Energy from $A$ to the position at angle $\\theta$ (drop $l\\sin\\theta$): $v^2 = v_0^2 + 2gl\\sin\\theta = 25 + 39.24\\sin\\theta$.\n\nNormal direction (toward $O$): $T - mg\\sin\\theta = mv^2/l$. With $T = 2mg$:\n\n$$2(9.81) - 9.81\\sin\\theta = \\frac{25 + 39.24\\sin\\theta}{2} \\implies 7.12 = 29.43\\sin\\theta$$\n\n$\\sin\\theta = 0.2419$, $\\theta = 14.0^\\circ$.",
+      "prompt": "The 2-kg pendulum bob is released from rest when it is at $A$. Determine the speed of the bob and the tension in the cord when the bob passes through its lowest position, $B$.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-13.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–13",
+      "solution": "$$T_A + V_A = T_B + V_B:\\quad 0 + 2(9.81)(1.5) = \\tfrac{1}{2}(2)v_B^2 \\Rightarrow v_B = 5.42\\,\\text{m/s}$$\n$$+\\uparrow\\Sigma F_n = ma_n:\\quad T - 2(9.81) = 2\\frac{(5.42)^2}{1.5} \\Rightarrow T = 58.9\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–13.*",
+      "difficulty": "medium",
+      "tags": [
+        "conservation-of-energy"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$v_B = 5.42\\,\\text{m/s}$, $T = 58.9\\,\\text{N}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$v_B = 5.42\\,\\text{m/s}$, $T = 19.6\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$v_B = 3.84\\,\\text{m/s}$, $T = 39.2\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$v_B = 7.67\\,\\text{m/s}$, $T = 98.1\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f14-17",
+      "type": "mcq",
+      "prompt": "The 75-lb block is released from rest $5\\,\\text{ft}$ above the plate. Determine the compression of each spring when the block momentarily comes to rest after striking the plate. Neglect the mass of the plate. The springs are initially unstretched.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-17.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–17",
+      "solution": "Spring $B$ starts 0.25 ft below the plate, so it compresses $s - 0.25$ when $A$ and $C$ compress $s$.\n$$0 = -75(5 + s) + 2\\left[\\tfrac{1}{2}(1000)s^2\\right] + \\tfrac{1}{2}(1500)(s - 0.25)^2$$\nSolving: $s = s_A = s_C = 0.580\\,\\text{ft}$ and $s_B = 0.580 - 0.25 = 0.330\\,\\text{ft}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–17.*",
       "difficulty": "hard",
       "tags": [
         "conservation-of-energy",
-        "normal-force"
+        "springs"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$14^\\circ$",
-          "correct": true
+          "text": "$s_A = s_C = 0.330\\,\\text{ft}$, $s_B = 0.580\\,\\text{ft}$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$17^\\circ$",
+          "text": "$s_A = s_C = 0.866\\,\\text{ft}$, $s_B = 0.616\\,\\text{ft}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$20^\\circ$",
-          "correct": false
+          "text": "$s_A = s_C = 0.580\\,\\text{ft}$, $s_B = 0.330\\,\\text{ft}$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$23^\\circ$",
+          "text": "$s_A = s_C = 0.580\\,\\text{ft}$, $s_B = 0$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-13-62-bungee-clearance",
+      "key": "hibbeler-f15-2",
       "type": "mcq",
-      "prompt": "An elastic bungee cable for a $130\\text{-ft}$ tower is $85\\,\\text{ft}$ long unstretched and has spring constant $k = 533.3\\,\\text{lb/ft}$ (chosen so that a $600\\text{-lb}$ weight dropped from the tower stretches it to $100\\,\\text{ft}$). How close to the ground (in ft) will a $186\\text{-lb}$ man come if he uses this cable to jump from the tower?",
-      "solution": "Check $k$: $600(100) = \\tfrac12 k(15)^2 \\Rightarrow k = 533.3\\,\\text{lb/ft}$. For the man, with stretch $x$ at the lowest point ($T_1 = T_2 = 0$):\n\n$$186(85 + x) = \\tfrac12(533.3)x^2 \\implies 266.7x^2 - 186x - 15\\,810 = 0$$\n\n$x = 8.06\\,\\text{ft}$, so the lowest point is $85 + 8.06 = 93.06\\,\\text{ft}$ below the top: clearance $= 130 - 93.06 = 37.0\\,\\text{ft}$.",
+      "prompt": "If the coefficient of kinetic friction between the 150-lb crate and the ground is $\\mu_k = 0.2$, determine the speed of the crate when $t = 4\\,\\text{s}$. The crate starts from rest and is towed by the 100-lb force.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-2.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–2",
+      "solution": "Vertical: $N(4) + 100(4)\\sin 30^\\circ - 150(4) = 0 \\Rightarrow N = 100\\,\\text{lb}$.\n\nHorizontal:\n$$0 + 100(4)\\cos 30^\\circ - 0.2(100)(4) = \\frac{150}{32.2}v \\Rightarrow v = 57.2\\,\\text{ft/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–2.*",
       "difficulty": "medium",
-      "tags": [
-        "conservation-of-energy",
-        "spring"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$24\\,\\text{ft}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$31\\,\\text{ft}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$37\\,\\text{ft}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$46\\,\\text{ft}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-13-69-spring-package-friction",
-      "type": "mcq",
-      "prompt": "A spring ($k = 30\\,\\text{kN/m}$, initially compressed $50\\,\\text{mm}$ by cables) is used to stop a $50\\text{-kg}$ package moving down a $20^\\circ$ incline. The package has a velocity of $2\\,\\text{m/s}$ when it is $8\\,\\text{m}$ from the spring, and $\\mu_k = 0.2$ between package and incline. Determine the maximum additional deformation of the spring (in m).",
-      "solution": "Friction is nonconservative, so use $T_1 + U_{1\\to2} = T_2$ with $T_1 = \\tfrac12(50)(2)^2 = 100\\,\\text{J}$, $T_2 = 0$. Net down-slope force from gravity and friction: $50(9.81)(\\sin 20^\\circ - 0.2\\cos 20^\\circ) = 167.8 - 92.2 = 75.6\\,\\text{N}$ over $(8 + x)$. Spring work: $-\\tfrac12(30\\,000)[(0.05 + x)^2 - 0.05^2] = -(1500x + 15\\,000x^2)$.\n\n$$100 + 75.6(8 + x) - 1500x - 15\\,000x^2 = 0 \\implies 15\\,000x^2 + 1424x - 704.5 = 0$$\n\n$x = 0.1744\\,\\text{m}$.",
-      "difficulty": "medium",
-      "tags": [
-        "work-energy",
-        "spring",
-        "friction"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$0.1744\\,\\text{m}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$0.1988\\,\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$0.2302\\,\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$0.2721\\,\\text{m}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-13-119-ocean-liner-tug-time",
-      "type": "mcq",
-      "prompt": "A $35\\,000\\text{-Mg}$ ocean liner has an initial velocity of $4\\,\\text{km/h}$. Neglecting the frictional resistance of the water, determine the time (in s) required to bring the liner to rest using a single tugboat which exerts a constant force of $150\\,\\text{kN}$.",
-      "solution": "Impulse and momentum: $mv_1 - Ft = 0$.\n\n$$t = \\frac{(35\\times10^6\\,\\text{kg})(4/3.6\\,\\text{m/s})}{150\\times10^3\\,\\text{N}} = \\frac{38.89\\times10^6}{150\\times10^3} = 259\\,\\text{s} = 4\\,\\text{min}\\;19\\,\\text{s}.$$",
-      "difficulty": "easy",
       "tags": [
         "impulse-momentum"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$166\\,\\text{s}$",
+          "text": "$v = 74.4\\,\\text{ft/s}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$218\\,\\text{s}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$259\\,\\text{s}$",
+          "text": "$v = 57.2\\,\\text{ft/s}$",
           "correct": true
         },
         {
+          "label": "C",
+          "text": "$v = 43.2\\,\\text{ft/s}$",
+          "correct": false
+        },
+        {
           "label": "D",
-          "text": "$321\\,\\text{s}$",
+          "text": "$v = 92.4\\,\\text{ft/s}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-13-120-icy-road-stopping-time",
+      "key": "hibbeler-f15-3",
       "type": "mcq",
-      "prompt": "A $2500\\text{-lb}$ automobile is moving at a speed of $60\\,\\text{mi/h}$ when the brakes are fully applied, causing all four wheels to skid. Determine the time (in s) required to stop the automobile on an icy road ($\\mu_k = 0.10$).",
-      "solution": "$v_1 = 88\\,\\text{ft/s}$; friction $F = \\mu_k W$. Impulse and momentum: $\\dfrac{W}{g}v_1 - \\mu_k W t = 0$, so\n\n$$t = \\frac{v_1}{\\mu_k g} = \\frac{88}{0.10(32.2)} = 27.3\\,\\text{s}.$$\n\n(On dry pavement, $\\mu_k = 0.75$ gives $3.64\\,\\text{s}$.)",
-      "difficulty": "easy",
-      "tags": [
-        "impulse-momentum",
-        "friction"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$17.5\\,\\text{s}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$22.9\\,\\text{s}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$27.3\\,\\text{s}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$33.9\\,\\text{s}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-13-141-triple-jump-vertical-force",
-      "type": "mcq",
-      "prompt": "In the hop of a triple jump, an athlete approaches with a horizontal velocity of $10\\,\\text{m/s}$, remains in contact with the ground for $0.18\\,\\text{s}$, and takes off at $50^\\circ$ with a velocity of $12\\,\\text{m/s}$. The vertical component of the average impulsive force exerted by the ground on his foot is closest to:",
-      "options": [
-        {
-          "label": "A",
-          "text": "$5.21W$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$6.21W$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$4.37W$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$7.80W$",
-          "correct": false
-        }
-      ],
-      "solution": "Vertical impulse and momentum (the weight acts throughout the $0.18\\,\\text{s}$ and must be included): $0 + (F_y - W)(0.18) = \\dfrac{W}{g}(12\\sin 50^\\circ)$.\n\n$$F_y = W\\left[1 + \\frac{9.193}{9.81(0.18)}\\right] = W(1 + 5.21) = 6.21W.$$\n\nOption A forgets the weight's impulse.",
-      "difficulty": "medium",
-      "tags": [
-        "impulsive-motion"
-      ]
-    },
-    {
-      "key": "prob-13-142-landing-horizontal-force",
-      "type": "mcq",
-      "prompt": "The velocity of an $80\\text{-kg}$ athlete just before landing in a sand pit is $9\\,\\text{m/s}$ at an angle of $35^\\circ$ with the horizontal, and he comes to a complete stop $0.22\\,\\text{s}$ after landing. Determine the horizontal component of the average impulsive force exerted on his feet (in kN).",
-      "solution": "Horizontal impulse and momentum: $m(9\\cos 35^\\circ) - F_x(0.22) = 0$:\n\n$$F_x = \\frac{80(7.372)}{0.22} = 2681\\,\\text{N} = 2.68\\,\\text{kN}.$$",
-      "difficulty": "easy",
-      "tags": [
-        "impulsive-motion"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$2.09\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$2.68\\,\\text{kN}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$3.16\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$3.81\\,\\text{kN}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-13-140-golf-ball-peak-force",
-      "type": "mcq",
-      "prompt": "A $1.62\\text{-oz}$ golf ball is hit with a club and leaves it with a velocity of $100\\,\\text{mi/h}$. For $0 \\le t \\le t_0$ the force on the ball is $F = F_m\\sin(\\pi t/t_0)$, with $t_0 = 0.5\\,\\text{ms}$. Determine $F_m$ (in lb).",
-      "solution": "Impulse: $\\int_0^{t_0} F_m\\sin(\\pi t/t_0)\\,dt = \\dfrac{2F_m t_0}{\\pi}$. Momentum: $m = (1.62/16)/32.2 = 0.003144\\,\\text{lb}\\cdot\\text{s}^2/\\text{ft}$, $v = 146.67\\,\\text{ft/s}$, $mv = 0.4612\\,\\text{lb}\\cdot\\text{s}$ (weight nonimpulsive).\n\n$$F_m = \\frac{\\pi(0.4612)}{2(0.0005)} = 1449\\,\\text{lb} = 1.449\\,\\text{kips}.$$",
-      "difficulty": "medium",
+      "prompt": "The motor exerts a force of $F = (20t^2)\\,\\text{N}$ on the cable, where $t$ is in seconds. Determine the speed of the 25-kg crate when $t = 4\\,\\text{s}$. The coefficients of static and kinetic friction between the crate and the plane are $\\mu_s = 0.3$ and $\\mu_k = 0.25$, respectively.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-3.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–3",
+      "solution": "Motion starts when $20t^2 = 0.3(245.25) \\Rightarrow t = 1.918\\,\\text{s}$. From then on:\n$$0 + \\int_{1.918}^{4} 20t^2\\,dt - 0.25(245.25)(4 - 1.918) = 25v \\Rightarrow v = 10.1\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–3.*",
+      "difficulty": "hard",
       "tags": [
         "impulse-momentum",
         "variable-force"
@@ -507,88 +326,265 @@
       "options": [
         {
           "label": "A",
-          "text": "$1449\\,\\text{lb}$",
-          "correct": true
+          "text": "$v = 11.4\\,\\text{m/s}$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$1652\\,\\text{lb}$",
+          "text": "$v = 17.3\\,\\text{m/s}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$1913\\,\\text{lb}$",
-          "correct": false
+          "text": "$v = 10.1\\,\\text{m/s}$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$2260\\,\\text{lb}$",
+          "text": "$v = 6.73\\,\\text{m/s}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-13-157-tennis-ball-restitution-range",
+      "key": "hibbeler-f15-5",
       "type": "mcq",
-      "prompt": "Tennis balls dropped onto a rigid surface from a height of $100\\,\\text{in.}$ must bounce to a height $53\\,\\text{in.} \\le h \\le 58\\,\\text{in.}$ The corresponding range of the coefficient of restitution is:",
-      "options": [
-        {
-          "label": "A",
-          "text": "$0.53 \\le e \\le 0.58$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$0.728 \\le e \\le 0.762$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$0.281 \\le e \\le 0.336$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$0.814 \\le e \\le 0.853$",
-          "correct": false
-        }
-      ],
-      "solution": "Fall: $v = \\sqrt{2g(100)}$. Rigid surface: $v' = ev$. Rebound height $h = v'^2/2g = e^2(100)$, so $e = \\sqrt{h/100}$: $\\sqrt{0.53} = 0.728$ to $\\sqrt{0.58} = 0.762$. Option A forgets that $h$ varies as $e^2$.",
-      "difficulty": "easy",
-      "tags": [
-        "direct-impact",
-        "coefficient-of-restitution"
-      ]
-    },
-    {
-      "key": "prob-13-158-disk-b-weight",
-      "type": "mcq",
-      "prompt": "Two disks sliding on a frictionless horizontal plane with opposite velocities of the same magnitude $v_0$ hit each other squarely. Disk $A$ weighs $6\\,\\text{lb}$ and is observed to have zero velocity after impact. Knowing that the coefficient of restitution between the disks is $0.5$, determine the weight of disk $B$ (in lb).",
-      "solution": "Positive in the direction of $A$'s motion: $v_A = v_0$, $v_B = -v_0$, $v'_A = 0$.\n\nRestitution: $v'_B - 0 = e[v_0 - (-v_0)] = 2(0.5)v_0 = v_0$.\n\nMomentum: $m_A v_0 - m_B v_0 = m_B(v_0) \\implies m_A = 2m_B$, so $W_B = 6/2 = 3.00\\,\\text{lb}$.",
+      "prompt": "The 2.5-Mg four-wheel-drive SUV tows the 1.5-Mg trailer. The traction force developed at the wheels is $F_D = 9\\,\\text{kN}$. Determine the speed of the truck in $20\\,\\text{s}$, starting from rest. Also, determine the tension developed in the coupling, $A$, between the SUV and the trailer. Neglect the mass of the wheels.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-5.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–5",
+      "solution": "SUV and trailer together:\n$$0 + 9000(20) = (1500 + 2500)v \\Rightarrow v = 45.0\\,\\text{m/s}$$\nTrailer alone:\n$$0 + T(20) = 1500(45.0) \\Rightarrow T = 3375\\,\\text{N} = 3.375\\,\\text{kN}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–5.*",
       "difficulty": "medium",
       "tags": [
-        "direct-impact",
+        "impulse-momentum"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$v = 45.0\\,\\text{m/s}$, $T = 3.375\\,\\text{kN}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$v = 72.0\\,\\text{m/s}$, $T = 5.40\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$v = 45.0\\,\\text{m/s}$, $T = 5.625\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$v = 45.0\\,\\text{m/s}$, $T = 9.00\\,\\text{kN}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f15-7",
+      "type": "mcq",
+      "prompt": "The freight cars $A$ and $B$ have a mass of $20\\,\\text{Mg}$ and $15\\,\\text{Mg}$, respectively. Determine the velocity of $A$ after collision if the cars collide and rebound, such that $B$ moves to the right with a speed of $2\\,\\text{m/s}$. If $A$ and $B$ are in contact for $0.5\\,\\text{s}$, find the average impulsive force which acts between them.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-7.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–7",
+      "solution": "$$\\xrightarrow{+}\\;20(10^3)(3) + 15(10^3)(-1.5) = 20(10^3)(v_A)_2 + 15(10^3)(2) \\Rightarrow (v_A)_2 = 0.375\\,\\text{m/s} \\rightarrow$$\nFor car $B$:\n$$15(10^3)(-1.5) + F_{avg}(0.5) = 15(10^3)(2) \\Rightarrow F_{avg} = 105\\,\\text{kN}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–7.*",
+      "difficulty": "medium",
+      "tags": [
+        "conservation-of-momentum",
+        "impact"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$(v_A)_2 = 0.375\\,\\text{m/s}\\ (\\rightarrow)$, $F_{avg} = 52.5\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$(v_A)_2 = 1.88\\,\\text{m/s}\\ (\\rightarrow)$, $F_{avg} = 105\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$(v_A)_2 = 0.375\\,\\text{m/s}\\ (\\leftarrow)$, $F_{avg} = 30.0\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$(v_A)_2 = 0.375\\,\\text{m/s}\\ (\\rightarrow)$, $F_{avg} = 105\\,\\text{kN}$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f15-8",
+      "type": "mcq",
+      "prompt": "The cart and package have a mass of $20\\,\\text{kg}$ and $5\\,\\text{kg}$, respectively. If the cart has a smooth surface and it is initially at rest, while the velocity of the package is as shown, determine the final common velocity of the cart and package after the impact.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-8.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–8",
+      "solution": "Only horizontal momentum is conserved (the vertical component is stopped by the cart's surface):\n$$5\\left[10\\left(\\tfrac{4}{5}\\right)\\right] + 0 = (5 + 20)v_2 \\Rightarrow v_2 = 1.6\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–8.*",
+      "difficulty": "medium",
+      "tags": [
+        "conservation-of-momentum"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$v_2 = 2.0\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$v_2 = 1.6\\,\\text{m/s}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$v_2 = 1.2\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$v_2 = 2.5\\,\\text{m/s}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f15-9",
+      "type": "mcq",
+      "prompt": "The 5-kg block $A$ has an initial speed of $5\\,\\text{m/s}$ as it slides down the smooth ramp, after which it collides with the stationary block $B$ of mass $8\\,\\text{kg}$. If the two blocks couple together after collision, determine their common velocity immediately after collision.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-9.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–9",
+      "solution": "Down the ramp (energy):\n$$\\tfrac{1}{2}(5)(5)^2 + 5(9.81)(1.5) = \\tfrac{1}{2}(5)(v_A)_2^2 \\Rightarrow (v_A)_2 = 7.378\\,\\text{m/s}$$\nCollision (momentum):\n$$5(7.378) + 0 = (5 + 8)v \\Rightarrow v = 2.84\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–9.*",
+      "difficulty": "medium",
+      "tags": [
+        "conservation-of-momentum",
+        "conservation-of-energy"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$v = 1.92\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$v = 4.61\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$v = 2.84\\,\\text{m/s}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$v = 3.13\\,\\text{m/s}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f15-13",
+      "type": "mcq",
+      "prompt": "Determine the coefficient of restitution $e$ between ball $A$ and ball $B$. The velocities of $A$ and $B$ before and after the collision are shown.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-13.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–13",
+      "solution": "$$e = \\frac{(v_B)_2 - (v_A)_2}{(v_A)_1 - (v_B)_1} = \\frac{9 - 1}{8 - (-2)} = 0.8$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–13.*",
+      "difficulty": "easy",
+      "tags": [
+        "impact",
         "coefficient-of-restitution"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$3\\,\\text{lb}$",
-          "correct": true
+          "text": "$e = 1.33$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$4\\,\\text{lb}$",
+          "text": "$e = 0.6$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$5\\,\\text{lb}$",
+          "text": "$e = 0.8$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$e = 0.125$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f15-14",
+      "type": "mcq",
+      "prompt": "The 15-Mg tank car $A$ and 25-Mg freight car $B$ travel toward each other with the velocities shown. If the coefficient of restitution between the bumpers is $e = 0.6$, determine the velocity of each car just after the collision.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-14.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–14",
+      "solution": "$$\\xrightarrow{+}\\;15(5) + 25(-7) = 15(v_A)_2 + 25(v_B)_2 \\Rightarrow 15(v_A)_2 + 25(v_B)_2 = -100$$\n$$e = \\frac{(v_B)_2 - (v_A)_2}{5 - (-7)} = 0.6 \\Rightarrow (v_B)_2 - (v_A)_2 = 7.2$$\nSolving: $(v_B)_2 = 0.2\\,\\text{m/s} \\rightarrow$ and $(v_A)_2 = -7\\,\\text{m/s} = 7\\,\\text{m/s} \\leftarrow$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–14.*",
+      "difficulty": "medium",
+      "tags": [
+        "impact",
+        "coefficient-of-restitution"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$(v_A)_2 = 7\\,\\text{m/s}\\ (\\rightarrow)$, $(v_B)_2 = 0.2\\,\\text{m/s}\\ (\\leftarrow)$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$(v_A)_2 = 7\\,\\text{m/s}\\ (\\leftarrow)$, $(v_B)_2 = 0.2\\,\\text{m/s}\\ (\\rightarrow)$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$(v_A)_2 = 2.5\\,\\text{m/s}\\ (\\leftarrow)$, $(v_B)_2 = 2.5\\,\\text{m/s}\\ (\\leftarrow)$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$6\\,\\text{lb}$",
+          "text": "$(v_A)_2 = 4.6\\,\\text{m/s}\\ (\\leftarrow)$, $(v_B)_2 = 1.24\\,\\text{m/s}\\ (\\leftarrow)$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f15-16",
+      "type": "mcq",
+      "prompt": "The ball strikes the smooth wall with a velocity of $(v_b)_1 = 20\\,\\text{m/s}$. If the coefficient of restitution between the ball and the wall is $e = 0.75$, determine the velocity of the ball just after the impact.",
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-16.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–16",
+      "solution": "The wall is smooth, so the component parallel to the wall is unchanged: $[(v_b)_2]_y = 20\\sin 30^\\circ = 10\\,\\text{m/s}$.\n\nNormal to the wall: $0.75 = \\dfrac{0 - [(v_b)_2]_x}{20\\cos 30^\\circ - 0} \\Rightarrow [(v_b)_2]_x = -12.99\\,\\text{m/s}$.\n$$(v_b)_2 = \\sqrt{12.99^2 + 10^2} = 16.4\\,\\text{m/s},\\qquad \\theta = \\tan^{-1}\\frac{10}{12.99} = 37.6^\\circ$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–16.*",
+      "difficulty": "medium",
+      "tags": [
+        "impact",
+        "oblique-impact"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$(v_b)_2 = 15.0\\,\\text{m/s}$ at $\\theta = 30.0^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$(v_b)_2 = 16.4\\,\\text{m/s}$ at $\\theta = 37.6^\\circ$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$(v_b)_2 = 16.4\\,\\text{m/s}$ at $\\theta = 52.4^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$(v_b)_2 = 20.0\\,\\text{m/s}$ at $\\theta = 30.0^\\circ$",
           "correct": false
         }
       ]

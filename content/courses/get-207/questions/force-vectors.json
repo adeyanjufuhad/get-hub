@@ -2,547 +2,702 @@
   "topicSlug": "force-vectors",
   "questions": [
     {
-      "key": "prob-2-5-stake-force-p",
+      "key": "hibbeler-f2-1",
       "type": "mcq",
-      "prompt": "A stake is being pulled out of the ground by means of two ropes as shown. Knowing that $\\alpha = 30^\\circ$, determine by trigonometry the magnitude of the force $\\mathbf{P}$ so that the resultant force exerted on the stake is vertical.",
-      "image": "/diagrams/get-207/force-vectors-p2-5.png",
-      "solution": "For the resultant $\\mathbf{R}$ to be purely vertical, the horizontal components of the two forces must cancel, or equivalently in the closed triangle with vertical $\\mathbf{R}$ we apply the law of sines:\n$$\\frac{P}{\\sin 25^\\circ} = \\frac{120\\,\\text{N}}{\\sin 30^\\circ}$$\nSolving for $P$:\n$$P = (120\\,\\text{N})\\frac{\\sin 25^\\circ}{\\sin 30^\\circ} = 101.43\\,\\text{N} \\approx 101.4\\,\\text{N}.$$",
+      "prompt": "Determine the magnitude of the resultant force acting on the screw eye and its direction $\\theta$ measured clockwise from the $x$ axis.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-1.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–1",
+      "solution": "In the force triangle the angle opposite $F_R$ is $180^\\circ - 45^\\circ - 30^\\circ = 105^\\circ$:\n$$F_R = \\sqrt{2^2 + 6^2 - 2(2)(6)\\cos 105^\\circ} = 6.798\\,\\text{kN} \\approx 6.80\\,\\text{kN}$$\nLaw of sines: $\\dfrac{\\sin\\phi}{6} = \\dfrac{\\sin 105^\\circ}{6.798}$, so $\\phi = 58.49^\\circ$.\n$$\\theta = 45^\\circ + 58.49^\\circ = 103^\\circ \\text{ (clockwise from } +x)$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–1.*",
       "difficulty": "easy",
       "tags": [
-        "triangle-rule",
-        "law-of-sines",
+        "parallelogram-law",
         "resultant"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$79.1\\,\\text{N}$",
+          "text": "$F_R = 6.80\\,\\text{kN}$, $\\theta = 76.5^\\circ$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$101.4\\,\\text{N}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$119.7\\,\\text{N}$",
+          "text": "$F_R = 5.81\\,\\text{kN}$, $\\theta = 98.0^\\circ$",
           "correct": false
         },
         {
+          "label": "C",
+          "text": "$F_R = 6.80\\,\\text{kN}$, $\\theta = 103^\\circ$",
+          "correct": true
+        },
+        {
           "label": "D",
-          "text": "$144.0\\,\\text{N}$",
+          "text": "$F_R = 8.00\\,\\text{kN}$, $\\theta = 112^\\circ$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-2-6-trolley-force-p",
+      "key": "hibbeler-f2-2",
       "type": "mcq",
-      "prompt": "A trolley that moves along a horizontal beam is acted upon by two forces as shown. Knowing that $\\alpha = 25^\\circ$, determine by trigonometry the magnitude of the force $\\mathbf{P}$ so that the resultant force exerted on the trolley is vertical.",
-      "image": "/diagrams/get-207/force-vectors-p2-6.png",
-      "solution": "Construct the force triangle with the $1600\\text{-N}$ force (at $15^\\circ$ below the $-x$ axis, i.e., $75^\\circ$ left of the downward vertical), $\\mathbf{P}$ (at $\\alpha = 25^\\circ$ right of the downward vertical), and vertical resultant $\\mathbf{R}$. By the law of sines:\n$$\\frac{P}{\\sin 75^\\circ} = \\frac{1600\\,\\text{N}}{\\sin 25^\\circ}$$\nNote that $\\sin 75^\\circ = \\cos 15^\\circ$, giving:\n$$P = (1600\\,\\text{N})\\frac{\\cos 15^\\circ}{\\sin 25^\\circ} = 3657\\,\\text{N} \\approx 3660\\,\\text{N}.$$",
+      "prompt": "Two forces act on the hook. Determine the magnitude of the resultant force.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-2.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–2",
+      "solution": "In the force triangle the angle between the 200-N and 500-N sides is $180^\\circ - 40^\\circ = 140^\\circ$. By the law of cosines:\n$$F_R = \\sqrt{200^2 + 500^2 - 2(200)(500)\\cos 140^\\circ} = 666\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–2.*",
       "difficulty": "easy",
       "tags": [
-        "triangle-rule",
-        "law-of-sines",
+        "parallelogram-law",
         "resultant"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$3660\\,\\text{N}$",
-          "correct": true
+          "text": "$370\\,\\text{N}$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$4172\\,\\text{N}$",
+          "text": "$700\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$4831\\,\\text{N}$",
-          "correct": false
+          "text": "$666\\,\\text{N}$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$5710\\,\\text{N}$",
+          "text": "$539\\,\\text{N}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-2-8-pole-tension-t2",
+      "key": "hibbeler-f2-3",
       "type": "mcq",
-      "prompt": "A telephone cable is clamped at $A$ to pole $AB$. Knowing that the tension in the left-hand portion of the cable is $T_1 = 800\\,\\text{lb}$, determine by trigonometry the required tension $T_2$ in the right-hand portion if the resultant $\\mathbf{R}$ of the forces exerted by the cable at $A$ is to be vertical.",
-      "image": "/diagrams/get-207/force-vectors-p2-8.png",
-      "solution": "For the resultant $\\mathbf{R}$ to be vertical, the horizontal components must cancel (or from the force triangle with interior angles $75^\\circ$ and $65^\\circ$ adjacent to vertical $\\mathbf{R}$):\n$$\\frac{T_2}{\\sin 75^\\circ} = \\frac{800\\,\\text{lb}}{\\sin 65^\\circ} \\implies T_2 = 800\\,\\frac{\\cos 15^\\circ}{\\cos 25^\\circ} = 852.6\\,\\text{lb} \\approx 853\\,\\text{lb}.$$",
+      "prompt": "Determine the magnitude of the resultant force and its direction $\\phi$ measured counterclockwise from the positive $x$ axis.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-3.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–3",
+      "solution": "The angle between the 600-N and 800-N forces in the triangle is $60^\\circ$:\n$$F_R = \\sqrt{600^2 + 800^2 - 2(600)(800)\\cos 60^\\circ} = 721.11\\,\\text{N} \\approx 721\\,\\text{N}$$\nLaw of sines: $\\dfrac{\\sin\\alpha}{800} = \\dfrac{\\sin 60^\\circ}{721.11}$, so $\\alpha = 73.90^\\circ$.\n$$\\phi = \\alpha - 30^\\circ = 43.9^\\circ$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–3.*",
       "difficulty": "easy",
       "tags": [
-        "law-of-sines",
+        "parallelogram-law",
         "resultant"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$444\\,\\text{lb}$",
+          "text": "$F_R = 721\\,\\text{N}$, $\\phi = 46.1^\\circ$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$614\\,\\text{lb}$",
+          "text": "$F_R = 1000\\,\\text{N}$, $\\phi = 53.1^\\circ$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$734\\,\\text{lb}$",
+          "text": "$F_R = 872\\,\\text{N}$, $\\phi = 73.9^\\circ$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$853\\,\\text{lb}$",
+          "text": "$F_R = 721\\,\\text{N}$, $\\phi = 43.9^\\circ$",
           "correct": true
         }
       ]
     },
     {
-      "key": "prob-2-10-hook-angle-alpha",
+      "key": "hibbeler-f2-4",
       "type": "mcq",
-      "prompt": "Two forces are applied as shown to a hook support. Knowing that the magnitude of $\\mathbf{P}$ is $35\\,\\text{N}$, determine by trigonometry the required angle $\\alpha$ (in degrees) if the resultant $\\mathbf{R}$ of the two forces applied to the support is to be horizontal.",
-      "image": "/diagrams/get-207/force-vectors-p2-10.png",
-      "solution": "In the force triangle with horizontal resultant $\\mathbf{R}$, the angle opposite $\\mathbf{P}$ is $25^\\circ$ and the angle opposite the $50\\text{-N}$ force is $\\alpha$. By the law of sines (or $\\sum F_y = 0$):\n$$\\frac{35\\,\\text{N}}{\\sin 25^\\circ} = \\frac{50\\,\\text{N}}{\\sin\\alpha} \\implies \\sin\\alpha = \\frac{50\\sin 25^\\circ}{35} = 0.60374 \\implies \\alpha = 37.14^\\circ \\approx 37.1^\\circ.$$",
+      "prompt": "Resolve the 30-lb force into components along the $u$ and $v$ axes, and determine the magnitude of each of these components.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-4.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–4",
+      "solution": "In the parallelogram, the angle opposite the 30-lb force is $105^\\circ$, opposite $F_u$ is $45^\\circ$ and opposite $F_v$ is $30^\\circ$:\n$$\\frac{F_u}{\\sin 45^\\circ} = \\frac{30}{\\sin 105^\\circ} \\Rightarrow F_u = 22.0\\,\\text{lb}$$\n$$\\frac{F_v}{\\sin 30^\\circ} = \\frac{30}{\\sin 105^\\circ} \\Rightarrow F_v = 15.5\\,\\text{lb}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–4.*",
       "difficulty": "easy",
       "tags": [
-        "law-of-sines",
-        "resultant"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$37.1^\\circ$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$42.3^\\circ$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$49.0^\\circ$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$57.9^\\circ$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-2-11-tank-force-p",
-      "type": "mcq",
-      "prompt": "A steel tank is to be positioned in an excavation. Knowing that $\\alpha = 20^\\circ$, determine by trigonometry the required magnitude of the force $\\mathbf{P}$ if the resultant $\\mathbf{R}$ of the two forces applied at $A$ is to be vertical.",
-      "image": "/diagrams/get-207/force-vectors-p2-11.png",
-      "solution": "The $425\\text{-lb}$ force makes $60^\\circ$ with the upward vertical and $\\mathbf{P}$ makes $90^\\circ - 20^\\circ = 70^\\circ$ with the upward vertical. By the law of sines on the closed triangle with vertical resultant $\\mathbf{R}$:\n$$\\frac{P}{\\sin 60^\\circ} = \\frac{425\\,\\text{lb}}{\\sin 70^\\circ} \\implies P = 425\\,\\frac{\\cos 30^\\circ}{\\cos 20^\\circ} = 391.7\\,\\text{lb} \\approx 392\\,\\text{lb}.$$",
-      "difficulty": "easy",
-      "tags": [
-        "law-of-sines",
-        "resultant"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$306\\,\\text{lb}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$392\\,\\text{lb}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$463\\,\\text{lb}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$557\\,\\text{lb}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-2-25-cylinder-force-p",
-      "type": "mcq",
-      "prompt": "The hydraulic cylinder $BD$ exerts on member $ABC$ a force $\\mathbf{P}$ directed along line $BD$. Knowing that $\\mathbf{P}$ must have a $750\\text{-N}$ component perpendicular to member $ABC$, determine the magnitude of the force $\\mathbf{P}$.",
-      "image": "/diagrams/get-207/force-vectors-p2-25.png",
-      "solution": "Member $ABC$ forms $60^\\circ$ with the vertical wall (i.e., $30^\\circ$ above the horizontal), while cylinder $BD$ forms $50^\\circ$ with the horizontal. Therefore, the acute angle between $\\mathbf{P}$ (along $BD$) and member $ABC$ is $\\theta = 50^\\circ - 30^\\circ = 20^\\circ$. Since the component perpendicular to $ABC$ is $P\\sin 20^\\circ = 750\\,\\text{N}$:\n$$P = \\frac{750\\,\\text{N}}{\\sin 20^\\circ} = 2192.9\\,\\text{N} \\approx 2190\\,\\text{N}.$$",
-      "difficulty": "medium",
-      "tags": [
-        "rectangular-components",
-        "inclined-axes"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$1139\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$1577\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$1883\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$2190\\,\\text{N}$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "prob-2-26-cable-ac-magnitude",
-      "type": "mcq",
-      "prompt": "Cable $AC$ exerts on beam $AB$ a force $\\mathbf{P}$ directed along line $AC$. Knowing that $\\mathbf{P}$ must have a $350\\text{-lb}$ vertical component, determine the magnitude of the force $\\mathbf{P}$.",
-      "image": "/diagrams/get-207/force-vectors-p2-26.png",
-      "solution": "Cable $AC$ forms an angle of $55^\\circ$ with the vertical wall at $C$, so the vertical component of $\\mathbf{P}$ is $P_y = P\\cos 55^\\circ$. Setting $P_y = 350\\,\\text{lb}$:\n$$P = \\frac{350\\,\\text{lb}}{\\cos 55^\\circ} = 610.2\\,\\text{lb} \\approx 610\\,\\text{lb}.$$",
-      "difficulty": "easy",
-      "tags": [
-        "rectangular-components"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$390\\,\\text{lb}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$512\\,\\text{lb}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$610\\,\\text{lb}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$756\\,\\text{lb}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-2-31-resultant-three-forces",
-      "type": "mcq",
-      "prompt": "Determine the magnitude and direction of the resultant of the three forces shown ($800\\,\\text{N}$, $424\\,\\text{N}$, and $408\\,\\text{N}$) using rectangular components.",
-      "image": "/diagrams/get-207/force-vectors-p2-23.png",
-      "options": [
-        {
-          "label": "A",
-          "text": "$654\\,\\text{N}$ at $21.5^\\circ$ above the $+x$ axis",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$654\\,\\text{N}$ at $21.5^\\circ$ below the $+x$ axis",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$720\\,\\text{N}$ at $68.5^\\circ$ below the $+x$ axis",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$608\\,\\text{N}$ at $21.5^\\circ$ below the $-x$ axis",
-          "correct": false
-        }
-      ],
-      "solution": "Compute the lengths of the three dimension triangles:\n- $800\\,\\text{N}$: $d_1 = \\sqrt{800^2 + 600^2} = 1000\\,\\text{mm} \\implies F_{1x} = +640\\,\\text{N},\\; F_{1y} = +480\\,\\text{N}$.\n- $424\\,\\text{N}$: $d_2 = \\sqrt{560^2 + 900^2} = 1060\\,\\text{mm} \\implies F_{2x} = -424\\left(\\frac{560}{1060}\\right) = -224\\,\\text{N},\\; F_{2y} = -424\\left(\\frac{900}{1060}\\right) = -360\\,\\text{N}$.\n- $408\\,\\text{N}$: $d_3 = \\sqrt{480^2 + 900^2} = 1020\\,\\text{mm} \\implies F_{3x} = +408\\left(\\frac{480}{1020}\\right) = +192\\,\\text{N},\\; F_{3y} = -408\\left(\\frac{900}{1020}\\right) = -360\\,\\text{N}$.\n\nSum components: $R_x = 640 - 224 + 192 = +608\\,\\text{N}$, $R_y = 480 - 360 - 360 = -240\\,\\text{N}$. Thus $R = \\sqrt{608^2 + (-240)^2} = 653.6\\,\\text{N} \\approx 654\\,\\text{N}$ and $\\tan\\alpha = 240/608 \\implies \\alpha = 21.5^\\circ$ below the $+x$ axis.",
-      "difficulty": "medium",
-      "tags": [
-        "summing-components",
-        "resultant"
-      ]
-    },
-    {
-      "key": "prob-2-35-collar-resultant",
-      "type": "mcq",
-      "prompt": "Knowing that $\\alpha = 35^\\circ$, determine the resultant of the three forces acting on the collar shown.",
-      "image": "/diagrams/get-207/force-vectors-p2-35.png",
-      "options": [
-        {
-          "label": "A",
-          "text": "$309\\,\\text{N}$ at $86.6^\\circ$ below the $-x$ axis",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$309\\,\\text{N}$ at $86.6^\\circ$ below the $+x$ axis",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$309\\,\\text{N}$ at $3.4^\\circ$ below the $-x$ axis",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$450\\,\\text{N}$ straight downward",
-          "correct": false
-        }
-      ],
-      "solution": "Resolve each force into horizontal and vertical components ($\\alpha = 35^\\circ$, and the $150\\text{-N}$ force is at $35^\\circ + 30^\\circ = 65^\\circ$ below $+x$):\n$$R_x = -200\\cos 35^\\circ + 150\\cos 65^\\circ + 100\\cos 35^\\circ = -18.52\\,\\text{N}$$\n$$R_y = -200\\sin 35^\\circ - 150\\sin 65^\\circ - 100\\sin 35^\\circ = -308.02\\,\\text{N}$$\nHence $R = \\sqrt{(-18.52)^2 + (-308.02)^2} = 308.6\\,\\text{N} \\approx 309\\,\\text{N}$, and $\\theta = \\tan^{-1}(308.02 / 18.52) = 86.6^\\circ$ below the $-x$ axis.",
-      "difficulty": "medium",
-      "tags": [
-        "summing-components",
-        "resultant"
-      ]
-    },
-    {
-      "key": "prob-2-43-cable-ac-tension",
-      "type": "mcq",
-      "prompt": "Two cables are tied together at $C$ and support a $1600\\text{-kg}$ mass as shown. Determine the tension in cable $AC$ (in $\\text{kN}$).",
-      "image": "/diagrams/get-207/force-vectors-p2-43.png",
-      "solution": "Weight of the load is $W = (1600\\,\\text{kg})(9.81\\,\\text{m/s}^2) = 15.696\\,\\text{kN}$. Cable lengths are $AC = \\sqrt{1100^2 + 960^2} = 1460\\,\\text{mm}$ and $BC = \\sqrt{400^2 + 960^2} = 1040\\,\\text{mm}$. Equilibrium of joint $C$:\n$$\\sum F_x = -T_{AC}\\left(\\frac{1100}{1460}\\right) + T_{BC}\\left(\\frac{400}{1040}\\right) = 0 \\implies T_{BC} = 1.9589\\,T_{AC}$$\n$$\\sum F_y = T_{AC}\\left(\\frac{960}{1460}\\right) + T_{BC}\\left(\\frac{960}{1040}\\right) - 15.696 = 0$$\nSubstituting $T_{BC}$ gives $(0.6575 + 1.8082)T_{AC} = 15.696 \\implies T_{AC} = 6.366\\,\\text{kN} \\approx 6.37\\,\\text{kN}$.",
-      "difficulty": "medium",
-      "tags": [
-        "2d-equilibrium",
-        "free-body-diagram"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$6.37\\,\\text{kN}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$7.26\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$8.41\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$9.94\\,\\text{kN}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "prob-2-48-cable-bc-tension",
-      "type": "mcq",
-      "prompt": "Two cables are tied together at $C$ and are loaded as shown. Knowing that $P = 500\\,\\text{N}$ and $\\alpha = 60^\\circ$, determine the tension in cable $BC$.",
-      "image": "/diagrams/get-207/force-vectors-p2-48.png",
-      "solution": "Resolve the equilibrium equations for joint $C$: $\\sum F_x = -T_{AC}\\cos 45^\\circ + T_{BC}\\cos 25^\\circ - 500\\cos 60^\\circ = 0$ and $\\sum F_y = T_{AC}\\sin 45^\\circ + T_{BC}\\sin 25^\\circ - 500\\sin 60^\\circ = 0$. Adding the two equations eliminates $T_{AC}$:\n$$T_{BC}(\\cos 25^\\circ + \\sin 25^\\circ) = 500(\\cos 60^\\circ + \\sin 60^\\circ) \\implies 1.3289\\,T_{BC} = 683.01 \\implies T_{BC} = 513.96\\,\\text{N} \\approx 514\\,\\text{N}.$$",
-      "difficulty": "medium",
-      "tags": [
-        "2d-equilibrium",
+        "components",
         "law-of-sines"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$401\\,\\text{N}$",
+          "text": "$F_u = 15.5\\,\\text{lb}$, $F_v = 22.0\\,\\text{lb}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$514\\,\\text{N}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$607\\,\\text{N}$",
+          "text": "$F_u = 26.0\\,\\text{lb}$, $F_v = 15.0\\,\\text{lb}$",
           "correct": false
         },
         {
+          "label": "C",
+          "text": "$F_u = 22.0\\,\\text{lb}$, $F_v = 15.5\\,\\text{lb}$",
+          "correct": true
+        },
+        {
           "label": "D",
-          "text": "$730\\,\\text{N}$",
+          "text": "$F_u = 29.0\\,\\text{lb}$, $F_v = 7.76\\,\\text{lb}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-2-53-boatswain-support-tension",
+      "key": "hibbeler-f2-5",
       "type": "mcq",
-      "prompt": "A sailor is being rescued using a boatswain's chair suspended from a pulley that can roll freely on support cable $ACB$ and is pulled at constant speed by traction cable $CD$. Knowing that $\\alpha = 30^\\circ$, $\\beta = 10^\\circ$, and the combined weight of chair and sailor is $900\\,\\text{N}$, determine the tension in the support cable $ACB$.",
-      "image": "/diagrams/get-207/force-vectors-p2-53.png",
-      "solution": "Because the pulley rolls freely on cable $ACB$, the tension $T$ is identical in segments $CA$ and $CB$. Equilibrium of the pulley at $C$ (with $T_{CD}$ along the $30^\\circ$ direction of $CA$):\n$$\\sum F_x = -(T + T_{CD})\\cos 30^\\circ + T\\cos 10^\\circ = 0 \\implies T_{CD} = T\\left(\\frac{\\cos 10^\\circ}{\\cos 30^\\circ} - 1\\right) = 0.13715\\,T$$\n$$\\sum F_y = (T + T_{CD})\\sin 30^\\circ + T\\sin 10^\\circ - 900 = 0$$\nSubstituting $T_{CD}$:\n$$T(1.13715\\sin 30^\\circ + \\sin 10^\\circ) = 900 \\implies 0.74222\\,T = 900 \\implies T = 1212.6\\,\\text{N} \\approx 1213\\,\\text{N}.$$",
-      "difficulty": "hard",
+      "prompt": "The force $F = 450\\,\\text{lb}$ acts on the frame. Resolve this force into components acting along members $AB$ and $AC$, and determine the magnitude of each component.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-5.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–5",
+      "solution": "From the force parallelogram the angle opposite the 450-lb force is $30^\\circ$, opposite $F_{AB}$ is $105^\\circ$ and opposite $F_{AC}$ is $45^\\circ$:\n$$\\frac{F_{AB}}{\\sin 105^\\circ} = \\frac{450}{\\sin 30^\\circ} \\Rightarrow F_{AB} = 869\\,\\text{lb}$$\n$$\\frac{F_{AC}}{\\sin 45^\\circ} = \\frac{450}{\\sin 30^\\circ} \\Rightarrow F_{AC} = 636\\,\\text{lb}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–5.*",
+      "difficulty": "easy",
       "tags": [
-        "2d-equilibrium",
+        "components",
+        "law-of-sines"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F_{AB} = 869\\,\\text{lb}$, $F_{AC} = 636\\,\\text{lb}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$F_{AB} = 636\\,\\text{lb}$, $F_{AC} = 869\\,\\text{lb}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$F_{AB} = 450\\,\\text{lb}$, $F_{AC} = 318\\,\\text{lb}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$F_{AB} = 779\\,\\text{lb}$, $F_{AC} = 551\\,\\text{lb}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f2-6",
+      "type": "mcq",
+      "prompt": "If force $\\mathbf{F}$ is to have a component along the $u$ axis of $F_u = 6\\,\\text{kN}$, determine the magnitude of $\\mathbf{F}$ and the magnitude of its component $F_v$ along the $v$ axis.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-6.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–6",
+      "solution": "In the force triangle the angle opposite $F_u$ is $105^\\circ$, opposite $F$ is $30^\\circ$ and opposite $F_v$ is $45^\\circ$:\n$$\\frac{F}{\\sin 30^\\circ} = \\frac{6}{\\sin 105^\\circ} \\Rightarrow F = 3.11\\,\\text{kN}$$\n$$\\frac{F_v}{\\sin 45^\\circ} = \\frac{6}{\\sin 105^\\circ} \\Rightarrow F_v = 4.39\\,\\text{kN}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–6.*",
+      "difficulty": "easy",
+      "tags": [
+        "components",
+        "law-of-sines"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F = 4.39\\,\\text{kN}$, $F_v = 3.11\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$F = 8.49\\,\\text{kN}$, $F_v = 6.00\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$F = 3.11\\,\\text{kN}$, $F_v = 4.39\\,\\text{kN}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$F = 6.00\\,\\text{kN}$, $F_v = 4.24\\,\\text{kN}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f2-10",
+      "type": "mcq",
+      "prompt": "If the resultant force acting on the bracket is to be $750\\,\\text{N}$ directed along the positive $x$ axis, determine the magnitude of $\\mathbf{F}$ and its direction $\\theta$.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-10.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–10",
+      "solution": "$$\\xrightarrow{+} (F_R)_x = \\Sigma F_x:\\quad 750 = F\\cos\\theta + \\tfrac{5}{13}(325) + 600\\cos 45^\\circ$$\n$$+\\uparrow (F_R)_y = \\Sigma F_y:\\quad 0 = F\\sin\\theta + \\tfrac{12}{13}(325) - 600\\sin 45^\\circ$$\nSo $F\\cos\\theta = 200.7\\,\\text{N}$ and $F\\sin\\theta = 124.3\\,\\text{N}$, giving $\\tan\\theta = 0.6190$:\n$$\\theta = 31.8^\\circ, \\qquad F = 236\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–10.*",
+      "difficulty": "medium",
+      "tags": [
+        "rectangular-components",
+        "resultant"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F = 236\\,\\text{N}$, $\\theta = 58.2^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$F = 325\\,\\text{N}$, $\\theta = 31.8^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$F = 201\\,\\text{N}$, $\\theta = 45.0^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$F = 236\\,\\text{N}$, $\\theta = 31.8^\\circ$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f2-11",
+      "type": "mcq",
+      "prompt": "If the magnitude of the resultant force acting on the bracket is to be $80\\,\\text{lb}$ directed along the $u$ axis, determine the magnitude of $\\mathbf{F}$ and its direction $\\theta$.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-11.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–11",
+      "solution": "The resultant acts along $u$ (45° below $+x$):\n$$\\xrightarrow{+}\\; 80\\cos 45^\\circ = F\\cos\\theta + 50 - \\tfrac{3}{5}(90)$$\n$$+\\uparrow\\; -80\\sin 45^\\circ = F\\sin\\theta - \\tfrac{4}{5}(90)$$\nSo $F\\cos\\theta = 60.57\\,\\text{lb}$, $F\\sin\\theta = 15.43\\,\\text{lb}$, $\\tan\\theta = 0.2547$:\n$$\\theta = 14.3^\\circ, \\qquad F = 62.5\\,\\text{lb}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–11.*",
+      "difficulty": "medium",
+      "tags": [
+        "rectangular-components",
+        "resultant"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F = 62.5\\,\\text{lb}$, $\\theta = 14.3^\\circ$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$F = 62.5\\,\\text{lb}$, $\\theta = 75.7^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$F = 80.0\\,\\text{lb}$, $\\theta = 14.3^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$F = 45.6\\,\\text{lb}$, $\\theta = 30.0^\\circ$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f2-12",
+      "type": "mcq",
+      "prompt": "Determine the magnitude of the resultant force and its direction $\\theta$ measured counterclockwise from the positive $x$ axis.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-12.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–12",
+      "solution": "$$(F_R)_x = 15\\left(\\tfrac{4}{5}\\right) + 0 + 15\\left(\\tfrac{4}{5}\\right) = 24\\,\\text{kN} \\rightarrow$$\n$$(F_R)_y = -15\\left(\\tfrac{3}{5}\\right) + 20 + 15\\left(\\tfrac{3}{5}\\right) = 20\\,\\text{kN} \\uparrow$$\n$$F_R = \\sqrt{24^2 + 20^2} = 31.2\\,\\text{kN}, \\qquad \\theta = \\tan^{-1}\\frac{20}{24} = 39.8^\\circ$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–12.*",
+      "difficulty": "medium",
+      "tags": [
+        "rectangular-components",
+        "resultant"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F_R = 31.2\\,\\text{kN}$, $\\theta = 50.2^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$F_R = 50.0\\,\\text{kN}$, $\\theta = 39.8^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$F_R = 26.0\\,\\text{kN}$, $\\theta = 22.6^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$F_R = 31.2\\,\\text{kN}$, $\\theta = 39.8^\\circ$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f2-13",
+      "type": "mcq",
+      "prompt": "Determine the coordinate direction angles of the force.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-13.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–13",
+      "solution": "$$F_x = 75\\cos 30^\\circ\\sin 45^\\circ = 45.93\\,\\text{lb},\\quad F_y = 75\\cos 30^\\circ\\cos 45^\\circ = 45.93\\,\\text{lb},\\quad F_z = -75\\sin 30^\\circ = -37.5\\,\\text{lb}$$\n$$\\alpha = \\cos^{-1}\\frac{45.93}{75} = 52.2^\\circ,\\quad \\beta = \\cos^{-1}\\frac{45.93}{75} = 52.2^\\circ,\\quad \\gamma = \\cos^{-1}\\frac{-37.5}{75} = 120^\\circ$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–13.*",
+      "difficulty": "medium",
+      "tags": [
+        "cartesian-vectors",
+        "direction-angles"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\alpha = 45.0^\\circ$, $\\beta = 45.0^\\circ$, $\\gamma = 120^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$\\alpha = 52.2^\\circ$, $\\beta = 52.2^\\circ$, $\\gamma = 120^\\circ$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$\\alpha = 52.2^\\circ$, $\\beta = 52.2^\\circ$, $\\gamma = 60.0^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\alpha = 37.8^\\circ$, $\\beta = 37.8^\\circ$, $\\gamma = 150^\\circ$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f2-19",
+      "type": "mcq",
+      "prompt": "Express the position vector $\\mathbf{r}_{AB}$ in Cartesian vector form, then determine its magnitude and coordinate direction angles.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-19.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–19",
+      "solution": "Reading the coordinate differences from $A$ to $B$ off the figure:\n$$\\mathbf{r}_{AB} = \\{-6\\mathbf{i} + 6\\mathbf{j} + 3\\mathbf{k}\\}\\,\\text{m},\\qquad r_{AB} = \\sqrt{(-6)^2 + 6^2 + 3^2} = 9\\,\\text{m}$$\n$$\\alpha = \\cos^{-1}\\left(\\tfrac{-6}{9}\\right) = 132^\\circ,\\quad \\beta = \\cos^{-1}\\left(\\tfrac{6}{9}\\right) = 48.2^\\circ,\\quad \\gamma = \\cos^{-1}\\left(\\tfrac{3}{9}\\right) = 70.5^\\circ$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–19.*",
+      "difficulty": "medium",
+      "tags": [
+        "position-vectors",
+        "direction-angles"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\mathbf{r}_{AB} = \\{6\\mathbf{i} - 6\\mathbf{j} - 3\\mathbf{k}\\}\\,\\text{m}$; $r_{AB} = 9\\,\\text{m}$; $\\alpha = 48.2^\\circ$, $\\beta = 132^\\circ$, $\\gamma = 110^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$\\mathbf{r}_{AB} = \\{-6\\mathbf{i} + 6\\mathbf{j} + 3\\mathbf{k}\\}\\,\\text{m}$; $r_{AB} = 15\\,\\text{m}$; $\\alpha = 114^\\circ$, $\\beta = 66.4^\\circ$, $\\gamma = 78.5^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\mathbf{r}_{AB} = \\{-6\\mathbf{i} + 6\\mathbf{j} + 3\\mathbf{k}\\}\\,\\text{m}$; $r_{AB} = 9\\,\\text{m}$; $\\alpha = 132^\\circ$, $\\beta = 48.2^\\circ$, $\\gamma = 70.5^\\circ$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$\\mathbf{r}_{AB} = \\{-2\\mathbf{i} + 4\\mathbf{j} + 3\\mathbf{k}\\}\\,\\text{m}$; $r_{AB} = 5.39\\,\\text{m}$; $\\alpha = 112^\\circ$, $\\beta = 42.0^\\circ$, $\\gamma = 56.1^\\circ$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f2-21",
+      "type": "mcq",
+      "prompt": "Express the force $\\mathbf{F}$ ($F = 630\\,\\text{N}$, directed from $A$ to $B$) as a Cartesian vector.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-21.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–21",
+      "solution": "$$\\mathbf{r}_{AB} = \\{2\\mathbf{i} + 3\\mathbf{j} - 6\\mathbf{k}\\}\\,\\text{m},\\qquad r_{AB} = \\sqrt{2^2 + 3^2 + 6^2} = 7\\,\\text{m}$$\n$$\\mathbf{F} = F\\,\\mathbf{u}_{AB} = 630\\left(\\tfrac{2}{7}\\mathbf{i} + \\tfrac{3}{7}\\mathbf{j} - \\tfrac{6}{7}\\mathbf{k}\\right) = \\{180\\mathbf{i} + 270\\mathbf{j} - 540\\mathbf{k}\\}\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–21.*",
+      "difficulty": "medium",
+      "tags": [
+        "force-along-a-line",
+        "cartesian-vectors"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\mathbf{F} = \\{270\\mathbf{i} + 180\\mathbf{j} - 540\\mathbf{k}\\}\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$\\mathbf{F} = \\{180\\mathbf{i} + 270\\mathbf{j} + 540\\mathbf{k}\\}\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\mathbf{F} = \\{180\\mathbf{i} + 270\\mathbf{j} - 540\\mathbf{k}\\}\\,\\text{N}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$\\mathbf{F} = \\{-180\\mathbf{i} + 270\\mathbf{j} - 540\\mathbf{k}\\}\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f2-25",
+      "type": "mcq",
+      "prompt": "Determine the angle $\\theta$ between the force and the line $AO$.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-25.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–25",
+      "solution": "$$\\mathbf{u}_{AO} = -\\tfrac{1}{3}\\mathbf{i} + \\tfrac{2}{3}\\mathbf{j} - \\tfrac{2}{3}\\mathbf{k},\\qquad \\mathbf{u}_F = \\frac{-6\\mathbf{i} + 9\\mathbf{j} + 3\\mathbf{k}}{\\sqrt{126}} = -0.5345\\mathbf{i} + 0.8018\\mathbf{j} + 0.2673\\mathbf{k}$$\n$$\\theta = \\cos^{-1}(\\mathbf{u}_{AO}\\cdot\\mathbf{u}_F) = \\cos^{-1}(0.1782 + 0.5345 - 0.1782) = 57.7^\\circ$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–25.*",
+      "difficulty": "medium",
+      "tags": [
+        "dot-product",
+        "angle-between-vectors"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$32.3^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$122^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$67.4^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$57.7^\\circ$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f2-29",
+      "type": "mcq",
+      "prompt": "Find the magnitude of the projected component of the force along the pipe $AO$.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f2-29.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–29",
+      "solution": "$$\\mathbf{F} = 400\\,\\frac{4\\mathbf{i} + 1\\mathbf{j} - 6\\mathbf{k}}{\\sqrt{4^2 + 1^2 + 6^2}} = \\{219.78\\mathbf{i} + 54.94\\mathbf{j} - 329.67\\mathbf{k}\\}\\,\\text{N}$$\n$$\\mathbf{u}_{AO} = \\frac{-4\\mathbf{j} - 6\\mathbf{k}}{\\sqrt{4^2 + 6^2}} = -0.5547\\mathbf{j} - 0.8321\\mathbf{k}$$\n$$(F_{AO})_{\\text{proj}} = \\mathbf{F}\\cdot\\mathbf{u}_{AO} = -30.48 + 274.32 = 244\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F2–29.*",
+      "difficulty": "medium",
+      "tags": [
+        "dot-product",
+        "projection"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$400\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$330\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$244\\,\\text{N}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$155\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f3-1",
+      "type": "mcq",
+      "prompt": "The crate has a weight of $550\\,\\text{lb}$. Determine the force in each supporting cable.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f3-1.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–1",
+      "solution": "At ring $A$:\n$$\\xrightarrow{+}\\Sigma F_x = 0:\\quad \\tfrac{4}{5}F_{AC} - F_{AB}\\cos 30^\\circ = 0$$\n$$+\\uparrow\\Sigma F_y = 0:\\quad \\tfrac{3}{5}F_{AC} + F_{AB}\\sin 30^\\circ - 550 = 0$$\nSolving: $F_{AB} = 478\\,\\text{lb}$, $F_{AC} = 518\\,\\text{lb}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–1.*",
+      "difficulty": "easy",
+      "tags": [
+        "particle-equilibrium",
+        "2d"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F_{AB} = 478\\,\\text{lb}$, $F_{AC} = 518\\,\\text{lb}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$F_{AB} = 518\\,\\text{lb}$, $F_{AC} = 478\\,\\text{lb}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$F_{AB} = 550\\,\\text{lb}$, $F_{AC} = 550\\,\\text{lb}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$F_{AB} = 635\\,\\text{lb}$, $F_{AC} = 688\\,\\text{lb}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "hibbeler-f3-3",
+      "type": "mcq",
+      "prompt": "If the 5-kg block is suspended from the pulley $B$ and the sag of the cord is $d = 0.15\\,\\text{m}$, determine the force in cord $ABC$. Neglect the size of the pulley.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f3-3.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–3",
+      "solution": "The tension $T$ is the same on both sides of the pulley, so by symmetry both segments make the same angle:\n$$\\theta = \\tan^{-1}\\frac{0.15}{0.2} = 36.87^\\circ$$\n$$+\\uparrow\\Sigma F_y = 0:\\quad 2T\\sin 36.87^\\circ - 5(9.81) = 0 \\Rightarrow T = 40.9\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–3.*",
+      "difficulty": "medium",
+      "tags": [
+        "particle-equilibrium",
         "pulley"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$1213\\,\\text{N}$",
-          "correct": true
+          "text": "$24.5\\,\\text{N}$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$1383\\,\\text{N}$",
+          "text": "$30.7\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$1601\\,\\text{N}$",
-          "correct": false
+          "text": "$40.9\\,\\text{N}$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$1892\\,\\text{N}$",
+          "text": "$49.1\\,\\text{N}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-2-55-aircraft-rods-fa-fb",
+      "key": "hibbeler-f3-4",
       "type": "mcq",
-      "prompt": "Two forces $\\mathbf{P}$ and $\\mathbf{Q}$ are applied as shown to an aircraft connection. Knowing that the connection is in equilibrium and that $P = 500\\,\\text{lb}$ and $Q = 650\\,\\text{lb}$, determine the magnitudes of the forces exerted on rods $A$ and $B$.",
-      "image": "/diagrams/get-207/force-vectors-p2-55.png",
+      "prompt": "The block has a mass of $5\\,\\text{kg}$ and rests on the smooth plane. Determine the unstretched length of the spring.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f3-4.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–4",
+      "solution": "The stretched spring length is $l = \\sqrt{0.3^2 + 0.4^2} = 0.5\\,\\text{m}$ and the spring makes a 3-4-5 slope with the plane. Along the plane:\n$$\\Sigma F_{x'} = 0:\\quad \\tfrac{4}{5}F_{sp} - 5(9.81)\\sin 45^\\circ = 0 \\Rightarrow F_{sp} = 43.35\\,\\text{N}$$\n$$F_{sp} = k(l - l_0):\\quad 43.35 = 200(0.5 - l_0) \\Rightarrow l_0 = 0.283\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–4.*",
+      "difficulty": "medium",
+      "tags": [
+        "particle-equilibrium",
+        "springs"
+      ],
       "options": [
         {
           "label": "A",
-          "text": "$F_A = 1303\\,\\text{lb},\\; F_B = 420\\,\\text{lb}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$F_A = 1303\\,\\text{lb},\\; F_B = 1255\\,\\text{lb}$",
+          "text": "$0.327\\,\\text{m}$",
           "correct": false
         },
         {
+          "label": "B",
+          "text": "$0.283\\,\\text{m}$",
+          "correct": true
+        },
+        {
           "label": "C",
-          "text": "$F_A = 652\\,\\text{lb},\\; F_B = 420\\,\\text{lb}$",
+          "text": "$0.217\\,\\text{m}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F_A = 998\\,\\text{lb},\\; F_B = 838\\,\\text{lb}$",
+          "text": "$0.255\\,\\text{m}$",
           "correct": false
         }
-      ],
-      "solution": "Write the equilibrium equations for the pin:\n$$\\sum F_y = F_A\\sin 50^\\circ - 500\\,\\text{lb} - (650\\,\\text{lb})\\cos 40^\\circ = 0 \\implies F_A = \\frac{500 + 497.93}{\\sin 50^\\circ} = 1302.7\\,\\text{lb} \\approx 1303\\,\\text{lb}.$$\n$$\\sum F_x = -F_A\\cos 50^\\circ - F_B + (650\\,\\text{lb})\\sin 40^\\circ = 0 \\implies F_B = 417.81 - 1302.7\\cos 50^\\circ = -419.6\\,\\text{lb}.$$\nThe negative sign means $\\mathbf{F}_B$ acts to the right (compression), with magnitude $F_B = 420\\,\\text{lb}$.",
-      "difficulty": "medium",
-      "tags": [
-        "2d-equilibrium",
-        "free-body-diagram"
       ]
     },
     {
-      "key": "prob-2-71-space-force-components",
+      "key": "hibbeler-f3-5",
       "type": "mcq",
-      "prompt": "Determine the Cartesian vector representation $(F_x\\mathbf{i} + F_y\\mathbf{j} + F_z\\mathbf{k})$ of the $900\\text{-N}$ force shown in space.",
-      "image": "/diagrams/get-207/force-vectors-p2-71.png",
+      "prompt": "If the mass of cylinder $C$ is $40\\,\\text{kg}$, determine the mass of cylinder $A$ in order to hold the assembly in the position shown.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f3-5.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–5",
+      "solution": "The cord over pulley $B$ carries the weight of $C$: $T_{EB} = 40(9.81) = 392.4\\,\\text{N}$. At ring $E$ ($T_{ED}$ is horizontal):\n$$+\\uparrow\\Sigma F_y = 0:\\quad 392.4\\sin 30^\\circ - m_A(9.81) = 0 \\Rightarrow m_A = 20\\,\\text{kg}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–5.*",
+      "difficulty": "easy",
+      "tags": [
+        "particle-equilibrium",
+        "2d"
+      ],
       "options": [
         {
           "label": "A",
-          "text": "$(-130.1\\,\\text{N})\\mathbf{i} + (816\\,\\text{N})\\mathbf{j} + (357\\,\\text{N})\\mathbf{k}$",
+          "text": "$20\\,\\text{kg}$",
           "correct": true
         },
         {
           "label": "B",
-          "text": "$(+357\\,\\text{N})\\mathbf{i} + (816\\,\\text{N})\\mathbf{j} + (-130.1\\,\\text{N})\\mathbf{k}$",
+          "text": "$40\\,\\text{kg}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$(-130.1\\,\\text{N})\\mathbf{i} + (380\\,\\text{N})\\mathbf{j} + (357\\,\\text{N})\\mathbf{k}$",
+          "text": "$34.6\\,\\text{kg}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$(+130.1\\,\\text{N})\\mathbf{i} + (816\\,\\text{N})\\mathbf{j} - (357\\,\\text{N})\\mathbf{k}$",
+          "text": "$23.1\\,\\text{kg}$",
           "correct": false
         }
-      ],
-      "solution": "The $900\\text{-N}$ force forms $65^\\circ$ with the horizontal $xz$ plane (so $\\theta_y = 90^\\circ - 65^\\circ = 25^\\circ$):\n$$F_y = +(900\\,\\text{N})\\sin 65^\\circ = +815.7\\,\\text{N} \\approx +816\\,\\text{N}, \\qquad F_h = (900\\,\\text{N})\\cos 65^\\circ = 380.36\\,\\text{N}.$$\nIn the $xz$ plane, $F_h$ is directed $20^\\circ$ from the $+z$ axis toward the $-x$ axis:\n$$F_x = -F_h\\sin 20^\\circ = -130.1\\,\\text{N}, \\qquad F_z = +F_h\\cos 20^\\circ = +357.4\\,\\text{N} \\approx +357\\,\\text{N}.$$",
-      "difficulty": "medium",
-      "tags": [
-        "3d-forces",
-        "rectangular-components"
       ]
     },
     {
-      "key": "prob-2-101-balloon-vertical-force",
+      "key": "hibbeler-f3-6",
       "type": "mcq",
-      "prompt": "Three cables are used to tether a balloon as shown. Determine the vertical force $P$ exerted by the balloon at $A$ knowing that the tension in cable $AD$ is $481\\,\\text{N}$.",
-      "image": "/diagrams/get-207/force-vectors-p2-101.png",
-      "solution": "From $A(0, 5.60, 0)\\,\\text{m}$ to the anchors: $\\overrightarrow{AB} = -4.20\\mathbf{i} - 5.60\\mathbf{j}\\,\\text{m}$ ($d_{AB} = 7.00\\,\\text{m}$), $\\overrightarrow{AC} = 2.40\\mathbf{i} - 5.60\\mathbf{j} + 4.20\\mathbf{k}\\,\\text{m}$ ($d_{AC} = 7.40\\,\\text{m}$), and $\\overrightarrow{AD} = -5.60\\mathbf{j} - 3.30\\mathbf{k}\\,\\text{m}$ ($d_{AD} = 6.50\\,\\text{m}$).\nWith $T_{AD} = 481\\,\\text{N}$, $\\dfrac{T_{AD}}{d_{AD}} = \\dfrac{481}{6.50} = 74\\,\\text{N/m}$, so $\\mathbf{T}_{AD} = (-414.4\\,\\text{N})\\mathbf{j} - (244.2\\,\\text{N})\\mathbf{k}$.\nFrom $\\sum F_z = 0$: $-244.2 + T_{AC}\\left(\\frac{4.20}{7.40}\\right) = 0 \\implies \\frac{T_{AC}}{7.40} = 58.143\\,\\text{N/m}$.\nFrom $\\sum F_x = 0$: $58.143(2.40) - T_{AB}\\left(\\frac{4.20}{7.00}\\right) = 0 \\implies \\frac{T_{AB}}{7.00} = 33.224\\,\\text{N/m}$.\nFrom $\\sum F_y = 0$: $P = 414.4 + 58.143(5.60) + 33.224(5.60) = 926.1\\,\\text{N} \\approx 926\\,\\text{N}$.",
+      "prompt": "Determine the tension in cables $AB$, $BC$, and $CD$, necessary to support the 10-kg and 15-kg traffic lights at $B$ and $C$, respectively. Also, find the angle $\\theta$.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f3-6.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–6",
+      "solution": "Joint $B$:\n$$+\\uparrow\\;T_{AB}\\sin 15^\\circ - 10(9.81) = 0 \\Rightarrow T_{AB} = 379\\,\\text{N}$$\n$$\\xrightarrow{+}\\;T_{BC} - 379.03\\cos 15^\\circ = 0 \\Rightarrow T_{BC} = 366\\,\\text{N}$$\nJoint $C$:\n$$T_{CD}\\cos\\theta = 366.11,\\qquad T_{CD}\\sin\\theta = 15(9.81) = 147.15$$\n$$\\theta = \\tan^{-1}\\frac{147.15}{366.11} = 21.9^\\circ,\\qquad T_{CD} = 395\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–6.*",
       "difficulty": "hard",
       "tags": [
-        "3d-equilibrium",
-        "unit-vector"
+        "particle-equilibrium",
+        "cables"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$722\\,\\text{N}$",
+          "text": "$T_{AB} = 366\\,\\text{N}$, $T_{BC} = 379\\,\\text{N}$, $T_{CD} = 395\\,\\text{N}$, $\\theta = 21.9^\\circ$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$926\\,\\text{N}$",
+          "text": "$T_{AB} = 379\\,\\text{N}$, $T_{BC} = 366\\,\\text{N}$, $T_{CD} = 395\\,\\text{N}$, $\\theta = 21.9^\\circ$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$1093\\,\\text{N}$",
+          "text": "$T_{AB} = 379\\,\\text{N}$, $T_{BC} = 366\\,\\text{N}$, $T_{CD} = 568\\,\\text{N}$, $\\theta = 15.0^\\circ$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$1315\\,\\text{N}$",
+          "text": "$T_{AB} = 98.1\\,\\text{N}$, $T_{BC} = 94.8\\,\\text{N}$, $T_{CD} = 176\\,\\text{N}$, $\\theta = 57.1^\\circ$",
           "correct": false
         }
       ]
     },
     {
-      "key": "prob-2-125-collar-wire-tension",
+      "key": "hibbeler-f3-8",
       "type": "mcq",
-      "prompt": "Collars $A$ and $B$ are connected by a $525\\text{-mm}$-long wire and can slide freely on frictionless rods. If a force $\\mathbf{P} = (341\\,\\text{N})\\mathbf{j}$ is applied to collar $A$, determine the tension in the wire when $y = 155\\,\\text{mm}$.",
-      "image": "/diagrams/get-207/force-vectors-p2-125.png",
-      "solution": "Collar $A$ lies at $(0, 155, 0)\\,\\text{mm}$ and collar $B$ lies at $(200, 0, z)\\,\\text{mm}$, so the wire vector from $A$ to $B$ is $\\overrightarrow{AB} = 200\\mathbf{i} - 155\\mathbf{j} + z\\mathbf{k}\\,\\text{mm}$ with length $d = 525\\,\\text{mm}$. For collar $A$ sliding on the frictionless vertical $y$ rod, the normal reaction of the rod has zero $y$ component. Thus $\\sum F_y = 0$ on collar $A$ gives:\n$$341 - T\\left(\\frac{155}{525}\\right) = 0 \\implies T = 341\\left(\\frac{525}{155}\\right) = 1155\\,\\text{N}.$$",
+      "prompt": "Determine the tension developed in cables $AB$, $AC$, and $AD$.",
+      "image": "/diagrams/get-207/force-vectors-hibbeler-f3-8.png",
+      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–8",
+      "solution": "Cable $AD$ lies in the $y$–$z$ plane (3-4-5 slope, the \"4\" vertical), cable $AC$ lies in the $x$–$y$ plane (3-4-5 slope), and $AB$ lies along the $x$ axis:\n$$\\Sigma F_z = 0:\\quad \\tfrac{4}{5}F_{AD} - 900 = 0 \\Rightarrow F_{AD} = 1125\\,\\text{N}$$\n$$\\Sigma F_y = 0:\\quad \\tfrac{4}{5}F_{AC} - \\tfrac{3}{5}(1125) = 0 \\Rightarrow F_{AC} = 843.75\\,\\text{N} \\approx 844\\,\\text{N}$$\n$$\\Sigma F_x = 0:\\quad F_{AB} - \\tfrac{3}{5}(843.75) = 0 \\Rightarrow F_{AB} = 506\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F3–8.*",
       "difficulty": "medium",
       "tags": [
-        "3d-equilibrium",
-        "frictionless-collar"
+        "particle-equilibrium",
+        "3d"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$601\\,\\text{N}$",
+          "text": "$F_{AB} = 844\\,\\text{N}$, $F_{AC} = 506\\,\\text{N}$, $F_{AD} = 1.125\\,\\text{kN}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$832\\,\\text{N}$",
-          "correct": false
+          "text": "$F_{AB} = 506\\,\\text{N}$, $F_{AC} = 844\\,\\text{N}$, $F_{AD} = 1.125\\,\\text{kN}$",
+          "correct": true
         },
         {
           "label": "C",
-          "text": "$993\\,\\text{N}$",
+          "text": "$F_{AB} = 506\\,\\text{N}$, $F_{AC} = 844\\,\\text{N}$, $F_{AD} = 900\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$1155\\,\\text{N}$",
-          "correct": true
+          "text": "$F_{AB} = 675\\,\\text{N}$, $F_{AC} = 720\\,\\text{N}$, $F_{AD} = 1.50\\,\\text{kN}$",
+          "correct": false
         }
       ]
     }

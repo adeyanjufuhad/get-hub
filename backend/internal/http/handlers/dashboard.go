@@ -19,10 +19,11 @@ import (
 type DashboardHandler struct {
 	queries *sqlc.Queries
 	cfg     config.Config
+	exams   *ExamsHandler
 }
 
-func NewDashboardHandler(queries *sqlc.Queries, cfg config.Config) *DashboardHandler {
-	return &DashboardHandler{queries: queries, cfg: cfg}
+func NewDashboardHandler(queries *sqlc.Queries, cfg config.Config, exams *ExamsHandler) *DashboardHandler {
+	return &DashboardHandler{queries: queries, cfg: cfg, exams: exams}
 }
 
 type TopicAccuracyDTO struct {
@@ -56,6 +57,12 @@ func (h *DashboardHandler) Get(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not load courses.")
 		return
+	}
+
+	// Grade abandoned mock exams first, so their answers count in the stats below.
+	recentExams, _ := h.queries.ListMockExamsByUser(r.Context(), id.UserID)
+	if h.exams != nil && h.exams.GradeAbandoned(r, id.UserID, recentExams) {
+		recentExams, _ = h.queries.ListMockExamsByUser(r.Context(), id.UserID)
 	}
 
 	progressRows, _ := h.queries.ListTopicProgressByUser(r.Context(), id.UserID)
@@ -139,8 +146,6 @@ func (h *DashboardHandler) Get(w http.ResponseWriter, r *http.Request) {
 	if totalAnswered > 0 {
 		overallAccuracy = int((totalCorrect * 100) / totalAnswered)
 	}
-
-	recentExams, _ := h.queries.ListMockExamsByUser(r.Context(), id.UserID)
 
 	httpapi.WriteJSON(w, http.StatusOK, map[string]any{
 		"user":           user,

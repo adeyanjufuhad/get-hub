@@ -120,6 +120,18 @@ func (h *PracticeHandler) SubmitAttempt(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
+	// Practice reveals the correct option and the worked solution, so it must not answer a
+	// question that is sitting in the student's running mock exam.
+	inExam, err := h.queries.QuestionInRunningMockExam(r.Context(), id.UserID, q.ID)
+	if err != nil {
+		httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not check your running exams.")
+		return
+	}
+	if inExam {
+		httpapi.WriteError(w, http.StatusConflict, "IN_RUNNING_EXAM", "This question is in your running mock exam. Finish or submit the exam first, then practise it.")
+		return
+	}
+
 	var (
 		isCorrect       bool
 		correctOptionID *uuid.UUID

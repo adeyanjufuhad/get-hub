@@ -66,6 +66,71 @@ function isInteractive(target: EventTarget | null): boolean {
   return target instanceof Element && Boolean(target.closest("a, button, input, select, textarea, summary, label, [role='button']"));
 }
 
+const FIT_ATTR = "data-book-fit";
+/** Below this shrink factor a formula would be too small to read, so it scrolls instead. */
+const MIN_MATH_ZOOM = 0.6;
+
+function contentWidth(el: HTMLElement): number {
+  const cs = window.getComputedStyle(el);
+  return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+}
+
+/**
+ * Formulas can't break inside a fraction, matrix or bracket group, so on a narrow phone
+ * one can be wider than its line and spill past the page edge onto the next page. Each
+ * formula wider than its line is shrunk to fit, or, if that would make it unreadably
+ * small, given its own sideways scroll. Reads and writes are batched (reset, measure,
+ * apply) so a topic with ~1,000 formulas costs a couple of layouts, not one each.
+ * `key` changes with page size and text size, which re-fits everything.
+ */
+function fitWideMath(root: HTMLElement, key: string) {
+  const pending = Array.from(root.querySelectorAll<HTMLElement>(".katex")).filter(
+    (k) => k.getAttribute(FIT_ATTR) !== key && !k.parentElement?.closest(".katex")
+  );
+  if (pending.length === 0) return;
+
+  // 1. Reset anything fitted for a previous size.
+  for (const k of pending) {
+    k.style.removeProperty("zoom");
+    k.classList.remove("book-math-scroll");
+  }
+
+  // 2. Measure.
+  const plans: Array<{ el: HTMLElement; ratio: number }> = [];
+  for (const k of pending) {
+    const display = k.parentElement?.classList.contains("katex-display") ? k.parentElement : null;
+    let avail: number;
+    let widest: number;
+    if (display) {
+      const cs = window.getComputedStyle(display);
+      const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      avail = display.clientWidth - pad;
+      widest = display.scrollWidth - pad;
+    } else {
+      const box = k.parentElement?.closest<HTMLElement>("p, li, td, th, figcaption, button, .math-scroll-x, div");
+      if (!box) continue;
+      avail = contentWidth(box);
+      widest = 0;
+      k.querySelectorAll<HTMLElement>(":scope > .katex-html > .base").forEach((b) => {
+        widest = Math.max(widest, b.getBoundingClientRect().width);
+      });
+    }
+    if (!(avail > 0 && widest > avail + 0.5)) continue;
+    const ratio = avail / widest;
+    // Display equations already scroll inside their own box; only shrink those that
+    // fit with a modest reduction.
+    if (display && ratio < MIN_MATH_ZOOM) continue;
+    plans.push({ el: k, ratio });
+  }
+
+  // 3. Apply.
+  for (const k of pending) k.setAttribute(FIT_ATTR, key);
+  for (const { el, ratio } of plans) {
+    if (ratio >= MIN_MATH_ZOOM) el.style.setProperty("zoom", String(Math.floor(ratio * 100) / 100));
+    else el.classList.add("book-math-scroll");
+  }
+}
+
 interface BookReaderProps {
   topicId: string;
   courseCode: string;
@@ -223,8 +288,11 @@ function BookView({
     const vp = viewportRef.current;
     if (!vp) return;
     const measure = () => {
-      const w = Math.floor(vp.clientWidth);
-      const h = Math.floor(vp.clientHeight);
+      // Whole pixels, and the columns box below is set to exactly this width, so the
+      // page stride is exact even on phones whose screens are e.g. 392.73px wide.
+      const rect = vp.getBoundingClientRect();
+      const w = Math.floor(rect.width);
+      const h = Math.floor(rect.height);
       setSize((s) => (s && s.w === w && s.h === h ? s : { w, h }));
     };
     measure();
@@ -337,7 +405,9 @@ function BookView({
 
     const layoutKey = `${size.w}x${size.h}:${fontStep}`;
 
+    let fontEpoch = 0;
     const recount = () => {
+      fitWideMath(cols, `${layoutKey}:${fontEpoch}`);
       const count = Math.max(1, Math.round(vp.scrollWidth / size.w));
       const prevCount = pageCountRef.current;
       const fraction = prevCount > 1 ? pageRef.current / (prevCount - 1) : 0;
@@ -381,6 +451,16 @@ function BookView({
     mo.observe(cols, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["open", "class", "hidden"] });
     cols.addEventListener("load", schedule, true);
     cols.addEventListener("toggle", schedule, true);
+    // Text and formula widths change once web fonts (including KaTeX's) arrive: re-fit then.
+    let disposed = false;
+    const onFonts = () => {
+      if (disposed) return;
+      fontEpoch += 1;
+      schedule();
+    };
+    const fonts = document.fonts;
+    fonts?.addEventListener?.("loadingdone", onFonts);
+    void fonts?.ready.then(onFonts);
     // Pre-build the page-turn copy while the student is reading, so the first turn is instant.
     const warm = window.setTimeout(() => ensureLeafCopy(), 700);
     return () => {
@@ -389,6 +469,8 @@ function BookView({
       mo.disconnect();
       cols.removeEventListener("load", schedule, true);
       cols.removeEventListener("toggle", schedule, true);
+      disposed = true;
+      fonts?.removeEventListener?.("loadingdone", onFonts);
       window.clearTimeout(warm);
     };
   }, [size, fontStep, topicId, ensureLeafCopy]);
@@ -449,6 +531,8 @@ function BookView({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement && e.target.closest("input, textarea, select")) return;
+      // Space and Enter on a focused option or button must press it, not turn the page.
+      if (e.key === " " && isInteractive(e.target)) return;
       if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) {
         e.preventDefault();
         goTo(pageRef.current + 1);
@@ -595,6 +679,7 @@ function BookView({
               className="book-columns"
               style={{
                 height: size.h,
+                width: size.w,
                 columnWidth: twoUp ? size.w / 2 : size.w,
                 "--book-page-h": `${size.h}px`,
               } as React.CSSProperties}

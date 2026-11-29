@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"context"
 	"errors"
 	"net/http"
 	"time"
@@ -113,6 +114,11 @@ func (h *ExamsHandler) ListMine(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not load mock exams.")
 		return
+	}
+	if h.GradeAbandoned(r, id.UserID, exams) {
+		if fresh, err := h.queries.ListMockExamsByUser(r.Context(), id.UserID); err == nil {
+			exams = fresh
+		}
 	}
 
 	httpapi.WriteJSON(w, http.StatusOK, map[string]any{"exams": exams})
@@ -494,18 +500,20 @@ func (h *ExamsHandler) Submit(w http.ResponseWriter, r *http.Request) {
 	h.finalize(w, r, exam, id.UserID, orderedQs, optsByQ, inputs, map[string]any{"late": late})
 }
 
-// finalize grades the given answers, marks the exam submitted, stores the graded answers
-// and attempts, and writes the review response. extra fields are merged into the response.
-func (h *ExamsHandler) finalize(
-	w http.ResponseWriter,
-	r *http.Request,
+// errAlreadySubmitted means another request graded the exam first.
+var errAlreadySubmitted = errors.New("mock exam already submitted")
+
+// gradeAndRecord grades the given answers, marks the exam submitted, and stores the graded
+// answers and attempts. It is shared by submit, auto-grading on open, and auto-grading of
+// abandoned exams when the student's exam list loads.
+func (h *ExamsHandler) gradeAndRecord(
+	ctx context.Context,
 	exam sqlc.MockExam,
 	userID uuid.UUID,
 	orderedQs []sqlc.Question,
 	optsByQ map[uuid.UUID][]sqlc.QuestionOption,
 	inputs map[uuid.UUID]examAnswerInput,
-	extra map[string]any,
-) {
+) (sqlc.MockExam, []sqlc.MockExamAnswer, error) {
 	type graded struct {
 		q         sqlc.Question
 		isCorrect bool
@@ -525,21 +533,19 @@ func (h *ExamsHandler) finalize(
 		results = append(results, g)
 	}
 
-	// Claim the exam first so two racing submits (or a submit racing an auto-finalize
-	// on page load) can't both record attempts.
-	gradedExam, err := h.queries.SubmitMockExam(r.Context(), exam.ID, userID, score)
+	// Claim the exam first so two racing submits (or a submit racing an auto-grade)
+	// can't both record attempts.
+	gradedExam, err := h.queries.SubmitMockExam(ctx, exam.ID, userID, score)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
-			httpapi.WriteError(w, http.StatusConflict, "ALREADY_SUBMITTED", "This mock exam has already been submitted.")
-			return
+			return sqlc.MockExam{}, nil, errAlreadySubmitted
 		}
-		httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not finalize mock exam.")
-		return
+		return sqlc.MockExam{}, nil, err
 	}
 
 	savedAnswers := make([]sqlc.MockExamAnswer, 0, len(results))
 	for _, g := range results {
-		saved, err := h.queries.UpsertMockExamAnswer(r.Context(), sqlc.UpsertMockExamAnswerParams{
+		saved, err := h.queries.UpsertMockExamAnswer(ctx, sqlc.UpsertMockExamAnswerParams{
 			MockExamID:       exam.ID,
 			QuestionID:       g.q.ID,
 			SelectedOptionID: g.selOpt,
@@ -547,14 +553,13 @@ func (h *ExamsHandler) finalize(
 			IsCorrect:        pgtype.Bool{Bool: g.isCorrect, Valid: true},
 		})
 		if err != nil {
-			httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not store graded answers.")
-			return
+			return gradedExam, nil, err
 		}
 		savedAnswers = append(savedAnswers, saved)
 
 		// Also record in attempts table so topic accuracy & weak topics reflect mock exams.
 		if g.selOpt.Valid || g.numIn.Valid {
-			_, _ = h.queries.CreateAttempt(r.Context(), sqlc.CreateAttemptParams{
+			_, _ = h.queries.CreateAttempt(ctx, sqlc.CreateAttemptParams{
 				UserID:           userID,
 				QuestionID:       g.q.ID,
 				TopicID:          g.q.TopicID,
@@ -564,6 +569,30 @@ func (h *ExamsHandler) finalize(
 				TimeTakenMs:      0,
 			})
 		}
+	}
+	return gradedExam, savedAnswers, nil
+}
+
+// finalize grades and records the exam, then writes the review response. extra fields
+// are merged into the response.
+func (h *ExamsHandler) finalize(
+	w http.ResponseWriter,
+	r *http.Request,
+	exam sqlc.MockExam,
+	userID uuid.UUID,
+	orderedQs []sqlc.Question,
+	optsByQ map[uuid.UUID][]sqlc.QuestionOption,
+	inputs map[uuid.UUID]examAnswerInput,
+	extra map[string]any,
+) {
+	gradedExam, savedAnswers, err := h.gradeAndRecord(r.Context(), exam, userID, orderedQs, optsByQ, inputs)
+	if err != nil {
+		if errors.Is(err, errAlreadySubmitted) {
+			httpapi.WriteError(w, http.StatusConflict, "ALREADY_SUBMITTED", "This mock exam has already been submitted.")
+			return
+		}
+		httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not finalize mock exam.")
+		return
 	}
 
 	course, _ := h.queries.GetCourseByID(r.Context(), gradedExam.CourseID)
@@ -579,6 +608,37 @@ func (h *ExamsHandler) finalize(
 		resp[k] = v
 	}
 	httpapi.WriteJSON(w, http.StatusOK, resp)
+}
+
+// GradeAbandoned grades every exam in the list whose time has run out with answers saved
+// but that was never submitted or reopened. Without this, a student could walk away from
+// an exam that was going badly and it would never count. Exams with nothing saved stay
+// ungraded (they never count). Reports whether anything was graded.
+func (h *ExamsHandler) GradeAbandoned(r *http.Request, userID uuid.UUID, exams []sqlc.MockExamSummaryRow) bool {
+	now := time.Now()
+	changed := false
+	for _, row := range exams {
+		exam := row.MockExam
+		if exam.SubmittedAt.Valid || !examExpired(exam, now) {
+			continue
+		}
+		drafts, err := h.queries.ListMockExamAnswers(r.Context(), exam.ID)
+		if err != nil || len(drafts) == 0 {
+			continue
+		}
+		orderedQs, optsByQ, err := h.loadOrderedQuestions(r, exam.QuestionIds)
+		if err != nil {
+			continue
+		}
+		inputs := draftInputs(orderedQs, optsByQ, drafts)
+		if len(inputs) == 0 {
+			continue
+		}
+		if _, _, err := h.gradeAndRecord(r.Context(), exam, userID, orderedQs, optsByQ, inputs); err == nil {
+			changed = true
+		}
+	}
+	return changed
 }
 
 func (h *ExamsHandler) loadOptionsMap(r *http.Request, qIDs []uuid.UUID) map[uuid.UUID][]sqlc.QuestionOption {

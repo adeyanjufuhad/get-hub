@@ -38,7 +38,7 @@ func NewRouter(cfg config.Config, pool *pgxpool.Pool, logger *slog.Logger) http.
 	coursesH := handlers.NewCoursesHandler(queries, cfg, policy)
 	practiceH := handlers.NewPracticeHandler(queries, cfg, policy)
 	examsH := handlers.NewExamsHandler(queries, cfg, policy)
-	dashboardH := handlers.NewDashboardHandler(queries, cfg)
+	dashboardH := handlers.NewDashboardHandler(queries, cfg, examsH)
 	adminH := handlers.NewAdminHandler(queries, cfg)
 	analyticsH := handlers.NewAnalyticsHandler(analytics.NewRepo(pool), logger)
 	// Presence heartbeats arrive about once a minute per open tab; campus networks put

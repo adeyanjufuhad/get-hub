@@ -280,6 +280,17 @@ export default function MockExamRunnerPage() {
     };
   }, [inProgress, flushSaves]);
 
+  // Focus mode: hide the app's navigation while the clock runs, so the notes and other
+  // pages are not one tap away mid-exam.
+  useEffect(() => {
+    if (!inProgress) return;
+    const root = document.documentElement;
+    root.dataset.focus = "exam";
+    return () => {
+      delete root.dataset.focus;
+    };
+  }, [inProgress]);
+
   // Warn before closing or reloading only while some answers exist on this phone alone.
   useEffect(() => {
     if (!inProgress) return;

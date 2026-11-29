@@ -10,7 +10,8 @@ import { GoogleAuthButton } from "@/components/auth/google-auth-button";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/ui/password-input";
 import { ApiError, api } from "@/lib/api";
-import { APP_NAME, DEFAULT_DEPARTMENT, DEFAULT_STUDY_LEVEL, OAU_FACULTIES } from "@/lib/config";
+import { cn } from "@/lib/cn";
+import { APP_NAME, DEFAULT_STUDY_LEVEL, OAU_FACULTIES } from "@/lib/config";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -19,12 +20,18 @@ export default function SignupPage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [department, setDepartment] = useState<string>(DEFAULT_DEPARTMENT);
+  // No preselected department: a student who doesn't notice a default would be filed
+  // under the wrong one.
+  const [department, setDepartment] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!department) {
+      setFieldErrors({ department: "Choose your department." });
+      return;
+    }
     setSubmitting(true);
     setFieldErrors({});
     try {
@@ -136,9 +143,16 @@ export default function SignupPage() {
                 aria-invalid={Boolean(fieldErrors.department)}
                 aria-describedby={fieldErrors.department ? "err-department" : undefined}
                 value={department}
+                required
                 onChange={(e) => setDepartment(e.target.value)}
-                className="mt-1.5 min-h-[46px] w-full rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-[var(--text-primary)]"
+                className={cn(
+                  "mt-1.5 min-h-[46px] w-full rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3",
+                  department ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"
+                )}
               >
+                <option value="" disabled>
+                  Choose your department…
+                </option>
                 {OAU_FACULTIES.map((f) => (
                   <optgroup key={f.name} label={f.name}>
                     {f.departments.map((d) => (

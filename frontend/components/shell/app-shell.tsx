@@ -105,6 +105,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Desktop slim left icon rail (md+, expands on hover/focus) */}
       <aside
+        data-app-nav
         onPointerEnter={handleSidebarPointerEnter}
         onPointerLeave={handleSidebarPointerLeave}
         onFocus={() => {
@@ -289,6 +290,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Floating liquid-glass tab bar (phones and small tablets) */}
       <nav
+        data-app-nav
         aria-label="Mobile navigation"
         className="safe-bottom pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-3 md:hidden"
       >

@@ -7,7 +7,7 @@
  *
  * Bump VERSION to drop every old cache on the next visit.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `gethub-pages-${VERSION}`;
 const ASSETS = `gethub-assets-${VERSION}`;
 const OFFLINE_URL = "/offline";
@@ -42,6 +42,14 @@ function isAsset(url) {
   );
 }
 
+function isCacheableAssetResponse(response) {
+  if (!response || response.status !== 200) return false;
+  if (response.type !== "basic" && response.type !== "cors") return false;
+  const ct = (response.headers.get("content-type") || "").toLowerCase();
+  if (ct.includes("text/html")) return false;
+  return true;
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
@@ -56,7 +64,7 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response.ok && !response.redirected) {
             const copy = response.clone();
-            caches.open(PAGES).then((cache) => cache.put(request, copy));
+            caches.open(PAGES).then((cache) => cache.put(request, copy).catch(() => {}));
           }
           return response;
         })
@@ -71,9 +79,9 @@ self.addEventListener("fetch", (event) => {
         (cached) =>
           cached ||
           fetch(request).then((response) => {
-            if (response.ok) {
+            if (response.status === 200) {
               const copy = response.clone();
-              caches.open(ASSETS).then((cache) => cache.put(request, copy));
+              caches.open(ASSETS).then((cache) => cache.put(request, copy).catch(() => {}));
             }
             return response;
           })
@@ -83,12 +91,19 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (isAsset(url)) {
+    // Bypass cache on explicit retry requests (?_r=...) so a failed/stale asset can recover.
+    const isRetry = url.searchParams.has("_r");
     event.respondWith(
       caches.open(ASSETS).then(async (cache) => {
-        const cached = await cache.match(request);
+        const cached = isRetry ? undefined : await cache.match(request);
         const network = fetch(request)
           .then((response) => {
-            if (response.ok) cache.put(request, response.clone());
+            if (isCacheableAssetResponse(response)) {
+              const copy = response.clone();
+              cache.put(request, copy).catch(() => {});
+            } else if (cached && response.status >= 500) {
+              return cached;
+            }
             return response;
           })
           .catch(() => cached || Response.error());

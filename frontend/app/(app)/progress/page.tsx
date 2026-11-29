@@ -84,12 +84,13 @@ export default function ProgressPage() {
   // Group topic stats by course, in course order, with a per-course accuracy over attempted topics.
   const byCourse = COURSES.map((course) => {
     const topics = data.topic_stats.filter((t) => t.course_slug === course.slug);
-    const attempts = topics.reduce((sum, t) => sum + t.attempts_count, 0);
+    // First try at each question only: re-answering after seeing a solution doesn't count.
+    const answered = topics.reduce((sum, t) => sum + t.unique_questions_attempted, 0);
     const correct = topics.reduce((sum, t) => sum + t.correct_count, 0);
     return {
       course,
       topics,
-      accuracy: attempts > 0 ? Math.round((correct / attempts) * 100) : null,
+      accuracy: answered > 0 ? Math.round((correct / answered) * 100) : null,
     };
   }).filter((group) => group.topics.length > 0);
 
@@ -218,7 +219,7 @@ function TopicRow({ topic, showCourse = false }: { topic: TopicAccuracy; showCou
           {topic.topic_title}
         </p>
         <p className="tabular mt-0.5 text-xs text-[var(--text-muted)]">
-          {started ? `${topic.correct_count} of ${topic.attempts_count} correct` : "Not started"}
+          {started ? `${topic.correct_count} of ${topic.unique_questions_attempted} right first time` : "Not started"}
           {topic.completed && " · notes read"}
         </p>
       </div>

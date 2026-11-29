@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import { useAuth } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { MathText } from "@/components/ui/math-text";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
 
@@ -56,8 +57,7 @@ export function DiagramFigure({ src, caption }: { src: string; caption?: string 
           aria-label={caption ? `Enlarge diagram: ${caption}` : "Enlarge diagram"}
           className="block w-full rounded-[12px] bg-white p-2 cursor-zoom-in"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <ResilientImage
             src={src}
             alt={caption || "Engineering diagram"}
             width={640}
@@ -102,8 +102,7 @@ export function DiagramFigure({ src, caption }: { src: string; caption?: string 
               </button>
             </div>
             <div className="rounded-[12px] bg-white p-2 sm:p-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <ResilientImage
                 src={src}
                 alt={caption || "Engineering diagram"}
                 width={960}
@@ -239,8 +238,13 @@ export function StepRevealExample({
 function InlineFigure({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="mt-3 rounded-xl border border-[var(--border-hairline)] bg-white p-2">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} loading="lazy" decoding="async" className="mx-auto max-h-[300px] w-auto max-w-full object-contain" />
+      <ResilientImage
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className="mx-auto max-h-[300px] w-auto max-w-full object-contain"
+      />
     </div>
   );
 }

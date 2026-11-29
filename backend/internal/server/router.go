@@ -141,6 +141,7 @@ func NewRouter(cfg config.Config, pool *pgxpool.Pool, logger *slog.Logger) http.
 			r.Post("/courses/{slug}/mock-exams", examsH.Start)
 			r.Get("/mock-exams", examsH.ListMine)
 			r.Get("/mock-exams/{examId}", examsH.GetByID)
+			r.Put("/mock-exams/{examId}/answers", examsH.SaveAnswers)
 			r.Post("/mock-exams/{examId}/submit", examsH.Submit)
 		})
 

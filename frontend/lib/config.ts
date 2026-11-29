@@ -1,4 +1,5 @@
 import coursesManifest from "../../content/courses.json";
+import get205Manifest from "../../content/courses/get-205/course.json";
 import get207Manifest from "../../content/courses/get-207/course.json";
 import get209Manifest from "../../content/courses/get-209/course.json";
 import drillsManifest from "../../content/textbooks.json";
@@ -126,35 +127,6 @@ export interface FallbackTopicMeta {
   readonly part?: string;
 }
 
-const STATIC_TOPICS_FALLBACK: Record<string, readonly FallbackTopicMeta[]> = {
-  "get-205": [
-    {
-      id: "22222222-2222-4222-8222-222222220205",
-      slug: "fluid-properties-and-hydrostatics",
-      title: "Fluid Properties, Hydrostatic Pressure & Manometry",
-      display_order: 1,
-      ccmas_ref: "Fluid properties; hydrostatics, pressure measurement & forces on submerged surfaces",
-      question_count: 10,
-    },
-    {
-      id: "22222222-2222-4222-8222-222222250002",
-      slug: "buoyancy-and-stability",
-      title: "Buoyancy, Archimedes' Principle & Stability of Floating Bodies",
-      display_order: 2,
-      ccmas_ref: "Buoyancy, Archimedes' principle & stability of floating and submerged bodies",
-      question_count: 7,
-    },
-    {
-      id: "22222222-2222-4222-8222-222222250003",
-      slug: "continuity-and-bernoulli",
-      title: "Continuity, Bernoulli's Equation & Flow Measurement",
-      display_order: 3,
-      ccmas_ref: "Control-volume continuity; Bernoulli's equation, Venturi meters & Pitot tubes",
-      question_count: 7,
-    },
-  ],
-};
-
 interface CourseManifestJson {
   readonly topics: ReadonlyArray<{
     readonly slug: string;
@@ -179,7 +151,7 @@ function topicsFromManifest(manifest: CourseManifestJson): readonly FallbackTopi
 }
 
 export const COURSE_TOPICS_FALLBACK: Record<string, readonly FallbackTopicMeta[]> = {
-  ...STATIC_TOPICS_FALLBACK,
+  "get-205": topicsFromManifest(get205Manifest),
   "get-207": topicsFromManifest(get207Manifest),
   "get-209": topicsFromManifest(get209Manifest),
 };

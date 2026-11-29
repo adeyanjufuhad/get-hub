@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Drawer } from "vaul";
 import { useAuth } from "@/components/providers";
@@ -20,6 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MathText } from "@/components/ui/math-text";
 import { ProgressArc } from "@/components/ui/progress-arc";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { ApiError, api } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import type {
@@ -27,12 +28,69 @@ import type {
   GradedQuestionReview,
   MockExam,
   PublicQuestion,
+  SavedExamAnswer,
   TopicBreakdownItem,
 } from "@/lib/types";
 
 interface DraftAnswer {
   selectedOptionId?: string;
   numericText?: string;
+}
+
+type SaveState = "idle" | "saving" | "saved" | "offline";
+
+/** What a running exam keeps on the phone, so an Android tab kill or reload loses nothing. */
+interface StoredExamState {
+  answers: Record<string, DraftAnswer>;
+  flagged: Record<string, boolean>;
+  index: number;
+  /** Question IDs changed on this device but not yet confirmed saved by the server. */
+  pending: string[];
+}
+
+const STORAGE_PREFIX = "gethub:exam:";
+const SAVE_DEBOUNCE_MS = 600;
+const SAVE_RETRY_MS = 15_000;
+const AUTO_SUBMIT_RETRY_MS = 10_000;
+
+function readStoredExam(examId: string): StoredExamState | null {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_PREFIX + examId);
+    return raw ? (JSON.parse(raw) as StoredExamState) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredExam(examId: string, state: StoredExamState) {
+  try {
+    window.localStorage.setItem(STORAGE_PREFIX + examId, JSON.stringify(state));
+  } catch {
+    // Storage full or blocked: the server autosave still covers us.
+  }
+}
+
+function clearStoredExam(examId: string) {
+  try {
+    window.localStorage.removeItem(STORAGE_PREFIX + examId);
+  } catch {
+    // ignore
+  }
+}
+
+function isAnswered(a?: DraftAnswer): boolean {
+  return Boolean(a?.selectedOptionId || (a?.numericText && a.numericText.trim() !== ""));
+}
+
+/** The API shape for one answer; neither field set means "unanswered". */
+function toSavedAnswer(questionId: string, a?: DraftAnswer): SavedExamAnswer {
+  if (a?.selectedOptionId) return { question_id: questionId, selected_option_id: a.selectedOptionId };
+  const text = a?.numericText?.trim();
+  if (text) {
+    const parsed = Number.parseFloat(text);
+    if (Number.isFinite(parsed)) return { question_id: questionId, numeric_input: parsed };
+  }
+  return { question_id: questionId };
 }
 
 function formatClock(totalSeconds: number): string {
@@ -54,6 +112,7 @@ export default function MockExamRunnerPage() {
   const [reviews, setReviews] = useState<GradedQuestionReview[] | null>(null);
   const [breakdown, setBreakdown] = useState<TopicBreakdownItem[]>([]);
   const [remaining, setRemaining] = useState<number>(0);
+  const [expired, setExpired] = useState(false);
 
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, DraftAnswer>>({});
@@ -61,6 +120,34 @@ export default function MockExamRunnerPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [saveState, setSaveState] = useState<SaveState>("idle");
+
+  // The deadline is wall-clock time, not a count of timer ticks: Android pauses timers
+  // while the screen is off, and a tick-counted clock would hand out free minutes.
+  const deadlineRef = useRef<number | null>(null);
+  const answersRef = useRef(answers);
+  const flaggedRef = useRef(flagged);
+  const indexRef = useRef(index);
+  const pendingRef = useRef<Set<string>>(new Set());
+  const savingRef = useRef(false);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const submittingRef = useRef(false);
+  const lastAutoSubmitRef = useRef(0);
+  answersRef.current = answers;
+  flaggedRef.current = flagged;
+  indexRef.current = index;
+
+  const inProgress = Boolean(exam) && !reviews && !expired && !loading;
+
+  const persistLocal = useCallback(() => {
+    if (!examId) return;
+    writeStoredExam(examId, {
+      answers: answersRef.current,
+      flagged: flaggedRef.current,
+      index: indexRef.current,
+      pending: [...pendingRef.current],
+    });
+  }, [examId]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -78,9 +165,40 @@ export default function MockExamRunnerPage() {
         if (res.reviews) {
           setReviews(res.reviews);
           setBreakdown(res.topic_breakdown ?? []);
-        } else {
-          setQuestions(res.questions ?? []);
-          setRemaining(res.remaining_seconds ?? res.exam.duration_seconds);
+          clearStoredExam(examId);
+          if (res.auto_submitted) {
+            toast.info("Time ran out while you were away, so we graded the answers you saved before 00:00.");
+          }
+          return;
+        }
+        if (res.expired) {
+          setExpired(true);
+          clearStoredExam(examId);
+          return;
+        }
+
+        const qs = res.questions ?? [];
+        setQuestions(qs);
+        const secs = res.remaining_seconds ?? res.exam.duration_seconds;
+        deadlineRef.current = Date.now() + secs * 1000;
+        setRemaining(secs);
+
+        // Resume: answers saved on the server, then anything newer left on this phone.
+        const restored: Record<string, DraftAnswer> = {};
+        for (const a of res.saved_answers ?? []) {
+          if (a.selected_option_id) restored[a.question_id] = { selectedOptionId: a.selected_option_id };
+          else if (a.numeric_input != null) restored[a.question_id] = { numericText: String(a.numeric_input) };
+        }
+        const local = readStoredExam(examId);
+        if (local) {
+          Object.assign(restored, local.answers ?? {});
+          pendingRef.current = new Set(local.pending ?? []);
+          setFlagged(local.flagged ?? {});
+          setIndex(Math.min(Math.max(0, local.index ?? 0), Math.max(0, qs.length - 1)));
+        }
+        setAnswers(restored);
+        if (Object.keys(restored).length > 0) {
+          toast.success("Picked up where you left off.");
         }
       })
       .catch((err) => {
@@ -89,44 +207,127 @@ export default function MockExamRunnerPage() {
       .finally(() => setLoading(false));
   }, [authLoading, user, examId, router]);
 
+  /** Sends every unsaved answer to the server. Safe to call often. */
+  const flushSaves = useCallback(async () => {
+    if (!examId || savingRef.current || submittingRef.current || pendingRef.current.size === 0) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      setSaveState("offline");
+      return;
+    }
+    const ids = [...pendingRef.current];
+    pendingRef.current.clear();
+    savingRef.current = true;
+    setSaveState("saving");
+    try {
+      const res = await api.saveMockExamAnswers(
+        examId,
+        ids.map((id) => toSavedAnswer(id, answersRef.current[id]))
+      );
+      // Re-sync to the server clock if the phone's view has drifted.
+      const serverDeadline = Date.now() + res.remaining_seconds * 1000;
+      if (deadlineRef.current == null || Math.abs(serverDeadline - deadlineRef.current) > 3000) {
+        deadlineRef.current = serverDeadline;
+      }
+      setSaveState(pendingRef.current.size > 0 ? "saving" : "saved");
+    } catch (err) {
+      ids.forEach((id) => pendingRef.current.add(id));
+      if (err instanceof ApiError && err.status === 410) {
+        // The server says time is up; the countdown will submit on its next tick.
+        deadlineRef.current = Date.now();
+      } else if (err instanceof ApiError && err.status === 409) {
+        // Already graded (e.g. submitted from another tab): show the results.
+        window.location.reload();
+      } else {
+        setSaveState("offline");
+      }
+    } finally {
+      savingRef.current = false;
+      persistLocal();
+    }
+  }, [examId, persistLocal]);
+
+  function updateAnswer(questionId: string, draft: DraftAnswer) {
+    const next = { ...answersRef.current, [questionId]: draft };
+    answersRef.current = next;
+    setAnswers(next);
+    pendingRef.current.add(questionId);
+    persistLocal();
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => void flushSaves(), SAVE_DEBOUNCE_MS);
+  }
+
+  // Keep flags and position on the phone too.
+  useEffect(() => {
+    if (inProgress) persistLocal();
+  }, [flagged, index, inProgress, persistLocal]);
+
+  // Retry unsaved answers when the network returns, periodically, and when the app is
+  // backgrounded (often the last chance before Android discards the tab).
+  useEffect(() => {
+    if (!inProgress) return;
+    const retry = () => void flushSaves();
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") retry();
+    };
+    window.addEventListener("online", retry);
+    document.addEventListener("visibilitychange", onVisibility);
+    const interval = setInterval(retry, SAVE_RETRY_MS);
+    retry();
+    return () => {
+      window.removeEventListener("online", retry);
+      document.removeEventListener("visibilitychange", onVisibility);
+      clearInterval(interval);
+    };
+  }, [inProgress, flushSaves]);
+
+  // Warn before closing or reloading only while some answers exist on this phone alone.
+  useEffect(() => {
+    if (!inProgress) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (pendingRef.current.size === 0) return;
+      persistLocal();
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [inProgress, persistLocal]);
+
   const handleSubmit = useCallback(async () => {
-    if (!exam || submitting || reviews) return;
+    if (!exam || submittingRef.current || reviews) return;
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    submittingRef.current = true;
     setSubmitting(true);
     try {
       const payload = questions
-        .map((q) => {
-          const a = answers[q.id];
-          if (!a) return null;
-          if (q.question_type === "mcq" && a.selectedOptionId) {
-            return { question_id: q.id, selected_option_id: a.selectedOptionId };
-          }
-          if (q.question_type === "numeric" && a.numericText && a.numericText.trim() !== "") {
-            const parsed = Number.parseFloat(a.numericText.trim());
-            if (!Number.isNaN(parsed)) {
-              return { question_id: q.id, numeric_input: parsed };
-            }
-          }
-          return null;
-        })
-        .filter((x): x is NonNullable<typeof x> => x !== null);
+        .map((q) => toSavedAnswer(q.id, answersRef.current[q.id]))
+        .filter((a) => a.selected_option_id || a.numeric_input != null);
 
       const res = await api.submitMockExam(exam.id, payload);
+      pendingRef.current.clear();
+      clearStoredExam(exam.id);
       setExam(res.exam);
       setReviews(res.reviews);
       setBreakdown(res.topic_breakdown);
-      toast.success("Mock exam graded");
+      if (res.late) {
+        toast.warning("Time was already up, so only the answers saved before 00:00 were graded.");
+      } else {
+        toast.success("Mock exam graded");
+      }
     } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : "Could not submit mock exam");
+      if (err instanceof ApiError && err.status === 409) {
+        window.location.reload();
+        return;
+      }
+      toast.error(err instanceof ApiError ? err.message : "Could not submit mock exam. Your answers are saved; we'll retry.");
     } finally {
+      submittingRef.current = false;
       setSubmitting(false);
     }
-  }, [exam, submitting, reviews, questions, answers]);
+  }, [exam, reviews, questions]);
 
   const handleManualSubmit = useCallback(() => {
-    const answeredSoFar = questions.filter((q) => {
-      const a = answers[q.id];
-      return Boolean(a?.selectedOptionId || (a?.numericText && a.numericText.trim() !== ""));
-    }).length;
+    const answeredSoFar = questions.filter((q) => isAnswered(answers[q.id])).length;
     const unanswered = questions.length - answeredSoFar;
     if (
       unanswered > 0 &&
@@ -139,18 +340,28 @@ export default function MockExamRunnerPage() {
     void handleSubmit();
   }, [questions, answers, handleSubmit]);
 
-  // Countdown timer
+  // Countdown: recomputed from the deadline on every tick and whenever the phone wakes.
   useEffect(() => {
-    if (loading || reviews || !exam) return;
-    if (remaining <= 0) {
-      void handleSubmit();
-      return;
-    }
-    const timer = setInterval(() => {
-      setRemaining((prev) => Math.max(0, prev - 1));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [loading, reviews, exam, remaining, handleSubmit]);
+    if (!inProgress || deadlineRef.current == null) return;
+    const tick = () => {
+      const secs = Math.max(0, Math.ceil(((deadlineRef.current ?? Date.now()) - Date.now()) / 1000));
+      setRemaining(secs);
+      if (secs <= 0 && Date.now() - lastAutoSubmitRef.current > AUTO_SUBMIT_RETRY_MS) {
+        lastAutoSubmitRef.current = Date.now();
+        void handleSubmit();
+      }
+    };
+    tick();
+    const timer = setInterval(tick, 1000);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") tick();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [inProgress, handleSubmit]);
 
   if (authLoading || loading) {
     return <div className="h-96 rounded-[24px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]" />;
@@ -163,6 +374,37 @@ export default function MockExamRunnerPage() {
         <Link href="/dashboard" className="mt-2 inline-block text-sm font-medium text-[var(--accent)]">
           Back to dashboard
         </Link>
+      </div>
+    );
+  }
+
+  // ==================== EXPIRED (nothing saved before time ran out) ====================
+  if (expired) {
+    return (
+      <div className="mx-auto max-w-xl rounded-[28px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 text-center sm:rounded-[32px] sm:p-5">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--warning-soft)] text-[var(--warning)]">
+          <Clock className="h-6 w-6" aria-hidden="true" />
+        </span>
+        <h1 className="mt-4 text-xl font-semibold tracking-tight">Time ran out on this exam</h1>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] text-pretty">
+          No answers were saved before the clock hit 00:00, so this attempt doesn&apos;t count toward your scores.
+        </p>
+        <div className="mt-6 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
+          {course && (
+            <Link
+              href={`/courses/${course.slug}/mock-exam`}
+              className="pressable inline-flex min-h-[44px] items-center justify-center rounded-[12px] bg-[var(--ink-cta)] px-5 text-sm font-medium text-[var(--ink-cta-text)] hover:opacity-90"
+            >
+              Start a new mock
+            </Link>
+          )}
+          <Link
+            href="/tests"
+            className="pressable inline-flex min-h-[44px] items-center justify-center rounded-[12px] border border-[var(--border-hairline)] px-5 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+          >
+            Back to tests
+          </Link>
+        </div>
       </div>
     );
   }
@@ -321,17 +563,21 @@ export default function MockExamRunnerPage() {
   if (!current) return null;
 
   const curAnswer = answers[current.id] ?? {};
-  const answeredCount = questions.filter((q) => {
-    const a = answers[q.id];
-    return Boolean(a?.selectedOptionId || (a?.numericText && a.numericText.trim() !== ""));
-  }).length;
+  const answeredCount = questions.filter((q) => isAnswered(answers[q.id])).length;
+  const saveLabel =
+    saveState === "saving"
+      ? "Saving…"
+      : saveState === "saved"
+        ? "Saved"
+        : saveState === "offline"
+          ? "Saved on phone"
+          : null;
   const hasOptionImages = Boolean(current.options?.some((o) => o.image_url));
 
   const navigatorGrid = (
     <div className="grid grid-cols-5 gap-2">
       {questions.map((q, i) => {
-        const a = answers[q.id];
-        const isAnswered = Boolean(a?.selectedOptionId || (a?.numericText && a.numericText.trim() !== ""));
+        const answered = isAnswered(answers[q.id]);
         const isFlagged = Boolean(flagged[q.id]);
         const isCurrent = i === index;
         return (
@@ -348,7 +594,7 @@ export default function MockExamRunnerPage() {
                 ? "border-2 border-[var(--ink-cta)] bg-[var(--ink-cta)] text-[var(--ink-cta-text)]"
                 : isFlagged
                   ? "border-[var(--warning)] bg-[var(--warning-soft)] text-[var(--warning)]"
-                  : isAnswered
+                  : answered
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                     : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
             )}
@@ -370,6 +616,17 @@ export default function MockExamRunnerPage() {
             <span className="font-mono text-xs font-bold text-[var(--accent)]">{course?.code}</span>
             <span className="tabular ml-1.5 text-xs text-[var(--text-muted)] sm:ml-2">
               Q{index + 1}/{questions.length} · {answeredCount} done
+              {saveLabel && (
+                <span
+                  className={cn(
+                    "ml-1.5",
+                    saveState === "offline" ? "text-[var(--warning)]" : "text-[var(--text-muted)]"
+                  )}
+                  aria-live="polite"
+                >
+                  · {saveLabel}
+                </span>
+              )}
             </span>
           </div>
 
@@ -452,8 +709,7 @@ export default function MockExamRunnerPage() {
 
           {current.prompt_image_url && (
             <div className="mt-4 overflow-hidden rounded-[12px] border border-[var(--border-hairline)] bg-white p-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <ResilientImage
                 src={current.prompt_image_url}
                 alt="Question diagram"
                 width={560}
@@ -477,12 +733,7 @@ export default function MockExamRunnerPage() {
                   <button
                     key={opt.id}
                     type="button"
-                    onClick={() =>
-                      setAnswers((prev) => ({
-                        ...prev,
-                        [current.id]: { selectedOptionId: opt.id },
-                      }))
-                    }
+                    onClick={() => updateAnswer(current.id, { selectedOptionId: opt.id })}
                     className={cn(
                       "pressable flex min-h-[54px] flex-col items-start gap-2 rounded-[12px] border p-3.5 text-left cursor-pointer",
                       selected
@@ -508,8 +759,7 @@ export default function MockExamRunnerPage() {
                       )}
                     </div>
                     {opt.image_url && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <ResilientImage
                         src={opt.image_url}
                         alt={`Option ${opt.label}`}
                         width={360}
@@ -539,12 +789,7 @@ export default function MockExamRunnerPage() {
                   autoComplete="off"
                   spellCheck={false}
                   value={curAnswer.numericText ?? ""}
-                  onChange={(e) =>
-                    setAnswers((prev) => ({
-                      ...prev,
-                      [current.id]: { numericText: e.target.value },
-                    }))
-                  }
+                  onChange={(e) => updateAnswer(current.id, { numericText: e.target.value })}
                   placeholder="e.g. 42.5…"
                   className="tabular min-h-[48px] min-w-0 flex-1 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 font-mono text-base text-[var(--text-primary)] sm:px-4"
                 />

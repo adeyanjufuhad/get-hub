@@ -3,8 +3,10 @@ package httpapi
 import "testing"
 
 func TestValidDepartments(t *testing.T) {
-	if !ValidDepartments["Computer Engineering"] {
-		t.Fatal(`expected "Computer Engineering" to be a valid department`)
+	for _, dept := range []string{"Computer Engineering", "Aerospace Engineering"} {
+		if !ValidDepartments[dept] {
+			t.Fatalf("expected %q to be a valid department", dept)
+		}
 	}
 	if ValidDepartments["Computer Science and Engineering"] {
 		t.Fatal(`expected legacy "Computer Science and Engineering" to be rejected`)

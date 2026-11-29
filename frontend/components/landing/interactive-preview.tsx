@@ -497,7 +497,7 @@ const FAQS = [
   },
   {
     q: "Which OAU departments use this platform?",
-    a: "All eight 200L departments in the Faculty of Technology taking GET 205, GET 207, and GET 209: Computer, Electrical & Electronic, Mechanical, Civil, Chemical, Agricultural & Environmental, Materials Science, and Food Science & Technology.",
+    a: "All nine 200L departments in the Faculty of Technology taking GET 205, GET 207, and GET 209: Aerospace, Computer, Electrical & Electronic, Mechanical, Civil, Chemical, Agricultural & Environmental, Materials Science, and Food Science & Technology.",
   },
   {
     q: "What is inside the Part 2 PDF Library?",

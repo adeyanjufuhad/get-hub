@@ -38,6 +38,7 @@ const OAU_DEPT_LOOP = [
   { code: "AGE", name: "Agric & Env" },
   { code: "MSE", name: "Materials" },
   { code: "FST", name: "Food Tech" },
+  { code: "ASE", name: "Aerospace" },
 ] as const;
 
 const FACTS: ReadonlyArray<{ value: number; suffix: string; label: string; accent?: boolean }> = [
@@ -128,7 +129,7 @@ export default function LandingPage() {
             {/* Department Ticker with Pause Control */}
             <div className="mt-8 space-y-2">
               <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
-                8 OAU Engineering Departments · One Shared Curriculum
+                {OAU_DEPT_LOOP.length} OAU Engineering Departments · One Shared Curriculum
               </p>
               <LogoLoop items={OAU_DEPT_LOOP} />
             </div>

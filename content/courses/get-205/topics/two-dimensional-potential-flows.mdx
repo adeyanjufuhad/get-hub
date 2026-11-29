@@ -1,0 +1,584 @@
+---
+title: "Two-Dimensional Flows: Stream Function, Velocity Potential & Potential Flow"
+order: 8
+topicId: "22222222-2222-4222-8222-222222250008"
+courseCode: "GET 205"
+courseSlug: "get-205"
+ccmasRef: "Two-dimensional incompressible continuity; vorticity and irrotationality; stream function and velocity potential; Laplace equation; elementary flows and superposition"
+textbookRef: "Liburdy · Intermediate Fluid Mechanics (Ch. 4 & Ch. 6)"
+outcomes:
+  - "Apply the two-dimensional incompressible continuity equation in Cartesian and polar coordinates to validate velocity fields, find missing velocity components, evaluate convective acceleration, and derive streamline equations"
+  - "Compute vorticity $\\omega_z$, angular velocity $\\Omega_z$, and circulation $\\Gamma$ to classify two-dimensional flows as rotational or irrotational"
+  - "Derive and relate the stream function $\\psi$ and velocity potential $\\phi$ via the Cauchy-Riemann relations, calculate volume flow rates $q = \\psi_2 - \\psi_1$, verify Laplace's equation, and prove orthogonality of flow nets"
+  - "Write the velocity components, $\\phi$, and $\\psi$ for elementary two-dimensional potential flows: uniform flow, line source/sink, irrotational free vortex, and doublet"
+  - "Superpose elementary potential flows to analyze corner flows, Rankine half-bodies, Rankine ovals, flow past a circular cylinder ($C_p = 1 - 4\\sin^2\\theta$), and rotating cylinders via the Kutta-Joukowski lift theorem $L' = \\rho U |\\Gamma|$"
+status: "published"
+isFree: true
+---
+
+## Overview
+
+Real fluid flows around bridge piers, airfoils, piping bends, and submerged structures are governed by the nonlinear Navier–Stokes equations, which rarely admit closed-form analytical solutions. Yet outside thin viscous boundary layers and separated wakes, high-Reynolds-number flows behave very nearly as **inviscid, incompressible, and irrotational**—a regime known as **potential (ideal) flow**. Under these conditions, the governing equations reduce to a single linear partial differential equation: **Laplace's equation** ($\nabla^2\phi = 0$ and $\nabla^2\psi = 0$). Because Laplace's equation is linear, complex two-dimensional flow fields around cylinders, rounded bodies, corners, and lifting surfaces can be built by **superposing** simple elementary solutions—and once the velocity field is known, the pressure distribution follows immediately from Bernoulli's equation.
+
+---
+
+### 4-1 Two-Dimensional Incompressible Continuity Equation
+
+Conservation of mass applied to an infinitesimal stationary fluid element of dimensions $dx_1 \times dx_2 \times dx_3$ (or $dx \times dy \times dz$) requires that the net rate of mass inflow across all faces equal the rate of increase of mass stored inside the element.
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-4-1-continuity.png"
+  caption="Liburdy Fig. 4.1 — Infinitesimal cubic fluid element showing mass inflow $\rho u_1\,dx_2\,dx_3$ and mass outflow $\left[\rho u_1 + \frac{\partial(\rho u_1)}{\partial x_1}dx_1\right]dx_2\,dx_3$ in the $x_1$-direction."
+/>
+
+Summing net mass outflow across all three coordinate pairs and equating it to $-\frac{\partial\rho}{\partial t}\,dx\,dy\,dz$ yields the general differential continuity equation:
+
+$$\frac{\partial \rho}{\partial t} + \frac{\partial(\rho u)}{\partial x} + \frac{\partial(\rho v)}{\partial y} + \frac{\partial(\rho w)}{\partial z} = 0$$
+
+When the fluid is **incompressible** ($\rho = \text{constant}$), $\frac{\partial\rho}{\partial t} = 0$ and $\rho$ divides out—even if the flow itself is unsteady! Restricting attention to **two-dimensional (planar) flow** in the $x\text{–}y$ plane ($w = 0$ and $\frac{\partial}{\partial z} = 0$) gives the 2D incompressible continuity equation, along with its polar counterpart and the associated 2D fluid-particle kinematics.
+
+<RuleBox kind="formula" title="§4-1 2D Incompressible Continuity, Acceleration & Streamline Equations (Liburdy Eqs. 4.4 & Table 4.1)">
+**1. 2D Incompressible Continuity Equation:**
+- **Cartesian coordinates** $(x,y)$ with velocity $\vec{V} = u\,\hat{i} + v\,\hat{j}$:
+  $$\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0$$
+- **Polar (cylindrical) coordinates** $(r,\theta)$ with velocity $\vec{V} = v_r\,\hat{e}_r + v_\theta\,\hat{e}_\theta$:
+  $$\frac{1}{r}\frac{\partial(r v_r)}{\partial r} + \frac{1}{r}\frac{\partial v_\theta}{\partial \theta} = 0 \quad \Longleftrightarrow \quad \frac{\partial v_r}{\partial r} + \frac{v_r}{r} + \frac{1}{r}\frac{\partial v_\theta}{\partial \theta} = 0$$
+
+**2. 2D Eulerian Acceleration (Material Derivative $\vec{a} = \dfrac{D\vec{V}}{Dt}$):**
+
+$$a_x = \underbrace{\frac{\partial u}{\partial t}}_{\text{local}} + \underbrace{u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y}}_{\text{convective}}, \qquad a_y = \underbrace{\frac{\partial v}{\partial t}}_{\text{local}} + \underbrace{u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y}}_{\text{convective}}$$
+
+For **steady flow**, $\frac{\partial u}{\partial t} = \frac{\partial v}{\partial t} = 0$, so acceleration is purely convective and $|\vec{a}| = \sqrt{a_x^2 + a_y^2}$.
+
+**3. Streamline Differential Equation:**
+A **streamline** is a curve everywhere tangent to the instantaneous velocity vector $\vec{V}$ ($\vec{V} \times d\vec{r} = \vec{0}$):
+
+$$\frac{dy}{dx} = \frac{v}{u} \quad (\text{Cartesian}), \qquad \frac{r\,d\theta}{dr} = \frac{v_\theta}{v_r} \quad (\text{polar})$$
+
+At a **stagnation point**, both velocity components vanish simultaneously ($u = v = 0$), so the slope $dy/dx$ is indeterminate and streamlines may intersect or divide there.
+</RuleBox>
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-4-2-stagnation.png"
+  caption="Liburdy Fig. 4.2 — Dividing streamline impinging on a circular cylinder at a stagnation point where $\vec{V} = \vec{0}$ and the flow splits smoothly around the upper and lower surfaces."
+/>
+
+<StepRevealExample
+  title="Example 1 (§4-1) — Testing 2D Continuity and Finding a Missing Velocity Component"
+  source="Liburdy, Ch. 4 (§4.1)"
+  problem="In a steady, two-dimensional incompressible flow, the $x$-component of velocity is $u = 3x^2 - 2xy + y^2$ (in $\text{m/s}$, with $x, y$ in $\text{m}$). (a) Determine the most general form of $v(x,y)$ that satisfies conservation of mass, and find $v(x,y)$ if $v = 0$ along the $x$-axis ($y = 0$). (b) Verify whether a second velocity field $(u, v) = (x^2 + y^2,\, -2xy)$ represents a physically possible 2D incompressible flow."
+  steps={[
+    "Apply the 2D incompressible continuity equation $\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} = 0$. First differentiate $u$ partially with respect to $x$ (treating $y$ as constant): $\\frac{\\partial u}{\\partial x} = 6x - 2y$.",
+    "Substitute into continuity to obtain $\\frac{\\partial v}{\\partial y} = -\\frac{\\partial u}{\\partial x} = -6x + 2y$.",
+    "Integrate partially with respect to $y$ (remembering that the 'constant' of integration may be an arbitrary function of $x$): $v(x,y) = \\int (-6x + 2y)\\,dy = -6xy + y^2 + f(x)$.",
+    "Apply the boundary condition $v(x,0) = 0$: $0 = -6x(0) + 0^2 + f(x) \\implies f(x) = 0$. Hence $v(x,y) = -6xy + y^2\\,\\text{m/s}$.",
+    "For part (b), compute both partial derivatives for $u = x^2 + y^2$ and $v = -2xy$: $\\frac{\\partial u}{\\partial x} = 2x$ and $\\frac{\\partial v}{\\partial y} = -2x$. Their sum is $\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} = 2x + (-2x) = 0$ identically, so the flow satisfies 2D incompressible continuity."
+  ]}
+  answer="(a) $v(x,y) = -6xy + y^2 + f(x)$; with $v(x,0)=0$, $v(x,y) = -6xy + y^2\,\text{m/s}$. (b) Yes, $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0$ identically."
+/>
+
+<StepRevealExample
+  title="Example 2 (§4-1) — Computing 2D Convective Acceleration at a Point"
+  source="Liburdy, Ch. 4 (§4.1)"
+  problem="A steady, two-dimensional velocity field is described by $u = 2x^2 + 3y$ and $v = -4xy + 1$, where $u, v$ are in $\text{m/s}$ and $x, y$ are in $\text{m}$. (a) Confirm that the flow is incompressible. (b) Calculate the acceleration components $a_x$, $a_y$, and the acceleration magnitude $|\vec{a}|$ at the point $(x, y) = (1, 2)\,\text{m}$."
+  steps={[
+    "Check 2D incompressible continuity: $\\frac{\\partial u}{\\partial x} = 4x$ and $\\frac{\\partial v}{\\partial y} = -4x$, so $\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} = 4x - 4x = 0$. The flow is incompressible.",
+    "Evaluate the velocity components at $(x, y) = (1, 2)\\,\\text{m}$: $u = 2(1)^2 + 3(2) = 8\\,\\text{m/s}$ and $v = -4(1)(2) + 1 = -7\\,\\text{m/s}$.",
+    "Compute the four spatial velocity gradients at $(1, 2)\\,\\text{m}$: $\\frac{\\partial u}{\\partial x} = 4(1) = 4\\,\\text{s}^{-1}$, $\\frac{\\partial u}{\\partial y} = 3\\,\\text{s}^{-1}$, $\\frac{\\partial v}{\\partial x} = -4(2) = -8\\,\\text{s}^{-1}$, and $\\frac{\\partial v}{\\partial y} = -4(1) = -4\\,\\text{s}^{-1}$.",
+    "Since the flow is steady ($\\partial u/\\partial t = \\partial v/\\partial t = 0$), compute convective acceleration components: $a_x = u\\frac{\\partial u}{\\partial x} + v\\frac{\\partial u}{\\partial y} = (8)(4) + (-7)(3) = 32 - 21 = 11\\,\\text{m/s}^2$, and $a_y = u\\frac{\\partial v}{\\partial x} + v\\frac{\\partial v}{\\partial y} = (8)(-8) + (-7)(-4) = -64 + 28 = -36\\,\\text{m/s}^2$.",
+    "Find the acceleration magnitude: $|\\vec{a}| = \\sqrt{a_x^2 + a_y^2} = \\sqrt{(11)^2 + (-36)^2} = \\sqrt{121 + 1296} = \\sqrt{1417} \\approx 37.64\\,\\text{m/s}^2$."
+  ]}
+  answer="$a_x = 11\,\text{m/s}^2$, $a_y = -36\,\text{m/s}^2$, $|\vec{a}| = 37.64\,\text{m/s}^2$"
+/>
+
+<StepRevealExample
+  title="Example 3 (§4-1) — Equation of a Streamline Passing Through a Given Point"
+  source="Liburdy, Ch. 4 & Ch. 6"
+  problem="Consider the steady 2D stagnation-corner velocity field $u = 4x\,\text{m/s}$ and $v = -4y\,\text{m/s}$ (with $x, y$ in $\text{m}$). (a) Verify incompressible continuity. (b) Derive the equation of the streamline passing through $(x, y) = (2, 3)\,\text{m}$, and calculate the speed $V$ at that point."
+  steps={[
+    "Check continuity: $\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} = 4 + (-4) = 0$. The velocity field satisfies 2D incompressible continuity.",
+    "Write the streamline differential equation: $\\frac{dy}{dx} = \\frac{v}{u} = \\frac{-4y}{4x} = -\\frac{y}{x}$.",
+    "Separate variables and integrate: $\\frac{dy}{y} = -\\frac{dx}{x} \\implies \\ln|y| = -\\ln|x| + C_1 \\implies \\ln|xy| = C_1 \\implies xy = C$, where $C$ is constant along each streamline (a family of rectangular hyperbolas).",
+    "Evaluate $C$ for the streamline passing through $(2, 3)\\,\\text{m}$: $C = (2)(3) = 6\\,\\text{m}^2$, giving the streamline equation $xy = 6$ (or $y = 6/x$).",
+    "Compute the velocity at $(2, 3)\\,\\text{m}$: $u = 4(2) = 8\\,\\text{m/s}$, $v = -4(3) = -12\\,\\text{m/s}$, so $V = \\sqrt{8^2 + (-12)^2} = \\sqrt{208} = 4\\sqrt{13} \\approx 14.42\\,\\text{m/s}$."
+  ]}
+  answer="Streamline: $xy = 6$; speed at $(2,3)\,\text{m}$: $V = 14.42\,\text{m/s}$"
+/>
+
+---
+
+### 4-2 Vorticity, Circulation and Irrotational Flow
+
+As a fluid element moves through a flow field, it can translate, deform linearly, shear angularly, and **rotate** about its own center of mass. The local rotational motion of a fluid particle is measured by the **vorticity vector** $\vec{\omega} = \nabla \times \vec{V}$, which equals twice the fluid element's average angular velocity $\vec{\Omega}$. For a two-dimensional flow in the $x\text{–}y$ plane, the vorticity vector points strictly perpendicular to the plane (along the $z$-axis), so only the scalar component $\omega_z$ can be nonzero.
+
+Closely related to vorticity is the macroscopic **circulation** $\Gamma$, defined as the counterclockwise closed line integral of velocity around a closed curve $C$. By Stokes's theorem, the circulation around $C$ equals the area integral of vorticity enclosed within $C$.
+
+<RuleBox kind="definition" title="§4-2 Vorticity, Angular Velocity, Circulation & Irrotationality (Liburdy Eq. 4.10, Table 4.1 & Eq. 5.15)">
+For a two-dimensional flow in the $x\text{–}y$ (or $r\text{–}\theta$) plane:
+
+1. **Vorticity ($\omega_z$, units $\text{s}^{-1}$):**
+   $$\omega_z = (\nabla \times \vec{V})_z = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y} \quad (\text{Cartesian})$$
+   $$\omega_z = \frac{1}{r}\frac{\partial(r v_\theta)}{\partial r} - \frac{1}{r}\frac{\partial v_r}{\partial \theta} \quad (\text{polar})$$
+
+2. **Average angular velocity (rate of rotation) $\Omega_z$ ($\text{rad/s}$):**
+   $$\Omega_z = \frac{1}{2}\omega_z = \frac{1}{2}\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right)$$
+   *(Positive $\omega_z$ and $\Omega_z$ correspond to counterclockwise rotation by the right-hand rule.)*
+
+3. **Irrotationality condition:** A flow is **irrotational** if fluid elements do not spin about their own axes anywhere in the flow domain:
+   $$\omega_z = 0 \quad \Longleftrightarrow \quad \frac{\partial v}{\partial x} = \frac{\partial u}{\partial y} \quad \left(\text{or } \frac{\partial(r v_\theta)}{\partial r} = \frac{\partial v_r}{\partial \theta}\right)$$
+
+4. **Circulation $\Gamma$ (units $\text{m}^2\text{/s}$)** around a closed contour $C$ traversed counterclockwise (Stokes's theorem):
+   $$\Gamma = \oint_C \vec{V} \cdot d\vec{s} = \iint_A \omega_z\,dA$$
+   In a simply connected irrotational region containing no singularities, $\Gamma = 0$ around every closed loop. If a loop encloses a point singularity (such as the core of a free vortex at $r = 0$), $\Gamma$ can be nonzero even though $\omega_z = 0$ everywhere away from the origin.
+</RuleBox>
+
+Notice a crucial physical distinction: **curved streamlines do not automatically mean rotational flow, and straight streamlines do not automatically mean irrotational flow!** A straight parallel shear flow ($u = ky, v = 0$) has nonzero vorticity ($\omega_z = -k$) because fluid elements spin due to velocity shear, whereas a circular **free vortex** ($v_\theta = C/r$) has curved streamlines yet zero vorticity everywhere for $r > 0$ (fluid elements orbit the center without spinning about their own axes, like gondolas on a Ferris wheel).
+
+<StepRevealExample
+  title="Example 4 (§4-2) — Classifying Rotational vs. Irrotational Flows and Computing Circulation"
+  source="Liburdy, Ch. 4 & Ch. 6 (§5.11–5.15)"
+  problem="Evaluate the vorticity $\omega_z$, angular velocity $\Omega_z$, and rotational/irrotational classification for two 2D flows: (a) simple Couette shear flow $u = 6y\,\text{m/s}$, $v = 0$; (b) free vortex flow $v_r = 0$, $v_\theta = \frac{12}{r}\,\text{m/s}$ ($r > 0$). For part (b), also compute the circulation $\Gamma$ around a circle of radius $R$ centered at the origin and explain how $\Gamma \neq 0$ is consistent with $\omega_z = 0$."
+  steps={[
+    "Part (a) — Couette shear flow ($u = 6y$, $v = 0$): compute $\\omega_z = \\frac{\\partial v}{\\partial x} - \\frac{\\partial u}{\\partial y} = 0 - 6 = -6\\,\\text{s}^{-1}$.",
+    "Since $\\omega_z = -6\\,\\text{s}^{-1} \\neq 0$, the flow is **rotational**. The angular velocity is $\\Omega_z = \\frac{1}{2}\\omega_z = -3\\,\\text{rad/s}$ (clockwise rotation, even though all streamlines are straight horizontal lines!).",
+    "Part (b) — Free vortex ($v_r = 0$, $v_\\theta = 12/r$ for $r > 0$): apply polar vorticity $\\omega_z = \\frac{1}{r}\\frac{\\partial(r v_\\theta)}{\\partial r} - \\frac{1}{r}\\frac{\\partial v_r}{\\partial \\theta}$. Note that $r v_\\theta = r(12/r) = 12 = \\text{constant}$, so $\\frac{\\partial(r v_\\theta)}{\\partial r} = 0$ and $\\omega_z = 0$ for all $r > 0$. The flow is **irrotational** everywhere outside the origin ($\\Omega_z = 0$).",
+    "Compute the circulation around a counterclockwise circle of radius $R$ centered at the origin ($d\\vec{s} = R\\,d\\theta\\,\\hat{e}_\\theta$): $\\Gamma = \\oint \\vec{V}\\cdot d\\vec{s} = \\int_0^{2\\pi} \\left(\\frac{12}{R}\\right) R\\,d\\theta = 12(2\\pi) = 24\\pi \\approx 75.40\\,\\text{m}^2\\text{/s}$, independent of $R$.",
+    "Physical reconciliation: by Stokes's theorem ($\\Gamma = \\iint \\omega_z\\,dA$), because $\\Gamma = 24\\pi$ for every circle of radius $R > 0$ no matter how small, all the vorticity is concentrated at the singular point $r = 0$ (where $v_\\theta \\to \\infty$), while the surrounding fluid ($r > 0$) remains strictly irrotational."
+  ]}
+  answer="(a) Rotational: $\omega_z = -6\,\text{s}^{-1}$, $\Omega_z = -3\,\text{rad/s}$; (b) Irrotational for $r > 0$ ($\omega_z = 0$), $\Gamma = 24\pi \approx 75.40\,\text{m}^2\text{/s}$ (vorticity concentrated at $r = 0$)."
+/>
+
+---
+
+### 4-3 Stream Function and Velocity Potential
+
+Replacing two coupled velocity components $(u, v)$ by a single scalar field dramatically simplifies 2D flow analysis. Fluid mechanics uses two complementary scalar functions: the **stream function** $\psi(x,y)$ (which enforces conservation of mass) and the **velocity potential** $\phi(x,y)$ (which enforces irrotationality).
+
+#### The Stream Function $\psi$
+
+Along any streamline $\psi(x,y) = \text{constant}$, the total differential vanishes:
+
+$$d\psi = \frac{\partial\psi}{\partial x}\,dx + \frac{\partial\psi}{\partial y}\,dy = 0 \implies \frac{dy}{dx} = -\frac{\partial\psi/\partial x}{\partial\psi/\partial y}$$
+
+Comparing this with the streamline slope $\frac{dy}{dx} = \frac{v}{u}$ motivates defining $\psi$ so that:
+
+$$u = \frac{\partial\psi}{\partial y}, \qquad v = -\frac{\partial\psi}{\partial x}$$
+
+Substituting these definitions into 2D incompressible continuity yields:
+
+$$\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = \frac{\partial^2\psi}{\partial x\,\partial y} - \frac{\partial^2\psi}{\partial y\,\partial x} = 0$$
+
+which holds identically for any smooth function $\psi(x,y)$! Therefore, **$\psi$ exists for EVERY two-dimensional incompressible flow, whether rotational or irrotational**.
+
+Because no fluid can cross a streamline, the volumetric flow rate per unit depth $q$ (written $\dot{Q}'$ in Liburdy) passing between two streamlines $\psi_1$ and $\psi_2$ remains constant along the streamtube and equals the difference $\psi_2 - \psi_1$. Closer streamline spacing indicates higher local velocity; wider spacing indicates deceleration.
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-4-4-streamfunction-flowrate.png"
+  caption="Liburdy Fig. 4.4 — Control volume $ABC$ between two streamlines $\psi_1 = C_1$ and $\psi_2 = C_2$ showing that the volumetric flow rate per unit depth between them is $\dot{Q}' = q = \psi_2 - \psi_1$."
+/>
+
+#### The Velocity Potential $\phi$, Cauchy–Riemann Relations & Laplace's Equation
+
+Whenever a flow is **irrotational** ($\nabla \times \vec{V} = \vec{0}$), vector calculus guarantees that the velocity field can be expressed as the gradient of a scalar **velocity potential** $\phi$:
+
+$$\vec{V} = \nabla\phi \implies u = \frac{\partial\phi}{\partial x}, \qquad v = \frac{\partial\phi}{\partial y}$$
+
+Check irrotationality: $\omega_z = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y} = \frac{\partial^2\phi}{\partial x\,\partial y} - \frac{\partial^2\phi}{\partial y\,\partial x} = 0$ identically! Thus, **$\phi$ exists for ANY irrotational flow (2D or 3D), even if compressible—but does NOT exist for rotational (viscous shear) flows**.
+
+When a 2D flow is **both incompressible AND irrotational** (**ideal / potential flow**), both $\psi$ and $\phi$ exist simultaneously, satisfy the **Cauchy–Riemann equations**, and individually satisfy **Laplace's equation**.
+
+<RuleBox kind="theorem" title="§4-3 Stream Function, Velocity Potential, Laplace Equation & Orthogonality (Liburdy Eqs. 4.1, 4.5, 4.7–4.10 & Table 4.1)">
+**1. Existence Conditions:**
+- **Stream function $\psi$** exists for any **2D incompressible** flow (rotational *or* irrotational).
+- **Velocity potential $\phi$** exists for any **irrotational** flow ($\vec{\omega} = \vec{0}$).
+- **Both $\psi$ and $\phi$** exist simultaneously for **2D incompressible, irrotational (potential) flow**.
+
+**2. Velocity Relations (Cauchy–Riemann Equations):**
+- **Cartesian coordinates:**
+  $$u = \frac{\partial\phi}{\partial x} = \frac{\partial\psi}{\partial y}, \qquad v = \frac{\partial\phi}{\partial y} = -\frac{\partial\psi}{\partial x}$$
+- **Polar coordinates:**
+  $$v_r = \frac{\partial\phi}{\partial r} = \frac{1}{r}\frac{\partial\psi}{\partial\theta}, \qquad v_\theta = \frac{1}{r}\frac{\partial\phi}{\partial\theta} = -\frac{\partial\psi}{\partial r}$$
+
+**3. Volumetric Flow Rate per Unit Depth Between Two Streamlines:**
+$$q = \dot{Q}' = \psi_2 - \psi_1 \qquad (\text{units: }\text{m}^2\text{/s} = \text{m}^3\text{/(s}\cdot\text{m)})$$
+With this sign convention ($u = \partial\psi/\partial y$), if $\psi_2 > \psi_1$, the fluid flows to the **right** as you look from point 1 to point 2 (equivalently, $\psi$ increases to the **left** of the flow direction).
+
+**4. Vorticity in Terms of $\psi$ & Governing Laplace Equations:**
+- Inserting $u = \frac{\partial\psi}{\partial y}$, $v = -\frac{\partial\psi}{\partial x}$ into vorticity gives:
+  $$\omega_z = -\left(\frac{\partial^2\psi}{\partial x^2} + \frac{\partial^2\psi}{\partial y^2}\right) = -\nabla^2\psi$$
+- Therefore, for **2D potential (incompressible & irrotational) flow**, both $\phi$ and $\psi$ are harmonic functions satisfying **Laplace's equation**:
+  $$\nabla^2\phi = \frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2} = 0 \quad (\text{continuity}), \qquad \nabla^2\psi = \frac{\partial^2\psi}{\partial x^2} + \frac{\partial^2\psi}{\partial y^2} = 0 \quad (\text{irrotationality})$$
+  In polar coordinates:
+  $$\nabla^2 f = \frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial f}{\partial r}\right) + \frac{1}{r^2}\frac{\partial^2 f}{\partial\theta^2} = 0 \qquad (f = \phi \text{ or } \psi)$$
+
+**5. Orthogonality of Streamlines and Equipotential Lines (Flow Net):**
+- Slope of a **streamline** ($\psi = \text{const}$): $\left(\dfrac{dy}{dx}\right)_\psi = \dfrac{v}{u}$
+- Slope of an **equipotential line** ($\phi = \text{const}$): $\left(\dfrac{dy}{dx}\right)_\phi = -\dfrac{\partial\phi/\partial x}{\partial\phi/\partial y} = -\dfrac{u}{v}$
+- Product of slopes:
+  $$\left(\frac{dy}{dx}\right)_\psi \left(\frac{dy}{dx}\right)_\phi = \left(\frac{v}{u}\right)\!\left(-\frac{u}{v}\right) = -1$$
+Hence streamlines and equipotential lines intersect **orthogonally ($90^\circ$)** everywhere except at stagnation points ($u = v = 0$), forming an orthogonal grid called a **flow net**. Velocity vectors are always tangent to $\psi = \text{const}$ and normal to $\phi = \text{const}$ (pointing toward increasing $\phi$).
+</RuleBox>
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-4-6-orthogonality.png"
+  caption="Liburdy Fig. 4.6 — Orthogonal flow net: streamlines (solid curves of constant $\psi$) and equipotential lines (dashed curves of constant $\phi$) intersect at $90^\circ$ everywhere except at stagnation points."
+/>
+
+<StepRevealExample
+  title="Example 5 (§4-3) — Deriving the Stream Function and Volume Flow Rate Between Two Points"
+  source="Liburdy, Ch. 4 (§4.7–4.9)"
+  problem="A two-dimensional velocity field is given by $u = 2x + 3y$ and $v = 4x - 2y$ (in $\text{m/s}$, with $x, y$ in $\text{m}$). (a) Verify that a stream function $\psi(x,y)$ exists and check whether a velocity potential $\phi(x,y)$ also exists. (b) Derive $\psi(x,y)$ taking $\psi(0,0) = 0$. (c) Determine the volumetric flow rate per unit depth passing between points $A(1, 1)\,\text{m}$ and $B(2, 3)\,\text{m}$."
+  steps={[
+    "Check 2D incompressible continuity: $\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} = 2 + (-2) = 0$. Because continuity is satisfied, a stream function $\\psi$ exists.",
+    "Check irrotationality: $\\omega_z = \\frac{\\partial v}{\\partial x} - \\frac{\\partial u}{\\partial y} = 4 - 3 = +1\\,\\text{s}^{-1} \\neq 0$. The flow is **rotational**, so a velocity potential $\\phi$ does **not** exist—demonstrating that $\\psi$ exists even for rotational 2D incompressible flows.",
+    "Integrate $u = \\frac{\\partial\\psi}{\\partial y} = 2x + 3y$ partially with respect to $y$: $\\psi(x,y) = 2xy + \\frac{3}{2}y^2 + f(x)$.",
+    "Differentiate with respect to $x$ and match $v = -\\frac{\\partial\\psi}{\\partial x}$: $-\\frac{\\partial\\psi}{\\partial x} = -2y - f'(x) = 4x - 2y \\implies f'(x) = -4x \\implies f(x) = -2x^2 + C$. Applying $\\psi(0,0) = 0$ gives $C = 0$, so $\\psi(x,y) = 2xy + 1.5y^2 - 2x^2\\,\\text{m}^2\\text{/s}$.",
+    "Evaluate $\\psi$ at $A(1,1)$ and $B(2,3)$: $\\psi_A = 2(1)(1) + 1.5(1)^2 - 2(1)^2 = 1.5\\,\\text{m}^2\\text{/s}$, and $\\psi_B = 2(2)(3) + 1.5(3)^2 - 2(2)^2 = 12 + 13.5 - 8 = 17.5\\,\\text{m}^2\\text{/s}$.",
+    "Compute the volume flow rate per unit depth: $q = \\dot{Q}' = \\psi_B - \\psi_A = 17.5 - 1.5 = 16.0\\,\\text{m}^2\\text{/s}$ (i.e., $16.0\\,\\text{m}^3\\text{/s}$ per meter of depth)."
+  ]}
+  answer="(a) $\psi$ exists, $\phi$ does not ($\omega_z = 1\,\text{s}^{-1}$); (b) $\psi = 2xy + 1.5y^2 - 2x^2\,\text{m}^2\text{/s}$; (c) $q = 16.0\,\text{m}^2\text{/s}$"
+/>
+
+<StepRevealExample
+  title="Example 6 (§4-3) — Finding the Conjugate Velocity Potential and Proving Orthogonality"
+  source="Liburdy, Ch. 4 (§4.10)"
+  problem="A two-dimensional incompressible flow has stream function $\psi = 3x^2 y - y^3$ (in $\text{m}^2\text{/s}$, with $x, y$ in $\text{m}$). (a) Verify that the flow is irrotational. (b) Derive the corresponding velocity potential $\phi(x,y)$ with $\phi(0,0) = 0$. (c) Verify at $(x, y) = (2, 1)\,\text{m}$ that the streamline and equipotential line intersect orthogonally."
+  steps={[
+    "Check irrotationality via $\\omega_z = -\\nabla^2\\psi$: $\\frac{\\partial^2\\psi}{\\partial x^2} = 6y$ and $\\frac{\\partial^2\\psi}{\\partial y^2} = -6y$, so $\\nabla^2\\psi = 6y - 6y = 0$. Thus $\\omega_z = 0$ and the flow is irrotational (potential flow), so $\\phi$ exists.",
+    "Find the velocity components from $\\psi$: $u = \\frac{\\partial\\psi}{\\partial y} = 3x^2 - 3y^2$ and $v = -\\frac{\\partial\\psi}{\\partial x} = -6xy$.",
+    "Integrate $u = \\frac{\\partial\\phi}{\\partial x} = 3x^2 - 3y^2$ with respect to $x$: $\\phi(x,y) = x^3 - 3xy^2 + g(y)$.",
+    "Differentiate with respect to $y$ and match $v = \\frac{\\partial\\phi}{\\partial y}$: $-6xy + g'(y) = -6xy \\implies g'(y) = 0 \\implies g(y) = C$. With $\\phi(0,0) = 0$, $C = 0$, giving $\\phi(x,y) = x^3 - 3xy^2\\,\\text{m}^2\\text{/s}$. (Check: $\\nabla^2\\phi = 6x - 6x = 0$.)",
+    "At $(x, y) = (2, 1)\\,\\text{m}$: $u = 3(2)^2 - 3(1)^2 = 9\\,\\text{m/s}$ and $v = -6(2)(1) = -12\\,\\text{m/s}$. The streamline slope is $\\left(\\frac{dy}{dx}\\right)_\\psi = \\frac{v}{u} = \\frac{-12}{9} = -\\frac{4}{3}$, and the equipotential slope is $\\left(\\frac{dy}{dx}\\right)_\\phi = -\\frac{u}{v} = -\\frac{9}{-12} = +\\frac{3}{4}$.",
+    "Multiply the slopes: $\\left(-\\frac{4}{3}\\right)\\left(+\\frac{3}{4}\\right) = -1$, proving the curves intersect at $90^\\circ$ at $(2,1)\\,\\text{m}$."
+  ]}
+  answer="(a) $\nabla^2\psi = 0$ (irrotational); (b) $\phi = x^3 - 3xy^2\,\text{m}^2\text{/s}$; (c) $(dy/dx)_\psi (dy/dx)_\phi = (-4/3)(3/4) = -1$"
+/>
+
+<StepRevealExample
+  title="Example 7 (§4-3) — Corner Flow Potential, Stagnation Point and Bernoulli Pressure Difference"
+  source="Liburdy, Ch. 4 & Ch. 6 (Sector/Corner Flow)"
+  problem="A steady, frictionless $90^\circ$ corner flow of water ($\rho = 1000\,\text{kg/m}^3$) in a horizontal plane is described by the velocity potential $\phi = 2(x^2 - y^2)\,\text{m}^2\text{/s}$ (with $x, y$ in $\text{m}$). (a) Verify that $\phi$ satisfies Laplace's equation. (b) Find $u, v$, the stagnation point, and the stream function $\psi(x,y)$ with $\psi(0,0) = 0$. (c) Neglecting elevation changes, calculate the pressure difference $p_A - p_B$ between $A(0, 0)$ and $B(1.5, 2.0)\,\text{m}$."
+  steps={[
+    "Verify Laplace's equation: $\\frac{\\partial^2\\phi}{\\partial x^2} = 4$ and $\\frac{\\partial^2\\phi}{\\partial y^2} = -4$, so $\\nabla^2\\phi = 4 + (-4) = 0$. Thus $\\phi$ represents a valid 2D potential flow.",
+    "Compute the velocity components: $u = \\frac{\\partial\\phi}{\\partial x} = 4x\\,\\text{m/s}$ and $v = \\frac{\\partial\\phi}{\\partial y} = -4y\\,\\text{m/s}$. Setting $u = 0$ and $v = 0$ gives the sole stagnation point at the corner $(x, y) = (0, 0)$.",
+    "Integrate $u = \\frac{\\partial\\psi}{\\partial y} = 4x$ to get $\\psi = 4xy + f(x)$. Matching $v = -\\frac{\\partial\\psi}{\\partial x} = -4y - f'(x) = -4y$ gives $f'(x) = 0$, and $\\psi(0,0)=0$ yields $\\psi = 4xy\\,\\text{m}^2\\text{/s}$ (note $\\psi = 0$ along both solid walls $x = 0$ and $y = 0$).",
+    "Evaluate the speeds at $A(0,0)$ and $B(1.5, 2.0)\\,\\text{m}$: $V_A = 0$; at $B$, $u_B = 4(1.5) = 6.0\\,\\text{m/s}$ and $v_B = -4(2.0) = -8.0\\,\\text{m/s}$, so $V_B = \\sqrt{6.0^2 + (-8.0)^2} = 10.0\\,\\text{m/s}$.",
+    "Because the flow is steady, incompressible, inviscid, and irrotational, Bernoulli's equation holds between *any* two points in the flow field (not just along a single streamline): $p_A + \\frac{1}{2}\\rho V_A^2 = p_B + \\frac{1}{2}\\rho V_B^2$.",
+    "Solve for the pressure difference: $p_A - p_B = \\frac{1}{2}\\rho(V_B^2 - V_A^2) = \\frac{1}{2}(1000\\,\\text{kg/m}^3)(10.0^2 - 0^2)\\,\\text{m}^2\\text{/s}^2 = 50{,}000\\,\\text{Pa} = 50.0\\,\\text{kPa}$."
+  ]}
+  answer="(a) $\nabla^2\phi = 0$; (b) $u = 4x$, $v = -4y$, stagnation at $(0,0)$, $\psi = 4xy\,\text{m}^2\text{/s}$; (c) $p_A - p_B = 50.0\,\text{kPa}$"
+/>
+
+---
+
+### 6-1 Elementary Two-Dimensional Potential Flows
+
+Because Laplace's equation ($\nabla^2\phi = 0$ and $\nabla^2\psi = 0$) is **linear**, any linear combination of elementary solutions is itself an exact solution of 2D potential flow. Four building-block ("basic") flows form the foundation of classical aerodynamics and hydrodynamics:
+
+1. **Uniform Flow:** Constant velocity $U$ inclined at angle $\alpha$ to the positive $x$-axis ($u = U\cos\alpha$, $v = U\sin\alpha$). Streamlines and equipotential lines are mutually perpendicular families of straight parallel lines. For flow purely in the $+x$-direction ($\alpha = 0$), $\phi = Ux = Ur\cos\theta$ and $\psi = Uy = Ur\sin\theta$.
+
+2. **Line Source and Line Sink:** Fluid emanates radially outward from (source, strength $m = \mu_s > 0$) or flows radially inward toward (sink, $m < 0$) a line normal to the $x\text{–}y$ plane at the origin. If $q = \dot{Q}'$ is the volumetric flow rate per unit depth, conservation of mass across any circle of radius $r$ gives $q = 2\pi r v_r$, so $v_r = \frac{q}{2\pi r} = \frac{m}{r}$ and $v_\theta = 0$. Streamlines are straight radial rays ($\theta = \text{const}$) and equipotential lines are concentric circles ($r = \text{const}$). The origin $r = 0$ is a velocity singularity ($v_r \to \infty$).
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-6-1-source-sink.png"
+  caption="Liburdy Ch. 6, Fig. 5.1 — Two-dimensional sink (left, inward radial flow, $m < 0$) and source (right, outward radial flow, $m > 0$). Radial lines are streamlines ($\psi = \text{const}$); dashed concentric circles are equipotential lines ($\phi = \text{const}$)."
+/>
+
+3. **Irrotational (Free) Vortex:** Purely circular motion ($v_r = 0$) with tangential speed varying inversely with radius, $v_\theta = \frac{\Gamma}{2\pi r} = \frac{\mu_v}{r}$, where $\Gamma$ is the circulation (positive counterclockwise) and $\mu_v = \frac{\Gamma}{2\pi}$ is the vortex strength. Notice the exact duality with a source: the streamlines of a free vortex are concentric circles ($\psi = -\mu_v\ln r = \text{const}$) and the equipotential lines are radial rays ($\phi = \mu_v\theta = \text{const}$).
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-6-2-free-vortex.png"
+  caption="Liburdy Ch. 6, Fig. 5.2 — Free (irrotational) vortex: solid concentric circles are streamlines ($\psi = \text{const}$) and dashed radial rays are equipotential lines ($\phi = \text{const}$), exact duals of the line source."
+/>
+
+4. **Doublet:** Formed by placing a source of strength $+m$ at $(-a, 0)$ and a sink of equal magnitude $-m$ at $(+a, 0)$, then taking the limit $a \to 0$ and $m \to \infty$ while keeping the product $\kappa = \mu_D = 2am$ finite (**doublet strength**, units $\text{m}^3\text{/s}$). Setting $\psi = -\frac{\kappa y}{x^2 + y^2} = C$ rearranges to:
+
+$$x^2 + \left(y + \frac{\kappa}{2C}\right)^2 = \left(\frac{\kappa}{2C}\right)^2$$
+
+which is a family of circles centered on the $y$-axis and all tangent to the $x$-axis at the origin. Similarly, the equipotential lines $\phi = \frac{\kappa x}{x^2+y^2} = C'$ are circles centered on the $x$-axis and tangent to the $y$-axis at the origin.
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-6-11-doublet.png"
+  caption="Liburdy Ch. 6, Fig. 5.11 — Streamlines of a two-dimensional doublet at the origin: circular loops centered on the $y$-axis and tangent to the $x$-axis at $(0,0)$."
+/>
+
+5. **Corner / Sector Flows:** More generally, the power-law harmonic family $\phi = A r^n \cos(n\theta)$ and $\psi = A r^n \sin(n\theta)$ produces streamlines $\psi = 0$ along $\theta = 0$ and $\theta = \pi/n$, modeling inviscid flow inside a corner of included angle $\alpha_c = \pi/n$ (for example, $n = 1$ gives uniform flow along a flat plate $\alpha_c = \pi$; $n = 2$ gives $90^\circ$ corner flow $\psi = 2Axy$ as in Example 7).
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-6-8-corner-sector.png"
+  caption="Liburdy Ch. 6, Fig. 5.8 — Two-dimensional potential flow in a sector of included angle $\alpha_c = \pi/n$, with solid impermeable walls represented by the zero streamline $\psi = 0$."
+/>
+
+<RuleBox kind="formula" title="§6-1 Summary of Elementary 2D Potential Flows (Liburdy Ch. 6, Eqs. 5.1–5.21)">
+| Elementary Flow | Strength Parameter | Velocity Potential $\phi$ | Stream Function $\psi$ | Velocity Components |
+|---|---|---|---|---|
+| **Uniform flow** ($+x$-dir.) | Speed $U$ ($\text{m/s}$) | $Ux = Ur\cos\theta$ | $Uy = Ur\sin\theta$ | $u = U,\; v = 0$ |
+| **Uniform flow** (angle $\alpha$) | $U,\, \alpha$ | $U(x\cos\alpha + y\sin\alpha)$ | $U(y\cos\alpha - x\sin\alpha)$ | $u = U\cos\alpha,\; v = U\sin\alpha$ |
+| **Line source** ($m > 0$) or **sink** ($m < 0$) | $m = \mu_s = \dfrac{q}{2\pi}$ ($\text{m}^2\text{/s}$) | $m\ln r = \dfrac{q}{2\pi}\ln r$ | $m\theta = \dfrac{q}{2\pi}\theta$ | $v_r = \dfrac{m}{r} = \dfrac{q}{2\pi r},\; v_\theta = 0$ |
+| **Free vortex** (CCW $\Gamma > 0$; CW $\Gamma < 0$) | $\mu_v = \dfrac{\Gamma}{2\pi}$ ($\text{m}^2\text{/s}$) | $\mu_v\theta = \dfrac{\Gamma}{2\pi}\theta$ | $-\mu_v\ln r = -\dfrac{\Gamma}{2\pi}\ln r$ | $v_r = 0,\; v_\theta = \dfrac{\Gamma}{2\pi r}$ |
+| **Doublet** (source on $-x$, sink on $+x$) | $\kappa = \mu_D = \lim_{a\to 0} 2am$ ($\text{m}^3\text{/s}$) | $\dfrac{\kappa\cos\theta}{r} = \dfrac{\kappa x}{x^2+y^2}$ | $-\dfrac{\kappa\sin\theta}{r} = -\dfrac{\kappa y}{x^2+y^2}$ | $v_r = -\dfrac{\kappa\cos\theta}{r^2},\; v_\theta = -\dfrac{\kappa\sin\theta}{r^2}$ |
+| **Sector / corner flow** (angle $\pi/n$) | $A,\, n$ | $Ar^n\cos(n\theta)$ | $Ar^n\sin(n\theta)$ | $v_r = nAr^{n-1}\cos(n\theta),\; v_\theta = -nAr^{n-1}\sin(n\theta)$ |
+
+*(Sign convention check for all rows: $u = \frac{\partial\phi}{\partial x} = \frac{\partial\psi}{\partial y}$, $v = \frac{\partial\phi}{\partial y} = -\frac{\partial\psi}{\partial x}$, $v_r = \frac{\partial\phi}{\partial r} = \frac{1}{r}\frac{\partial\psi}{\partial\theta}$, $v_\theta = \frac{1}{r}\frac{\partial\phi}{\partial\theta} = -\frac{\partial\psi}{\partial r}$.)*
+</RuleBox>
+
+---
+
+### 6-2 Superposition of Elementary Flows
+
+Because Laplace's equation is linear, if $(\phi_1, \psi_1)$ and $(\phi_2, \psi_2)$ are valid potential flows, then their sum $\phi = \phi_1 + \phi_2$ and $\psi = \psi_1 + \psi_2$ is also an exact potential flow, and the resultant velocity vector is simply $\vec{V} = \vec{V}_1 + \vec{V}_2$. Because no fluid crosses any streamline in inviscid flow, **any dividing streamline $\psi = \text{constant}$ may be replaced by an impermeable solid body surface** (this is the basis of both body-shaping superpositions and the *method of images* for flat walls). Notice that Bernoulli's equation is **nonlinear** in velocity ($p \propto V^2$), so **pressures can NEVER be superposed**—always superpose $\phi$, $\psi$, or $\vec{V}$ first, then compute the combined speed $V^2 = v_r^2 + v_\theta^2$, and finally apply Bernoulli's equation to find pressure!
+
+#### 1. Uniform Flow + Line Source: The Rankine Half-Body
+
+Superposing a uniform flow $U$ in the $+x$-direction with a line source of strength $m = \mu_s = \frac{q}{2\pi}$ at the origin produces a blunt-nosed semi-infinite body called a **Rankine half-body** (a classic model for the rounded leading edge of a bridge pier or wind-tunnel strut):
+
+$$\phi = Ur\cos\theta + m\ln r, \qquad \psi = Ur\sin\theta + m\theta$$
+
+$$v_r = U\cos\theta + \frac{m}{r}, \qquad v_\theta = -U\sin\theta$$
+
+Setting $v_r = v_\theta = 0$ locates the single **stagnation point** directly upstream of the source at $\theta = \pi$ and $r_s = \frac{m}{U} = \frac{q}{2\pi U}$ (i.e., $x = -r_s$, $y = 0$). The dividing streamline passing through the stagnation point has $\psi_{\text{stag}} = m\pi = \frac{q}{2}$, yielding the body surface contour:
+
+$$r_{\text{body}} = \frac{m(\pi - \theta)}{U\sin\theta} \qquad (0 < \theta < \pi \text{ for upper surface})$$
+
+As $\theta \to 0$ (far downstream, $x \to +\infty$), $y = r\sin\theta \to \frac{\pi m}{U} = \frac{q}{2U}$, so the **asymptotic half-width** is $y_{\max} = \frac{\pi m}{U} = \frac{q}{2U}$ and the **asymptotic full width** is $w_{\text{body}} = 2y_{\max} = \frac{2\pi m}{U} = \frac{q}{U}$. Notice the intuitive mass-conservation check: far downstream the source fluid moves at freestream speed $U$ across total width $w_{\text{body}}$, so $U\,w_{\text{body}} = q$.
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-6-12-rankine-half-body.png"
+  caption="Liburdy Ch. 6, Fig. 5.12 — Rankine half-body produced by superposing a uniform stream $U$ with a line source of strength $\mu_s = m = q/(2\pi)$ at the origin, showing the upstream stagnation point and asymptotic total width $W_{\text{Body}} = 2\pi\mu_s/U = q/U$."
+/>
+
+#### 2. Uniform Flow + Source + Sink: The Rankine Oval
+
+Adding a line sink of equal strength $-m$ at $(+a, 0)$ downstream of a source $+m$ at $(-a, 0)$ in a uniform stream $U$ closes the dividing streamline $\psi = 0$ into a symmetric closed body called a **Rankine oval**:
+
+$$\psi = Uy + m(\theta_1 - \theta_2) = Ur\sin\theta - m\arctan\!\left(\frac{2ay}{x^2 - a^2 + y^2}\right)$$
+
+The stagnation points sit on the $x$-axis at $x_s = \pm a\sqrt{1 + \frac{2m}{Ua}}$, giving a major axis (length) $2L = 2a\sqrt{1 + \frac{2m}{Ua}}$, while the half-height $h$ (minor semi-axis) satisfies the transcendental equation $\frac{h}{a} = \cot\!\left(\frac{Uh}{2m}\right)$ (Liburdy Eq. 5.20).
+
+#### 3. Uniform Flow + Doublet: Flow Past a Circular Cylinder
+
+Taking the doublet limit of the Rankine oval (superposing uniform flow $U$ in $+x$ and a doublet of strength $\kappa = \mu_D$ at the origin) gives:
+
+$$\phi = Ur\cos\theta + \frac{\kappa\cos\theta}{r}, \qquad \psi = Ur\sin\theta - \frac{\kappa\sin\theta}{r}$$
+
+Setting $\kappa = Ua^2$ yields:
+
+$$\phi = Ur\cos\theta\left(1 + \frac{a^2}{r^2}\right), \qquad \psi = Ur\sin\theta\left(1 - \frac{a^2}{r^2}\right)$$
+
+Notice that $\psi = 0$ everywhere on the circle $r = a$ (and along $\theta = 0, \pi$). Thus the flow outside $r = a$ models **ideal potential flow past a stationary circular cylinder of radius $a = \sqrt{\kappa/U}$**!
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-6-5-cylinder.png"
+  caption="Liburdy Ch. 6, Fig. 5.5 — Uniform flow past a stationary circular cylinder of radius $a$ formed by superposing uniform flow $U$ and a doublet $\kappa = Ua^2$, showing fore-aft and top-bottom streamline symmetry with two stagnation points at $\theta = \pi$ and $\theta = 0$."
+/>
+
+<RuleBox kind="formula" title="§6-2 Flow Past a Stationary Circular Cylinder & d'Alembert's Paradox (Liburdy Eqs. 5.23–5.24)">
+For uniform flow $U$ past a circular cylinder of radius $a = \sqrt{\kappa/U}$:
+
+- **Velocity field ($r \ge a$):**
+  $$v_r = U\left(1 - \frac{a^2}{r^2}\right)\cos\theta, \qquad v_\theta = -U\left(1 + \frac{a^2}{r^2}\right)\sin\theta$$
+- **Surface velocity ($r = a$):** $v_r(a,\theta) = 0$ (impermeable wall) and
+  $$v_\theta(a,\theta) = -2U\sin\theta \implies V_s(\theta) = 2U|\sin\theta|$$
+  - **Stagnation points** ($V_s = 0$): front ($\theta = \pi$) and rear ($\theta = 0$).
+  - **Maximum surface speed**: $V_{\max} = 2U$ at the top ($\theta = 90^\circ$) and bottom ($\theta = 270^\circ$).
+- **Surface pressure & pressure coefficient $C_p$** (horizontal plane, from Bernoulli's equation $p + \frac{1}{2}\rho V_s^2 = p_\infty + \frac{1}{2}\rho U^2$):
+  $$C_p \equiv \frac{p - p_\infty}{\frac{1}{2}\rho U^2} = 1 - \left(\frac{V_s}{U}\right)^2 = 1 - 4\sin^2\theta$$
+  - At stagnation points ($\theta = 0, \pi$): $C_p = +1$ (maximum pressure, $p = p_\infty + \frac{1}{2}\rho U^2$).
+  - At top & bottom shoulders ($\theta = \pm 90^\circ$): $C_p = -3$ (minimum pressure, $p_{\min} = p_\infty - \frac{3}{2}\rho U^2$).
+  - Ambient pressure ($p = p_\infty$, $C_p = 0$): $\sin\theta = \pm\frac{1}{2} \implies \theta = 30^\circ, 150^\circ, 210^\circ, 330^\circ$.
+- **d'Alembert's Paradox:** Because $C_p(\theta) = 1 - 4\sin^2\theta$ is perfectly symmetric both fore-to-aft (about the $y$-axis) and top-to-bottom (about the $x$-axis), integrating surface pressure around the cylinder predicts **zero drag ($F_D = 0$)** and **zero lift ($F_L = 0$)**. Real viscous flows experience nonzero drag because boundary-layer separation on the rear half destroys fore-aft pressure symmetry.
+</RuleBox>
+
+#### 4. Rotating Circular Cylinder & the Kutta–Joukowski Lift Theorem
+
+Superposing a **free vortex** of circulation $\Gamma$ at the center of the cylinder does not disturb the cylinder boundary $r = a$ (since a vortex has $v_r = 0$ everywhere), while breaking top-to-bottom velocity symmetry! Using the standard counterclockwise-positive convention for $\Gamma$, or writing $|\Gamma|$ for **clockwise** circulation (which accelerates flow over the top of the cylinder and slows flow along the bottom when freestream $U$ moves left-to-right):
+
+$$\psi = U\left(r - \frac{a^2}{r}\right)\sin\theta - \frac{\Gamma}{2\pi}\ln\frac{r}{a}$$
+
+(where $\Gamma < 0$ is clockwise rotation, so $-\frac{\Gamma}{2\pi} = +\frac{|\Gamma|}{2\pi}$). Evaluating $v_\theta = -\frac{\partial\psi}{\partial r}$ at $r = a$ gives the surface tangential velocity:
+
+$$v_\theta(a,\theta) = -2U\sin\theta + \frac{\Gamma}{2\pi a} \qquad (\text{or } -2U\sin\theta - \frac{|\Gamma|}{2\pi a} \text{ for clockwise spin } |\Gamma|)$$
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-6-7-rotating-cylinder.png"
+  caption="Liburdy Ch. 6, Fig. 5.7 — Uniform flow past a clockwise-rotating circular cylinder: streamlines crowd together above the cylinder (higher speed, lower pressure) and spread beneath it, shifting both stagnation points into the lower half and generating upward lift (Magnus effect)."
+/>
+
+Setting $v_\theta(a,\theta) = 0$ gives the stagnation-point angle condition:
+
+$$\sin\theta_{\text{stag}} = \frac{\Gamma}{4\pi U a} = -\frac{|\Gamma|}{4\pi U a} \quad (\text{clockwise spin})$$
+
+As the clockwise circulation magnitude $|\Gamma|$ increases, three distinct stagnation-point regimes emerge (shown in Liburdy Fig. 5.14):
+1. $|\Gamma| = 0$: two symmetric stagnation points at $\theta = 0$ and $\pi$.
+2. $0 < |\Gamma| < 4\pi U a$: two stagnation points on the lower surface (third and fourth quadrants).
+3. $|\Gamma| = 4\pi U a$: the two stagnation points coalesce into a single point at the bottom ($\theta = 270^\circ = -\pi/2$).
+4. $|\Gamma| > 4\pi U a$: the stagnation point detaches **off the cylinder surface** into the fluid below, leaving a ring of permanently recirculating fluid around the cylinder.
+
+<DiagramFigure
+  src="/diagrams/get-205/two-dimensional-potential-flows-fig-6-14-circulation-regimes.png"
+  caption="Liburdy Ch. 6, Fig. 5.14 — Evolution of stagnation points on a circular cylinder as clockwise circulation increases: symmetric flow ($\Gamma = 0$), two shifted surface stagnation points ($|\Gamma| < 4\pi a U$), and detached off-body stagnation point ($|\Gamma| > 4\pi a U$)."
+/>
+
+<RuleBox kind="theorem" title="§6-2 Kutta–Joukowski Lift Theorem (Liburdy Eqs. 5.27–5.30)">
+Integrating the Bernoulli pressure distribution around a circular cylinder—or around **any** two-dimensional lifting body (such as an airfoil) via the Blasius theorem—in steady, uniform, inviscid, incompressible flow of velocity $U$ (along $+x$) and density $\rho$ yields:
+
+- **Drag per unit span:** $D' = 0$ (fore-aft symmetry is preserved in inviscid flow).
+- **Lift per unit span** (excluding hydrostatic buoyancy):
+  $$L' = -\rho U \Gamma \qquad (\text{with }\Gamma > 0 \text{ counterclockwise})$$
+  Equivalently, for **clockwise circulation** of magnitude $|\Gamma|$ in a left-to-right stream $U$, the upward lift force per unit span and total lift over span $L$ are:
+  $$L' = \rho U |\Gamma| \quad (\text{N/m}), \qquad F_L = L' L = \rho U |\Gamma| L \quad (\text{N})$$
+- **Critical circulation** (merging stagnation points at $\theta = 270^\circ$):
+  $$|\Gamma|_{\text{crit}} = 4\pi U a$$
+
+On a real wing or airfoil, circulation is generated automatically without physical rotation because viscosity enforces the **Kutta condition**—requiring flow to leave the sharp trailing edge smoothly with finite velocity.
+</RuleBox>
+
+<StepRevealExample
+  title="Example 8 (§6-2) — Rankine Half-Body Stagnation Point and Dimensions"
+  source="Liburdy, Ch. 6 (Rankine Half-Body)"
+  figure="/diagrams/get-205/two-dimensional-potential-flows-fig-6-12-rankine-half-body.png"
+  problem="A uniform air stream of velocity $U = 12\,\text{m/s}$ flows in the $+x$-direction past a two-dimensional line source of volumetric flow rate per unit depth $q = 15.0\,\text{m}^2\text{/s}$ placed at the origin. Determine: (a) the source strength $m = \mu_s$, (b) the upstream distance $r_s$ from the origin to the stagnation point, (c) the asymptotic half-width $y_{\max}$ and full width $w_{\text{body}}$ of the Rankine half-body, and (d) the full width of the body directly abreast of the source ($x = 0$, $\theta = \pi/2$)."
+  steps={[
+    "Compute the source strength $m = \\mu_s$: $m = \\frac{q}{2\\pi} = \\frac{15.0}{2\\pi} = 2.387\\,\\text{m}^2\\text{/s}$.",
+    "Locate the upstream stagnation point ($\\theta = \\pi$, where $v_r = U\\cos\\pi + m/r_s = 0$): $r_s = \\frac{m}{U} = \\frac{q}{2\\pi U} = \\frac{2.387}{12} = 0.1989\\,\\text{m} \\approx 19.9\\,\\text{cm}$ (located at $x = -0.199\\,\\text{m},\\, y = 0$).",
+    "Compute the asymptotic half-width far downstream ($\\theta \\to 0$): $y_{\\max} = \\frac{\\pi m}{U} = \\frac{q}{2U} = \\frac{15.0}{2(12)} = 0.625\\,\\text{m}$.",
+    "Compute the asymptotic total width: $w_{\\text{body}} = 2y_{\\max} = \\frac{2\\pi m}{U} = \\frac{q}{U} = \\frac{15.0}{12} = 1.250\\,\\text{m}$.",
+    "Evaluate the body contour $r_{\\text{body}} = \\frac{m(\\pi - \\theta)}{U\\sin\\theta}$ at $x = 0$ ($\\theta = \\pi/2$): $y(x=0) = r_{\\text{body}}(\\pi/2) = \\frac{m(\\pi - \\pi/2)}{U\\sin(\\pi/2)} = \\frac{\\pi m}{2U} = \\frac{y_{\\max}}{2} = 0.3125\\,\\text{m}$. Thus the full body width at $x = 0$ is $2(0.3125) = 0.625\\,\\text{m}$ (exactly half of its asymptotic full width)."
+  ]}
+  answer="(a) $m = 2.387\,\text{m}^2\text{/s}$; (b) $r_s = 0.199\,\text{m}$; (c) $y_{\max} = 0.625\,\text{m}$, $w_{\text{body}} = 1.25\,\text{m}$; (d) full width at $x=0$ is $0.625\,\text{m}$"
+/>
+
+<StepRevealExample
+  title="Example 9 (§6-2) — Uniform Flow Past a Stationary Circular Cylinder"
+  source="Liburdy, Ch. 6 (§5.22–5.24)"
+  figure="/diagrams/get-205/two-dimensional-potential-flows-fig-6-5-cylinder.png"
+  problem="Air ($\rho = 1.225\,\text{kg/m}^3$) flows uniformly at $U = 20\,\text{m/s}$ and freestream static pressure $p_\infty = 101.3\,\text{kPa}$ past a long stationary circular cylinder of radius $a = 0.25\,\text{m}$. Modeling the flow as ideal potential flow, find: (a) the required doublet strength $\kappa = \mu_D$, (b) the maximum surface velocity $V_{\max}$ and its angular locations, (c) the minimum surface pressure coefficient $C_{p,\min}$ and minimum surface pressure $p_{\min}$, and (d) the angles $\theta$ on the cylinder surface where $p = p_\infty$."
+  steps={[
+    "Calculate the doublet strength required to produce a cylinder of radius $a = 0.25\\,\\text{m}$ in a $U = 20\\,\\text{m/s}$ stream: $\\kappa = U a^2 = (20)(0.25)^2 = 1.25\\,\\text{m}^3\\text{/s}$.",
+    "Use the surface speed relation $V_s(\\theta) = 2U|\\sin\\theta|$. The maximum occurs where $|\\sin\\theta| = 1$, i.e., at the top ($\\theta = 90^\\circ$) and bottom ($\\theta = 270^\\circ$): $V_{\\max} = 2U = 2(20) = 40.0\\,\\text{m/s}$.",
+    "Evaluate the minimum pressure coefficient from $C_p = 1 - 4\\sin^2\\theta$ at $\\theta = 90^\\circ, 270^\\circ$: $C_{p,\\min} = 1 - 4(1)^2 = -3.0$.",
+    "Compute the freestream dynamic pressure $q_\\infty = \\frac{1}{2}\\rho U^2 = \\frac{1}{2}(1.225)(20)^2 = 245.0\\,\\text{Pa}$. Therefore $p_{\\min} = p_\\infty + C_{p,\\min}\\,q_\\infty = 101{,}300 + (-3.0)(245.0) = 101{,}300 - 735.0 = 100{,}565\\,\\text{Pa} \\approx 100.57\\,\\text{kPa}$.",
+    "Find where $p = p_\\infty$ (i.e., $C_p = 0$): $1 - 4\\sin^2\\theta = 0 \\implies \\sin^2\\theta = \\frac{1}{4} \\implies \\sin\\theta = \\pm\\frac{1}{2}$. Thus $\\theta = 30^\\circ, 150^\\circ, 210^\\circ$, and $330^\\circ$ (equivalently $30^\\circ$ from the front and rear stagnation points)."
+  ]}
+  answer="(a) $\kappa = 1.25\,\text{m}^3\text{/s}$; (b) $V_{\max} = 40.0\,\text{m/s}$ at $\theta = 90^\circ, 270^\circ$; (c) $C_{p,\min} = -3.0$, $p_{\min} = 100.57\,\text{kPa}$; (d) $\theta = 30^\circ, 150^\circ, 210^\circ, 330^\circ$"
+/>
+
+<StepRevealExample
+  title="Example 10 (§6-2) — Rotating Cylinder: Stagnation Points, Peak Speed and Kutta–Joukowski Lift"
+  source="Liburdy, Ch. 6 (§5.25–5.30)"
+  figure="/diagrams/get-205/two-dimensional-potential-flows-fig-6-7-rotating-cylinder.png"
+  problem="A circular cylinder of radius $a = 0.40\,\text{m}$ and span $L = 3.0\,\text{m}$ is placed in a uniform air stream of velocity $U = 15\,\text{m/s}$ ($\rho = 1.225\,\text{kg/m}^3$) and rotated clockwise to generate a clockwise circulation of magnitude $|\Gamma| = 36\,\text{m}^2\text{/s}$ ($\Gamma = -36\,\text{m}^2\text{/s}$ in CCW-positive convention). Determine: (a) the angular locations $\theta_{\text{stag}}$ of the stagnation points on the cylinder, (b) the maximum speed at the top of the cylinder ($\theta = 90^\circ$), (c) the upward lift per unit span $L'$ and total lift force $F_L$, and (d) the critical circulation $|\Gamma|_{\text{crit}}$ that merges both stagnation points at $\theta = 270^\circ$."
+  steps={[
+    "Write the surface tangential velocity for clockwise circulation $|\\Gamma|$: $v_\\theta(a,\\theta) = -2U\\sin\\theta - \\frac{|\\Gamma|}{2\\pi a}$. Setting $v_\\theta = 0$ gives $\\sin\\theta_{\\text{stag}} = -\\frac{|\\Gamma|}{4\\pi U a} = -\\frac{36}{4\\pi(15)(0.40)} = -\\frac{36}{24\\pi} = -0.4775$.",
+    "Solve for the two angles in the third and fourth quadrants: $\\theta_{\\text{stag},1} = \\arcsin(-0.4775) = -28.52^\\circ$ (or $331.5^\\circ$) and $\\theta_{\\text{stag},2} = 180^\\circ - (-28.52^\\circ) = 208.5^\\circ$.",
+    "Compute the peak speed at the top of the cylinder ($\\theta = 90^\\circ$, where $\\sin\\theta = +1$): $|v_\\theta(a, 90^\\circ)| = 2U + \\frac{|\\Gamma|}{2\\pi a} = 2(15) + \\frac{36}{2\\pi(0.40)} = 30.0 + 14.32 = 44.32\\,\\text{m/s}$.",
+    "Apply the Kutta–Joukowski theorem for lift per unit span (clockwise spin in $+x$ flow produces upward lift): $L' = \\rho U |\\Gamma| = (1.225\\,\\text{kg/m}^3)(15\\,\\text{m/s})(36\\,\\text{m}^2\\text{/s}) = 661.5\\,\\text{N/m}$.",
+    "Multiply by span $L = 3.0\\,\\text{m}$ for the total upward lift force: $F_L = L' L = (661.5\\,\\text{N/m})(3.0\\,\\text{m}) = 1984.5\\,\\text{N} \\approx 1.98\\,\\text{kN}$.",
+    "Find the critical circulation that shifts both stagnation points to $\\theta = 270^\\circ$ ($\\sin\\theta = -1$): $|\\Gamma|_{\\text{crit}} = 4\\pi U a = 4\\pi(15)(0.40) = 24\\pi \\approx 75.40\\,\\text{m}^2\\text{/s}$."
+  ]}
+  answer="(a) $\theta_{\text{stag}} = 208.5^\circ$ and $331.5^\circ$ ($-28.5^\circ$); (b) $V_{\max} = 44.32\,\text{m/s}$; (c) $L' = 661.5\,\text{N/m}$, $F_L = 1984.5\,\text{N}$ upward; (d) $|\Gamma|_{\text{crit}} = 75.40\,\text{m}^2\text{/s}$"
+/>
+
+---
+
+<ExerciseSet
+  title="Chapter 4 & Chapter 6 Practice Problems (SI)"
+  source="Liburdy, Intermediate Fluid Mechanics, Ch. 4 & Ch. 6 (verified SI exercises)"
+  items={[
+    {
+      q: "Exercise 1: A steady 2D incompressible flow has velocity components $u = 4x^2 + cxy$ and $v = -2y^2 - 8xy$. Determine the value of the constant $c$ required to satisfy conservation of mass.",
+      a: "$c = 4$"
+    },
+    {
+      q: "Exercise 2: In a steady 2D incompressible flow, $u = 5x^3 - 3xy^2$ (in $\\text{m/s}$) and $v = 0$ along the line $y = 0$. Find the expression for $v(x,y)$.",
+      a: "$v(x,y) = -15x^2 y + y^3\\,\\text{m/s}$"
+    },
+    {
+      q: "Exercise 3: Verify whether the polar velocity field $v_r = A\\left(1 - \\frac{a^2}{r^2}\\right)\\cos\\theta$, $v_\\theta = -A\\left(1 + \\frac{a^2}{r^2}\\right)\\sin\\theta$ satisfies the 2D incompressible continuity equation in polar coordinates.",
+      a: "Yes; $\\frac{1}{r}\\frac{\\partial(r v_r)}{\\partial r} + \\frac{1}{r}\\frac{\\partial v_\\theta}{\\partial\\theta} = \\frac{A}{r}\\left(1 + \\frac{a^2}{r^2}\\right)\\cos\\theta - \\frac{A}{r}\\left(1 + \\frac{a^2}{r^2}\\right)\\cos\\theta = 0$ identically."
+    },
+    {
+      q: "Exercise 4: For the steady 2D flow $u = 3x\\,\\text{m/s}$ and $v = -3y\\,\\text{m/s}$, compute the convective acceleration components $a_x$, $a_y$, and magnitude $|\\vec{a}|$ at $(x,y) = (2, 1)\\,\\text{m}$.",
+      a: "$a_x = 18\\,\\text{m/s}^2$, $a_y = 9\\,\\text{m/s}^2$, $|\\vec{a}| = 9\\sqrt{5} \\approx 20.12\\,\\text{m/s}^2$"
+    },
+    {
+      q: "Exercise 5: Determine the equation of the streamline for the steady 2D velocity field $u = 2y$, $v = 8x$ that passes through the point $(x,y) = (1, 3)\\,\\text{m}$.",
+      a: "$y^2 - 4x^2 = 5$"
+    },
+    {
+      q: "Exercise 6: Compute the vorticity $\\omega_z$ and average angular velocity $\\Omega_z$ of the 2D flow $u = 4y^2\\,\\text{m/s}$, $v = 2x\\,\\text{m/s}$ at $(x, y) = (1, 1.5)\\,\\text{m}$. Is the flow rotational or irrotational?",
+      a: "$\\omega_z = -10\\,\\text{s}^{-1}$, $\\Omega_z = -5\\,\\text{rad/s}$ (rotational)"
+    },
+    {
+      q: "Exercise 7: A 2D incompressible flow has stream function $\\psi = 5x^2 - 5y^2\\,\\text{m}^2\\text{/s}$. Determine (a) the velocity magnitude at $(3, 4)\\,\\text{m}$, and (b) the volumetric flow rate per unit depth passing between $(1, 0)\\,\\text{m}$ and $(2, 1)\\,\\text{m}$.",
+      a: "(a) $V = 50\\,\\text{m/s}$; (b) $q = 10\\,\\text{m}^2\\text{/s}$"
+    },
+    {
+      q: "Exercise 8: Given the stream function $\\psi = 4xy - 2x\\,\\text{m}^2\\text{/s}$, confirm that the flow is irrotational and find the conjugate velocity potential $\\phi(x,y)$ with $\\phi(0,0) = 0$.",
+      a: "$\\nabla^2\\psi = 0$ (irrotational); $\\phi(x,y) = 2x^2 - 2y^2 + 2y\\,\\text{m}^2\\text{/s}$"
+    },
+    {
+      q: "Exercise 9: A 2D line source of volumetric flow rate per unit depth $q = 8\\pi\\,\\text{m}^2\\text{/s}$ discharges water ($\\rho = 1000\\,\\text{kg/m}^3$) in a horizontal plane. Calculate the radial velocity at $r = 2\\,\\text{m}$ and the pressure difference $p(4\\,\\text{m}) - p(2\\,\\text{m})$.",
+      a: "$v_r(2\\,\\text{m}) = 2.0\\,\\text{m/s}$, $p(4\\,\\text{m}) - p(2\\,\\text{m}) = 1.50\\,\\text{kPa}$",
+      figure: "/diagrams/get-205/two-dimensional-potential-flows-fig-6-1-source-sink.png"
+    },
+    {
+      q: "Exercise 10: A free vortex in a horizontal plane of water ($\\rho = 1000\\,\\text{kg/m}^3$) has circulation $\\Gamma = 10\\pi\\,\\text{m}^2\\text{/s}$. Determine the tangential speed at $r = 0.5\\,\\text{m}$ and the radial pressure rise $p(2\\,\\text{m}) - p(0.5\\,\\text{m})$.",
+      a: "$v_\\theta(0.5\\,\\text{m}) = 10.0\\,\\text{m/s}$, $p(2\\,\\text{m}) - p(0.5\\,\\text{m}) = 46.88\\,\\text{kPa}$",
+      figure: "/diagrams/get-205/two-dimensional-potential-flows-fig-6-2-free-vortex.png"
+    },
+    {
+      q: "Exercise 11: A Rankine half-body is formed by placing a line source of strength $m = 2.0\\,\\text{m}^2\\text{/s}$ in a uniform stream of velocity $U = 8\\,\\text{m/s}$. Find the stagnation distance $r_s$ and the asymptotic full width $w_{\\text{body}}$ of the body.",
+      a: "$r_s = 0.25\\,\\text{m}$, $w_{\\text{body}} = \\pi/2 \\approx 1.571\\,\\text{m}$",
+      figure: "/diagrams/get-205/two-dimensional-potential-flows-fig-6-12-rankine-half-body.png"
+    },
+    {
+      q: "Exercise 12: A circular cylinder of radius $a = 0.30\\,\\text{m}$ in an air stream ($U = 10\\,\\text{m/s}$, $\\rho = 1.20\\,\\text{kg/m}^3$) is spun clockwise so that its two stagnation points sit at $\\theta = -30^\\circ$ and $210^\\circ$. Compute the required clockwise circulation magnitude $|\\Gamma|$ and the resulting upward lift per unit span $L'$.",
+      a: "$|\\Gamma| = 6\\pi \\approx 18.85\\,\\text{m}^2\\text{/s}$, $L' = 72\\pi \\approx 226.2\\,\\text{N/m}$",
+      figure: "/diagrams/get-205/two-dimensional-potential-flows-fig-6-14-circulation-regimes.png"
+    }
+  ]}
+/>
+
+---
+
+## Common Exam Pitfalls
+
+<Callout variant="warning" title="Frequent mistakes in GET 205 Two-Dimensional and Potential Flow exams">
+- **Dropping the minus sign in the stream function derivatives:** Remember $u = +\frac{\partial\psi}{\partial y}$ and $v = -\frac{\partial\psi}{\partial x}$ (and in polar coordinates, $v_r = +\frac{1}{r}\frac{\partial\psi}{\partial\theta}$ and $v_\theta = -\frac{\partial\psi}{\partial r}$). Omitting the minus sign flips the sign of $v$ or $v_\theta$ and breaks continuity!
+- **Confusing vorticity $\omega_z$ with angular velocity $\Omega_z$:** Vorticity is **twice** the fluid rotation rate: $\omega_z = 2\Omega_z = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}$, so $\Omega_z = \frac{1}{2}\omega_z$. Never omit the factor of $\frac{1}{2}$ when asked for angular velocity.
+- **Mixing up the existence conditions of $\psi$ and $\phi$:** $\psi$ requires **2D incompressible continuity** (even if rotational!); $\phi$ requires **irrotationality** ($\omega_z = 0$). Checking $\nabla^2\phi = 0$ verifies continuity for a velocity potential, whereas checking $\nabla^2\psi = 0$ verifies irrotationality for a stream function.
+- **Forgetting the arbitrary function $f(x)$ or $g(y)$ during partial integration:** When integrating $\frac{\partial v}{\partial y}$ with respect to $y$, add $f(x)$ (not a plain constant $C$) before applying boundary conditions or matching the second Cauchy–Riemann equation.
+- **Confusing source flow rate $q$ with source strength $m = \mu_s$:** The volume flow rate per unit depth is $q = 2\pi m$, so $v_r = \frac{m}{r} = \frac{q}{2\pi r}$. Similarly, for a Rankine half-body, $r_s = \frac{m}{U} = \frac{q}{2\pi U}$ and full width is $w = \frac{2\pi m}{U} = \frac{q}{U}$ (whereas the *half-width* is $y_{\max} = \frac{\pi m}{U} = \frac{q}{2U}$).
+- **Superposing pressures instead of potentials or velocities:** Pressure is quadratic in velocity ($p = p_\infty + \frac{1}{2}\rho(U^2 - V^2)$), so you must ALWAYS superpose $\phi$, $\psi$, or $\vec{V}$ first and apply Bernoulli's equation last.
+- **Wrong numerical factor in cylinder $V_{\max}$ and $C_p$:** On a stationary circular cylinder in potential flow, $V_s = 2U|\sin\theta|$ (giving $V_{\max} = 2U$, not $U$) and $C_p = 1 - 4\sin^2\theta$ (giving $C_{p,\min} = -3$, not $-1$ or $-2$).
+- **Spin direction in the Kutta–Joukowski theorem:** With freestream $U$ in the $+x$-direction (left-to-right), **clockwise** circulation ($\Gamma < 0$ in CCW convention) speeds up flow over the top and creates **upward** lift ($L' = +\rho U |\Gamma|$); counterclockwise spin creates downward force.
+</Callout>
+
+---
+
+## Summary of Formulas
+
+<RuleBox kind="formula" title="Chapter 4 & Chapter 6 Quick Formula Reference">
+- **2D Incompressible Continuity:**
+  $$\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0 \quad (\text{Cartesian}), \qquad \frac{1}{r}\frac{\partial(r v_r)}{\partial r} + \frac{1}{r}\frac{\partial v_\theta}{\partial\theta} = 0 \quad (\text{polar})$$
+- **2D Eulerian Acceleration & Streamline Equation:**
+  $$a_x = \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y}, \qquad a_y = \frac{\partial v}{\partial t} + u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y}, \qquad \frac{dy}{dx} = \frac{v}{u}$$
+- **Vorticity, Angular Velocity & Circulation:**
+  $$\omega_z = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y} = \frac{1}{r}\frac{\partial(r v_\theta)}{\partial r} - \frac{1}{r}\frac{\partial v_r}{\partial\theta} = -\nabla^2\psi, \qquad \Omega_z = \frac{1}{2}\omega_z, \qquad \Gamma = \oint_C \vec{V}\cdot d\vec{s} = \iint_A \omega_z\,dA$$
+- **Stream Function $\psi$ & Velocity Potential $\phi$ (Cauchy–Riemann Relations):**
+  $$u = \frac{\partial\phi}{\partial x} = \frac{\partial\psi}{\partial y}, \qquad v = \frac{\partial\phi}{\partial y} = -\frac{\partial\psi}{\partial x}; \qquad v_r = \frac{\partial\phi}{\partial r} = \frac{1}{r}\frac{\partial\psi}{\partial\theta}, \qquad v_\theta = \frac{1}{r}\frac{\partial\phi}{\partial\theta} = -\frac{\partial\psi}{\partial r}$$
+- **Flow Rate Between Streamlines, Laplace Equation & Orthogonality:**
+  $$q = \dot{Q}' = \psi_2 - \psi_1, \qquad \nabla^2\phi = 0, \qquad \nabla^2\psi = 0, \qquad \left(\frac{dy}{dx}\right)_\psi \left(\frac{dy}{dx}\right)_\phi = -1$$
+- **Elementary Potential Flows:**
+  - Uniform flow at angle $\alpha$: $\phi = U(x\cos\alpha + y\sin\alpha)$, $\psi = U(y\cos\alpha - x\sin\alpha)$
+  - Line source/sink ($m = q/(2\pi)$): $\phi = m\ln r$, $\psi = m\theta$, $v_r = m/r$
+  - Free vortex ($\mu_v = \Gamma/(2\pi)$): $\phi = \mu_v\theta$, $\psi = -\mu_v\ln r$, $v_\theta = \Gamma/(2\pi r)$
+  - Doublet ($\kappa = \lim_{a\to 0} 2am$): $\phi = \dfrac{\kappa\cos\theta}{r}$, $\psi = -\dfrac{\kappa\sin\theta}{r}$
+- **Rankine Half-Body (Uniform Flow + Source):**
+  $$\psi = Ur\sin\theta + m\theta, \qquad r_s = \frac{m}{U} = \frac{q}{2\pi U}, \qquad y_{\max} = \frac{\pi m}{U} = \frac{q}{2U}, \qquad w_{\text{body}} = \frac{2\pi m}{U} = \frac{q}{U}$$
+- **Stationary Circular Cylinder (Uniform Flow + Doublet, $\kappa = Ua^2$):**
+  $$\psi = Ur\sin\theta\!\left(1 - \frac{a^2}{r^2}\right), \qquad v_\theta(a,\theta) = -2U\sin\theta, \qquad V_{\max} = 2U, \qquad C_p = 1 - 4\sin^2\theta, \qquad F_D = F_L = 0$$
+- **Rotating Cylinder & Kutta–Joukowski Lift Theorem (clockwise spin $|\Gamma|$ in $+x$ flow):**
+  $$v_\theta(a,\theta) = -2U\sin\theta - \frac{|\Gamma|}{2\pi a}, \qquad \sin\theta_{\text{stag}} = -\frac{|\Gamma|}{4\pi U a}, \qquad |\Gamma|_{\text{crit}} = 4\pi U a, \qquad L' = \rho U |\Gamma|$$
+</RuleBox>

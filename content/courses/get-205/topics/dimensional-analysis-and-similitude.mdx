@@ -1,0 +1,442 @@
+---
+title: "Dimensional Analysis, Buckingham Pi Theorem & Similitude"
+order: 7
+topicId: "22222222-2222-4222-8222-222222250007"
+courseCode: "GET 205"
+courseSlug: "get-205"
+ccmasRef: "Dimensional homogeneity; Buckingham Pi theorem; dimensionless numbers (Re, Fr, Eu, We, Ma); geometric, kinematic and dynamic similarity and fluid modelling"
+textbookRef: "Bar-Meir · Basics of Fluid Mechanics (Ch. 9, §9.1–9.5)"
+outcomes:
+  - "Express fluid mechanics quantities in primary dimensions ($M, L, T, \\Theta$ and $F, L, T$) and verify the dimensional homogeneity of engineering equations"
+  - "Apply the Buckingham $\\Pi$ theorem ($k = n - j$) and the Method of Repeating Variables to construct independent dimensionless $\\Pi$ groups"
+  - "Define and physically interpret key dimensionless numbers ($\\text{Re}$, $\\text{Fr}$, $\\text{Eu}$, $\\text{We}$, $\\text{Ma}$, $\\text{St}$, $\\text{Ca}$, $C_D$, $C_L$, $f$) as ratios of competing forces"
+  - "Establish geometric, kinematic, and dynamic similarity conditions between a laboratory scale model and a full-size prototype"
+  - "Predict prototype velocities, pressures, discharges, time scales, and forces using Reynolds-, Froude-, and Mach-number scaling, and evaluate the Reynolds–Froude conflict"
+status: "published"
+isFree: true
+---
+
+## Overview
+
+Most practical problems in fluid mechanics—drag on an aircraft or ship hull, frictional pressure loss in rough pipelines, discharge over a dam spillway, or the shaft power of a centrifugal pump—are governed by nonlinear partial differential equations that rarely admit closed-form analytical solutions. Conducting full-scale experiments for every combination of geometry, fluid property, and flow speed would be prohibitively expensive and time-consuming.
+
+**Dimensional analysis** overcomes this barrier by exploiting the principle of **dimensional homogeneity** to collapse a large list of physical variables into a compact set of **dimensionless $\Pi$ groups** via the **Buckingham $\Pi$ theorem**. Even without solving the governing equations, dimensional analysis reveals the exact structure of experimental correlations and establishes the laws of **similitude**, allowing engineers to test small, inexpensive **scale models** in wind tunnels, water tunnels, or hydraulic flumes and accurately predict the performance of full-scale **prototypes**.
+
+---
+
+### 9-1 Dimensional Homogeneity and Primary Dimensions
+
+Every physical quantity possesses a **dimension** (a qualitative physical nature, such as length or mass) that is independent of the chosen **unit** (such as metre or millimetre). In thermo-fluid mechanics, all mechanical and thermal quantities can be constructed from a small set of independent **primary (fundamental) dimensions** (Bar-Meir §9.1.2 & §9.2.2):
+
+- **Standard Mass–Length–Time–Temperature system ($M, L, T, \Theta$):** mass $[M]$ ($\text{kg}$), length $[L]$ ($\text{m}$), time $[T]$ ($\text{s}$), and temperature $[\Theta]$ ($\text{K}$). For isothermal single-component fluid flows with no heat transfer or chemical reactions, only the three mechanical dimensions $M, L, T$ are needed.
+- **Alternative Force–Length–Time system ($F, L, T$):** replaces mass with force $[F]$ ($\text{N}$).
+
+The two systems are linked directly through Newton's second law, $F = ma$:
+
+$$[F] = [M L T^{-2}] \qquad \Longleftrightarrow \qquad [M] = [F L^{-1} T^2]$$
+
+<RuleBox kind="theorem" title="§9-1 Principle of Dimensional Homogeneity">
+Every physically valid engineering equation must be **dimensionally homogeneous**: all additive terms on both sides of the equation must carry identical primary dimensions.
+
+1. If an equation $A = B + C$ is dimensionally homogeneous, then $[A] = [B] = [C]$.
+2. Dividing every term by $A$ produces a **dimensionless equation** $1 = (B/A) + (C/A)$ that holds identically in every consistent unit system (SI, US customary, etc.).
+3. Arguments of transcendental functions ($\sin$, $\cos$, $\exp$, $\ln$) and exponents must be strictly dimensionless ($[M^0 L^0 T^0] = 1$).
+4. **Empirical (dimensionally non-homogeneous) equations**—such as Manning's or Hazen–Williams's pipe formulas—contain dimensional numerical constants that are valid **only** in the specific unit system for which they were fitted.
+</RuleBox>
+
+Mastering dimensional analysis begins with fluent recall of primary dimensions for all standard fluid quantities. Any dimension in $MLT$ converts to $FLT$ by substituting $M = F L^{-1} T^2$.
+
+<RuleBox kind="formula" title="§9-1 Primary Dimensions of Common Fluid Mechanics Quantities (Bar-Meir Table 9.3)">
+| Physical Quantity | Symbol | $MLT$ Dimensions | $FLT$ Dimensions | SI Units |
+| :--- | :---: | :---: | :---: | :---: |
+| Length, diameter, roughness | $L, D, \varepsilon$ | $L$ | $L$ | $\text{m}$ |
+| Area | $A$ | $L^2$ | $L^2$ | $\text{m}^2$ |
+| Volume | $\forall$ | $L^3$ | $L^3$ | $\text{m}^3$ |
+| Velocity | $V$ | $L T^{-1}$ | $L T^{-1}$ | $\text{m/s}$ |
+| Acceleration, gravity | $a, g$ | $L T^{-2}$ | $L T^{-2}$ | $\text{m/s}^2$ |
+| Angular velocity, frequency | $\omega, f$ | $T^{-1}$ | $T^{-1}$ | $\text{rad/s}$ or $\text{s}^{-1}$ |
+| Volumetric flow rate (discharge) | $Q$ | $L^3 T^{-1}$ | $L^3 T^{-1}$ | $\text{m}^3/\text{s}$ |
+| Density | $\rho$ | $M L^{-3}$ | $F L^{-4} T^2$ | $\text{kg/m}^3$ |
+| Mass flow rate | $\dot{m}$ | $M T^{-1}$ | $F L^{-1} T$ | $\text{kg/s}$ |
+| Force (drag, lift, weight) | $F$ | $M L T^{-2}$ | $F$ | $\text{N} = \text{kg}\cdot\text{m/s}^2$ |
+| Pressure, shear stress, bulk modulus | $P, \tau, E_v$ | $M L^{-1} T^{-2}$ | $F L^{-2}$ | $\text{Pa} = \text{N/m}^2$ |
+| Pressure gradient | $\Delta P / L$ | $M L^{-2} T^{-2}$ | $F L^{-3}$ | $\text{Pa/m}$ |
+| Dynamic (absolute) viscosity | $\mu$ | $M L^{-1} T^{-1}$ | $F L^{-2} T$ | $\text{Pa}\cdot\text{s} = \text{kg/(m}\cdot\text{s)}$ |
+| Kinematic viscosity ($\mu/\rho$) | $\nu$ | $L^2 T^{-1}$ | $L^2 T^{-1}$ | $\text{m}^2/\text{s}$ |
+| Surface tension | $\sigma$ | $M T^{-2}$ | $F L^{-1}$ | $\text{N/m} = \text{kg/s}^2$ |
+| Work, energy, torque | $W, T$ | $M L^2 T^{-2}$ | $F L$ | $\text{J}$ or $\text{N}\cdot\text{m}$ |
+| Power | $\dot{W}$ | $M L^2 T^{-3}$ | $F L T^{-1}$ | $\text{W} = \text{J/s}$ |
+| Specific weight ($\rho g$) | $\gamma$ | $M L^{-2} T^{-2}$ | $F L^{-3}$ | $\text{N/m}^3$ |
+</RuleBox>
+
+<StepRevealExample
+  title="Example 9-1 (§9-1) — Primary Dimensions & Dimensional Homogeneity Check"
+  source="Bar-Meir, Ch. 9, §9.1.2 & §9.2.2 (Examples 9.1–9.2 style)"
+  problem="(a) Derive the primary dimensions of dynamic viscosity $\mu$, kinematic viscosity $\nu$, and surface tension $\sigma$ in both the $MLT$ and $FLT$ systems. (b) Verify whether the Darcy–Weisbach head-loss equation $h_L = f \frac{L}{D}\frac{V^2}{2g}$ is dimensionally homogeneous, and determine the implied dimensions of the constant $0.849$ in the empirical SI Hazen–Williams pipe-velocity formula $V = 0.849\,C\,R_h^{0.63} S^{0.54}$ (where $C$ and hydraulic slope $S = h_L/L$ are dimensionless)."
+  steps={[
+    "Part (a) — Dynamic viscosity $\\mu$: From Newton's law of viscosity $\\tau = \\mu (du/dy)$, solve for $\\mu = \\tau / (du/dy)$. Since $[\\tau] = [F/A] = M L^{-1} T^{-2}$ and $[du/dy] = (L T^{-1})/L = T^{-1}$, we get $[\\mu] = (M L^{-1} T^{-2}) / T^{-1} = M L^{-1} T^{-1}$. Converting with $M = F L^{-1} T^2$ gives $[\\mu] = (F L^{-1} T^2) L^{-1} T^{-1} = F L^{-2} T$.",
+    "Kinematic viscosity $\\nu = \\mu / \\rho$: $[\\nu] = (M L^{-1} T^{-1}) / (M L^{-3}) = L^2 T^{-1}$. Because $M$ cancels, $[\\nu] = L^2 T^{-1}$ in both the $MLT$ and $FLT$ systems.",
+    "Surface tension $\\sigma = F / L$: In $FLT$, $[\\sigma] = F L^{-1}$. Substituting $F = M L T^{-2}$ gives $[\\sigma] = (M L T^{-2}) L^{-1} = M T^{-2}$.",
+    "Part (b) — Darcy–Weisbach equation: Left-hand side $[h_L] = L$. Right-hand side has dimensionless friction factor $[f] = 1$, dimensionless ratio $[L/D] = L/L = 1$, and $[V^2 / (2g)] = (L T^{-1})^2 / (L T^{-2}) = (L^2 T^{-2}) / (L T^{-2}) = L$. Since $\\text{LHS} = \\text{RHS} = L$, the Darcy–Weisbach equation is dimensionally homogeneous and valid in any consistent unit system.",
+    "Empirical Hazen–Williams formula: $[V] = L T^{-1}$, $[C] = 1$, $[S^{0.54}] = 1$, and $[R_h^{0.63}] = L^{0.63}$. Matching dimensions on both sides requires $[0.849] = [V]/[R_h^{0.63}] = (L T^{-1})/L^{0.63} = L^{0.37} T^{-1}$. Because the numerical coefficient carries hidden dimensions ($\\text{m}^{0.37}/\\text{s}$), the equation is NOT dimensionally homogeneous and is valid only in SI units."
+  ]}
+  answer="(a) $[\mu] = ML^{-1}T^{-1} = FL^{-2}T$, $[\nu] = L^2T^{-1}$, $[\sigma] = MT^{-2} = FL^{-1}$; (b) Darcy–Weisbach is dimensionally homogeneous ($[L]=[L]$); $[0.849] = L^{0.37}T^{-1}$ (non-homogeneous)"
+/>
+
+---
+
+### 9-2 The Buckingham Pi Theorem
+
+Suppose a physical phenomenon involves $n$ dimensional variables $q_1, q_2, \dots, q_n$ related by an unknown dimensionally homogeneous equation:
+
+$$F_1(q_1, q_2, \dots, q_n) = 0 \qquad \text{or} \qquad q_1 = f(q_2, q_3, \dots, q_n)$$
+
+Testing how $q_1$ varies with each of the $n - 1$ independent variables one by one requires an enormous experimental matrix (for example, $10$ data points per variable across $4$ independent variables demands $10^4 = 10{,}000$ tests). The **Buckingham $\Pi$ theorem** (Bar-Meir §9.2) guarantees that the relationship can be rewritten in terms of far fewer independent dimensionless combinations called **$\Pi$ groups**.
+
+<RuleBox kind="theorem" title="§9-2 The Buckingham Pi Theorem">
+If a physically meaningful, dimensionally homogeneous equation involves $n$ dimensional variables $q_1, q_2, \dots, q_n$ whose primary dimensions span $j$ independent fundamental dimensions, then the equation can be reduced to an equivalent relation among exactly
+
+$$k = n - j$$
+
+independent dimensionless groups $\Pi_1, \Pi_2, \dots, \Pi_k$:
+
+$$\Pi_1 = \phi(\Pi_2, \Pi_3, \dots, \Pi_k)$$
+
+**Technical note on rank ($r \le j$):** Strictly, the reduction equals the **rank $r$** of the dimensional matrix formed by the exponents of the primary dimensions of all $n$ variables, so $k = n - r$. In nearly all fluid mechanics problems $r = j$ (typically $r = 3$ for $M, L, T$). In rare cases where two primary dimensions always appear in a fixed combination (for instance, $M$ and $T$ appearing only as $MT^{-2}$), $r < j$ and $k = n - r$ yields one extra $\Pi$ group.
+</RuleBox>
+
+#### Method of Repeating Variables
+
+To construct the $k = n - j$ dimensionless groups systematically—the standard examination procedure (combining Bar-Meir §9.2.1's building-blocks logic and exponent-matching algebra)—follow six disciplined steps:
+
+<RuleBox kind="working-rule" title="§9-2 Step-by-Step Method of Repeating Variables">
+1. **List all $n$ variables** influencing the problem and write the primary dimensions ($M, L, T$) of each variable. Identify the **dependent variable** ($q_1$).
+2. **Determine $j$** (the number of independent primary dimensions, verified by the rank $r$ of the dimensional matrix) and compute the required number of dimensionless groups $k = n - j$.
+3. **Select $j$ repeating variables** ($R_1, R_2, \dots, R_j$) subject to **three strict rules**:
+   - **Rule A (Completeness):** All $j$ primary dimensions must appear collectively among the repeating variables.
+   - **Rule B (Independence):** The repeating variables must **not** be able to form a dimensionless group among themselves (equivalently, their $j \times j$ dimensional matrix must have a nonzero determinant). For example, $\{L, D, \rho\}$ fails because $L/D$ is dimensionless, and $\{\rho, \mu, \nu\}$ fails because $\mu/(\rho\nu)$ is dimensionless.
+   - **Rule C (Dependent variable excluded):** Never choose the dependent variable as a repeating variable, so that it appears in only one group ($\Pi_1$).
+   - *Practical heuristic:* Choose one **geometric** variable ($D$ or $L$), one **kinematic** variable ($V$, $\omega$, or $g$), and one **fluid property** ($\rho$). Avoid $\mu$, $\sigma$, and $E_v$ as repeating variables so familiar named numbers ($\text{Re}, \text{We}, \text{Eu}$) emerge cleanly.
+4. **Form each $\Pi$ group** by combining the $j$ repeating variables (with unknown exponents $a, b, c$) with one remaining non-repeating variable $q_i$ (exponent $1$):
+   $$\Pi_i = q_i \, R_1^a R_2^b R_3^c$$
+   Substitute the primary dimensions and equate the net exponents of $M$, $L$, and $T$ to zero to solve for $a, b, c$.
+5. **Verify** that every $\Pi_i$ is strictly dimensionless ($M^0 L^0 T^0$).
+6. **Refine and state the final relation** $\Pi_1 = \phi(\Pi_2, \dots, \Pi_k)$. Any $\Pi$ group may be inverted, raised to a nonzero power, multiplied by a constant, or multiplied/divided by another $\Pi$ group (without reducing the count of $k$ independent groups) to match standard textbook forms such as $\text{Re}$ or $C_D$.
+</RuleBox>
+
+<StepRevealExample
+  title="Example 9-2 (§9-2) — Buckingham Pi Analysis for Drag Force on a Sphere"
+  source="Standard GET 205 / Bar-Meir §9.2.1 Method"
+  problem="The steady drag force $F_D$ acting on a smooth sphere of diameter $D$ moving at uniform velocity $V$ through an incompressible viscous fluid depends on $D$, $V$, fluid density $\rho$, and dynamic viscosity $\mu$: $F_D = f(D, V, \rho, \mu)$. Use the Buckingham $\Pi$ theorem and the Method of Repeating Variables to find the dimensionless functional relationship."
+  steps={[
+    "Step 1 — List variables and dimensions ($n = 5$): $[F_D] = M L T^{-2}$, $[D] = L$, $[V] = L T^{-1}$, $[\\rho] = M L^{-3}$, $[\\mu] = M L^{-1} T^{-1}$. Dependent variable: $F_D$.",
+    "Step 2 — Count primary dimensions and $\\Pi$ groups: Three primary dimensions ($M, L, T$) appear independently ($j = 3$), so $k = n - j = 5 - 3 = 2$ independent $\\Pi$ groups.",
+    "Step 3 — Choose $j = 3$ repeating variables: Pick $D$ (geometry), $V$ (kinematics), and $\\rho$ (fluid property). Check rules: $D$ supplies $L$, $V$ supplies $T$, $\\rho$ supplies $M$ (all $3$ primary dimensions present); their $3 \\times 3$ dimensional matrix has $\\det = -1 \\neq 0$ (no dimensionless group can be formed from $D, V, \\rho$); and dependent variable $F_D$ is excluded.",
+    "Step 4a — Construct $\\Pi_1$ with $F_D$: Set $\\Pi_1 = F_D D^a V^b \\rho^c$. In dimensions: $(M L T^{-2})(L)^a (L T^{-1})^b (M L^{-3})^c = M^0 L^0 T^0$. Matching exponents: $M: 1 + c = 0 \\Rightarrow c = -1$; $T: -2 - b = 0 \\Rightarrow b = -2$; $L: 1 + a + b - 3c = 0 \\Rightarrow 1 + a - 2 + 3 = 0 \\Rightarrow a = -2$. Thus $\\Pi_1 = \\dfrac{F_D}{\\rho V^2 D^2}$.",
+    "Step 4b — Construct $\\Pi_2$ with $\\mu$: Set $\\Pi_2 = \\mu D^a V^b \\rho^c$. In dimensions: $(M L^{-1} T^{-1})(L)^a (L T^{-1})^b (M L^{-3})^c = M^0 L^0 T^0$. Matching exponents: $M: 1 + c = 0 \\Rightarrow c = -1$; $T: -1 - b = 0 \\Rightarrow b = -1$; $L: -1 + a + b - 3c = 0 \\Rightarrow -1 + a - 1 + 3 = 0 \\Rightarrow a = -1$. Thus $\\Pi_2 = \\dfrac{\\mu}{\\rho V D} = \\text{Re}^{-1}$.",
+    "Step 5 — Verify and write in standard form: Check $[\\Pi_1] = (M L T^{-2})/[(M L^{-3})(L^2 T^{-2})(L^2)] = 1$ and $[\\Pi_2] = (M L^{-1} T^{-1})/[(M L^{-3})(L T^{-1})(L)] = 1$. Inverting $\\Pi_2$ gives $\\text{Re} = \\rho V D / \\mu$, and multiplying $\\Pi_1$ by $8/\\pi$ gives the standard drag coefficient $C_D = \\dfrac{F_D}{\\tfrac{1}{2}\\rho V^2 (\\pi D^2/4)}$. Hence $C_D = \\phi(\\text{Re})$. (In creeping Stokes flow, $\\text{Re} \\ll 1$, experiments and theory show $C_D = 24/\\text{Re}$, which recovers Stokes's law $F_D = 3\\pi\\mu V D$.)"
+  ]}
+  answer="$\dfrac{F_D}{\rho V^2 D^2} = \phi_1\!\left(\dfrac{\rho V D}{\mu}\right)$, or in standard form $C_D = \phi(\text{Re})$"
+/>
+
+<StepRevealExample
+  title="Example 9-3 (§9-2) — Pressure Drop per Unit Length in a Rough Pipe"
+  source="Bar-Meir, Ch. 9, §9.2 & §9.2.1 (Pipe Flow Problem, extended with roughness)"
+  problem="In fully developed steady flow through a horizontal rough circular pipe, the pressure drop per unit length $\Delta P' = \Delta P_L / L$ depends on pipe inner diameter $D$, mean flow velocity $V$, fluid density $\rho$, dynamic viscosity $\mu$, and average wall roughness height $\varepsilon$: $\Delta P' = f(D, V, \rho, \mu, \varepsilon)$. Derive the dimensionless groups and connect the result to the Darcy–Weisbach equation and Moody chart."
+  steps={[
+    "Step 1 — List variables and dimensions ($n = 6$): $[\\Delta P'] = [\\Delta P / L] = (M L^{-1} T^{-2})/L = M L^{-2} T^{-2}$, $[D] = L$, $[V] = L T^{-1}$, $[\\rho] = M L^{-3}$, $[\\mu] = M L^{-1} T^{-1}$, $[\\varepsilon] = L$.",
+    "Step 2 — Determine $k$: With $j = 3$ independent primary dimensions ($M, L, T$), $k = n - j = 6 - 3 = 3$ dimensionless groups.",
+    "Step 3 — Select repeating variables: Choose $D, V, \\rho$ (non-singular, spans $M, L, T$, excludes dependent variable $\\Delta P'$).",
+    "Step 4a — Form $\\Pi_1$ with $\\Delta P'$: $\\Pi_1 = \\Delta P' D^a V^b \\rho^c \\Rightarrow (M L^{-2} T^{-2})(L)^a (L T^{-1})^b (M L^{-3})^c = M^0 L^0 T^0$. Exponents: $M: 1 + c = 0 \\Rightarrow c = -1$; $T: -2 - b = 0 \\Rightarrow b = -2$; $L: -2 + a + b - 3c = 0 \\Rightarrow -2 + a - 2 + 3 = 0 \\Rightarrow a = 1$. Hence $\\Pi_1 = \\dfrac{(\\Delta P_L / L) D}{\\rho V^2}$.",
+    "Step 4b — Form $\\Pi_2$ with $\\mu$: As in Example 9-2, $\\Pi_2 = \\dfrac{\\mu}{\\rho V D} = \\text{Re}^{-1}$, so we invert it to $\\Pi_2' = \\dfrac{\\rho V D}{\\mu} = \\text{Re}$.",
+    "Step 4c — Form $\\Pi_3$ with $\\varepsilon$: Because $\\varepsilon$ and $D$ both have dimension $L$, by inspection (or solving $a = -1, b = 0, c = 0$) we obtain $\\Pi_3 = \\dfrac{\\varepsilon}{D}$ (relative roughness).",
+    "Step 5 — Connection to Darcy–Weisbach and Moody chart: Multiplying $\\Pi_1$ by $2$ defines the Darcy friction factor $f = 2\\Pi_1 = \\dfrac{\\Delta P_L}{(L/D)(\\tfrac{1}{2}\\rho V^2)}$. Therefore $f = \\phi\\!\\left(\\text{Re}, \\dfrac{\\varepsilon}{D}\\right)$, which is precisely the functional structure plotted on the Moody chart!"
+  ]}
+  answer="$\dfrac{(\Delta P_L / L) D}{\rho V^2} = \phi_1\!\left(\text{Re}, \dfrac{\varepsilon}{D}\right)$, or $f = \phi\!\left(\text{Re}, \dfrac{\varepsilon}{D}\right)$"
+/>
+
+<StepRevealExample
+  title="Example 9-4 (§9-2) — Dimensional Analysis of a Centrifugal Pump"
+  source="Standard GET 205 Turbomachinery Dimensional Analysis"
+  problem="The shaft power $\dot{W}$ required to drive a geometrically similar family of centrifugal pumps depends on volumetric flow rate $Q$, impeller diameter $D$, angular speed $\omega$, fluid density $\rho$, and dynamic viscosity $\mu$: $\dot{W} = f(Q, D, \omega, \rho, \mu)$. Derive the dimensionless pump groups using repeating variables $(\rho, \omega, D)$, and also state the corresponding dimensionless head group for specific energy rise $gH$."
+  steps={[
+    "Step 1 — List variables and dimensions ($n = 6$): $[\\dot{W}] = M L^2 T^{-3}$, $[Q] = L^3 T^{-1}$, $[D] = L$, $[\\omega] = T^{-1}$, $[\\rho] = M L^{-3}$, $[\\mu] = M L^{-1} T^{-1}$.",
+    "Step 2 — Count groups: $j = 3$ ($M, L, T$), so $k = 6 - 3 = 3$ dimensionless groups.",
+    "Step 3 — Verify repeating variables $(\\rho, \\omega, D)$: $\\rho$ has $M$, $\\omega$ has $T$, $D$ has $L$. Their dimensional matrix in $(M, L, T)$ is triangular with $\\det = +1 \\neq 0$, so they cannot form a dimensionless group.",
+    "Step 4a — Power coefficient $\\Pi_1$ with $\\dot{W}$: $\\Pi_1 = \\dot{W} \\rho^a \\omega^b D^c \\Rightarrow (M L^2 T^{-3})(M L^{-3})^a (T^{-1})^b (L)^c = M^0 L^0 T^0$. Exponents: $M: 1 + a = 0 \\Rightarrow a = -1$; $T: -3 - b = 0 \\Rightarrow b = -3$; $L: 2 - 3a + c = 0 \\Rightarrow 2 + 3 + c = 0 \\Rightarrow c = -5$. Thus $C_P = \\Pi_1 = \\dfrac{\\dot{W}}{\\rho \\omega^3 D^5}$.",
+    "Step 4b — Flow (capacity) coefficient $\\Pi_2$ with $Q$: $\\Pi_2 = Q \\rho^a \\omega^b D^c \\Rightarrow (L^3 T^{-1})(M L^{-3})^a (T^{-1})^b (L)^c = M^0 L^0 T^0$. Exponents: $M: a = 0$; $T: -1 - b = 0 \\Rightarrow b = -1$; $L: 3 - 3a + c = 0 \\Rightarrow c = -3$. Thus $C_Q = \\Pi_2 = \\dfrac{Q}{\\omega D^3}$.",
+    "Step 4c — Rotational Reynolds number $\\Pi_3$ with $\\mu$: $\\Pi_3 = \\mu \\rho^a \\omega^b D^c \\Rightarrow (M L^{-1} T^{-1})(M L^{-3})^a (T^{-1})^b (L)^c = M^0 L^0 T^0$. Exponents: $M: a = -1$; $T: b = -1$; $L: -1 - 3(-1) + c = 0 \\Rightarrow c = -2$. Inverting gives $\\text{Re}_\\omega = \\dfrac{\\rho \\omega D^2}{\\mu}$.",
+    "Step 5 — Head coefficient for specific energy rise $gH$ ($[gH] = L^2 T^{-2}$): Setting $\\Pi_H = (gH) \\rho^a \\omega^b D^c$ gives $a = 0$, $b = -2$, $c = -2$, so $C_H = \\dfrac{gH}{\\omega^2 D^2}$. At high $\\text{Re}_\\omega$, viscous effects become weak, yielding the pump similarity laws $C_H = \\phi_1(C_Q)$ and $C_P = \\phi_2(C_Q)$."
+  ]}
+  answer="$C_P = \dfrac{\dot{W}}{\rho\omega^3 D^5} = \phi\!\left(\dfrac{Q}{\omega D^3}, \dfrac{\rho\omega D^2}{\mu}\right)$, with head coefficient $C_H = \dfrac{gH}{\omega^2 D^2}$"
+/>
+
+<StepRevealExample
+  title="Example 9-5 (§9-2) — Free-Surface Discharge over a Sharp-Crested Rectangular Weir"
+  source="Standard GET 205 Open-Channel Flow Dimensional Analysis"
+  problem="The volumetric discharge $Q$ over a sharp-crested rectangular weir of crest width $b$ operating under head $H$ depends on $H$, $b$, gravitational acceleration $g$, fluid density $\rho$, and surface tension $\sigma$: $Q = f(H, b, g, \rho, \sigma)$. Using repeating variables $(H, g, \rho)$, derive the dimensionless $\Pi$ groups and show how the familiar weir formula $Q \propto b\sqrt{g} H^{3/2}$ emerges at large heads."
+  steps={[
+    "Step 1 — List variables and dimensions ($n = 6$): $[Q] = L^3 T^{-1}$, $[H] = L$, $[b] = L$, $[g] = L T^{-2}$, $[\\rho] = M L^{-3}$, $[\\sigma] = M T^{-2}$.",
+    "Step 2 — Count groups: All $j = 3$ primary dimensions ($M, L, T$) appear independently, so $k = 6 - 3 = 3$ dimensionless groups.",
+    "Step 3 — Verify repeating variables $(H, g, \\rho)$: $H$ gives $L$, $g$ gives $T$, $\\rho$ gives $M$; their dimensional matrix has $\\det = -2 \\neq 0$, and $Q$ is excluded.",
+    "Step 4a — Discharge group $\\Pi_1$ with $Q$: $\\Pi_1 = Q H^a g^b \\rho^c \\Rightarrow (L^3 T^{-1})(L)^a (L T^{-2})^b (M L^{-3})^c = M^0 L^0 T^0$. Exponents: $M: c = 0$; $T: -1 - 2b = 0 \\Rightarrow b = -\\tfrac{1}{2}$; $L: 3 + a + b - 3c = 0 \\Rightarrow 3 + a - \\tfrac{1}{2} = 0 \\Rightarrow a = -\\tfrac{5}{2}$. Thus $\\Pi_1 = \\dfrac{Q}{g^{1/2} H^{5/2}}$.",
+    "Step 4b — Aspect ratio $\\Pi_2$ with $b$: Since $[b] = [H] = L$, by inspection $\\Pi_2 = \\dfrac{b}{H}$ (solved exponents $a = -1, b = 0, c = 0$).",
+    "Step 4c — Surface-tension group $\\Pi_3$ with $\\sigma$: $\\Pi_3 = \\sigma H^a g^b \\rho^c \\Rightarrow (M T^{-2})(L)^a (L T^{-2})^b (M L^{-3})^c = M^0 L^0 T^0$. Exponents: $M: 1 + c = 0 \\Rightarrow c = -1$; $T: -2 - 2b = 0 \\Rightarrow b = -1$; $L: a + b - 3c = 0 \\Rightarrow a - 1 + 3 = 0 \\Rightarrow a = -2$. Inverting gives the Bond number $\\text{Bo} = \\Pi_3^{-1} = \\dfrac{\\rho g H^2}{\\sigma}$ (gravity force / surface-tension force).",
+    "Step 5 — Recover the rectangular weir equation: Combining gives $\\dfrac{Q}{g^{1/2} H^{5/2}} = \\phi\\!\\left(\\dfrac{b}{H}, \\dfrac{\\rho g H^2}{\\sigma}\\right)$. For large heads ($\\text{Bo} \\gg 1$, negligible surface tension) and wide weirs where discharge is directly proportional to crest width $b$, $\\phi$ varies linearly with $b/H$: $\\dfrac{Q}{g^{1/2} H^{5/2}} = K\\dfrac{b}{H} \\implies Q = K\\,b\\sqrt{g}\\,H^{3/2}$ (with $K = \\tfrac{2}{3}\\sqrt{2}\\,C_d$)."
+  ]}
+  answer="$\dfrac{Q}{g^{1/2} H^{5/2}} = \phi\!\left(\dfrac{b}{H}, \dfrac{\rho g H^2}{\sigma}\right)$; when $\text{Bo} \gg 1$ and $Q \propto b$, $Q = K b \sqrt{g} H^{3/2}$"
+/>
+
+---
+
+### 9-3 Key Dimensionless Numbers in Fluid Mechanics
+
+Every major dimensionless group produced by the Buckingham $\Pi$ theorem represents the ratio of two competing physical forces (or energies) acting on a fluid element (Bar-Meir §9.4 & §9.4.1). Recognizing which forces dominate a flow tells you immediately which dimensionless numbers **must** be matched in model testing.
+
+- **Inertial force scale:** $F_I \sim m a \sim (\rho L^3)(V^2 / L) = \rho V^2 L^2$
+- **Viscous force scale:** $F_V \sim \tau A \sim (\mu V / L)(L^2) = \mu V L$
+- **Gravitational force scale:** $F_G \sim m g \sim \rho g L^3$
+- **Pressure force scale:** $F_P \sim \Delta P\,A \sim \Delta P\,L^2$
+- **Surface-tension force scale:** $F_\sigma \sim \sigma L$
+- **Compressibility (elastic) force scale:** $F_E \sim E_v A \sim E_v L^2 = \rho c^2 L^2$ (since speed of sound $c = \sqrt{E_v / \rho}$)
+
+Dividing the inertial force (or driving force) by each competing force generates the classic named dimensionless numbers of fluid mechanics.
+
+<RuleBox kind="formula" title="§9-3 Key Dimensionless Numbers & Physical Force Ratios (Bar-Meir Table 9.8)">
+| Dimensionless Number | Symbol | Definition | Force / Energy Ratio | Primary Applications |
+| :--- | :---: | :---: | :---: | :--- |
+| **Reynolds number** | $\text{Re}$ | $\dfrac{\rho V L}{\mu} = \dfrac{V L}{\nu}$ | $\dfrac{\text{Inertial force}}{\text{Viscous force}}$ | Almost all flows: laminar–turbulent transition, pipes, boundary layers, submerged drag |
+| **Froude number** | $\text{Fr}$ | $\dfrac{V}{\sqrt{g L}}$ (or $\text{Fr}^2 = \dfrac{V^2}{g L}$) | $\sqrt{\dfrac{\text{Inertial force}}{\text{Gravitational force}}}$ | Free-surface flows: open channels, spillways, hydraulic jumps, ship wave drag |
+| **Euler number** | $\text{Eu}$ | $\dfrac{\Delta P}{\rho V^2}$ (or $C_P = \dfrac{\Delta P}{\frac{1}{2}\rho V^2}$) | $\dfrac{\text{Pressure force}}{\text{Inertial force}}$ | Pressure-driven flows, pipe fittings, cavitation, aerodynamics |
+| **Weber number** | $\text{We}$ | $\dfrac{\rho V^2 L}{\sigma}$ | $\dfrac{\text{Inertial force}}{\text{Surface-tension force}}$ | Droplet breakup, jets, sprays, bubbles, thin liquid films, capillary waves |
+| **Mach number** | $\text{Ma}$ | $\dfrac{V}{c}$ (with $c = \sqrt{kRT}$ in ideal gases) | $\sqrt{\dfrac{\text{Inertial force}}{\text{Elastic / compressibility force}}}$ | High-speed aerodynamics ($\text{Ma} > 0.3$), nozzles, shock waves, turbomachinery |
+| **Strouhal number** | $\text{St}$ | $\dfrac{f L}{V}$ | $\dfrac{\text{Local unsteady acceleration}}{\text{Convective acceleration}}$ | Vortex shedding (von Kármán vortex street), vibrating cables, pulsating flow |
+| **Cavitation number** | $\text{Ca}$ ($\sigma_c$) | $\dfrac{P - P_v}{\frac{1}{2}\rho V^2}$ | $\dfrac{\text{Pressure margin above } P_v}{\text{Dynamic pressure}}$ | Cavitation inception in pumps, turbines, propellers, hydrofoils, and valves |
+| **Drag / Lift coefficients** | $C_D, C_L$ | $\dfrac{F_D}{\frac{1}{2}\rho V^2 A}, \;\dfrac{F_L}{\frac{1}{2}\rho V^2 A}$ | $\dfrac{\text{Drag or Lift force}}{\text{Dynamic (inertial) force}}$ | External aerodynamics and hydrodynamics (wings, vehicles, hulls, piers) |
+| **Darcy friction factor** | $f$ | $\dfrac{\Delta P_L}{(L/D)(\frac{1}{2}\rho V^2)}$ | $\dfrac{\text{Wall shear force}}{\text{Inertial force}}$ | Major frictional head loss in pipes and ducts (Moody chart) |
+</RuleBox>
+
+#### Relationships Between Dimensionless Numbers (Bar-Meir §9.4.1)
+
+Because combinations of dimensionless numbers remain dimensionless, several named groups are direct quotients or powers of others:
+
+- **Capillary number** (ratio of viscous force to surface-tension force, important in porous media and microfluidics, Bar-Meir Example 9.14):
+  $$\text{Ca}_{\text{cap}} = \frac{\mu V}{\sigma} = \frac{\text{We}}{\text{Re}}$$
+- **Bond (Eötvös) number** (ratio of gravitational force to surface-tension force, Bar-Meir Table 9.8):
+  $$\text{Bo} = \frac{\rho g L^2}{\sigma} = \frac{\text{We}}{\text{Fr}^2}$$
+- **Cauchy number and Mach number** (Bar-Meir Example 9.15): The Cauchy number $\text{Cau} = \dfrac{\rho V^2}{E_v}$ measures inertial to elastic forces. Because the acoustic speed in a liquid is $c = \sqrt{E_v / \rho}$,
+  $$\sqrt{\text{Cau}} = \frac{V}{\sqrt{E_v / \rho}} = \frac{V}{c} = \text{Ma}$$
+- **Compressibility threshold:** Gas flows with $\text{Ma} < 0.3$ experience density variations below $\approx 5\%$ and may safely be treated as incompressible in model testing.
+
+---
+
+### 9-4 Similarity, Similitude and Fluid Modelling
+
+To predict the behaviour of a full-scale **prototype** (subscript $p$) from laboratory measurements on a **scale model** (subscript $m$), the two flow fields must achieve **similitude** (Bar-Meir §9.2.4). Throughout this section we define every **scale ratio** consistently as **model divided by prototype**:
+
+$$L_r = \frac{L_m}{L_p}, \qquad V_r = \frac{V_m}{V_p}, \qquad \rho_r = \frac{\rho_m}{\rho_p}, \qquad \mu_r = \frac{\mu_m}{\mu_p}, \qquad \nu_r = \frac{\nu_m}{\nu_p}$$
+
+For example, a **$1:20$ scale model** has $L_r = L_m / L_p = 1/20 = 0.05$ (so $L_p / L_m = 20$).
+
+<RuleBox kind="definition" title="§9-4 The Three Levels of Similarity (Bar-Meir §9.2.4)">
+1. **Geometric similarity (similarity of shape):** The model and prototype have the exact same shape; every linear dimension scales by the same constant length ratio $L_r = L_m / L_p$. Consequently:
+   $$\frac{L_m}{L_p} = L_r, \qquad \frac{A_m}{A_p} = L_r^2, \qquad \frac{\forall_m}{\forall_p} = L_r^3, \qquad \left(\frac{\varepsilon}{L}\right)_m = \left(\frac{\varepsilon}{L}\right)_p$$
+   All corresponding angles are identical, and surface roughness must also be scaled if roughness affects the flow.
+2. **Kinematic similarity (similarity of motion):** Geometric similarity holds **and** the velocity ratio $V_r = V_m / V_p$ (and acceleration ratio $a_r = a_m / a_p$) has the same value at all corresponding points and times. Corresponding streamlines have geometrically similar shapes, and the time scale ratio is
+   $$t_r = \frac{t_m}{t_p} = \frac{L_r}{V_r}$$
+3. **Dynamic similarity (similarity of forces):** Geometric and kinematic similarity hold **and** all corresponding forces (inertial, viscous, pressure, gravitational, surface-tension, elastic) scale by the same constant force ratio $F_r = F_m / F_p$ at every corresponding point:
+   $$\frac{F_{I,m}}{F_{I,p}} = \frac{F_{V,m}}{F_{V,p}} = \frac{F_{G,m}}{F_{G,p}} = \frac{F_{P,m}}{F_{P,p}} = F_r$$
+   By the Buckingham $\Pi$ theorem, **complete dynamic similarity** is achieved if and only if geometric similarity holds and every independent dimensionless group matches between model and prototype:
+   $$\Pi_{2,m} = \Pi_{2,p}, \quad \Pi_{3,m} = \Pi_{3,p}, \quad \dots, \quad \Pi_{k,m} = \Pi_{k,p} \quad \Longrightarrow \quad \Pi_{1,m} = \Pi_{1,p}$$
+</RuleBox>
+
+#### Reynolds-Number Scaling (Viscous-Dominated Flows)
+
+For enclosed flows (pipes, ducts, valves, pumps) and deeply submerged external bodies (submarines, low-speed vehicles, aircraft wings at $\text{Ma} < 0.3$), there is no free surface (gravity drops out) and compressibility is negligible. Dynamic similarity is governed solely by matching the **Reynolds number**: $\text{Re}_m = \text{Re}_p$.
+
+<RuleBox kind="formula" title="§9-4 Reynolds-Number Scaling Laws ($\text{Re}_m = \text{Re}_p$)">
+Equating $\dfrac{\rho_m V_m L_m}{\mu_m} = \dfrac{\rho_p V_p L_p}{\mu_p}$ yields:
+
+- **Velocity ratio:**
+  $$V_r = \frac{V_m}{V_p} = \frac{\nu_m}{\nu_p}\frac{L_p}{L_m} = \frac{\nu_r}{L_r} = \frac{\mu_r}{\rho_r L_r}$$
+- **Time ratio:**
+  $$t_r = \frac{t_m}{t_p} = \frac{L_r}{V_r} = \frac{L_r^2}{\nu_r}$$
+- **Force ratio** (from equal drag/force coefficient $\dfrac{F_m}{\rho_m V_m^2 L_m^2} = \dfrac{F_p}{\rho_p V_p^2 L_p^2}$):
+  $$F_r = \frac{F_m}{F_p} = \rho_r V_r^2 L_r^2 = \rho_r \nu_r^2 = \frac{\mu_r^2}{\rho_r}$$
+  *Remarkable exam fact:* Under exact Reynolds similarity, the force ratio $F_r = \mu_r^2 / \rho_r$ is **independent of the geometric scale $L_r$**! If the same fluid at the same temperature and pressure is used in model and prototype ($\rho_r = 1, \mu_r = 1$), then **$F_m = F_p$**!
+- **Pressure-drop ratio** (from equal Euler number $\text{Eu}_m = \text{Eu}_p$):
+  $$\Delta P_r = \frac{\Delta P_m}{\Delta P_p} = \rho_r V_r^2 = \frac{\mu_r^2}{\rho_r L_r^2}$$
+</RuleBox>
+
+#### Froude-Number Scaling (Gravity / Free-Surface Flows)
+
+For free-surface hydraulic structures (dam spillways, weirs, sluice gates, open channels, rivers, coastal breakwaters) and surface ships (wave-making drag), gravity dominates wave and free-surface motion. Dynamic similarity is governed by matching the **Froude number**: $\text{Fr}_m = \text{Fr}_p$ (with $g_m = g_p = g$, so $g_r = 1$).
+
+<RuleBox kind="formula" title="§9-4 Froude-Number Scaling Laws ($\text{Fr}_m = \text{Fr}_p$, $g_m = g_p$)">
+Equating $\dfrac{V_m}{\sqrt{g L_m}} = \dfrac{V_p}{\sqrt{g L_p}}$ yields:
+
+- **Velocity ratio:**
+  $$V_r = \frac{V_m}{V_p} = \sqrt{L_r} = L_r^{1/2}$$
+- **Time ratio:**
+  $$t_r = \frac{t_m}{t_p} = \frac{L_r}{V_r} = \sqrt{L_r} = L_r^{1/2}$$
+- **Volumetric discharge ratio:**
+  $$Q_r = \frac{Q_m}{Q_p} = V_r A_r = L_r^{1/2} \cdot L_r^2 = L_r^{5/2}$$
+- **Force ratio** (inertial and gravitational forces scale identically as $\rho V^2 L^2 = \rho g L^3 \text{Fr}^2$):
+  $$F_r = \frac{F_m}{F_p} = \rho_r V_r^2 L_r^2 = \rho_r L_r^3$$
+- **Power ratio:**
+  $$\dot{W}_r = \frac{\dot{W}_m}{\dot{W}_p} = F_r V_r = \rho_r L_r^{7/2}$$
+</RuleBox>
+
+#### Mach-Number Scaling (Compressible Flows)
+
+Whenever $\text{Ma} > 0.3$ (transonic or supersonic aircraft, high-speed compressor blades, gas nozzles), compressibility effects become significant and the **Mach number** must be matched:
+
+$$\text{Ma}_m = \text{Ma}_p \quad \Longrightarrow \quad \frac{V_m}{c_m} = \frac{V_p}{c_p} \quad \Longrightarrow \quad \frac{V_m}{V_p} = \frac{c_m}{c_p} = \sqrt{\frac{k_m R_m T_m}{k_p R_p T_p}}$$
+
+For the same ideal gas ($k_m = k_p$, $R_m = R_p$), $V_m / V_p = \sqrt{T_m / T_p}$. To match **both** $\text{Ma}$ and $\text{Re}$ simultaneously on a small-scale model ($L_m \ll L_p$), wind tunnels must increase air density $\rho_m$ by **pressurizing** the tunnel and/or lower $\mu_m$ and $c_m$ by **cooling** the gas (cryogenic wind tunnels).
+
+#### The Reynolds–Froude Conflict and Incomplete Similarity
+
+In ship hydrodynamics, a surface vessel experiences both **wave-making resistance** (governed by $\text{Fr}$) and **viscous skin friction** (governed by $\text{Re}$). Attempting to match **both** $\text{Re}_m = \text{Re}_p$ and $\text{Fr}_m = \text{Fr}_p$ simultaneously on a model tested under Earth's gravity ($g_m = g_p$) requires equating the two velocity ratios (Bar-Meir Example 9.22):
+
+$$\text{Re similarity: } \frac{V_m}{V_p} = \frac{\nu_m}{\nu_p}\frac{L_p}{L_m} \qquad \text{and} \qquad \text{Fr similarity: } \frac{V_m}{V_p} = \sqrt{\frac{L_m}{L_p}}$$
+
+Equating both expressions gives the **Reynolds–Froude compatibility condition**:
+
+$$\frac{\nu_m}{\nu_p} = \left(\frac{L_m}{L_p}\right)^{3/2} = L_r^{3/2}$$
+
+For a typical $1:36$ scale ship model in seawater, this demands $\nu_m / \nu_p = (1/36)^{3/2} = 1/216 \approx 0.00463$. No real, safe, inexpensive liquid has a kinematic viscosity $216$ times smaller than water (even liquid mercury has $\nu \approx 1.1 \times 10^{-7}\,\text{m}^2/\text{s}$, only about $1/10$ that of water).
+
+Because complete dynamic similarity is physically unattainable, naval architects and hydraulic engineers use **incomplete similarity**:
+1. **Froude's method for ships:** Tow the model at exact **Froude similarity** ($\text{Fr}_m = \text{Fr}_p$), measure total model drag $F_{T,m}$, subtract the analytically/empirically calculated model viscous friction drag $F_{F,m}$ to isolate model wave-making drag $F_{W,m} = F_{T,m} - F_{F,m}$, scale wave drag to the prototype via Froude scaling $F_{W,p} = F_{W,m}(\rho_p/\rho_m)(L_p/L_m)^3$, and finally add back the calculated prototype viscous friction drag $F_{F,p}$: $F_{T,p} = F_{W,p} + F_{F,p}$.
+2. **Reynolds-independent regimes:** At sufficiently high Reynolds numbers (fully rough turbulent pipe/channel flow or sharp-edged bluff bodies), drag and loss coefficients become nearly independent of $\text{Re}$, so matching $\text{Fr}$ alone (for spillways) or running above the critical $\text{Re}$ threshold gives accurate prototype predictions.
+
+---
+
+#### Worked Examples on Similitude and Fluid Modelling
+
+<StepRevealExample
+  title="Example 9-6 (§9-4) — Pressurized Wind-Tunnel Reynolds Scaling for a Model Car"
+  source="Standard GET 205 Wind-Tunnel Similitude Problem"
+  problem="A $1:5$ scale model ($L_r = L_m/L_p = 0.20$) of a passenger car is tested in a pressurized wind tunnel operating at $4\,\text{atm}$ and the same temperature ($20^\circ\text{C}$) as the prototype highway air ($1\,\text{atm}$, $20^\circ\text{C}$), so $\rho_m = 4\rho_p$ and $\mu_m = \mu_p$. The prototype cruises at $V_p = 24\,\text{m/s}$. (a) Find the required wind-tunnel air speed $V_m$ for Reynolds similarity and verify that compressibility is negligible ($c = 343\,\text{m/s}$). (b) If the measured drag force on the model is $F_{D,m} = 180\,\text{N}$, predict the prototype drag force $F_{D,p}$ and the aerodynamic propulsion power $\dot{W}_p$."
+  steps={[
+    "Part (a) — Match Reynolds number $\\text{Re}_m = \\text{Re}_p$: $\\dfrac{\\rho_m V_m L_m}{\\mu_m} = \\dfrac{\\rho_p V_p L_p}{\\mu_p} \\implies V_m = V_p \\left(\\dfrac{\\mu_m}{\\mu_p}\\right)\\left(\\dfrac{\\rho_p}{\\rho_m}\\right)\\left(\\dfrac{L_p}{L_m}\\right)$.",
+    "Substitute $\\mu_m/\\mu_p = 1$, $\\rho_p/\\rho_m = 1/4$, and $L_p/L_m = 5$: $V_m = 24 \\times 1 \\times \\dfrac{1}{4} \\times 5 = 30.0\\,\\text{m/s}$.",
+    "Check compressibility: $\\text{Ma}_m = \\dfrac{V_m}{c} = \\dfrac{30.0}{343} = 0.087 \\ll 0.3$, so the flow is safely incompressible. (Had the tunnel been at $1\\,\\text{atm}$, $V_m$ would have been $120\\,\\text{m/s}$ with $\\text{Ma}_m = 0.35 > 0.3$, introducing unwanted compressibility errors!)",
+    "Part (b) — Scale drag force via equal drag coefficient ($C_{D,m} = C_{D,p}$): $\\dfrac{F_{D,p}}{F_{D,m}} = \\dfrac{\\rho_p V_p^2 L_p^2}{\\rho_m V_m^2 L_m^2} = \\left(\\dfrac{1}{4}\\right)\\left(\\dfrac{24}{30}\\right)^2 (5)^2 = \\dfrac{1}{4} \\times \\dfrac{16}{25} \\times 25 = 4$. (Quick check using $F_r = \\mu_r^2 / \\rho_r = 1^2/4 = 1/4 \\implies F_{D,p} = 4 F_{D,m}$!)",
+    "Compute prototype drag and propulsion power: $F_{D,p} = 4(180\\,\\text{N}) = 720\\,\\text{N}$, and $\\dot{W}_p = F_{D,p} V_p = (720\\,\\text{N})(24\\,\\text{m/s}) = 17{,}280\\,\\text{W} = 17.28\\,\\text{kW}$."
+  ]}
+  answer="(a) $V_m = 30.0\,\text{m/s}$ ($\text{Ma}_m = 0.087 < 0.3$, incompressible); (b) $F_{D,p} = 720\,\text{N}$, $\dot{W}_p = 17.28\,\text{kW}$"
+/>
+
+<StepRevealExample
+  title="Example 9-7 (§9-4) — Testing an Air-Flow Prototype in a Water Tunnel (Reynolds & Euler Scaling)"
+  source="Bar-Meir §9.4.3 (Example 9.21 style — two-fluid Reynolds/Euler scaling)"
+  problem="A $1:5$ scale model ($L_r = 0.20$) of a low-speed unmanned aerial vehicle (UAV) operating in air ($\rho_p = 1.20\,\text{kg/m}^3$, $\mu_p = 1.80 \times 10^{-5}\,\text{Pa}\cdot\text{s}$) at $V_p = 45.0\,\text{m/s}$ is tested in a water tunnel ($\rho_m = 998\,\text{kg/m}^3$, $\mu_m = 1.00 \times 10^{-3}\,\text{Pa}\cdot\text{s}$). (a) Find the required water-tunnel velocity $V_m$ for dynamic similarity. (b) If the measured model drag force is $F_{D,m} = 320\,\text{N}$ and the pressure difference between two ports on the model is $\Delta P_m = 25.0\,\text{kPa}$, determine the corresponding prototype drag $F_{D,p}$ and pressure difference $\Delta P_p$."
+  steps={[
+    "Step 1 — Compute kinematic viscosities: $\\nu_p = \\dfrac{\\mu_p}{\\rho_p} = \\dfrac{1.80 \\times 10^{-5}}{1.20} = 1.500 \\times 10^{-5}\\,\\text{m}^2/\\text{s}$ and $\\nu_m = \\dfrac{\\mu_m}{\\rho_m} = \\dfrac{1.00 \\times 10^{-3}}{998} = 1.002 \\times 10^{-6}\\,\\text{m}^2/\\text{s}$.",
+    "Part (a) — Required water velocity from $\\text{Re}_m = \\text{Re}_p$: $V_m = V_p \\left(\\dfrac{\\nu_m}{\\nu_p}\\right)\\left(\\dfrac{L_p}{L_m}\\right) = (45.0)\\left(\\dfrac{1.002 \\times 10^{-6}}{1.500 \\times 10^{-5}}\\right)(5) = 15.03\\,\\text{m/s}$. (Water's much smaller kinematic viscosity allows a modest tunnel speed despite the $1:5$ reduction in size.)",
+    "Part (b) — Prototype drag force from $C_{D,p} = C_{D,m}$: $F_{D,p} = F_{D,m}\\left(\\dfrac{\\rho_p}{\\rho_m}\\right)\\left(\\dfrac{V_p}{V_m}\\right)^2\\left(\\dfrac{L_p}{L_m}\\right)^2 = (320)\\left(\\dfrac{1.20}{998}\\right)\\left(\\dfrac{45.0}{15.03}\\right)^2(5)^2 = 86.23\\,\\text{N}$. (Check with $F_{D,p} = F_{D,m}(\\rho_m/\\rho_p)(\\mu_p/\\mu_m)^2 = 320(998/1.20)(1.80\\times 10^{-5}/1.00\\times 10^{-3})^2 = 86.23\\,\\text{N}$ — exact match!)",
+    "Prototype pressure difference from $\\text{Eu}_p = \\text{Eu}_m$: $\\Delta P_p = \\Delta P_m\\left(\\dfrac{\\rho_p}{\\rho_m}\\right)\\left(\\dfrac{V_p}{V_m}\\right)^2 = (25{,}000\\,\\text{Pa})\\left(\\dfrac{1.20}{998}\\right)\\left(\\dfrac{45.0}{15.03}\\right)^2 = 269.5\\,\\text{Pa}$."
+  ]}
+  answer="(a) $V_m = 15.03\,\text{m/s}$; (b) $F_{D,p} = 86.2\,\text{N}$, $\Delta P_p = 269.5\,\text{Pa}$"
+/>
+
+<StepRevealExample
+  title="Example 9-8 (§9-4) — Froude Scaling of an Overflow Dam Spillway"
+  source="Standard GET 205 Hydraulic Modelling Problem"
+  problem="A $1:25$ geometrically similar hydraulic model ($L_r = 1/25$) of an overflow dam spillway is tested in a laboratory flume using water ($\rho_m = \rho_p = 1000\,\text{kg/m}^3$, $g_m = g_p = 9.81\,\text{m/s}^2$). The prototype design flood discharge is $Q_p = 1250\,\text{m}^3/\text{s}$. Determine: (a) the required model discharge $Q_m$, (b) the prototype velocity at the spillway toe if the measured model velocity is $V_m = 2.40\,\text{m/s}$, (c) the prototype wave transit time corresponding to $t_m = 6.0\,\text{s}$ in the model, and (d) the prototype hydrodynamic force on a stilling-basin baffle block if the measured force on the model block is $F_m = 14.4\,\text{N}$."
+  steps={[
+    "Identify governing similarity law: Free-surface gravity-driven flow over a spillway is governed by **Froude similarity** ($\\text{Fr}_m = \\text{Fr}_p$) with $L_r = L_m/L_p = 1/25$, $\\sqrt{L_r} = 1/5$, and $\\rho_r = 1$.",
+    "Part (a) — Model discharge ($Q_r = L_r^{5/2}$): $Q_m = Q_p L_r^{5/2} = (1250)\\left(\\dfrac{1}{25}\\right)^{5/2} = \\dfrac{1250}{3125} = 0.400\\,\\text{m}^3/\\text{s}$.",
+    "Part (b) — Prototype toe velocity ($V_r = L_r^{1/2}$): $V_p = \\dfrac{V_m}{\\sqrt{L_r}} = V_m \\sqrt{\\dfrac{L_p}{L_m}} = (2.40)\\sqrt{25} = (2.40)(5) = 12.0\\,\\text{m/s}$.",
+    "Part (c) — Prototype transit time ($t_r = L_r^{1/2}$): $t_p = \\dfrac{t_m}{\\sqrt{L_r}} = (6.0\\,\\text{s})(5) = 30.0\\,\\text{s}$.",
+    "Part (d) — Prototype baffle-block force ($F_r = \\rho_r L_r^3$): $F_p = \\dfrac{F_m}{\\rho_r L_r^3} = F_m (25)^3 = (14.4\\,\\text{N})(15{,}625) = 225{,}000\\,\\text{N} = 225\\,\\text{kN}$."
+  ]}
+  answer="(a) $Q_m = 0.400\,\text{m}^3/\text{s}$; (b) $V_p = 12.0\,\text{m/s}$; (c) $t_p = 30.0\,\text{s}$; (d) $F_p = 225\,\text{kN}$"
+/>
+
+<StepRevealExample
+  title="Example 9-9 (§9-4) — Mach-Number and Simultaneous Reynolds Scaling in a Cold Pressurized Tunnel"
+  source="Standard GET 205 High-Speed Aerodynamics Scaling Problem"
+  problem="A $1:15$ scale model ($L_r = 1/15$) of a transonic jet wing is tested in a cooled, pressurized air wind tunnel ($k = 1.4$, $R = 287\,\text{J/(kg}\cdot\text{K)}$). The prototype flies at altitude where $T_p = 250\,\text{K}$, $P_p = 50.0\,\text{kPa}$, $\mu_p = 1.60 \times 10^{-5}\,\text{Pa}\cdot\text{s}$, and $V_p = 253.6\,\text{m/s}$. The wind-tunnel test section operates at $T_m = 200\,\text{K}$ ($\mu_m = 1.33 \times 10^{-5}\,\text{Pa}\cdot\text{s}$). Determine: (a) the prototype Mach number $\text{Ma}_p$, (b) the required tunnel velocity $V_m$ for Mach similarity, and (c) the required tunnel static pressure $P_m$ to achieve simultaneous Reynolds similarity."
+  steps={[
+    "Part (a) — Speed of sound and prototype Mach number: $c_p = \\sqrt{k R T_p} = \\sqrt{(1.4)(287)(250)} = 316.94\\,\\text{m/s}$, so $\\text{Ma}_p = \\dfrac{V_p}{c_p} = \\dfrac{253.6}{316.94} = 0.800$. (Because $\\text{Ma}_p = 0.800 > 0.3$, compressibility is critical.)",
+    "Part (b) — Model speed of sound and required velocity ($\\text{Ma}_m = \\text{Ma}_p$): $c_m = \\sqrt{k R T_m} = \\sqrt{(1.4)(287)(200)} = 283.48\\,\\text{m/s}$, so $V_m = \\text{Ma}_p c_m = (0.8002)(283.48) = 226.8\\,\\text{m/s}$. (Equivalently, $V_m = V_p\\sqrt{T_m/T_p} = 253.6\\sqrt{200/250} = 226.8\\,\\text{m/s}$.)",
+    "Part (c) — Required air density from $\\text{Re}_m = \\text{Re}_p$: First find $\\rho_p = \\dfrac{P_p}{R T_p} = \\dfrac{50{,}000}{(287)(250)} = 0.6969\\,\\text{kg/m}^3$. Then $\\rho_m = \\rho_p \\left(\\dfrac{\\mu_m}{\\mu_p}\\right)\\left(\\dfrac{V_p}{V_m}\\right)\\left(\\dfrac{L_p}{L_m}\\right) = (0.6969)\\left(\\dfrac{1.33}{1.60}\\right)\\left(\\dfrac{253.6}{226.83}\\right)(15) = 9.715\\,\\text{kg/m}^3$.",
+    "Convert $\\rho_m$ to tunnel static pressure via the ideal-gas law: $P_m = \\rho_m R T_m = (9.715)(287)(200) = 557{,}600\\,\\text{Pa} = 557.6\\,\\text{kPa}$ (about $5.5\\,\\text{atm}$). (Direct formula check: $P_m = P_p (\\mu_m/\\mu_p)\\sqrt{T_m/T_p}(L_p/L_m) = 50.0(1.33/1.60)\\sqrt{200/250}(15) = 557.6\\,\\text{kPa}$.)"
+  ]}
+  answer="(a) $\text{Ma}_p = 0.800$; (b) $V_m = 226.8\,\text{m/s}$; (c) $P_m = 557.6\,\text{kPa}$"
+/>
+
+<StepRevealExample
+  title="Example 9-10 (§9-4) — Reynolds–Froude Conflict and Froude Decomposition for a Ship Model"
+  source="Bar-Meir §9.4.3 (Example 9.22 style) + Froude Ship-Testing Method"
+  problem="A $1:36$ scale model ($L_r = 1/36$) of a $L_p = 144\,\text{m}$-long cargo vessel cruising at $V_p = 12.0\,\text{m/s}$ in seawater ($\rho_p = 1025\,\text{kg/m}^3$, $\nu_p = 1.19 \times 10^{-6}\,\text{m}^2/\text{s}$) is tested in a fresh-water towing tank ($\rho_m = 1000\,\text{kg/m}^3$). (a) Find the model length $L_m$ and towing speed $V_m$ for Froude similarity. (b) Determine the kinematic viscosity $\nu_m$ required to simultaneously achieve Reynolds similarity and explain why complete similarity is impossible. (c) At towing speed $V_m$, the measured total drag on the model is $F_{T,m} = 42.0\,\text{N}$, of which calculated viscous skin-friction drag is $F_{F,m} = 24.0\,\text{N}$. If the calculated prototype skin-friction drag is $F_{F,p} = 510\,\text{kN}$, predict the prototype wave-making drag $F_{W,p}$ and total drag $F_{T,p}$."
+  steps={[
+    "Part (a) — Model geometry and Froude towing speed: $L_m = L_p L_r = 144 / 36 = 4.00\\,\\text{m}$. Matching $\\text{Fr}_m = \\text{Fr}_p$ gives $V_m = V_p \\sqrt{L_r} = 12.0 \\sqrt{1/36} = 12.0 / 6 = 2.00\\,\\text{m/s}$.",
+    "Part (b) — Kinematic viscosity required for simultaneous $\\text{Re}$ and $\\text{Fr}$ similarity: $\\dfrac{\\nu_m}{\\nu_p} = L_r^{3/2} = \\left(\\dfrac{1}{36}\\right)^{3/2} = \\dfrac{1}{216}$. Thus $\\nu_m = \\dfrac{1.19 \\times 10^{-6}}{216} = 5.51 \\times 10^{-9}\\,\\text{m}^2/\\text{s}$. Because no real liquid has a kinematic viscosity $216$ times lower than seawater (mercury is $\\approx 1.1 \\times 10^{-7}\\,\\text{m}^2/\\text{s}$, still $20\\times$ too viscous), simultaneous $\\text{Re}$–$\\text{Fr}$ similarity is impossible.",
+    "Part (c) — Isolate model wave-making drag using Froude's decomposition: $F_{W,m} = F_{T,m} - F_{F,m} = 42.0 - 24.0 = 18.0\\,\\text{N}$.",
+    "Scale wave-making drag to the prototype via Froude force scaling ($F_r = \\rho_r L_r^3$): $F_{W,p} = F_{W,m}\\left(\\dfrac{\\rho_p}{\\rho_m}\\right)\\left(\\dfrac{L_p}{L_m}\\right)^3 = (18.0)\\left(\\dfrac{1025}{1000}\\right)(36)^3 = (18.0)(1.025)(46{,}656) = 860{,}803\\,\\text{N} \\approx 860.8\\,\\text{kN}$.",
+    "Combine with prototype viscous skin-friction drag: $F_{T,p} = F_{W,p} + F_{F,p} = 860.8 + 510.0 = 1370.8\\,\\text{kN} \\approx 1.37\\,\\text{MN}$."
+  ]}
+  answer="(a) $L_m = 4.00\,\text{m}$, $V_m = 2.00\,\text{m/s}$; (b) $\nu_m = 5.51 \times 10^{-9}\,\text{m}^2/\text{s}$ (impossible—no liquid is $216\times$ less viscous than seawater); (c) $F_{W,p} = 860.8\,\text{kN}$, $F_{T,p} = 1371\,\text{kN}$"
+/>
+
+---
+
+<ExerciseSet
+  title="Practice Exercises — Dimensional Analysis & Similitude"
+  source="Bar-Meir Ch. 9 (§9.1–9.5) & GET 205 SI Exam Problems"
+  items={[
+    { q: "Express dynamic viscosity $\\mu$ and specific weight $\\gamma = \\rho g$ in both the $MLT$ and $FLT$ primary dimension systems.", a: "$[\\mu] = M L^{-1} T^{-1} = F L^{-2} T$; $[\\gamma] = M L^{-2} T^{-2} = F L^{-3}$" },
+    { q: "In open-channel hydraulics, Manning's equation in SI units is $V = \\dfrac{1}{n} R_h^{2/3} S^{1/2}$, where $V$ is velocity, $R_h$ is hydraulic radius (length), and $S$ is dimensionless channel slope. Determine the primary dimensions of Manning's roughness coefficient $n$.", a: "$[n] = L^{-1/3} T$ (so Manning's equation is empirical and non-homogeneous)" },
+    { q: "Following Bar-Meir Example 9.9, capillary rise $h$ in a narrow glass tube depends on tube radius $r$, surface tension $\\sigma$, liquid density $\\rho$, gravity $g$, and contact angle $\\theta$: $h = f(r, \\sigma, \\rho, g, \\theta)$. Using repeating variables $(r, g, \\rho)$, find all $k = 3$ dimensionless groups.", a: "$\\Pi_1 = \\dfrac{h}{r}$, $\\Pi_2 = \\dfrac{\\sigma}{\\rho g r^2}$, $\\Pi_3 = \\theta$ (so $\\dfrac{h}{r} = \\phi\\!\\left(\\dfrac{\\sigma}{\\rho g r^2}, \\theta\\right)$)" },
+    { q: "The vortex-shedding frequency $f$ behind a circular cylinder of diameter $D$ in a steady cross-flow depends on $D$, velocity $V$, fluid density $\\rho$, and dynamic viscosity $\\mu$: $f = f_1(D, V, \\rho, \\mu)$. Using repeating variables $(D, V, \\rho)$, derive the dimensionless functional relation.", a: "$\\dfrac{f D}{V} = \\phi\\!\\left(\\dfrac{\\rho V D}{\\mu}\\right)$, i.e., $\\text{St} = \\phi(\\text{Re})$" },
+    { q: "The maximum stable droplet diameter $d_{\\max}$ in a liquid spray depends on nozzle diameter $D$, jet velocity $V$, liquid density $\\rho$, and surface tension $\\sigma$: $d_{\\max} = f(D, V, \\rho, \\sigma)$. Use the Method of Repeating Variables with $(D, V, \\rho)$ to obtain the dimensionless correlation.", a: "$\\dfrac{d_{\\max}}{D} = \\phi\\!\\left(\\dfrac{\\rho V^2 D}{\\sigma}\\right) = \\phi(\\text{We})$" },
+    { q: "Water ($\\rho = 1000\\,\\text{kg/m}^3$, $\\mu = 1.00 \\times 10^{-3}\\,\\text{Pa}\\cdot\\text{s}$, $\\sigma = 0.0728\\,\\text{N/m}$) flows in a wide rectangular open channel of depth $y = 0.20\\,\\text{m}$ at mean velocity $V = 1.50\\,\\text{m/s}$. Calculate the Reynolds number $\\text{Re}$, Froude number $\\text{Fr}$, and Weber number $\\text{We}$ based on depth $y$ ($g = 9.81\\,\\text{m/s}^2$).", a: "$\\text{Re} = 3.00 \\times 10^5$, $\\text{Fr} = 1.071$ (supercritical), $\\text{We} = 6181$" },
+    { q: "A $1:6$ scale model of a bluff bridge pier is tested in an atmospheric wind tunnel using air with the exact same properties as the prototype wind ($V_p = 12.0\\,\\text{m/s}$). Under Reynolds similarity, calculate (a) the required wind-tunnel speed $V_m$ and (b) the prototype wind drag $F_{D,p}$ if the measured model drag is $F_{D,m} = 65.0\\,\\text{N}$.", a: "(a) $V_m = 72.0\\,\\text{m/s}$; (b) $F_{D,p} = 65.0\\,\\text{N}$ (same fluid under $\\text{Re}$ similarity gives $F_p = F_m$)" },
+    { q: "Crude oil ($\\rho_p = 880\\,\\text{kg/m}^3$, $\\nu_p = 4.00 \\times 10^{-5}\\,\\text{m}^2/\\text{s}$) flows at $V_p = 2.00\\,\\text{m/s}$ through a $D_p = 0.30\\,\\text{m}$ pipeline control valve. A $1:3$ scale model is tested using water ($\\rho_m = 1000\\,\\text{kg/m}^3$, $\\nu_m = 1.00 \\times 10^{-6}\\,\\text{m}^2/\\text{s}$). Find (a) the required water velocity $V_m$ for Reynolds similarity and (b) the prototype pressure drop $\\Delta P_p$ if the measured model pressure drop is $\\Delta P_m = 180\\,\\text{Pa}$.", a: "(a) $V_m = 0.150\\,\\text{m/s}$; (b) $\\Delta P_p = 28.2\\,\\text{kPa}$" },
+    { q: "A $1:16$ scale hydraulic model of a broad-crested weir and spillway operates under Froude similarity with water. If the measured model discharge is $Q_m = 0.080\\,\\text{m}^3/\\text{s}$ and the model velocity over the crest is $V_m = 1.25\\,\\text{m/s}$, compute the corresponding prototype discharge $Q_p$ and prototype velocity $V_p$.", a: "$Q_p = 81.9\\,\\text{m}^3/\\text{s}$, $V_p = 5.00\\,\\text{m/s}$" },
+    { q: "A $1:49$ scale tidal estuary model is operated in fresh water ($\\rho_m = 1000\\,\\text{kg/m}^3$) to simulate a coastal harbour in seawater ($\\rho_p = 1025\\,\\text{kg/m}^3$). Under Froude similarity, determine (a) the model tidal period $T_m$ corresponding to a prototype semidiurnal tide of $T_p = 12.42\\,\\text{h}$, and (b) the prototype force on a seawall if the measured model force is $F_m = 2.50\\,\\text{N}$.", a: "(a) $T_m = 1.774\\,\\text{h}$ ($106.5\\,\\text{min}$); (b) $F_p = 301.5\\,\\text{kN}$" },
+    { q: "Wind blows at $V_p = 18.0\\,\\text{m/s}$ past a $D_p = 2.40\\,\\text{m}$-diameter industrial chimney. A $1:12$ scale model tested in a wind tunnel at $V_m = 36.0\\,\\text{m/s}$ sheds vortices at $f_m = 36.0\\,\\text{Hz}$. Assuming dynamic similarity in the Strouhal number ($\\text{St}_p = \\text{St}_m$), find the Strouhal number and the vortex-shedding frequency $f_p$ on the full-size chimney.", a: "$\\text{St} = 0.20$, $f_p = 1.50\\,\\text{Hz}$" },
+    { q: "A $1:25$ scale model of an offshore platform hull is tested under gravity ($g_m = g_p$). What ratio of kinematic viscosities $\\nu_m / \\nu_p$ would be required to match both Froude number and Reynolds number simultaneously?", a: "$\\nu_m / \\nu_p = (1/25)^{3/2} = 1/125 = 0.0080$" }
+  ]}
+/>
+
+---
+
+## Common Exam Pitfalls
+
+<Callout variant="warning" title="Watch Out for These Frequent Dimensional Analysis & Similitude Mistakes">
+1. **Choosing an invalid set of repeating variables:** Never pick the dependent variable as a repeating variable, never pick two variables with the same dimensions (e.g., $L$ and $D$), and always check that your chosen set cannot form a dimensionless group among themselves. For example, $\{\rho, \mu, \nu\}$ contains all three dimensions $M, L, T$ yet is **invalid** because $\mu/(\rho\nu) = 1$ (zero determinant)!
+2. **Inverting the length scale ratio $L_r$:** Clearly state whether you use $L_r = L_m / L_p$ (so $1:25$ means $L_r = 1/25 < 1$) or $L_p / L_m = 25$. Always perform a physical sanity check: for a smaller Froude model, $V_m < V_p$, $Q_m \ll Q_p$, and $F_m \ll F_p$; for a smaller Reynolds model in the same fluid, $V_m > V_p$ and $F_m = F_p$.
+3. **Assuming $F_p = F_m (L_p/L_m)^2$ under Reynolds similarity:** Students frequently forget that $V_m$ is *not* equal to $V_p$! Because $V_m/V_p = (\nu_m/\nu_p)(L_p/L_m)$, the $(L_p/L_m)^2$ factors cancel completely in $F_p/F_m = (\rho_p/\rho_m)(V_p/V_m)^2(L_p/L_m)^2$, leaving $F_m/F_p = \mu_r^2/\rho_r$ (which equals $1$ when the same fluid is used!).
+4. **Ignoring compressibility in atmospheric wind-tunnel Reynolds tests:** For a small scale model in atmospheric air, matching $\text{Re}$ increases $V_m$ by $L_p/L_m$. Always check $\text{Ma}_m = V_m/c$; if $\text{Ma}_m > 0.3$, compressibility effects invalidate incompressible similarity unless the tunnel is pressurized or a denser liquid (water tunnel) is used.
+5. **Forgetting density differences between seawater and fresh water:** Ship and coastal prototypes operate in seawater ($\rho_p \approx 1025\,\text{kg/m}^3$) while laboratory tanks use fresh water ($\rho_m \approx 1000\,\text{kg/m}^3$). Including $\rho_p/\rho_m = 1.025$ is essential in force scaling $F_p = F_m(\rho_p/\rho_m)(L_p/L_m)^3$.
+6. **Blindly using $k = n - j$ without checking dimensional matrix rank:** While $r = j$ in most problems, always verify that the $j$ primary dimensions are independent across the problem's variables; if $r < j$, then $k = n - r$.
+</Callout>
+
+---
+
+## Summary of Formulas
+
+<RuleBox kind="formula" title="Topic 7 — Dimensional Analysis, Buckingham Pi & Similitude Formula Sheet">
+- **System Conversion ($MLT \leftrightarrow FLT$):**
+  $$[F] = M L T^{-2} \qquad \Longleftrightarrow \qquad [M] = F L^{-1} T^2$$
+- **Buckingham $\Pi$ Theorem:**
+  $$k = n - r \quad (\text{usually } k = n - j), \qquad \Pi_1 = \phi(\Pi_2, \Pi_3, \dots, \Pi_k)$$
+- **Core Dimensionless Numbers:**
+  $$\text{Re} = \frac{\rho V L}{\mu} = \frac{V L}{\nu}, \qquad \text{Fr} = \frac{V}{\sqrt{g L}}, \qquad \text{Eu} = \frac{\Delta P}{\rho V^2}, \qquad \text{We} = \frac{\rho V^2 L}{\sigma}, \qquad \text{Ma} = \frac{V}{c}$$
+  $$\text{St} = \frac{f L}{V}, \qquad \text{Ca} = \frac{P - P_v}{\frac{1}{2}\rho V^2}, \qquad C_D = \frac{F_D}{\frac{1}{2}\rho V^2 A}, \qquad C_L = \frac{F_L}{\frac{1}{2}\rho V^2 A}, \qquad f = \frac{\Delta P_L}{(L/D)(\frac{1}{2}\rho V^2)}$$
+- **Geometric Similarity ($L_r = L_m / L_p$):**
+  $$A_r = L_r^2, \qquad \forall_r = L_r^3, \qquad t_r = \frac{L_r}{V_r}$$
+- **Reynolds-Number Scaling ($\text{Re}_m = \text{Re}_p$):**
+  $$V_r = \frac{\nu_r}{L_r} = \frac{\mu_r}{\rho_r L_r}, \qquad F_r = \rho_r \nu_r^2 = \frac{\mu_r^2}{\rho_r}, \qquad \Delta P_r = \rho_r V_r^2 = \frac{\mu_r^2}{\rho_r L_r^2}$$
+- **Froude-Number Scaling ($\text{Fr}_m = \text{Fr}_p$, $g_m = g_p$):**
+  $$V_r = L_r^{1/2}, \qquad t_r = L_r^{1/2}, \qquad Q_r = L_r^{5/2}, \qquad F_r = \rho_r L_r^3, \qquad \dot{W}_r = \rho_r L_r^{7/2}$$
+- **Mach-Number Scaling ($\text{Ma}_m = \text{Ma}_p$, ideal gas $c = \sqrt{kRT}$):**
+  $$V_r = \frac{c_m}{c_p} = \sqrt{\frac{k_m R_m T_m}{k_p R_p T_p}}$$
+- **Simultaneous Reynolds–Froude Requirement ($g_m = g_p$):**
+  $$\nu_r = \frac{\nu_m}{\nu_p} = L_r^{3/2}$$
+</RuleBox>

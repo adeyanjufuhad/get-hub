@@ -1,0 +1,282 @@
+{
+  "topicSlug": "two-dimensional-potential-flows",
+  "questions": [
+    {
+      "key": "ch4-missing-velocity-component-continuity",
+      "type": "mcq",
+      "prompt": "In a steady, two-dimensional incompressible flow, the $x$-component of velocity is $u = 6x^2 - 4xy$ (in $\\text{m/s}$, with $x, y$ in $\\text{m}$). If $v = 0$ along the $x$-axis ($y = 0$), what is the $y$-component of velocity $v(x, y)$?",
+      "options": [
+        { "label": "A", "text": "$v = 12xy - 2y^2$", "correct": false },
+        { "label": "B", "text": "$v = -12xy + 2y^2$", "correct": true },
+        { "label": "C", "text": "$v = -12xy + 4y^2$", "correct": false },
+        { "label": "D", "text": "$v = -6x^2 y + 2xy^2$", "correct": false }
+      ],
+      "solution": "1. **Apply the 2D incompressible continuity equation:**\n$$\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} = 0$$\n2. **Differentiate $u$ with respect to $x$:**\n$$\\frac{\\partial u}{\\partial x} = 12x - 4y \\implies \\frac{\\partial v}{\\partial y} = -12x + 4y$$\n3. **Integrate with respect to $y$:**\n$$v(x,y) = \\int (-12x + 4y)\\,dy = -12xy + 2y^2 + f(x)$$\n4. **Apply $v(x, 0) = 0$:** $f(x) = 0$, so $v(x,y) = -12xy + 2y^2$.\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 4 (§4.1).* ",
+      "difficulty": "easy",
+      "tags": ["continuity", "incompressible-flow"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 4 (§4.1)"
+    },
+    {
+      "key": "ch4-continuity-test-valid-field",
+      "type": "mcq",
+      "prompt": "Which of the following steady, two-dimensional velocity fields satisfies the incompressible continuity equation everywhere in the $x\\text{--}y$ plane?",
+      "options": [
+        { "label": "A", "text": "$u = x^2$, $\\; v = y^2$", "correct": false },
+        { "label": "B", "text": "$u = 2xy$, $\\; v = y^2$", "correct": false },
+        { "label": "C", "text": "$u = 3x^2 - y^2$, $\\; v = -6xy$", "correct": true },
+        { "label": "D", "text": "$u = 4x$, $\\; v = 4y$", "correct": false }
+      ],
+      "solution": "A 2D incompressible flow must satisfy $\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} = 0$ identically:\n- **A:** $2x + 2y \\ne 0$\n- **B:** $2y + 2y = 4y \\ne 0$\n- **C:** $\\frac{\\partial}{\\partial x}(3x^2 - y^2) + \\frac{\\partial}{\\partial y}(-6xy) = 6x - 6x = 0$ (valid!)\n- **D:** $4 + 4 = 8 \\ne 0$\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 4 (§4.1).* ",
+      "difficulty": "easy",
+      "tags": ["continuity", "incompressible-flow"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 4 (§4.1)"
+    },
+    {
+      "key": "ch4-convective-acceleration-2d",
+      "type": "mcq",
+      "prompt": "For the steady, two-dimensional incompressible flow $u = 3x^2\\,\\text{m/s}$ and $v = -6xy\\,\\text{m/s}$ (with $x, y$ in $\\text{m}$), determine the acceleration components $(a_x, a_y)$ at the point $(x, y) = (2, 1)\\,\\text{m}$.",
+      "options": [
+        { "label": "A", "text": "$a_x = 144\\,\\text{m/s}^2$, $\\; a_y = 72\\,\\text{m/s}^2$", "correct": true },
+        { "label": "B", "text": "$a_x = 144\\,\\text{m/s}^2$, $\\; a_y = -72\\,\\text{m/s}^2$", "correct": false },
+        { "label": "C", "text": "$a_x = 72\\,\\text{m/s}^2$, $\\; a_y = 144\\,\\text{m/s}^2$", "correct": false },
+        { "label": "D", "text": "$a_x = 144\\,\\text{m/s}^2$, $\\; a_y = -216\\,\\text{m/s}^2$", "correct": false }
+      ],
+      "solution": "1. **Evaluate velocity components at $(2, 1)\\,\\text{m}$:**\n$$u = 3(2)^2 = 12\\,\\text{m/s}, \\qquad v = -6(2)(1) = -12\\,\\text{m/s}$$\n2. **Evaluate partial derivatives at $(2, 1)\\,\\text{m}$:**\n$$\\frac{\\partial u}{\\partial x} = 6x = 12, \\quad \\frac{\\partial u}{\\partial y} = 0, \\quad \\frac{\\partial v}{\\partial x} = -6y = -6, \\quad \\frac{\\partial v}{\\partial y} = -6x = -12$$\n3. **Compute steady convective acceleration:**\n$$a_x = u\\frac{\\partial u}{\\partial x} + v\\frac{\\partial u}{\\partial y} = (12)(12) + (-12)(0) = 144\\,\\text{m/s}^2$$\n$$a_y = u\\frac{\\partial v}{\\partial x} + v\\frac{\\partial v}{\\partial y} = (12)(-6) + (-12)(-12) = -72 + 144 = 72\\,\\text{m/s}^2$$\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 4 (§4.1).* ",
+      "difficulty": "medium",
+      "tags": ["convective-acceleration", "kinematics"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 4 (§4.1)"
+    },
+    {
+      "key": "ch4-streamline-equation-hyperbola",
+      "type": "mcq",
+      "prompt": "Find the equation of the streamline passing through $(x, y) = (3, 4)\\,\\text{m}$ for the steady two-dimensional flow $u = 2x\\,\\text{m/s}$, $v = -2y\\,\\text{m/s}$.",
+      "options": [
+        { "label": "A", "text": "$y = \\frac{4}{3}x$", "correct": false },
+        { "label": "B", "text": "$x^2 - y^2 = -7$", "correct": false },
+        { "label": "C", "text": "$x^2 + y^2 = 25$", "correct": false },
+        { "label": "D", "text": "$xy = 12$", "correct": true }
+      ],
+      "solution": "1. **Write the streamline differential equation:**\n$$\\frac{dy}{dx} = \\frac{v}{u} = \\frac{-2y}{2x} = -\\frac{y}{x}$$\n2. **Separate variables and integrate:**\n$$\\frac{dy}{y} = -\\frac{dx}{x} \\implies \\ln|y| = -\\ln|x| + C_1 \\implies xy = C$$\n3. **Apply the point $(3, 4)$:** $C = (3)(4) = 12$, giving the hyperbolic streamline $xy = 12$.\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 4 & Ch. 6.* ",
+      "difficulty": "easy",
+      "tags": ["streamlines", "kinematics"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 4 & Ch. 6"
+    },
+    {
+      "key": "ch4-vorticity-and-angular-velocity",
+      "type": "mcq",
+      "prompt": "A two-dimensional incompressible flow has velocity components $u = 2x + 5y\\,\\text{m/s}$ and $v = 3x - 2y\\,\\text{m/s}$. Determine the vorticity $\\omega_z$ and average angular velocity $\\Omega_z$, and classify the flow.",
+      "options": [
+        { "label": "A", "text": "$\\omega_z = +2\\,\\text{s}^{-1}$, $\\; \\Omega_z = +1\\,\\text{rad/s}$ (rotational)", "correct": false },
+        { "label": "B", "text": "$\\omega_z = -2\\,\\text{s}^{-1}$, $\\; \\Omega_z = -1\\,\\text{rad/s}$ (rotational)", "correct": true },
+        { "label": "C", "text": "$\\omega_z = -2\\,\\text{s}^{-1}$, $\\; \\Omega_z = -4\\,\\text{rad/s}$ (rotational)", "correct": false },
+        { "label": "D", "text": "$\\omega_z = 0$, $\\; \\Omega_z = 0$ (irrotational)", "correct": false }
+      ],
+      "solution": "1. **Compute vorticity $\\omega_z$:**\n$$\\omega_z = \\frac{\\partial v}{\\partial x} - \\frac{\\partial u}{\\partial y} = 3 - 5 = -2\\,\\text{s}^{-1}$$\n2. **Compute average angular velocity $\\Omega_z$:**\n$$\\Omega_z = \\frac{1}{2}\\omega_z = \\frac{1}{2}(-2) = -1\\,\\text{rad/s}$$\n3. Since $\\omega_z \\ne 0$, the flow is **rotational** (clockwise rotation). Notice how confusing $\\frac{\\partial u}{\\partial y} - \\frac{\\partial v}{\\partial x}$ reverses the sign (Option A), and multiplying instead of dividing by $2$ gives Option C.\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 4 (§4.10).* ",
+      "difficulty": "easy",
+      "tags": ["vorticity", "angular-velocity", "irrotationality"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 4 (§4.10)"
+    },
+    {
+      "key": "ch6-free-vortex-vorticity-circulation",
+      "type": "mcq",
+      "prompt": "An ideal free vortex is described in polar coordinates by $v_r = 0$ and $v_\\theta = \\dfrac{C}{r}$ ($C > 0$ constant). Which statement correctly describes its vorticity $\\omega_z$ and circulation $\\Gamma$ around a circle of radius $R$ centered at the origin?",
+      "image": "/diagrams/get-205/two-dimensional-potential-flows-fig-6-2-free-vortex.png",
+      "options": [
+        { "label": "A", "text": "The flow is rotational for all $r > 0$ with $\\omega_z = 2C/r^2$ and $\\Gamma = 2\\pi C$.", "correct": false },
+        { "label": "B", "text": "The flow is irrotational for all $r > 0$, so $\\Gamma = 0$ around every circle centered at the origin.", "correct": false },
+        { "label": "C", "text": "The flow is irrotational ($\\omega_z = 0$) everywhere for $r > 0$, yet $\\Gamma = 2\\pi C$ because vorticity is concentrated at the singular origin $r = 0$.", "correct": true },
+        { "label": "D", "text": "The flow is rotational for all $r > 0$ with constant $\\omega_z = C$ and $\\Gamma = \\pi R^2 C$.", "correct": false }
+      ],
+      "solution": "1. **Polar vorticity for $r > 0$:**\n$$\\omega_z = \\frac{1}{r}\\frac{\\partial(r v_\\theta)}{\\partial r} - \\frac{1}{r}\\frac{\\partial v_r}{\\partial\\theta} = \\frac{1}{r}\\frac{\\partial(C)}{\\partial r} - 0 = 0$$\nHence the fluid is **irrotational** everywhere away from $r = 0$.\n2. **Circulation around a circle of radius $R$ centered at the origin:**\n$$\\Gamma = \\oint v_\\theta\\,R\\,d\\theta = \\int_0^{2\\pi} \\left(\\frac{C}{R}\\right)R\\,d\\theta = 2\\pi C$$\nBecause $\\Gamma = 2\\pi C$ is independent of $R$ no matter how small $R$ becomes, Stokes's theorem ($\\Gamma = \\iint \\omega_z\\,dA$) shows that all the vorticity is concentrated at the singularity $r = 0$.\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 6 (§5.10–5.15).* ",
+      "difficulty": "medium",
+      "tags": ["free-vortex", "vorticity", "circulation"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 6 (§5.10–5.15)"
+    },
+    {
+      "key": "ch4-velocity-from-stream-function",
+      "type": "mcq",
+      "prompt": "A two-dimensional incompressible flow is represented by the stream function $\\psi = 3x^2 - 2xy + y^2$ (in $\\text{m}^2\\text{/s}$). Using the standard sign convention $u = \\frac{\\partial\\psi}{\\partial y}$ and $v = -\\frac{\\partial\\psi}{\\partial x}$, what are the velocity components $(u, v)$ at $(x, y) = (1, 2)\\,\\text{m}$?",
+      "options": [
+        { "label": "A", "text": "$u = 2\\,\\text{m/s}$, $\\; v = -2\\,\\text{m/s}$", "correct": true },
+        { "label": "B", "text": "$u = 2\\,\\text{m/s}$, $\\; v = +2\\,\\text{m/s}$", "correct": false },
+        { "label": "C", "text": "$u = -2\\,\\text{m/s}$, $\\; v = 2\\,\\text{m/s}$", "correct": false },
+        { "label": "D", "text": "$u = 6\\,\\text{m/s}$, $\\; v = -2\\,\\text{m/s}$", "correct": false }
+      ],
+      "solution": "1. **Differentiate $\\psi = 3x^2 - 2xy + y^2$ using $u = \\frac{\\partial\\psi}{\\partial y}$ and $v = -\\frac{\\partial\\psi}{\\partial x}$:**\n$$u = \\frac{\\partial\\psi}{\\partial y} = -2x + 2y$$\n$$v = -\\frac{\\partial\\psi}{\\partial x} = -(6x - 2y) = -6x + 2y$$\n2. **Evaluate at $(x, y) = (1, 2)\\,\\text{m}$:**\n$$u = -2(1) + 2(2) = 2\\,\\text{m/s}, \\qquad v = -6(1) + 2(2) = -2\\,\\text{m/s}$$\n(Omitting the minus sign in $v = -\\partial\\psi/\\partial x$ produces the common distractor Option B.)\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 4 (Eq. 4.7).* ",
+      "difficulty": "easy",
+      "tags": ["stream-function", "velocity-components"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 4 (Eq. 4.7)"
+    },
+    {
+      "key": "ch4-volume-flow-rate-between-streamlines",
+      "type": "mcq",
+      "prompt": "A two-dimensional incompressible flow has stream function $\\psi = 2xy + y^2$ (in $\\text{m}^2\\text{/s}$, with $x, y$ in $\\text{m}$). What is the volumetric flow rate per unit depth $q$ passing between points $A(0, 1)\\,\\text{m}$ and $B(2, 3)\\,\\text{m}$?",
+      "image": "/diagrams/get-205/two-dimensional-potential-flows-fig-4-4-streamfunction-flowrate.png",
+      "options": [
+        { "label": "A", "text": "$12\\,\\text{m}^2\\text{/s}$", "correct": false },
+        { "label": "B", "text": "$16\\,\\text{m}^2\\text{/s}$", "correct": false },
+        { "label": "C", "text": "$21\\,\\text{m}^2\\text{/s}$", "correct": false },
+        { "label": "D", "text": "$20\\,\\text{m}^2\\text{/s}$", "correct": true }
+      ],
+      "solution": "1. **Evaluate the stream function at both endpoints:**\n$$\\psi_A = \\psi(0, 1) = 2(0)(1) + (1)^2 = 1\\,\\text{m}^2\\text{/s}$$\n$$\\psi_B = \\psi(2, 3) = 2(2)(3) + (3)^2 = 12 + 9 = 21\\,\\text{m}^2\\text{/s}$$\n2. **Compute volumetric flow rate per unit depth:**\n$$q = \\dot{Q}' = \\psi_B - \\psi_A = 21 - 1 = 20\\,\\text{m}^2\\text{/s}$$\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 4 (Eq. 4.9).* ",
+      "difficulty": "easy",
+      "tags": ["stream-function", "flow-rate"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 4 (Eq. 4.9)"
+    },
+    {
+      "key": "ch4-conjugate-velocity-potential-from-psi",
+      "type": "mcq",
+      "prompt": "Given the irrotational two-dimensional stream function $\\psi = 2xy$ (in $\\text{m}^2\\text{/s}$), determine the corresponding velocity potential $\\phi(x, y)$ taking $\\phi(0, 0) = 0$.",
+      "options": [
+        { "label": "A", "text": "$\\phi = x^2 + y^2$", "correct": false },
+        { "label": "B", "text": "$\\phi = x^2 - y^2$", "correct": true },
+        { "label": "C", "text": "$\\phi = y^2 - x^2$", "correct": false },
+        { "label": "D", "text": "$\\phi = 2(x^2 - y^2)$", "correct": false }
+      ],
+      "solution": "1. **Obtain velocity components from $\\psi = 2xy$:**\n$$u = \\frac{\\partial\\psi}{\\partial y} = 2x, \\qquad v = -\\frac{\\partial\\psi}{\\partial x} = -2y$$\n2. **Use the Cauchy–Riemann relations $u = \\frac{\\partial\\phi}{\\partial x}$ and $v = \\frac{\\partial\\phi}{\\partial y}$:**\n$$\\phi = \\int 2x\\,dx = x^2 + g(y)$$\n$$\\frac{\\partial\\phi}{\\partial y} = g'(y) = -2y \\implies g(y) = -y^2 + C$$\n3. With $\\phi(0,0) = 0$, $C = 0$, so $\\phi(x, y) = x^2 - y^2$. (Check: $\\nabla^2\\phi = 2 - 2 = 0$.)\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 4 & Ch. 6.* ",
+      "difficulty": "medium",
+      "tags": ["velocity-potential", "cauchy-riemann"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 4 & Ch. 6"
+    },
+    {
+      "key": "ch4-laplace-equation-valid-potential",
+      "type": "mcq",
+      "prompt": "Which of the following scalar functions $\\phi(x, y)$ satisfies Laplace's equation and therefore represents a valid two-dimensional, incompressible, irrotational (potential) flow?",
+      "options": [
+        { "label": "A", "text": "$\\phi = x^3 + y^3$", "correct": false },
+        { "label": "B", "text": "$\\phi = x^2 + y^2$", "correct": false },
+        { "label": "C", "text": "$\\phi = x^3 - 3xy^2$", "correct": true },
+        { "label": "D", "text": "$\\phi = x^2 y$", "correct": false }
+      ],
+      "solution": "A velocity potential for 2D incompressible flow must satisfy $\\nabla^2\\phi = \\frac{\\partial^2\\phi}{\\partial x^2} + \\frac{\\partial^2\\phi}{\\partial y^2} = 0$:\n- **A:** $\\nabla^2\\phi = 6x + 6y \\ne 0$\n- **B:** $\\nabla^2\\phi = 2 + 2 = 4 \\ne 0$\n- **C:** $\\frac{\\partial^2\\phi}{\\partial x^2} = 6x$ and $\\frac{\\partial^2\\phi}{\\partial y^2} = -6x$, so $\\nabla^2\\phi = 6x - 6x = 0$ (valid harmonic potential!)\n- **D:** $\\nabla^2\\phi = 2y + 0 = 2y \\ne 0$\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 4 (Eq. 4.5).* ",
+      "difficulty": "easy",
+      "tags": ["laplace-equation", "velocity-potential"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 4 (Eq. 4.5)"
+    },
+    {
+      "key": "ch4-orthogonality-flow-net",
+      "type": "mcq",
+      "prompt": "In a two-dimensional potential flow net (shown in the figure), how do lines of constant stream function ($\\psi = \\text{const}$) and lines of constant velocity potential ($\\phi = \\text{const}$) relate to one another and to the velocity vector $\\vec{V}$?",
+      "image": "/diagrams/get-205/two-dimensional-potential-flows-fig-4-6-orthogonality.png",
+      "options": [
+        { "label": "A", "text": "They intersect orthogonally ($90^\\circ$) everywhere except at stagnation points; $\\vec{V}$ is tangent to constant-$\\psi$ lines and normal to constant-$\\phi$ lines.", "correct": true },
+        { "label": "B", "text": "They intersect orthogonally everywhere including stagnation points; $\\vec{V}$ is tangent to constant-$\\phi$ lines and normal to constant-$\\psi$ lines.", "correct": false },
+        { "label": "C", "text": "They are everywhere parallel to each other, with $\\vec{V}$ tangent to both families of curves.", "correct": false },
+        { "label": "D", "text": "They intersect at $45^\\circ$ wherever fluid acceleration is nonzero, and orthogonally only in uniform flow.", "correct": false }
+      ],
+      "solution": "From the Cauchy–Riemann relations:\n- Slope of a streamline ($\\psi = \\text{const}$): $\\left(\\frac{dy}{dx}\\right)_\\psi = \\frac{v}{u}$ (so $\\vec{V}$ is **tangent** to $\\psi = \\text{const}$).\n- Slope of an equipotential line ($\\phi = \\text{const}$): $\\left(\\frac{dy}{dx}\\right)_\\phi = -\\frac{u}{v}$ (so $\\vec{V} = \\nabla\\phi$ is **normal** to $\\phi = \\text{const}$).\n- Product of slopes: $\\left(\\frac{v}{u}\\right)\\left(-\\frac{u}{v}\\right) = -1$ wherever $u$ and $v$ are not both zero (i.e., everywhere except stagnation points).\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 4 (Fig. 4.6).* ",
+      "difficulty": "easy",
+      "tags": ["orthogonality", "flow-net"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 4 (Fig. 4.6)"
+    },
+    {
+      "key": "ch6-inclined-uniform-flow-stream-function",
+      "type": "mcq",
+      "prompt": "A steady uniform flow of speed $U = 10\\,\\text{m/s}$ is inclined at an angle $\\alpha = 30^\\circ$ counterclockwise above the positive $x$-axis. Taking $\\psi(0, 0) = 0$, what is the stream function $\\psi(x, y)$?",
+      "options": [
+        { "label": "A", "text": "$\\psi = 5\\sqrt{3}\\,x + 5y$", "correct": false },
+        { "label": "B", "text": "$\\psi = 5\\sqrt{3}\\,y + 5x$", "correct": false },
+        { "label": "C", "text": "$\\psi = 5y - 5\\sqrt{3}\\,x$", "correct": false },
+        { "label": "D", "text": "$\\psi = 5\\sqrt{3}\\,y - 5x$", "correct": true }
+      ],
+      "solution": "1. **Velocity components:**\n$$u = U\\cos 30^\\circ = 10\\left(\\frac{\\sqrt{3}}{2}\\right) = 5\\sqrt{3}\\,\\text{m/s}, \\qquad v = U\\sin 30^\\circ = 10\\left(\\frac{1}{2}\\right) = 5\\,\\text{m/s}$$\n2. **Apply Liburdy Eq. 5.4 for inclined uniform flow ($\\psi(0,0) = 0$):**\n$$\\psi = U(y\\cos\\alpha - x\\sin\\alpha) = 5\\sqrt{3}\\,y - 5x$$\nCheck: $u = \\frac{\\partial\\psi}{\\partial y} = 5\\sqrt{3}$ and $v = -\\frac{\\partial\\psi}{\\partial x} = +5$. (Note that Option A is the *velocity potential* $\\phi = 5\\sqrt{3}\\,x + 5y$, and Option B has the wrong sign on $x$.)\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 6 (Eq. 5.4).* ",
+      "difficulty": "medium",
+      "tags": ["uniform-flow", "elementary-flows"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 6 (Eq. 5.4)"
+    },
+    {
+      "key": "ch6-line-source-velocity-and-potential",
+      "type": "mcq",
+      "prompt": "A two-dimensional line source at the origin discharges fluid radially outward at a volumetric flow rate per unit depth of $q = 12\\pi\\,\\text{m}^2\\text{/s}$. What are the radial velocity $v_r$ at $r = 3\\,\\text{m}$ and the velocity potential $\\phi(r)$?",
+      "image": "/diagrams/get-205/two-dimensional-potential-flows-fig-6-1-source-sink.png",
+      "options": [
+        { "label": "A", "text": "$v_r = 4.0\\,\\text{m/s}$, $\\; \\phi = 12\\pi\\ln r$", "correct": false },
+        { "label": "B", "text": "$v_r = 2.0\\,\\text{m/s}$, $\\; \\phi = 6\\ln r$", "correct": true },
+        { "label": "C", "text": "$v_r = 2.0\\,\\text{m/s}$, $\\; \\phi = 6\\theta$", "correct": false },
+        { "label": "D", "text": "$v_r = 1.0\\,\\text{m/s}$, $\\; \\phi = 3\\ln r$", "correct": false }
+      ],
+      "solution": "1. **Source strength $m = \\mu_s$:**\n$$m = \\frac{q}{2\\pi} = \\frac{12\\pi}{2\\pi} = 6\\,\\text{m}^2\\text{/s}$$\n2. **Radial velocity at $r = 3\\,\\text{m}$:**\n$$v_r = \\frac{m}{r} = \\frac{6}{3} = 2.0\\,\\text{m/s}$$\n3. **Velocity potential of a line source:**\n$$\\phi(r) = m\\ln r = 6\\ln r$$\n(Note that $6\\theta$ in Option C is the *stream function* $\\psi$, not $\\phi$.)\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 6 (Eqs. 5.5–5.9).* ",
+      "difficulty": "easy",
+      "tags": ["source-sink", "elementary-flows"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 6 (Eqs. 5.5–5.9)"
+    },
+    {
+      "key": "ch6-rankine-half-body-dimensions",
+      "type": "mcq",
+      "prompt": "A Rankine half-body (shown in the figure) is generated by superposing a uniform stream of velocity $U = 10\\,\\text{m/s}$ with a line source of volumetric flow rate per unit depth $q = 20\\,\\text{m}^2\\text{/s}$ at the origin. What are the stagnation point distance $r_s$ from the origin and the asymptotic full width $w_{\\text{body}}$ of the half-body?",
+      "image": "/diagrams/get-205/two-dimensional-potential-flows-fig-6-12-rankine-half-body.png",
+      "options": [
+        { "label": "A", "text": "$r_s = 2.00\\,\\text{m}$, $\\; w_{\\text{body}} = 4.00\\,\\text{m}$", "correct": false },
+        { "label": "B", "text": "$r_s = 0.318\\,\\text{m}$, $\\; w_{\\text{body}} = 1.00\\,\\text{m}$", "correct": false },
+        { "label": "C", "text": "$r_s = 0.318\\,\\text{m}$, $\\; w_{\\text{body}} = 2.00\\,\\text{m}$", "correct": true },
+        { "label": "D", "text": "$r_s = 0.637\\,\\text{m}$, $\\; w_{\\text{body}} = 2.00\\,\\text{m}$", "correct": false }
+      ],
+      "solution": "1. **Source strength:**\n$$m = \\mu_s = \\frac{q}{2\\pi} = \\frac{20}{2\\pi} = \\frac{10}{\\pi} \\approx 3.183\\,\\text{m}^2\\text{/s}$$\n2. **Upstream stagnation distance ($\\theta = \\pi$):**\n$$r_s = \\frac{m}{U} = \\frac{q}{2\\pi U} = \\frac{20}{2\\pi(10)} = \\frac{1}{\\pi} \\approx 0.318\\,\\text{m}$$\n3. **Asymptotic full width far downstream:**\n$$w_{\\text{body}} = \\frac{2\\pi m}{U} = \\frac{q}{U} = \\frac{20}{10} = 2.00\\,\\text{m}$$\n(Notice Option B gives the *half-width* $y_{\\max} = q/(2U) = 1.00\\,\\text{m}$ instead of the full width.)\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 6 (Rankine Half-Body).* ",
+      "difficulty": "medium",
+      "tags": ["rankine-half-body", "superposition"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 6 (Rankine Half-Body)"
+    },
+    {
+      "key": "ch6-doublet-uniform-cylinder-radius-vmax",
+      "type": "mcq",
+      "prompt": "A uniform flow of velocity $U = 8\\,\\text{m/s}$ is superposed with a doublet of strength $\\kappa = 2.0\\,\\text{m}^3\\text{/s}$ at the origin to represent ideal flow past a circular cylinder. Determine the cylinder radius $a$ and the maximum fluid speed $V_{\\max}$ on the cylinder surface.",
+      "image": "/diagrams/get-205/two-dimensional-potential-flows-fig-6-5-cylinder.png",
+      "options": [
+        { "label": "A", "text": "$a = 0.50\\,\\text{m}$, $\\; V_{\\max} = 16\\,\\text{m/s}$", "correct": true },
+        { "label": "B", "text": "$a = 0.25\\,\\text{m}$, $\\; V_{\\max} = 16\\,\\text{m/s}$", "correct": false },
+        { "label": "C", "text": "$a = 0.50\\,\\text{m}$, $\\; V_{\\max} = 8\\,\\text{m/s}$", "correct": false },
+        { "label": "D", "text": "$a = 2.00\\,\\text{m}$, $\\; V_{\\max} = 32\\,\\text{m/s}$", "correct": false }
+      ],
+      "solution": "1. **Cylinder radius from $\\kappa = U a^2$:**\n$$a = \\sqrt{\\frac{\\kappa}{U}} = \\sqrt{\\frac{2.0}{8}} = \\sqrt{0.25} = 0.50\\,\\text{m}$$\n2. **Maximum surface speed on a stationary circular cylinder:**\nFrom $v_\\theta(a, \\theta) = -2U\\sin\\theta$, peak speed occurs at $\\theta = 90^\\circ$ and $270^\\circ$:\n$$V_{\\max} = 2U = 2(8) = 16\\,\\text{m/s}$$\n(Forgetting the square root gives $a = 0.25\\,\\text{m}$ in Option B; forgetting the factor of $2$ gives $V_{\\max} = 8\\,\\text{m/s}$ in Option C.)\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 6 (Eqs. 5.23–5.24).* ",
+      "difficulty": "medium",
+      "tags": ["circular-cylinder", "doublet", "superposition"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 6 (Eqs. 5.23–5.24)"
+    },
+    {
+      "key": "ch6-cylinder-pressure-coefficient-60deg",
+      "type": "mcq",
+      "prompt": "In ideal potential flow of air ($\\rho = 1.20\\,\\text{kg/m}^3$, $U = 10\\,\\text{m/s}$) past a stationary circular cylinder, what are the pressure coefficient $C_p$ and the pressure difference $p - p_\\infty$ on the cylinder surface at $\\theta = 60^\\circ$ measured from the positive $x$-axis?",
+      "options": [
+        { "label": "A", "text": "$C_p = -0.50$, $\\; p - p_\\infty = -30\\,\\text{Pa}$", "correct": false },
+        { "label": "B", "text": "$C_p = -1.00$, $\\; p - p_\\infty = -60\\,\\text{Pa}$", "correct": false },
+        { "label": "C", "text": "$C_p = -3.00$, $\\; p - p_\\infty = -180\\,\\text{Pa}$", "correct": false },
+        { "label": "D", "text": "$C_p = -2.00$, $\\; p - p_\\infty = -120\\,\\text{Pa}$", "correct": true }
+      ],
+      "solution": "1. **Surface pressure coefficient on a circular cylinder:**\n$$C_p = 1 - 4\\sin^2\\theta$$\nAt $\\theta = 60^\\circ$, $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$, so $\\sin^2 60^\\circ = \\frac{3}{4}$:\n$$C_p = 1 - 4\\left(\\frac{3}{4}\\right) = 1 - 3 = -2.00$$\n2. **Pressure difference $p - p_\\infty$:**\n$$p - p_\\infty = C_p\\left(\\frac{1}{2}\\rho U^2\\right) = (-2.00)\\left[\\frac{1}{2}(1.20)(10)^2\\right] = (-2.00)(60) = -120\\,\\text{Pa}$$\n(Using the erroneous formula $1 - 2\\sin^2\\theta$ yields Option A.)\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 6 (§5.24 & §5.28).* ",
+      "difficulty": "medium",
+      "tags": ["circular-cylinder", "pressure-coefficient", "bernoulli"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 6 (§5.24 & §5.28)"
+    },
+    {
+      "key": "ch6-dalembert-paradox-cylinder",
+      "type": "mcq",
+      "prompt": "According to potential-flow theory (d'Alembert's paradox), what are the theoretical drag force $F_D$ and lift force $F_L$ acting on a stationary, non-rotating circular cylinder immersed in a steady uniform inviscid flow, and why?",
+      "options": [
+        { "label": "A", "text": "$F_D > 0$ and $F_L = 0$ because stagnation pressure at the front exceeds pressure on the rear half.", "correct": false },
+        { "label": "B", "text": "$F_D = 0$ and $F_L = 0$ because the inviscid pressure distribution $C_p = 1 - 4\\sin^2\\theta$ is symmetric both fore-to-aft and top-to-bottom.", "correct": true },
+        { "label": "C", "text": "$F_D = 0$ and $F_L > 0$ because flow accelerates over the top of the cylinder.", "correct": false },
+        { "label": "D", "text": "$F_D > 0$ and $F_L > 0$ due to boundary-layer separation predicted by Laplace's equation.", "correct": false }
+      ],
+      "solution": "In steady inviscid irrotational flow past a stationary circular cylinder, $C_p(\\theta) = 1 - 4\\sin^2\\theta$ is identical on the front and rear halves (symmetric about the $y$-axis) and identical on the top and bottom halves (symmetric about the $x$-axis). Integrating surface pressure therefore yields **zero net drag ($F_D = 0$)** and **zero net lift ($F_L = 0$)**—a result known as **d'Alembert's paradox**. Real viscous flows experience nonzero drag because viscosity causes boundary-layer separation on the rear half, destroying fore-aft pressure recovery.\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 6 (§5.24–5.30).* ",
+      "difficulty": "easy",
+      "tags": ["dalembert-paradox", "circular-cylinder"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 6 (§5.24–5.30)"
+    },
+    {
+      "key": "ch6-kutta-joukowski-lift-rotating-cylinder",
+      "type": "mcq",
+      "prompt": "A circular cylinder of radius $a = 0.50\\,\\text{m}$ is placed in a uniform air stream moving from left to right at $U = 20\\,\\text{m/s}$ ($\\rho = 1.20\\,\\text{kg/m}^3$) and rotated clockwise to generate a clockwise circulation of magnitude $|\\Gamma| = 50\\,\\text{m}^2\\text{/s}$. Using the Kutta–Joukowski theorem, what are the lift force per unit span $L'$ (magnitude and direction) and the stagnation-point condition?",
+      "image": "/diagrams/get-205/two-dimensional-potential-flows-fig-6-14-circulation-regimes.png",
+      "options": [
+        { "label": "A", "text": "$L' = 1200\\,\\text{N/m}$ upward; two stagnation points remain on the lower surface of the cylinder.", "correct": true },
+        { "label": "B", "text": "$L' = 1200\\,\\text{N/m}$ downward; two stagnation points move to the upper surface of the cylinder.", "correct": false },
+        { "label": "C", "text": "$L' = 600\\,\\text{N/m}$ upward; the stagnation point detaches off the cylinder surface.", "correct": false },
+        { "label": "D", "text": "$L' = 1200\\,\\text{N/m}$ upward; a single stagnation point detaches off the cylinder surface.", "correct": false }
+      ],
+      "solution": "1. **Kutta–Joukowski lift per unit span:**\nFor left-to-right freestream $U$ and **clockwise** spin $|\\Gamma|$ (which accelerates flow above the cylinder and slows flow beneath it), lift acts **upward**:\n$$L' = \\rho U |\\Gamma| = (1.20\\,\\text{kg/m}^3)(20\\,\\text{m/s})(50\\,\\text{m}^2\\text{/s}) = 1200\\,\\text{N/m}$$\n2. **Check stagnation-point regime against $|\\Gamma|_{\\text{crit}} = 4\\pi U a$:**\n$$|\\Gamma|_{\\text{crit}} = 4\\pi(20)(0.50) = 40\\pi \\approx 125.7\\,\\text{m}^2\\text{/s}$$\nSince $|\\Gamma| = 50\\,\\text{m}^2\\text{/s} < 125.7\\,\\text{m}^2\\text{/s}$, $\\sin\\theta_{\\text{stag}} = -\\frac{50}{40\\pi} = -0.3979$, giving two distinct stagnation points on the lower surface ($\\theta = -23.4^\\circ$ and $203.4^\\circ$).\n\n*Source: Liburdy, Intermediate Fluid Mechanics, Ch. 6 (Eqs. 5.27–5.30 & Fig. 5.14).* ",
+      "difficulty": "hard",
+      "tags": ["kutta-joukowski", "rotating-cylinder", "circulation"],
+      "source": "Liburdy, Intermediate Fluid Mechanics, Ch. 6 (Eqs. 5.27–5.30 & Fig. 5.14)"
+    }
+  ]
+}

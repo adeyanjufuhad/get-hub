@@ -2,7 +2,7 @@
   "code": "GET 205",
   "slug": "get-205",
   "title": "Fundamentals of Fluid Mechanics",
-  "description": "Master fluid properties, pressure and manometry, hydrostatic forces on plane and curved surfaces, buoyancy and stability, fluids in rigid-body motion, conservation of mass, Bernoulli and energy equations, control-volume momentum analysis, and laminar and turbulent pipe flow.",
+  "description": "Complete CCMAS GET 205 syllabus: fluid properties, hydrostatics, buoyancy and stability, conservation of mass, Bernoulli and energy equations, control-volume momentum analysis, pipe flow and fittings, flow measurement (Venturi, orifice, weirs), dimensional analysis and similitude, two-dimensional potential flows, and pumps, turbines and hydropower systems.",
   "retireLegacyQuestions": true,
   "topics": [
     {
@@ -50,8 +50,48 @@
       "topicId": "22222222-2222-4222-8222-222222250005",
       "title": "Flow in Pipes",
       "order": 5,
-      "ccmasRef": "Laminar and turbulent pipe flow; Reynolds number; entrance region; Darcy-Weisbach equation, Moody chart, Colebrook equation, and minor losses",
+      "ccmasRef": "Laminar and turbulent pipe flow; Reynolds number; entrance region; Darcy-Weisbach equation, Moody chart, Colebrook equation, and minor losses in pipe fittings",
       "bookRef": "Çengel, Turner & Cimbala · Ch. 14 (§14-1–14-6)",
+      "status": "published",
+      "isFree": true
+    },
+    {
+      "slug": "flow-measurement-venturi-orifice-weirs",
+      "topicId": "22222222-2222-4222-8222-222222250006",
+      "title": "Flow Measurement: Venturi Meters, Orifice Meters & Weirs",
+      "order": 6,
+      "ccmasRef": "Flow measurements in pipes and open channels: Venturi meters, orifice meters, discharge/velocity/contraction coefficients, rectangular and V-notch weirs",
+      "bookRef": "Ahmari & Kabir · Applied Fluid Mechanics (Exps. 2, 6, 9) & Çengel Ch. 12",
+      "status": "published",
+      "isFree": true
+    },
+    {
+      "slug": "dimensional-analysis-and-similitude",
+      "topicId": "22222222-2222-4222-8222-222222250007",
+      "title": "Dimensional Analysis, Buckingham Pi Theorem & Similitude",
+      "order": 7,
+      "ccmasRef": "Dimensional homogeneity; Buckingham Pi theorem; dimensionless numbers (Re, Fr, Eu, We, Ma); geometric, kinematic and dynamic similarity and fluid modelling",
+      "bookRef": "Bar-Meir · Basics of Fluid Mechanics (Ch. 9, §9.1–9.5)",
+      "status": "published",
+      "isFree": true
+    },
+    {
+      "slug": "two-dimensional-potential-flows",
+      "topicId": "22222222-2222-4222-8222-222222250008",
+      "title": "Two-Dimensional Flows: Stream Function, Velocity Potential & Potential Flow",
+      "order": 8,
+      "ccmasRef": "Two-dimensional incompressible continuity; vorticity and irrotationality; stream function and velocity potential; Laplace equation; elementary flows and superposition",
+      "bookRef": "Liburdy · Intermediate Fluid Mechanics (Ch. 4 & Ch. 6)",
+      "status": "published",
+      "isFree": true
+    },
+    {
+      "slug": "pumps-turbines-and-hydropower-systems",
+      "topicId": "22222222-2222-4222-8222-222222250009",
+      "title": "Piping Networks, Pumps, Turbines & Hydropower Systems",
+      "order": 9,
+      "ccmasRef": "Piping networks in series and parallel; pump performance curves, system curves, operating point and affinity laws; Pelton, Francis and Kaplan turbines; hydropower and pumped storage",
+      "bookRef": "Çengel §14-7, Ahmari & Kabir (Exp. 10) & Giebultowicz · Energy Alternatives (Ch. 5)",
       "status": "published",
       "isFree": true
     }

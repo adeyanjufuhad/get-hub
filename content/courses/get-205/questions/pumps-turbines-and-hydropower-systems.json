@@ -1,0 +1,285 @@
+{
+  "topicSlug": "pumps-turbines-and-hydropower-systems",
+  "questions": [
+    {
+      "key": "series-vs-parallel-pipe-scaling",
+      "type": "mcq",
+      "prompt": "Two pipes of equal length and equal friction factor are connected in parallel between the same two junctions, and minor losses are negligible. If the diameter of pipe $1$ is twice the diameter of pipe $2$ ($D_1 = 2D_2$), what is the flow-rate ratio $\\dot{V}_1 / \\dot{V}_2$?",
+      "options": [
+        { "label": "A", "text": "$5.66$", "correct": true },
+        { "label": "B", "text": "$4.00$", "correct": false },
+        { "label": "C", "text": "$2.00$", "correct": false },
+        { "label": "D", "text": "$8.00$", "correct": false }
+      ],
+      "solution": "For parallel pipes with equal head loss ($h_{L,1} = h_{L,2}$), Çengel §14-7 gives $\\dfrac{\\dot{V}_1}{\\dot{V}_2} = \\left(\\dfrac{f_2 L_2}{f_1 L_1}\\right)^{1/2}\\left(\\dfrac{D_1}{D_2}\\right)^{5/2}$. Since $f_1 = f_2$, $L_1 = L_2$, and $D_1/D_2 = 2$, we obtain $\\dfrac{\\dot{V}_1}{\\dot{V}_2} = 2^{5/2} = 4\\sqrt{2} \\approx 5.66$.",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Ch. 14, §14-7 (cf. Prob. 14–81)",
+      "tags": ["parallel-pipes", "piping-networks"]
+    },
+    {
+      "key": "cengel-14-82-parallel-cast-iron",
+      "type": "mcq",
+      "prompt": "A cast iron water distribution line splits into two parallel branches of identical diameter $D = 30\\,\\text{cm}$ under fully turbulent flow with negligible minor losses. Branch $A$ is $1000\\,\\text{m}$ long and carries $0.400\\,\\text{m}^3/\\text{s}$, while branch $B$ is $3000\\,\\text{m}$ long. What is the flow rate through branch $B$?",
+      "image": "/diagrams/get-205/pumps-turbines-and-hydropower-systems-fig-p14-82.png",
+      "options": [
+        { "label": "A", "text": "$0.133\\,\\text{m}^3/\\text{s}$", "correct": false },
+        { "label": "B", "text": "$0.231\\,\\text{m}^3/\\text{s}$", "correct": true },
+        { "label": "C", "text": "$0.283\\,\\text{m}^3/\\text{s}$", "correct": false },
+        { "label": "D", "text": "$0.693\\,\\text{m}^3/\\text{s}$", "correct": false }
+      ],
+      "solution": "In fully turbulent rough-pipe flow with identical diameters and materials, $f_A \\approx f_B$. Equating head losses across the parallel branches ($h_{L,A} = h_{L,B}$) gives $\\dfrac{\\dot{V}_B}{\\dot{V}_A} = \\sqrt{\\dfrac{L_A}{L_B}} = \\sqrt{\\dfrac{1000}{3000}} = \\dfrac{1}{\\sqrt{3}}$. Thus $\\dot{V}_B = \\dfrac{0.400}{\\sqrt{3}} = 0.231\\,\\text{m}^3/\\text{s}$.",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Ch. 14, Prob. 14–82",
+      "tags": ["parallel-pipes", "fully-turbulent"]
+    },
+    {
+      "key": "cengel-14-100-parallel-length-ratio",
+      "type": "mcq",
+      "prompt": "Two pipes of identical diameter and material are connected in parallel, and pipe $A$ is twice as long as pipe $B$ ($L_A = 2L_B$). Assuming fully turbulent flow (identical friction factors) and negligible minor losses, what is the flow-rate ratio $\\dot{V}_A / \\dot{V}_B$?",
+      "options": [
+        { "label": "A", "text": "$0.500$", "correct": false },
+        { "label": "B", "text": "$1.414$", "correct": false },
+        { "label": "C", "text": "$0.707$", "correct": true },
+        { "label": "D", "text": "$0.250$", "correct": false }
+      ],
+      "solution": "Because the pipes are in parallel with $D_A = D_B$ and $f_A = f_B$, equal head loss requires $L_A \\dot{V}_A^2 = L_B \\dot{V}_B^2$. Therefore $\\dfrac{\\dot{V}_A}{\\dot{V}_B} = \\sqrt{\\dfrac{L_B}{L_A}} = \\sqrt{\\dfrac{1}{2}} = 0.707$.",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Ch. 14, Prob. 14–100",
+      "tags": ["parallel-pipes", "piping-networks"]
+    },
+    {
+      "key": "cengel-14-79-pressurized-reservoir",
+      "type": "mcq",
+      "prompt": "Two reservoirs $A$ and $B$ with equal water levels are connected by a $40\\text{-m}$-long, $2\\text{-cm}$-diameter cast iron pipe ($\\varepsilon = 0.00026\\,\\text{m}$) having a sharp-edged entrance ($K_L = 0.5$), a swing check valve ($K_L = 2.0$), a fully open gate valve ($K_L = 0.2$), and a submerged exit ($K_L = 1.0$). Reservoir $B$ is open to the atmosphere at $88\\,\\text{kPa}$. For water at $10^\\circ\\text{C}$ ($\\rho = 999.7\\,\\text{kg/m}^3$, $\\mu = 1.307 \\times 10^{-3}\\,\\text{kg/m}\\cdot\\text{s}$) flowing at $1.2\\,\\text{L/s}$, what is the absolute air pressure above reservoir $A$?",
+      "image": "/diagrams/get-205/pumps-turbines-and-hydropower-systems-fig-p14-79.png",
+      "options": [
+        { "label": "A", "text": "$645\\,\\text{kPa}$", "correct": false },
+        { "label": "B", "text": "$512\\,\\text{kPa}$", "correct": false },
+        { "label": "C", "text": "$821\\,\\text{kPa}$", "correct": false },
+        { "label": "D", "text": "$733\\,\\text{kPa}$", "correct": true }
+      ],
+      "solution": "The mean velocity is $V = \\dfrac{0.0012}{\\pi(0.02)^2/4} = 3.820\\,\\text{m/s}$, giving $\\text{Re} = \\dfrac{(999.7)(3.820)(0.02)}{1.307 \\times 10^{-3}} = 58{,}430$ and $\\varepsilon/D = 0.013$. Solving the Colebrook equation gives $f = 0.0424$. With $\\sum K_L = 0.5 + 2.0 + 0.2 + 1.0 = 3.7$, the total head loss is $h_L = \\left(0.0424\\dfrac{40}{0.02} + 3.7\\right)\\dfrac{3.820^2}{2(9.81)} = 65.76\\,\\text{m}$. From the energy equation ($z_A = z_B$), $P_A = P_B + \\rho g h_L = 88 + (999.7)(9.81)(65.76)/1000 = 88 + 645 = 733\\,\\text{kPa}$.",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Ch. 14, Prob. 14–79",
+      "tags": ["energy-equation", "minor-losses", "colebrook"]
+    },
+    {
+      "key": "cengel-14-87-recirculating-pump-power",
+      "type": "mcq",
+      "prompt": "A closed hot-water ($60^\\circ\\text{C}$, $\\rho = 983.3\\,\\text{kg/m}^3$, $\\mu = 0.467 \\times 10^{-3}\\,\\text{kg/m}\\cdot\\text{s}$) recirculating loop consists of $40\\,\\text{m}$ of $1.2\\text{-cm}$-diameter cast iron pipe ($\\varepsilon = 0.00026\\,\\text{m}$), six $90^\\circ$ threaded smooth bends ($K_L = 0.9$ each), and two fully open gate valves ($K_L = 0.2$ each). If the mean velocity is $2.5\\,\\text{m/s}$ and the pump efficiency is $70\\%$, what is the required pump power input?",
+      "options": [
+        { "label": "A", "text": "$0.217\\,\\text{kW}$", "correct": true },
+        { "label": "B", "text": "$0.152\\,\\text{kW}$", "correct": false },
+        { "label": "C", "text": "$0.106\\,\\text{kW}$", "correct": false },
+        { "label": "D", "text": "$0.310\\,\\text{kW}$", "correct": false }
+      ],
+      "solution": "The volumetric flow rate is $\\dot{V} = \\dfrac{\\pi(0.012)^2}{4}(2.5) = 2.827 \\times 10^{-4}\\,\\text{m}^3/\\text{s}$. The Reynolds number is $\\text{Re} = \\dfrac{(983.3)(2.5)(0.012)}{0.467 \\times 10^{-3}} = 63{,}170$, with $\\varepsilon/D = 0.00026/0.012 = 0.0217$, yielding $f = 0.05075$ from the Colebrook equation. With $\\sum K_L = 6(0.9) + 2(0.2) = 5.8$, $h_L = \\left(0.05075\\dfrac{40}{0.012} + 5.8\\right)\\dfrac{2.5^2}{2(9.81)} = 55.73\\,\\text{m}$. Thus $\\dot{W}_{\\text{pump}} = \\dfrac{\\rho g \\dot{V} h_L}{\\eta_p} = \\dfrac{(983.3)(9.81)(2.827 \\times 10^{-4})(55.73)}{0.70} = 217\\,\\text{W} = 0.217\\,\\text{kW}$.",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Ch. 14, Prob. 14–87",
+      "tags": ["pump-power", "head-loss", "recirculating-loop"]
+    },
+    {
+      "key": "pump-operating-point-quadratic",
+      "type": "mcq",
+      "prompt": "A centrifugal pump has characteristic curve $H_p = 50 - 2400 Q^2$ and supplies a piping network whose system demand curve is $H_{\\text{sys}} = 14 + 1200 Q^2$ (with $H$ in $\\text{m}$ and $Q$ in $\\text{m}^3/\\text{s}$). What are the operating flow rate $Q_{\\text{op}}$ and head $H_{\\text{op}}$ at the duty point?",
+      "image": "/diagrams/get-205/pumps-turbines-and-hydropower-systems-fig-14-46-pump-system-curves.png",
+      "options": [
+        { "label": "A", "text": "$Q_{\\text{op}} = 0.173\\,\\text{m}^3/\\text{s}$, $H_{\\text{op}} = 50.0\\,\\text{m}$", "correct": false },
+        { "label": "B", "text": "$Q_{\\text{op}} = 0.100\\,\\text{m}^3/\\text{s}$, $H_{\\text{op}} = 26.0\\,\\text{m}$", "correct": true },
+        { "label": "C", "text": "$Q_{\\text{op}} = 0.100\\,\\text{m}^3/\\text{s}$, $H_{\\text{op}} = 14.0\\,\\text{m}$", "correct": false },
+        { "label": "D", "text": "$Q_{\\text{op}} = 0.133\\,\\text{m}^3/\\text{s}$, $H_{\\text{op}} = 35.2\\,\\text{m}$", "correct": false }
+      ],
+      "solution": "The operating point occurs where the pump characteristic curve intersects the system curve: $H_p = H_{\\text{sys}} \\implies 50 - 2400 Q^2 = 14 + 1200 Q^2 \\implies 3600 Q^2 = 36 \\implies Q^2 = 0.010 \\implies Q_{\\text{op}} = 0.100\\,\\text{m}^3/\\text{s}$. Substituting back gives $H_{\\text{op}} = 14 + 1200(0.010) = 26.0\\,\\text{m}$.",
+      "difficulty": "medium",
+      "source": "GET 205 CBT Bank (Çengel §14-7 method)",
+      "tags": ["operating-point", "system-curve", "pump-curve"]
+    },
+    {
+      "key": "pumps-series-vs-parallel-curves",
+      "type": "mcq",
+      "prompt": "Which statement correctly compares the composite characteristic curves of two identical centrifugal pumps connected in series versus in parallel?",
+      "image": "/diagrams/get-205/pumps-turbines-and-hydropower-systems-ahmari-fig-10-6-pumps-series.png",
+      "options": [
+        { "label": "A", "text": "Pumps in series double the flow rate at the same head, whereas pumps in parallel double the head at the same flow rate.", "correct": false },
+        { "label": "B", "text": "Pumps in parallel always deliver exactly twice the single-pump operating flow rate in any piping system.", "correct": false },
+        { "label": "C", "text": "Pumps in series double the head at the same flow rate (ideal for steep, high-head system curves), whereas pumps in parallel double the flow rate at the same head (ideal for flat, high-flow system curves).", "correct": true },
+        { "label": "D", "text": "Both series and parallel arrangements double both head and flow rate simultaneously.", "correct": false }
+      ],
+      "solution": "In series, the same discharge passes sequentially through both pumps, so heads add vertically at each $Q$ ($H_{\\text{series}} = H_1 + H_2$). In parallel, both pumps operate across the same head difference, so discharges add horizontally at each $H$ ($Q_{\\text{parallel}} = Q_1 + Q_2$). Because real system curves slope upward with $Q^2$, actual operating flow with parallel pumps increases by less than a factor of $2$.",
+      "difficulty": "easy",
+      "source": "Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 10 (§7.4–7.5)",
+      "tags": ["pumps-in-series", "pumps-in-parallel"]
+    },
+    {
+      "key": "pump-motor-electric-power",
+      "type": "mcq",
+      "prompt": "A centrifugal pump delivers $0.040\\,\\text{m}^3/\\text{s}$ of water ($\\rho = 1000\\,\\text{kg/m}^3$) against a useful head of $25.0\\,\\text{m}$. If the pump efficiency is $75\\%$ and the electric motor efficiency is $88\\%$, what is the electric power drawn by the motor?",
+      "options": [
+        { "label": "A", "text": "$9.81\\,\\text{kW}$", "correct": false },
+        { "label": "B", "text": "$13.08\\,\\text{kW}$", "correct": false },
+        { "label": "C", "text": "$6.47\\,\\text{kW}$", "correct": false },
+        { "label": "D", "text": "$14.86\\,\\text{kW}$", "correct": true }
+      ],
+      "solution": "The useful hydraulic power is $\\dot{W}_u = \\rho g Q H = (1000)(9.81)(0.040)(25.0) = 9.81\\,\\text{kW}$. The combined pump-motor efficiency is $\\eta_{\\text{pump-motor}} = \\eta_p \\eta_m = (0.75)(0.88) = 0.66$. Therefore, $\\dot{W}_{\\text{elect}} = \\dfrac{\\dot{W}_u}{\\eta_p \\eta_m} = \\dfrac{9.81}{0.66} = 14.86\\,\\text{kW}$.",
+      "difficulty": "medium",
+      "source": "GET 205 CBT Bank (Çengel Eq. 14–63)",
+      "tags": ["pump-efficiency", "electric-power"]
+    },
+    {
+      "key": "pump-affinity-laws-speed-power",
+      "type": "mcq",
+      "prompt": "A centrifugal pump draws $16.0\\,\\text{kW}$ of shaft power while operating at $1500\\,\\text{rpm}$. Using the pump affinity laws, what brake shaft power is required when the same pump (same impeller diameter and fluid density) is sped up to $1800\\,\\text{rpm}$?",
+      "options": [
+        { "label": "A", "text": "$27.65\\,\\text{kW}$", "correct": true },
+        { "label": "B", "text": "$19.20\\,\\text{kW}$", "correct": false },
+        { "label": "C", "text": "$23.04\\,\\text{kW}$", "correct": false },
+        { "label": "D", "text": "$33.18\\,\\text{kW}$", "correct": false }
+      ],
+      "solution": "For constant impeller diameter and fluid density, the pump affinity laws give $P_2 / P_1 = (N_2 / N_1)^3$. With $N_2 / N_1 = 1800 / 1500 = 1.2$, we obtain $P_2 = 16.0 \\times (1.2)^3 = 16.0 \\times 1.728 = 27.65\\,\\text{kW}$.",
+      "difficulty": "medium",
+      "source": "GET 205 CBT Bank (Pump Affinity Laws)",
+      "tags": ["affinity-laws", "pump-scaling"]
+    },
+    {
+      "key": "pump-npsh-cavitation-margin",
+      "type": "mcq",
+      "prompt": "A centrifugal pump lifts water at $30^\\circ\\text{C}$ ($\\rho = 996\\,\\text{kg/m}^3$, $P_v = 4.25\\,\\text{kPa}$) from an open reservoir where $P_{\\text{atm}} = 100.0\\,\\text{kPa}$. The pump centerline is $z_s = 3.00\\,\\text{m}$ above the reservoir free surface and suction-pipe head losses total $h_{L,s} = 1.50\\,\\text{m}$. What is the available net positive suction head ($\\text{NPSH}_A$)?",
+      "image": "/diagrams/get-205/pumps-turbines-and-hydropower-systems-ahmari-fig-10-4-static-heads.png",
+      "options": [
+        { "label": "A", "text": "$9.80\\,\\text{m}$", "correct": false },
+        { "label": "B", "text": "$5.30\\,\\text{m}$", "correct": true },
+        { "label": "C", "text": "$6.80\\,\\text{m}$", "correct": false },
+        { "label": "D", "text": "$11.30\\,\\text{m}$", "correct": false }
+      ],
+      "solution": "Using $\\text{NPSH}_A = \\dfrac{P_{\\text{atm}} - P_v}{\\rho g} - z_s - h_{L,s}$, we compute $\\dfrac{100{,}000 - 4250}{(996)(9.81)} = \\dfrac{95{,}750}{9770.8} = 9.80\\,\\text{m}$. Subtracting the static suction lift and suction friction loss gives $\\text{NPSH}_A = 9.80 - 3.00 - 1.50 = 5.30\\,\\text{m}$.",
+      "difficulty": "medium",
+      "source": "GET 205 CBT Bank (Cavitation & NPSH)",
+      "tags": ["npsh", "cavitation", "suction-head"]
+    },
+    {
+      "key": "cavitation-prevention-measures",
+      "type": "mcq",
+      "prompt": "A centrifugal pump is experiencing cavitation at its impeller eye ($\\text{NPSH}_A < \\text{NPSH}_R$). Which of the following changes will INCREASE $\\text{NPSH}_A$ and help eliminate cavitation?",
+      "options": [
+        { "label": "A", "text": "Raising the pump to a higher elevation above the sump", "correct": false },
+        { "label": "B", "text": "Heating the pumped liquid to reduce its viscosity", "correct": false },
+        { "label": "C", "text": "Lowering the pump below the supply reservoir surface (flooded suction) and using a shorter, larger-diameter suction pipe", "correct": true },
+        { "label": "D", "text": "Partially closing a throttling valve on the suction side of the pump", "correct": false }
+      ],
+      "solution": "Since $\\text{NPSH}_A = \\dfrac{P_{\\text{atm}} - P_v}{\\rho g} - z_s - h_{L,s}$, lowering the pump (making $z_s$ smaller or negative for flooded suction) and enlarging/shortening the suction line (reducing $h_{L,s}$) directly increase $\\text{NPSH}_A$. Raising the pump, heating the liquid (which raises $P_v$), or throttling the suction line all reduce $\\text{NPSH}_A$ and worsen cavitation.",
+      "difficulty": "easy",
+      "source": "GET 205 CBT Bank (Ahmari & Kabir Exp. 10 / Çengel)",
+      "tags": ["cavitation", "npsh", "pump-installation"]
+    },
+    {
+      "key": "pelton-optimal-bucket-speed-theory",
+      "type": "mcq",
+      "prompt": "In an idealized Pelton impulse turbine whose buckets reverse a water jet of absolute speed $V_S$ by $180^\\circ$ without friction, at what bucket peripheral speed $U_S$ does the absolute exit velocity of the water become zero so that maximum kinetic energy is transferred to the runner?",
+      "image": "/diagrams/get-205/pumps-turbines-and-hydropower-systems-osu-fig-5-15-pelton-velocities.png",
+      "options": [
+        { "label": "A", "text": "$U_S = 0$", "correct": false },
+        { "label": "B", "text": "$U_S = V_S$", "correct": false },
+        { "label": "C", "text": "$U_S = \\dfrac{V_S}{\\sqrt{2}}$", "correct": false },
+        { "label": "D", "text": "$U_S = \\dfrac{V_S}{2}$", "correct": true }
+      ],
+      "solution": "In the moving bucket frame, the jet enters at $V_B = V_S - U_S$ and exits reversed at $V'_B = -(V_S - U_S)$. Transforming back to the stationary frame gives $V'_S = V'_B + U_S = -V_S + 2U_S$. Setting $V'_S = 0$ yields $U_S = V_S / 2$, which maximizes wheel power $P = \\rho Q U_S(V_S - U_S)(1 - \\cos\\beta)$.",
+      "difficulty": "easy",
+      "source": "Giebultowicz, Energy Alternatives, Ch. 5 (§5.2.2)",
+      "tags": ["pelton-turbine", "impulse-turbine"]
+    },
+    {
+      "key": "pelton-jet-and-optimal-bucket-speed",
+      "type": "mcq",
+      "prompt": "A Pelton turbine nozzle has a velocity coefficient $C_v = 0.98$ and operates under a net head of $H_{\\text{net}} = 320\\,\\text{m}$. What are the water jet velocity $V_j$ and the optimal bucket peripheral speed $U_{\\text{opt}}$?",
+      "options": [
+        { "label": "A", "text": "$V_j = 77.65\\,\\text{m/s}$, $U_{\\text{opt}} = 38.83\\,\\text{m/s}$", "correct": true },
+        { "label": "B", "text": "$V_j = 79.24\\,\\text{m/s}$, $U_{\\text{opt}} = 39.62\\,\\text{m/s}$", "correct": false },
+        { "label": "C", "text": "$V_j = 54.91\\,\\text{m/s}$, $U_{\\text{opt}} = 27.45\\,\\text{m/s}$", "correct": false },
+        { "label": "D", "text": "$V_j = 77.65\\,\\text{m/s}$, $U_{\\text{opt}} = 54.91\\,\\text{m/s}$", "correct": false }
+      ],
+      "solution": "The nozzle jet velocity is $V_j = C_v\\sqrt{2gH_{\\text{net}}} = 0.98\\sqrt{2(9.81)(320)} = 0.98(79.236) = 77.65\\,\\text{m/s}$. For maximum hydraulic efficiency, the optimal bucket peripheral speed is $U_{\\text{opt}} = V_j / 2 = 38.83\\,\\text{m/s}$.",
+      "difficulty": "medium",
+      "source": "GET 205 CBT Bank (Giebultowicz §5.2.2)",
+      "tags": ["pelton-turbine", "nozzle-velocity"]
+    },
+    {
+      "key": "francis-turbine-reversibility-pshp",
+      "type": "mcq",
+      "prompt": "Why are Francis turbines chosen for the vast majority of modern pumped-storage hydroelectric plants (PSHP)?",
+      "image": "/diagrams/get-205/pumps-turbines-and-hydropower-systems-osu-fig-5-10-francis-turbine.png",
+      "options": [
+        { "label": "A", "text": "They operate in air at atmospheric pressure using free high-velocity jets.", "correct": false },
+        { "label": "B", "text": "They are reversible radial-to-axial reaction machines that can run downhill as turbines and uphill as motor-driven pumps while maintaining constant speed across varying flows.", "correct": true },
+        { "label": "C", "text": "They are strictly axial-flow propellers designed exclusively for heads below $10\\,\\text{m}$.", "correct": false },
+        { "label": "D", "text": "They eliminate frictional head losses in the penstock during pumping mode.", "correct": false }
+      ],
+      "solution": "As detailed in Giebultowicz §5.2.1 and §5.4, the Francis turbine's spiral volute casing, adjustable wicket gates, and radial-to-axial mixed-flow runner make it a reversible double-action machine capable of both power generation and high-head pumping in a single unit.",
+      "difficulty": "easy",
+      "source": "Giebultowicz, Energy Alternatives, Ch. 5 (§5.2.1 & §5.4)",
+      "tags": ["francis-turbine", "pshp", "reaction-turbine"]
+    },
+    {
+      "key": "turbine-selection-low-head-kaplan",
+      "type": "mcq",
+      "prompt": "A run-of-river hydroelectric site has a low net head of $H_{\\text{net}} = 14\\,\\text{m}$ and a very large, seasonally varying river discharge of $Q = 180\\,\\text{m}^3/\\text{s}$ (corresponding to a high metric specific speed $N_s > 400$). Which turbine type is best suited to this site?",
+      "image": "/diagrams/get-205/pumps-turbines-and-hydropower-systems-osu-fig-5-9-kaplan-turbine.png",
+      "options": [
+        { "label": "A", "text": "Single-jet Pelton impulse turbine", "correct": false },
+        { "label": "B", "text": "Reciprocating positive-displacement turbine", "correct": false },
+        { "label": "C", "text": "Kaplan axial-flow reaction turbine with adjustable-pitch blades", "correct": true },
+        { "label": "D", "text": "High-head multi-jet Pelton wheel", "correct": false }
+      ],
+      "solution": "Low-head ($2\\text{–}50\\,\\text{m}$), very high-discharge sites have high specific speeds ($N_s \\approx 300\\text{–}1000$). The Kaplan axial-flow propeller turbine with adjustable runner blades and wicket gates sustains efficiencies above $90\\%$ across wide seasonal flow variations at low head.",
+      "difficulty": "medium",
+      "source": "GET 205 CBT Bank (Giebultowicz §5.2.1 & Specific Speed Selection)",
+      "tags": ["kaplan-turbine", "specific-speed", "turbine-selection"]
+    },
+    {
+      "key": "hydropower-net-head-electrical-output",
+      "type": "mcq",
+      "prompt": "A hydroelectric dam has a gross head of $H_{\\text{gross}} = 120\\,\\text{m}$ and penstock head losses of $h_L = 8.0\\,\\text{m}$ at a discharge of $Q = 35.0\\,\\text{m}^3/\\text{s}$ ($\\rho = 1000\\,\\text{kg/m}^3$). If the turbine efficiency is $\\eta_t = 90\\%$ and the generator efficiency is $\\eta_g = 95\\%$, what is the electrical power output of the station?",
+      "image": "/diagrams/get-205/pumps-turbines-and-hydropower-systems-osu-fig-5-8-dam-head.png",
+      "options": [
+        { "label": "A", "text": "$38.46\\,\\text{MW}$", "correct": false },
+        { "label": "B", "text": "$35.23\\,\\text{MW}$", "correct": false },
+        { "label": "C", "text": "$44.99\\,\\text{MW}$", "correct": false },
+        { "label": "D", "text": "$32.88\\,\\text{MW}$", "correct": true }
+      ],
+      "solution": "First subtract penstock losses to obtain net head: $H_{\\text{net}} = H_{\\text{gross}} - h_L = 120 - 8.0 = 112.0\\,\\text{m}$. The electrical output is $P_{\\text{elec}} = \\eta_t \\eta_g \\rho g Q H_{\\text{net}} = (0.90)(0.95)(1000)(9.81)(35.0)(112.0) = 32.88 \\times 10^6\\,\\text{W} = 32.88\\,\\text{MW}$. (Using gross head $120\\,\\text{m}$ erroneously gives $35.23\\,\\text{MW}$.)",
+      "difficulty": "medium",
+      "source": "GET 205 CBT Bank (Giebultowicz Ch. 5 & Çengel Ch. 12)",
+      "tags": ["hydropower", "net-head", "electrical-power"]
+    },
+    {
+      "key": "hydropower-average-power-capacity-factor",
+      "type": "mcq",
+      "prompt": "A hydroelectric station with an installed rated capacity of $600\\,\\text{MW}$ generates $2102.4\\,\\text{GWh}$ of electricity over a $365\\text{-day}$ year ($8760\\,\\text{hours}$). What are its average annual power output and capacity factor?",
+      "options": [
+        { "label": "A", "text": "$P_{\\text{avg}} = 240.0\\,\\text{MW}$, $\\text{CF} = 40.0\\%$", "correct": true },
+        { "label": "B", "text": "$P_{\\text{avg}} = 360.0\\,\\text{MW}$, $\\text{CF} = 60.0\\%$", "correct": false },
+        { "label": "C", "text": "$P_{\\text{avg}} = 240.0\\,\\text{MW}$, $\\text{CF} = 24.0\\%$", "correct": false },
+        { "label": "D", "text": "$P_{\\text{avg}} = 576.0\\,\\text{MW}$, $\\text{CF} = 96.0\\%$", "correct": false }
+      ],
+      "solution": "Convert $2102.4\\,\\text{GWh} = 2{,}102{,}400\\,\\text{MWh}$. Dividing by $8760\\,\\text{h/yr}$ gives average power $P_{\\text{avg}} = \\dfrac{2{,}102{,}400}{8760} = 240.0\\,\\text{MW}$. The capacity factor is $\\text{CF} = \\dfrac{P_{\\text{avg}}}{P_{\\text{rated}}} = \\dfrac{240.0}{600.0} = 0.400 = 40.0\\%$.",
+      "difficulty": "medium",
+      "source": "GET 205 CBT Bank (cf. Giebultowicz Ch. 5 Grand Coulee / Hoover Dam analysis)",
+      "tags": ["hydropower", "annual-energy", "capacity-factor"]
+    },
+    {
+      "key": "pshp-round-trip-efficiency",
+      "type": "mcq",
+      "prompt": "A pumped-storage hydroelectric plant (PSHP) operates between two reservoirs with gross elevation difference $H_{\\text{gross}} = 250\\,\\text{m}$. Penstock head loss is $h_{L,p} = 15\\,\\text{m}$ during pumping and $h_{L,t} = 10\\,\\text{m}$ during generation. If the pump-motor efficiency is $\\eta_{pm} = 82\\%$ and the turbine-generator efficiency is $\\eta_{tg} = 88\\%$, what is the plant's round-trip energy storage efficiency $\\eta_{\\text{RT}}$?",
+      "image": "/diagrams/get-205/pumps-turbines-and-hydropower-systems-osu-fig-5-17-pshp-layout.png",
+      "options": [
+        { "label": "A", "text": "$72.2\\%$", "correct": false },
+        { "label": "B", "text": "$79.7\\%$", "correct": false },
+        { "label": "C", "text": "$65.4\\%$", "correct": true },
+        { "label": "D", "text": "$68.0\\%$", "correct": false }
+      ],
+      "solution": "During pumping, the required total head is $H_{\\text{total,pump}} = H_{\\text{gross}} + h_{L,p} = 250 + 15 = 265\\,\\text{m}$. During generation, the net available head is $H_{\\text{net,gen}} = H_{\\text{gross}} - h_{L,t} = 250 - 10 = 240\\,\\text{m}$. Therefore, $\\eta_{\\text{RT}} = \\eta_{pm}\\,\\eta_{tg}\\,\\dfrac{H_{\\text{net,gen}}}{H_{\\text{total,pump}}} = (0.82)(0.88)\\left(\\dfrac{240}{265}\\right) = 0.7216 \\times 0.9057 = 0.6535 \\approx 65.4\\%$.",
+      "difficulty": "hard",
+      "source": "GET 205 CBT Bank (Giebultowicz §5.4 PSHP)",
+      "tags": ["pshp", "round-trip-efficiency", "hydropower"]
+    }
+  ]
+}

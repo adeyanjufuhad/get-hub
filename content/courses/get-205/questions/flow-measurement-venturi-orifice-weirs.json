@@ -1,0 +1,284 @@
+{
+  "topicSlug": "flow-measurement-venturi-orifice-weirs",
+  "questions": [
+    {
+      "key": "venturi-manometer-deflection-direction",
+      "type": "mcq",
+      "prompt": "A glass U-tube manometer filled with oil is connected across a converging air duct as shown in the figure. Which configuration correctly shows the oil levels during steady flow, and what happens if the flow direction is reversed?",
+      "image": "/diagrams/get-205/flow-measurement-venturi-orifice-weirs-fig-p12-23c-manometer-direction.png",
+      "options": [
+        { "label": "A", "text": "Configuration $(a)$, and it remains $(a)$ even if the flow direction is reversed", "correct": true },
+        { "label": "B", "text": "Configuration $(a)$, and it switches to $(b)$ if the flow direction is reversed", "correct": false },
+        { "label": "C", "text": "Configuration $(b)$, and it remains $(b)$ even if the flow direction is reversed", "correct": false },
+        { "label": "D", "text": "Configuration $(b)$, and it switches to $(a)$ if the flow direction is reversed", "correct": false }
+      ],
+      "solution": "By continuity ($A_1 V_1 = A_2 V_2$), the fluid velocity is always higher in the smaller cross section (throat) than in the wider section. By Bernoulli's equation for a horizontal duct ($P + \\frac{1}{2}\\rho V^2 = \\text{constant}$), higher velocity produces a **lower static pressure** at the throat. Because the upstream tap has the higher pressure, it pushes the manometer oil downward on the left and upward into the throat leg on the right—giving configuration **$(a)$**. If the flow direction is reversed, velocity is still higher and static pressure is still lower in the narrow section, so the oil still rises in the right (narrow) leg, remaining in configuration **$(a)$**.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Prob. 12–23C.*",
+      "difficulty": "easy",
+      "tags": ["venturi-meter", "differential-manometer", "bernoulli"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Prob. 12–23C"
+    },
+    {
+      "key": "venturi-water-piezometer-discharge",
+      "type": "mcq",
+      "prompt": "Water flows steadily through the horizontal laboratory Venturi duct shown (inlet diameter $D_1 = 25.0\\,\\text{mm}$ at $h_1$ and throat diameter $D_2 = 10.0\\,\\text{mm}$ at $h_5$). The static water piezometer head difference is $h_1 - h_5 = 120\\,\\text{mm}$ and the discharge coefficient is $C_d = 0.96$. What is the actual volumetric flow rate $Q_a$?",
+      "image": "/diagrams/get-205/flow-measurement-venturi-orifice-weirs-fig-2-2-venturi-duct.png",
+      "options": [
+        { "label": "A", "text": "$0.0829\\,\\text{L/s}$", "correct": false },
+        { "label": "B", "text": "$0.117\\,\\text{L/s}$", "correct": true },
+        { "label": "C", "text": "$0.122\\,\\text{L/s}$", "correct": false },
+        { "label": "D", "text": "$0.469\\,\\text{L/s}$", "correct": false }
+      ],
+      "solution": "1. **Throat area and diameter ratio:**\n$$\\beta = \\frac{D_2}{D_1} = \\frac{10.0}{25.0} = 0.400, \\qquad A_2 = \\frac{\\pi}{4}(0.0100\\,\\text{m})^2 = 7.854 \\times 10^{-5}\\,\\text{m}^2$$\n$$\\sqrt{1 - \\beta^4} = \\sqrt{1 - (0.400)^4} = \\sqrt{0.9744} = 0.9871$$\n2. **Actual discharge (with $\\Delta h = 0.120\\,\\text{m}$):**\n$$Q_a = C_d \\frac{A_2}{\\sqrt{1 - \\beta^4}} \\sqrt{2g\\Delta h} = (0.96)\\frac{7.854 \\times 10^{-5}}{0.9871}\\sqrt{2(9.81)(0.120)}$$\n$$Q_a = (7.638 \\times 10^{-5})(1.5344) = 1.172 \\times 10^{-4}\\,\\text{m}^3/\\text{s} = 0.117\\,\\text{L/s}$$\n*(Distractors: $0.122\\,\\text{L/s}$ omits $C_d$; $0.0829\\,\\text{L/s}$ omits the factor of $2$ in $\\sqrt{2g\\Delta h}$; $0.469\\,\\text{L/s}$ uses $\\pi D^2$ instead of $\\frac{\\pi}{4}D^2$.)*\n\n*Source: Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 2 (Armfield F1-15 Venturi geometry).*",
+      "difficulty": "medium",
+      "tags": ["venturi-meter", "piezometer", "discharge"],
+      "source": "Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 2"
+    },
+    {
+      "key": "venturi-mercury-manometer-discharge",
+      "type": "mcq",
+      "prompt": "Water ($\\text{SG}_f = 1.00$) flows through a horizontal Venturi meter of inlet diameter $D_1 = 160\\,\\text{mm}$ and throat diameter $D_2 = 80\\,\\text{mm}$ with $C_d = 0.98$. A mercury U-tube differential manometer ($\\text{SG}_m = 13.6$) connected between the inlet and throat shows a deflection of $h_m = 200\\,\\text{mm}$. Determine the actual volumetric flow rate $Q_a$.",
+      "options": [
+        { "label": "A", "text": "$10.08\\,\\text{L/s}$", "correct": false },
+        { "label": "B", "text": "$34.64\\,\\text{L/s}$", "correct": false },
+        { "label": "C", "text": "$35.77\\,\\text{L/s}$", "correct": true },
+        { "label": "D", "text": "$37.17\\,\\text{L/s}$", "correct": false }
+      ],
+      "solution": "1. **Convert mercury manometer reading to meters of water:**\n$$\\Delta h = h_m\\left(\\frac{\\text{SG}_m}{\\text{SG}_f} - 1\\right) = 0.200\\left(\\frac{13.6}{1.00} - 1\\right) = 0.200(12.6) = 2.520\\,\\text{m}$$\n2. **Throat area and velocity-of-approach factor:**\n$$\\beta = \\frac{80}{160} = 0.500, \\qquad A_2 = \\frac{\\pi}{4}(0.080)^2 = 5.0265 \\times 10^{-3}\\,\\text{m}^2, \\qquad \\sqrt{1 - \\beta^4} = \\sqrt{0.9375} = 0.96825$$\n3. **Actual discharge:**\n$$Q_a = (0.98)\\frac{5.0265 \\times 10^{-3}}{0.96825}\\sqrt{2(9.81)(2.520)} = (5.0875 \\times 10^{-3})(7.0315) = 0.03577\\,\\text{m}^3/\\text{s} = 35.77\\,\\text{L/s}$$\n*(Distractors: $37.17\\,\\text{L/s}$ uses $\\text{SG}_m = 13.6$ instead of $\\text{SG}_m - 1 = 12.6$; $34.64\\,\\text{L/s}$ omits $\\sqrt{1 - \\beta^4}$; $10.08\\,\\text{L/s}$ uses $\\Delta h = h_m$ directly.)*\n\n*Source: GET 205 Exam Bank (Venturi Meter & U-Tube Differential Manometer).*",
+      "difficulty": "medium",
+      "tags": ["venturi-meter", "differential-manometer", "mercury"],
+      "source": "Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 2 & Çengel Ch. 12"
+    },
+    {
+      "key": "venturi-inclined-manometer-effect",
+      "type": "mcq",
+      "prompt": "A Venturi meter carrying water is connected to a mercury U-tube differential manometer as shown. If the meter is tilted upward at $30^\\circ$ to the horizontal while carrying the exact same volumetric flow rate $Q$, how does the manometer deflection $h$ change compared to when the meter is horizontal?",
+      "image": "/diagrams/get-205/flow-measurement-venturi-orifice-weirs-fig-p12-41-inclined-manometer.png",
+      "options": [
+        { "label": "A", "text": "It increases by $\\Delta z\\sin 30^\\circ$ because gravity opposes the upward flow", "correct": false },
+        { "label": "B", "text": "It decreases by $\\Delta z / (\\text{SG}_m - 1)$ because static pressure drops with elevation", "correct": false },
+        { "label": "C", "text": "It increases by a factor of $1/\\cos 30^\\circ$", "correct": false },
+        { "label": "D", "text": "It remains unchanged because the manometer measures the piezometric head difference $\\Delta(P/\\rho g + z)$", "correct": true }
+      ],
+      "solution": "Hydrostatic balance through the U-tube manometer across an inclined Venturi gives:\n$$\\left(\\frac{P_1}{\\rho_f g} + z_1\\right) - \\left(\\frac{P_2}{\\rho_f g} + z_2\\right) = \\Delta h^* = h_m\\left(\\frac{\\text{SG}_m}{\\text{SG}_f} - 1\\right)$$\nMeanwhile, Bernoulli's equation relates the piezometric head drop directly to velocity change: $\\Delta h^* = (V_2^2 - V_1^2)/(2g)$ (or divided by $C_d^2$ with losses). Because the elevation difference $z_2 - z_1$ cancels identically between the pipe hydrostatic pressure drop and the manometer fluid columns, the deflection $h_m$ depends **only on the flow rate $Q$** and is completely independent of orientation.\n\n*Source: Çengel, Turner & Cimbala, Ch. 12 (Inclined Venturi & Manometry).*",
+      "difficulty": "easy",
+      "tags": ["venturi-meter", "inclined-pipe", "piezometric-head"],
+      "source": "Çengel, Turner & Cimbala, Ch. 12 & Ahmari & Kabir, Exp. 2"
+    },
+    {
+      "key": "venturi-inclined-oil-discharge",
+      "type": "mcq",
+      "prompt": "Oil of specific gravity $\\text{SG}_f = 0.80$ flows upward through an inclined Venturi meter ($D_1 = 200\\,\\text{mm}$, $D_2 = 100\\,\\text{mm}$, $C_d = 0.97$). A mercury U-tube differential manometer ($\\text{SG}_m = 13.6$) connected between inlet and throat reads $h_m = 150\\,\\text{mm}$. Determine the actual oil flow rate $Q_a$.",
+      "options": [
+        { "label": "A", "text": "$53.99\\,\\text{L/s}$", "correct": true },
+        { "label": "B", "text": "$47.91\\,\\text{L/s}$", "correct": false },
+        { "label": "C", "text": "$55.65\\,\\text{L/s}$", "correct": false },
+        { "label": "D", "text": "$42.43\\,\\text{L/s}$", "correct": false }
+      ],
+      "solution": "1. **Piezometric head difference in meters of oil (independent of inclination):**\n$$\\Delta h^* = h_m\\left(\\frac{\\text{SG}_m}{\\text{SG}_f} - 1\\right) = 0.150\\left(\\frac{13.6}{0.80} - 1\\right) = 0.150(17.0 - 1) = 0.150(16.0) = 2.400\\,\\text{m of oil}$$\n2. **Geometry:** $\\beta = 100/200 = 0.500$, $A_2 = \\frac{\\pi}{4}(0.100)^2 = 7.854 \\times 10^{-3}\\,\\text{m}^2$, $\\sqrt{1 - \\beta^4} = 0.96825$.\n3. **Actual discharge:**\n$$Q_a = (0.97)\\frac{7.854 \\times 10^{-3}}{0.96825}\\sqrt{2(9.81)(2.400)} = (7.868 \\times 10^{-3})(6.8621) = 0.05399\\,\\text{m}^3/\\text{s} = 53.99\\,\\text{L/s}$$\n*(Distractors: $47.91\\,\\text{L/s}$ mistakenly uses $\\text{SG}_m - 1 = 12.6$ for water instead of $\\text{SG}_m/\\text{SG}_f - 1 = 16.0$; $55.65\\,\\text{L/s}$ drops the $-1$ and uses $17.0$; $42.43\\,\\text{L/s}$ multiplies $\\text{SG}_m \\times \\text{SG}_f$.)*\n\n*Source: GET 205 Exam Bank (Inclined Venturi Carrying Oil).*",
+      "difficulty": "hard",
+      "tags": ["venturi-meter", "inclined-pipe", "oil-flow", "differential-manometer"],
+      "source": "Ahmari & Kabir, Exp. 2 & Çengel Ch. 12"
+    },
+    {
+      "key": "venturi-pressure-gauge-calibration",
+      "type": "mcq",
+      "prompt": "A horizontal Venturi meter ($D_1 = 120\\,\\text{mm}$, $D_2 = 60\\,\\text{mm}$) carries water ($\\rho = 1000\\,\\text{kg/m}^3$) at a measured volumetric flow rate of $Q_a = 18.8\\,\\text{L/s}$. Pressure gauges at the inlet and throat record a pressure drop of $P_1 - P_2 = 22.0\\,\\text{kPa}$. What is the discharge coefficient $C_d$ of the meter?",
+      "options": [
+        { "label": "A", "text": "$0.855$", "correct": false },
+        { "label": "B", "text": "$0.971$", "correct": true },
+        { "label": "C", "text": "$0.942$", "correct": false },
+        { "label": "D", "text": "$1.002$", "correct": false }
+      ],
+      "solution": "1. **Pressure head drop:**\n$$\\Delta h = \\frac{P_1 - P_2}{\\rho g} = \\frac{22{,}000}{(1000)(9.81)} = 2.2426\\,\\text{m}$$\n2. **Theoretical discharge ($\\beta = 60/120 = 0.500$, $A_2 = \\frac{\\pi}{4}(0.060)^2 = 2.8274 \\times 10^{-3}\\,\\text{m}^2$, $\\sqrt{1 - \\beta^4} = 0.96825$):**\n$$Q_t = \\frac{2.8274 \\times 10^{-3}}{0.96825}\\sqrt{2(9.81)(2.2426)} = (2.9201 \\times 10^{-3})(6.6332) = 0.01937\\,\\text{m}^3/\\text{s} = 19.37\\,\\text{L/s}$$\n3. **Discharge coefficient:**\n$$C_d = \\frac{Q_a}{Q_t} = \\frac{18.8}{19.37} = 0.971$$\n*(Note: omitting $\\sqrt{1 - \\beta^4}$ yields the unphysical $C_d = 1.002 > 1$.)*\n\n*Source: Ahmari & Kabir, Exp. 2 (Venturi Calibration).*",
+      "difficulty": "medium",
+      "tags": ["venturi-meter", "calibration", "discharge-coefficient"],
+      "source": "Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 2"
+    },
+    {
+      "key": "venturi-air-water-manometer-cengel",
+      "type": "mcq",
+      "prompt": "Air ($\\rho = 1.20\\,\\text{kg/m}^3$) flows steadily at $200\\,\\text{L/s}$ through a horizontal pipe whose diameter contracts smoothly from $20\\,\\text{cm}$ to $10\\,\\text{cm}$ as shown. Neglecting frictional losses, determine the differential height $h$ of water ($\\rho_w = 1000\\,\\text{kg/m}^3$) in the attached U-tube manometer.",
+      "image": "/diagrams/get-205/flow-measurement-venturi-orifice-weirs-fig-p12-76-venturi-manometer.png",
+      "options": [
+        { "label": "A", "text": "$2.23\\,\\text{cm}$", "correct": false },
+        { "label": "B", "text": "$3.97\\,\\text{cm}$", "correct": false },
+        { "label": "C", "text": "$3.72\\,\\text{cm}$", "correct": true },
+        { "label": "D", "text": "$7.44\\,\\text{cm}$", "correct": false }
+      ],
+      "solution": "1. **Velocities from continuity ($Q = 0.200\\,\\text{m}^3/\\text{s}$):**\n$$A_1 = \\frac{\\pi}{4}(0.20)^2 = 0.03142\\,\\text{m}^2, \\qquad V_1 = \\frac{0.200}{0.03142} = 6.366\\,\\text{m/s}$$\n$$A_2 = \\frac{\\pi}{4}(0.10)^2 = 0.007854\\,\\text{m}^2, \\qquad V_2 = \\frac{0.200}{0.007854} = 25.465\\,\\text{m/s}$$\n2. **Pressure drop from horizontal frictionless Bernoulli equation:**\n$$\\Delta P = P_1 - P_2 = \\frac{1}{2}\\rho_{\\text{air}}\\left(V_2^2 - V_1^2\\right) = \\frac{1}{2}(1.20)\\left(25.465^2 - 6.366^2\\right) = 0.60(607.93) = 364.8\\,\\text{Pa}$$\n3. **Water manometer height (since $\\rho_{\\text{air}} \\ll \\rho_w$):**\n$$h = \\frac{\\Delta P}{\\rho_w g} = \\frac{364.8}{(1000)(9.81)} = 0.03718\\,\\text{m} = 3.72\\,\\text{cm}$$\n*(Distractors: $3.97\\,\\text{cm}$ drops $V_1^2$; $7.44\\,\\text{cm}$ forgets the factor $\\frac{1}{2}$; $2.23\\,\\text{cm}$ uses $(V_2 - V_1)^2$ instead of $V_2^2 - V_1^2$.)*\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Prob. 12–76.*",
+      "difficulty": "medium",
+      "tags": ["venturi-meter", "air-flow", "differential-manometer"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Prob. 12–76"
+    },
+    {
+      "key": "orifice-hydraulic-coefficients-relation",
+      "type": "mcq",
+      "prompt": "A sharp-edged circular tank orifice (shown in the figure) has a coefficient of velocity $C_v = 0.97$ and a coefficient of contraction $C_c = 0.63$. Determine the coefficient of discharge $C_d$ and the ratio of vena contracta diameter to orifice diameter $d_c / d_o$.",
+      "image": "/diagrams/get-205/flow-measurement-venturi-orifice-weirs-fig-6-2-orifice-vena-contracta.png",
+      "options": [
+        { "label": "A", "text": "$C_d = 0.611$, $d_c / d_o = 0.630$", "correct": false },
+        { "label": "B", "text": "$C_d = 0.649$, $d_c / d_o = 0.794$", "correct": false },
+        { "label": "C", "text": "$C_d = 0.782$, $d_c / d_o = 0.630$", "correct": false },
+        { "label": "D", "text": "$C_d = 0.611$, $d_c / d_o = 0.794$", "correct": true }
+      ],
+      "solution": "1. **Coefficient of discharge:**\n$$C_d = C_c C_v = (0.63)(0.97) = 0.6111 \\approx 0.611$$\n2. **Diameter ratio at the vena contracta:** Because $C_c$ is an **area** ratio, $C_c = \\dfrac{A_c}{A_o} = \\left(\\dfrac{d_c}{d_o}\\right)^2$, taking the square root gives:\n$$\\frac{d_c}{d_o} = \\sqrt{C_c} = \\sqrt{0.63} = 0.7937 \\approx 0.794$$\n*(Common exam trap: equating $d_c/d_o$ to $C_c = 0.630$ directly instead of $\\sqrt{C_c}$.)*\n\n*Source: Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 6.*",
+      "difficulty": "easy",
+      "tags": ["orifice", "vena-contracta", "hydraulic-coefficients"],
+      "source": "Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 6"
+    },
+    {
+      "key": "orifice-free-jet-trajectory-cv",
+      "type": "mcq",
+      "prompt": "Water issues horizontally from a sharp-edged circular orifice in the vertical side wall of a large open tank under a constant head $H = 1.80\\,\\text{m}$ above the orifice centerline. A coordinate on the free-jet centerline is measured at horizontal distance $x = 2.00\\,\\text{m}$ and vertical drop $y = 0.60\\,\\text{m}$ below the vena contracta. Neglecting air resistance, what is the coefficient of velocity $C_v$?",
+      "image": "/diagrams/get-205/flow-measurement-venturi-orifice-weirs-fig-6-2-orifice-vena-contracta.png",
+      "options": [
+        { "label": "A", "text": "$0.962$", "correct": true },
+        { "label": "B", "text": "$0.926$", "correct": false },
+        { "label": "C", "text": "$0.463$", "correct": false },
+        { "label": "D", "text": "$1.361$", "correct": false }
+      ],
+      "solution": "From projectile kinematics ($x = V_a t$, $y = \\frac{1}{2}gt^2$) combined with $V_a = C_v\\sqrt{2gH}$ (Ahmari & Kabir Exp. 6, Eq. 11):\n$$C_v = \\frac{x}{\\sqrt{4 y H}} = \\frac{2.00}{\\sqrt{4(0.60)(1.80)}} = \\frac{2.00}{\\sqrt{4.32}} = \\frac{2.00}{2.0785} = 0.962$$\n*(Distractors: $1.361$ uses $\\sqrt{2yH}$ instead of $\\sqrt{4yH}$; $0.463$ omits the square root in $x/(4yH)$; $0.926$ uses $x/(2yH)$.)*\n\n*Source: Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 6, §7.1.*",
+      "difficulty": "medium",
+      "tags": ["orifice", "free-jet", "coefficient-of-velocity"],
+      "source": "Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 6"
+    },
+    {
+      "key": "orifice-free-jet-discharge-cc",
+      "type": "mcq",
+      "prompt": "A sharp-edged circular orifice of diameter $d_o = 20.0\\,\\text{mm}$ in the side wall of a large open water tank operates under a constant head $H = 3.20\\,\\text{m}$ and discharges $Q_a = 1.55\\,\\text{L/s}$. If the coefficient of velocity is $C_v = 0.98$, determine the coefficient of contraction $C_c$ and the vena contracta jet diameter $d_c$.",
+      "options": [
+        { "label": "A", "text": "$C_c = 0.623$, $d_c = 12.45\\,\\text{mm}$", "correct": false },
+        { "label": "B", "text": "$C_c = 0.635$, $d_c = 15.94\\,\\text{mm}$", "correct": true },
+        { "label": "C", "text": "$C_c = 0.635$, $d_c = 12.71\\,\\text{mm}$", "correct": false },
+        { "label": "D", "text": "$C_c = 0.610$, $d_c = 15.62\\,\\text{mm}$", "correct": false }
+      ],
+      "solution": "1. **Theoretical discharge:**\n$$A_o = \\frac{\\pi}{4}(0.0200)^2 = 3.1416 \\times 10^{-4}\\,\\text{m}^2, \\qquad V_t = \\sqrt{2(9.81)(3.20)} = 7.9236\\,\\text{m/s}$$\n$$Q_t = A_o V_t = (3.1416 \\times 10^{-4})(7.9236) = 2.4893 \\times 10^{-3}\\,\\text{m}^3/\\text{s} = 2.489\\,\\text{L/s}$$\n2. **Discharge and contraction coefficients:**\n$$C_d = \\frac{Q_a}{Q_t} = \\frac{1.55}{2.4893} = 0.6227, \\qquad C_c = \\frac{C_d}{C_v} = \\frac{0.6227}{0.98} = 0.6354 \\approx 0.635$$\n3. **Vena contracta diameter:**\n$$d_c = d_o\\sqrt{C_c} = (20.0\\,\\text{mm})\\sqrt{0.6354} = 15.94\\,\\text{mm}$$\n*(Distractor C multiplies $d_o \\times C_c = 12.71\\,\\text{mm}$ instead of $d_o\\sqrt{C_c}$; D multiplies $C_d \\times C_v$ instead of dividing.)*\n\n*Source: Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 6.*",
+      "difficulty": "hard",
+      "tags": ["orifice", "vena-contracta", "coefficient-of-contraction"],
+      "source": "Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 6"
+    },
+    {
+      "key": "pipe-orifice-plate-discharge",
+      "type": "mcq",
+      "prompt": "Water ($\\rho = 1000\\,\\text{kg/m}^3$) flows through a $200\\,\\text{mm}$-diameter horizontal pipeline equipped with a concentric sharp-edged orifice plate of bore diameter $D_o = 100\\,\\text{mm}$ ($C_d = 0.61$). If the differential pressure gauge across the orifice taps reads $\\Delta P = 40.0\\,\\text{kPa}$, what is the actual volumetric flow rate $Q_a$?",
+      "options": [
+        { "label": "A", "text": "$42.85\\,\\text{L/s}$", "correct": false },
+        { "label": "B", "text": "$71.10\\,\\text{L/s}$", "correct": false },
+        { "label": "C", "text": "$44.26\\,\\text{L/s}$", "correct": true },
+        { "label": "D", "text": "$72.55\\,\\text{L/s}$", "correct": false }
+      ],
+      "solution": "1. **Pressure head drop and geometry:**\n$$\\Delta h = \\frac{\\Delta P}{\\rho g} = \\frac{40{,}000}{(1000)(9.81)} = 4.0775\\,\\text{m}$$\n$$\\beta = \\frac{D_o}{D_1} = \\frac{100}{200} = 0.500, \\qquad A_o = \\frac{\\pi}{4}(0.100)^2 = 7.854 \\times 10^{-3}\\,\\text{m}^2, \\qquad \\sqrt{1 - \\beta^4} = 0.96825$$\n2. **Actual discharge:**\n$$Q_a = C_d \\frac{A_o}{\\sqrt{1 - \\beta^4}}\\sqrt{2g\\Delta h} = (0.61)\\frac{7.854 \\times 10^{-3}}{0.96825}\\sqrt{2(9.81)(4.0775)}$$\n$$Q_a = (4.948 \\times 10^{-3})(8.9443) = 0.04426\\,\\text{m}^3/\\text{s} = 44.26\\,\\text{L/s}$$\n*(Distractors: $42.85\\,\\text{L/s}$ drops $\\sqrt{1 - \\beta^4}$; $72.55\\,\\text{L/s}$ omits $C_d$; $71.10\\,\\text{L/s}$ uses a Venturi $C_d = 0.98$.)*\n\n*Source: GET 205 Exam Bank (Pipe Orifice Plate Meter).*",
+      "difficulty": "medium",
+      "tags": ["orifice-meter", "pipe-flow", "discharge"],
+      "source": "GET 205 Exam Bank (Pipe Orifice Plate Meter)"
+    },
+    {
+      "key": "orifice-vs-venturi-head-loss",
+      "type": "mcq",
+      "prompt": "Why does a sharp-edged concentric orifice plate meter produce a much larger permanent head loss than a Venturi meter having the same diameter ratio $\\beta = D_2 / D_1$ and carrying the same volumetric flow rate?",
+      "options": [
+        { "label": "A", "text": "Because the orifice plate is axially longer and therefore experiences much greater pipe-wall skin friction", "correct": false },
+        { "label": "B", "text": "Because the fluid becomes compressible as it crosses a thin orifice plate", "correct": false },
+        { "label": "C", "text": "Because the Venturi meter eliminates fluid viscosity inside the throat", "correct": false },
+        { "label": "D", "text": "Because the contracted jet downstream of the orifice undergoes abrupt expansion with severe flow separation and turbulent eddy dissipation, whereas the Venturi diffuser gradually recovers pressure", "correct": true }
+      ],
+      "solution": "Downstream of a sharp-edged orifice plate, the high-speed jet leaving the **vena contracta** expands abruptly into the full pipe cross section, generating large recirculation eddies that irreversibly convert $50\\%$–$80\\%$ of $\\Delta P$ into thermal energy. In contrast, a Venturi meter uses a smooth converging cone and a long, gradual diverging diffuser ($5^\\circ$–$15^\\circ$) that suppresses flow separation and recovers $85\\%$–$90\\%$ of the throat pressure drop.\n\n*Source: Ahmari & Kabir, Exps. 2 & 6; Çengel Ch. 12 & 14.*",
+      "difficulty": "easy",
+      "tags": ["orifice-meter", "venturi-meter", "head-loss", "comparison"],
+      "source": "Ahmari & Kabir, Exps. 2 & 6; Çengel Ch. 12"
+    },
+    {
+      "key": "rectangular-weir-discharge",
+      "type": "mcq",
+      "prompt": "Water flows over a sharp-crested rectangular weir of crest width $b = 1.50\\,\\text{m}$ (configuration b in the figure) under an upstream head $H = 0.25\\,\\text{m}$. Taking $C_d = 0.62$ and $g = 9.81\\,\\text{m/s}^2$, calculate the volumetric discharge $Q$.",
+      "image": "/diagrams/get-205/flow-measurement-venturi-orifice-weirs-fig-9-2-weirs.png",
+      "options": [
+        { "label": "A", "text": "$343.3\\,\\text{L/s}$", "correct": true },
+        { "label": "B", "text": "$85.8\\,\\text{L/s}$", "correct": false },
+        { "label": "C", "text": "$514.9\\,\\text{L/s}$", "correct": false },
+        { "label": "D", "text": "$553.7\\,\\text{L/s}$", "correct": false }
+      ],
+      "solution": "Using the sharp-crested rectangular weir equation (Ahmari & Kabir Exp. 9, Eq. 2):\n$$Q = \\frac{2}{3} C_d\\,b\\sqrt{2g}\\,H^{3/2}$$\nSubstituting $C_d = 0.62$, $b = 1.50\\,\\text{m}$, $\\sqrt{2(9.81)} = 4.4294\\,\\text{m}^{1/2}/\\text{s}$, and $H^{3/2} = (0.25)^{1.5} = 0.1250\\,\\text{m}^{3/2}$:\n$$Q = \\frac{2}{3}(0.62)(1.50)(4.4294)(0.1250) = 0.3433\\,\\text{m}^3/\\text{s} = 343.3\\,\\text{L/s}$$\n*(Distractors: $514.9\\,\\text{L/s}$ drops the factor $2/3$; $553.7\\,\\text{L/s}$ drops $C_d$; $85.8\\,\\text{L/s}$ mistakenly uses $H^{5/2}$.)*\n\n*Source: Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 9.*",
+      "difficulty": "medium",
+      "tags": ["weir", "rectangular-weir", "open-channel"],
+      "source": "Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 9"
+    },
+    {
+      "key": "rectangular-weir-find-head",
+      "type": "mcq",
+      "prompt": "A suppressed sharp-crested rectangular weir of width $b = 0.80\\,\\text{m}$ with discharge coefficient $C_d = 0.62$ passes water at a steady rate of $Q = 0.180\\,\\text{m}^3/\\text{s}$. What is the upstream head $H$ above the weir crest?",
+      "options": [
+        { "label": "A", "text": "$0.180\\,\\text{m}$", "correct": false },
+        { "label": "B", "text": "$0.247\\,\\text{m}$", "correct": true },
+        { "label": "C", "text": "$0.189\\,\\text{m}$", "correct": false },
+        { "label": "D", "text": "$0.043\\,\\text{m}$", "correct": false }
+      ],
+      "solution": "From $Q = \\frac{2}{3} C_d\\,b\\sqrt{2g}\\,H^{3/2}$, solve for $H^{3/2}$:\n$$H^{3/2} = \\frac{Q}{\\frac{2}{3} C_d\\,b\\sqrt{2g}} = \\frac{0.180}{\\frac{2}{3}(0.62)(0.80)(4.4294)} = \\frac{0.180}{1.4647} = 0.12289\\,\\text{m}^{3/2}$$\nRaise both sides to the $2/3$ power:\n$$H = (0.12289)^{2/3} = 0.247\\,\\text{m} \\quad (24.7\\,\\text{cm})$$\n*(Distractors: $0.043\\,\\text{m}$ raises to the $3/2$ power instead of $2/3$; $0.180\\,\\text{m}$ omits $C_d$; $0.189\\,\\text{m}$ omits $2/3$.)*\n\n*Source: Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 9.*",
+      "difficulty": "medium",
+      "tags": ["weir", "rectangular-weir", "head-calculation"],
+      "source": "Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 9"
+    },
+    {
+      "key": "v-notch-60deg-discharge",
+      "type": "mcq",
+      "prompt": "Water flows over a $60^\\circ$ sharp-crested triangular (V-notch) weir (configuration a in the figure) with $C_d = 0.60$ at a head $H = 0.30\\,\\text{m}$ above the vertex. Determine the volumetric discharge $Q$.",
+      "image": "/diagrams/get-205/flow-measurement-venturi-orifice-weirs-fig-9-2-weirs.png",
+      "options": [
+        { "label": "A", "text": "$67.23\\,\\text{L/s}$", "correct": false },
+        { "label": "B", "text": "$121.0\\,\\text{L/s}$", "correct": false },
+        { "label": "C", "text": "$40.34\\,\\text{L/s}$", "correct": true },
+        { "label": "D", "text": "$134.5\\,\\text{L/s}$", "correct": false }
+      ],
+      "solution": "Using the V-notch weir discharge formula (Ahmari & Kabir Exp. 9, Eq. 1) with **half-angle** $\\theta/2 = 60^\\circ/2 = 30^\\circ$:\n$$Q = \\frac{8}{15} C_d \\tan\\!\\left(\\frac{\\theta}{2}\\right)\\sqrt{2g}\\,H^{5/2}$$\nEvaluating $\\tan(30^\\circ) = 0.57735$, $\\sqrt{2(9.81)} = 4.4294$, and $H^{5/2} = (0.30)^{2.5} = 0.049295$:\n$$Q = \\frac{8}{15}(0.60)(0.57735)(4.4294)(0.049295) = 0.04034\\,\\text{m}^3/\\text{s} = 40.34\\,\\text{L/s}$$\n*(Classic exam traps: $121.0\\,\\text{L/s}$ uses $\\tan(60^\\circ)$ instead of $\\tan(30^\\circ)$—off by a factor of $3$; $134.5\\,\\text{L/s}$ uses $H^{3/2}$ instead of $H^{5/2}$; $67.23\\,\\text{L/s}$ omits $C_d$.)*\n\n*Source: Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 9.*",
+      "difficulty": "medium",
+      "tags": ["weir", "v-notch", "open-channel"],
+      "source": "Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 9"
+    },
+    {
+      "key": "v-notch-90deg-find-head",
+      "type": "mcq",
+      "prompt": "A $90^\\circ$ sharp-crested V-notch weir ($C_d = 0.59$) is required to discharge water at $Q = 28.0\\,\\text{L/s}$. Determine the head $H$ of water above the notch vertex.",
+      "options": [
+        { "label": "A", "text": "$7.39\\,\\text{cm}$", "correct": false },
+        { "label": "B", "text": "$16.29\\,\\text{cm}$", "correct": false },
+        { "label": "C", "text": "$16.96\\,\\text{cm}$", "correct": false },
+        { "label": "D", "text": "$20.95\\,\\text{cm}$", "correct": true }
+      ],
+      "solution": "For a $90^\\circ$ V-notch, $\\tan(\\theta/2) = \\tan(45^\\circ) = 1.000$. Solving $Q = \\frac{8}{15} C_d\\sqrt{2g}\\,H^{5/2}$ for $H^{5/2}$ with $Q = 0.0280\\,\\text{m}^3/\\text{s}$:\n$$H^{5/2} = \\frac{0.0280}{\\frac{8}{15}(0.59)(4.4294)} = \\frac{0.0280}{1.3938} = 0.020089\\,\\text{m}^{5/2}$$\nRaising both sides to the $2/5 = 0.4$ power:\n$$H = (0.020089)^{0.4} = 0.2095\\,\\text{m} = 20.95\\,\\text{cm}$$\n*(Distractors: $16.96\\,\\text{cm}$ omits $C_d$; $7.39\\,\\text{cm}$ uses the rectangular exponent $2/3$ instead of $2/5$; $16.29\\,\\text{cm}$ omits the factor $8/15$.)*\n\n*Source: Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 9.*",
+      "difficulty": "hard",
+      "tags": ["weir", "v-notch", "head-calculation"],
+      "source": "Ahmari & Kabir, Applied Fluid Mechanics Lab Manual, Exp. 9"
+    },
+    {
+      "key": "weir-head-error-sensitivity",
+      "type": "mcq",
+      "prompt": "If the upstream head $H$ is accidentally overestimated by $+2.0\\%$ on both a sharp-crested rectangular weir and a $90^\\circ$ V-notch weir, what are the resulting relative percentage errors in the calculated discharge $Q$ for the rectangular weir and the V-notch weir, respectively?",
+      "options": [
+        { "label": "A", "text": "$+3.0\\%$ and $+5.0\\%$", "correct": true },
+        { "label": "B", "text": "$+2.0\\%$ and $+2.0\\%$", "correct": false },
+        { "label": "C", "text": "$+5.0\\%$ and $+3.0\\%$", "correct": false },
+        { "label": "D", "text": "$+1.5\\%$ and $+2.5\\%$", "correct": false }
+      ],
+      "solution": "For any power-law weir relation $Q = K H^n$, logarithmic differentiation gives $\\dfrac{dQ}{Q} = n\\dfrac{dH}{H}$:\n- **Rectangular weir ($n = 3/2 = 1.5$):**\n  $$\\frac{\\delta Q}{Q} = 1.5(+2.0\\%) = +3.0\\%$$\n- **Triangular (V-notch) weir ($n = 5/2 = 2.5$):**\n  $$\\frac{\\delta Q}{Q} = 2.5(+2.0\\%) = +5.0\\%$$\n*(Note: Even though the V-notch multiplier $2.5$ is larger than $1.5$, at very low flows a V-notch produces a much larger head $H$, keeping the relative error $\\delta H/H$ small!)*\n\n*Source: GET 205 Exam Bank (Weir Error Sensitivity).*",
+      "difficulty": "hard",
+      "tags": ["weir", "error-analysis", "rectangular-weir", "v-notch"],
+      "source": "Ahmari & Kabir, Exp. 9 & GET 205 Exam Bank"
+    },
+    {
+      "key": "pitot-static-manometer-cengel",
+      "type": "mcq",
+      "prompt": "A Pitot-static tube connected to a water U-tube manometer ($\\rho_w = 1000\\,\\text{kg/m}^3$) is used to measure the velocity of air ($\\rho_{\\text{air}} = 1.25\\,\\text{kg/m}^3$) as shown. If the differential height between the two water columns is $h = 7.3\\,\\text{cm}$, determine the air velocity $V$.",
+      "image": "/diagrams/get-205/flow-measurement-venturi-orifice-weirs-fig-p12-46-pitot-manometer.png",
+      "options": [
+        { "label": "A", "text": "$1.20\\,\\text{m/s}$", "correct": false },
+        { "label": "B", "text": "$33.8\\,\\text{m/s}$", "correct": true },
+        { "label": "C", "text": "$23.9\\,\\text{m/s}$", "correct": false },
+        { "label": "D", "text": "$16.9\\,\\text{m/s}$", "correct": false }
+      ],
+      "solution": "The Pitot-static tube measures the dynamic pressure $\\Delta P = P_0 - P = \\frac{1}{2}\\rho_{\\text{air}} V^2$. Balancing the water manometer gives $\\Delta P = (\\rho_w - \\rho_{\\text{air}})g h \\approx \\rho_w g h$:\n$$V = \\sqrt{\\frac{2(\\rho_w - \\rho_{\\text{air}})g h}{\\rho_{\\text{air}}}} = \\sqrt{\\frac{2(1000 - 1.25)(9.81)(0.073)}{1.25}} = \\sqrt{1144.4} = 33.83\\,\\text{m/s} \\approx 33.8\\,\\text{m/s}$$\n*(Distractors: $23.9\\,\\text{m/s}$ drops the factor of $2$; $1.20\\,\\text{m/s}$ computes $\\sqrt{2gh}$ without the density ratio $\\rho_w/\\rho_{\\text{air}}$; $16.9\\,\\text{m/s}$ divides the answer by $2$.)*\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Prob. 12–46.*",
+      "difficulty": "easy",
+      "tags": ["pitot-tube", "manometer", "velocity-measurement"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Prob. 12–46"
+    }
+  ]
+}

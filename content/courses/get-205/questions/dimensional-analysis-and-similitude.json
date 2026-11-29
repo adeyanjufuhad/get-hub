@@ -1,0 +1,275 @@
+{
+  "topicSlug": "dimensional-analysis-and-similitude",
+  "questions": [
+    {
+      "key": "primary-dimensions-dynamic-viscosity",
+      "type": "mcq",
+      "prompt": "What are the primary dimensions of dynamic (absolute) viscosity $\\mu$ in both the $MLT$ (mass–length–time) and $FLT$ (force–length–time) systems?",
+      "options": [
+        { "label": "A", "text": "$M L^{-1} T^{-2}$ and $F L^{-2}$", "correct": false },
+        { "label": "B", "text": "$M L^{-1} T^{-1}$ and $F L^{-2} T$", "correct": true },
+        { "label": "C", "text": "$M L T^{-1}$ and $F L^{-1} T$", "correct": false },
+        { "label": "D", "text": "$L^2 T^{-1}$ and $L^2 T^{-1}$", "correct": false }
+      ],
+      "solution": "From Newton's law of viscosity $\\tau = \\mu\\,(du/dy)$:\n$$[\\mu] = \\frac{[\\tau]}{[du/dy]} = \\frac{F L^{-2}}{(L T^{-1})/L} = \\frac{F L^{-2}}{T^{-1}} = F L^{-2} T$$\nSubstituting $[F] = M L T^{-2}$ converts to the $MLT$ system:\n$$[\\mu] = (M L T^{-2}) L^{-2} T = M L^{-1} T^{-1}$$\n*(Distractor notes: A is pressure/shear stress, D is kinematic viscosity $\\nu = \\mu/\\rho$.)*\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.2, Table 9.3.*",
+      "difficulty": "easy",
+      "tags": ["primary-dimensions", "viscosity"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.2, Table 9.3"
+    },
+    {
+      "key": "dimensional-homogeneity-chezy-coefficient",
+      "type": "mcq",
+      "prompt": "The empirical Chézy formula for steady uniform open-channel velocity is $V = C\\sqrt{R_h S}$, where $V$ is mean velocity ($\\text{m/s}$), $R_h$ is the hydraulic radius ($\\text{m}$), and $S$ is the dimensionless channel bed slope. For the equation to be dimensionally consistent, what are the primary dimensions of the Chézy coefficient $C$?",
+      "options": [
+        { "label": "A", "text": "$M^0 L^0 T^0$ (dimensionless)", "correct": false },
+        { "label": "B", "text": "$L^{-1/2} T$", "correct": false },
+        { "label": "C", "text": "$L^{1/2} T^{-1}$", "correct": true },
+        { "label": "D", "text": "$L^{1/3} T^{-1}$", "correct": false }
+      ],
+      "solution": "Equating the primary dimensions of both sides of $V = C R_h^{1/2} S^{1/2}$ with $[V] = L T^{-1}$, $[R_h] = L$, and $[S] = 1$:\n$$[C] = \\frac{[V]}{[R_h]^{1/2}} = \\frac{L T^{-1}}{L^{1/2}} = L^{1/2} T^{-1}$$\nBecause $C$ carries dimensions ($\\text{m}^{1/2}/\\text{s}$, proportional to $\\sqrt{g/f}$), its numerical value changes when switching between SI and US customary units.\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.1.2 (Dimensional Homogeneity).*",
+      "difficulty": "easy",
+      "tags": ["dimensional-homogeneity", "open-channel"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.1.2"
+    },
+    {
+      "key": "dimensional-homogeneity-orifice-pressure-drop",
+      "type": "mcq",
+      "prompt": "The pressure drop $\\Delta P$ across a sharp-edged pipe orifice at high Reynolds number is expressed by the dimensionally homogeneous equation $\\Delta P = K\\,\\rho^a Q^b D^c$, where $K$ is a dimensionless loss constant, $\\rho$ is fluid density, $Q$ is volumetric flow rate, and $D$ is pipe diameter. What are the exponents $(a, b, c)$?",
+      "options": [
+        { "label": "A", "text": "$a = 1,\\; b = 2,\\; c = -4$", "correct": true },
+        { "label": "B", "text": "$a = 1,\\; b = 2,\\; c = -2$", "correct": false },
+        { "label": "C", "text": "$a = 1,\\; b = 1,\\; c = -3$", "correct": false },
+        { "label": "D", "text": "$a = -1,\\; b = 2,\\; c = -4$", "correct": false }
+      ],
+      "solution": "Write the primary dimensions of each term:\n$$[\\Delta P] = M L^{-1} T^{-2}, \\qquad [\\rho] = M L^{-3}, \\qquad [Q] = L^3 T^{-1}, \\qquad [D] = L$$\nSubstitute into $[\\Delta P] = [\\rho]^a [Q]^b [D]^c$:\n$$M L^{-1} T^{-2} = (M L^{-3})^a (L^3 T^{-1})^b (L)^c = M^a L^{-3a + 3b + c} T^{-b}$$\nEquate exponents of $M$, $T$, and $L$:\n- $M$: $a = 1$\n- $T$: $-b = -2 \\implies b = 2$\n- $L$: $-3(1) + 3(2) + c = -1 \\implies 3 + c = -1 \\implies c = -4$\nHence $\\Delta P = K\\,\\rho Q^2 / D^4$ (which matches $\\Delta P \\propto \\rho V^2$ since $V \\propto Q/D^2$).\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.1.2 & §9.2.*",
+      "difficulty": "medium",
+      "tags": ["dimensional-homogeneity", "exponents"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.1.2"
+    },
+    {
+      "key": "buckingham-pi-count-variables",
+      "type": "mcq",
+      "prompt": "The aerodynamic drag force $F_D$ on a high-speed rough projectile is assumed to depend on its diameter $D$, length $L$, speed $V$, air density $\\rho$, dynamic viscosity $\\mu$, speed of sound $c$, and surface roughness $\\varepsilon$: $F_D = f(D, L, V, \\rho, \\mu, c, \\varepsilon)$. According to the Buckingham $\\Pi$ theorem, how many independent dimensionless $\\Pi$ groups govern this problem?",
+      "options": [
+        { "label": "A", "text": "$3$", "correct": false },
+        { "label": "B", "text": "$4$", "correct": false },
+        { "label": "C", "text": "$6$", "correct": false },
+        { "label": "D", "text": "$5$", "correct": true }
+      ],
+      "solution": "Count all dimensional variables including the dependent variable $F_D$:\n$$n = 8 \\quad (F_D, D, L, V, \\rho, \\mu, c, \\varepsilon)$$\nThe primary dimensions spanning these variables are mass $M$, length $L$, and time $T$, and they are independent ($j = r = 3$). By the Buckingham $\\Pi$ theorem:\n$$k = n - j = 8 - 3 = 5$$\nIn standard form, the five groups are $C_D = \\phi(L/D,\\, \\text{Re},\\, \\text{Ma},\\, \\varepsilon/D)$.\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2 (Buckingham Pi Theorem).*",
+      "difficulty": "easy",
+      "tags": ["buckingham-pi", "pi-count"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2"
+    },
+    {
+      "key": "buckingham-pi-rank-deficiency",
+      "type": "mcq",
+      "prompt": "Consider a static force relation involving four variables $F = f(\\tau, A, P)$, where $F$ is force ($M L T^{-2}$), $\\tau$ is shear stress ($M L^{-1} T^{-2}$), $A$ is area ($L^2$), and $P$ is pressure ($M L^{-1} T^{-2}$). Although three primary dimensions ($M, L, T$) appear, what is the true number of independent dimensionless $\\Pi$ groups $k$?",
+      "options": [
+        { "label": "A", "text": "$k = 1$, because $n = 4$ and $j = 3$ gives $4 - 3 = 1$", "correct": false },
+        { "label": "B", "text": "$k = 2$, because the dimensional matrix has rank $r = 2 < 3$, so $k = n - r = 4 - 2 = 2$", "correct": true },
+        { "label": "C", "text": "$k = 3$, because only length $L$ varies independently", "correct": false },
+        { "label": "D", "text": "$k = 0$, because $P$ and $\\tau$ have identical dimensions", "correct": false }
+      ],
+      "solution": "Form the $3 \\times 4$ dimensional matrix for $(F, \\tau, A, P)$ in rows $(M, L, T)$:\n$$\\begin{bmatrix} 1 & 1 & 0 & 1 \\\\ 1 & -1 & 2 & -1 \\\\ -2 & -2 & 0 & -2 \\end{bmatrix}$$\nNotice that Row 3 ($T$) is exactly $-2 \\times$ Row 1 ($M$), because $M$ and $T$ appear only in the fixed combination $M T^{-2}$ (equivalently, only $2$ dimensions $F$ and $L$ appear in the $FLT$ system!). Therefore the rank of the dimensional matrix is $r = 2$, and the Buckingham $\\Pi$ theorem yields:\n$$k = n - r = 4 - 2 = 2$$\nIndeed, the two independent dimensionless groups are $\\Pi_1 = F/(P A)$ and $\\Pi_2 = \\tau / P$.\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2 (Dimensional Matrix Rank).*",
+      "difficulty": "hard",
+      "tags": ["buckingham-pi", "matrix-rank"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2"
+    },
+    {
+      "key": "repeating-variables-invalid-set",
+      "type": "mcq",
+      "prompt": "In a fluid mechanics problem spanned by the three primary dimensions $(M, L, T)$, which of the following candidate sets of three repeating variables is **INVALID** for constructing $\\Pi$ groups?",
+      "options": [
+        { "label": "A", "text": "$\\{\\rho, \\mu, \\nu\\}$ (density, dynamic viscosity, kinematic viscosity)", "correct": true },
+        { "label": "B", "text": "$\\{D, V, \\rho\\}$ (diameter, velocity, density)", "correct": false },
+        { "label": "C", "text": "$\\{L, g, \\rho\\}$ (length, gravitational acceleration, density)", "correct": false },
+        { "label": "D", "text": "$\\{D, \\omega, \\rho\\}$ (diameter, angular velocity, density)", "correct": false }
+      ],
+      "solution": "A valid set of $j = 3$ repeating variables must (1) contain all three primary dimensions $M, L, T$ and (2) **not** be able to form a dimensionless group among themselves (nonzero $3 \\times 3$ determinant).\n- For $\\{\\rho, \\mu, \\nu\\}$, even though $M, L, T$ all appear, the three variables satisfy $\\dfrac{\\mu}{\\rho\\nu} = 1$ (dimensionless!). Their dimensional matrix is:\n$$\\det\\begin{bmatrix} 1 & 1 & 0 \\\\ -3 & -1 & 2 \\\\ 0 & -1 & -1 \\end{bmatrix} = 0$$\nHence $\\{\\rho, \\mu, \\nu\\}$ is **invalid**.\n- Checking the other choices: $\\det(D, V, \\rho) = -1 \\neq 0$, $\\det(L, g, \\rho) = -2 \\neq 0$, and $\\det(D, \\omega, \\rho) = -1 \\neq 0$, so all three are valid.\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2 & §9.2.1.*",
+      "difficulty": "medium",
+      "tags": ["repeating-variables", "buckingham-pi"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.1"
+    },
+    {
+      "key": "construct-pi-torque-rotating-disk",
+      "type": "mcq",
+      "prompt": "The resisting torque $T$ on a disk of diameter $D$ rotating at angular speed $\\omega$ inside a fluid-filled housing depends on $D$, $\\omega$, fluid density $\\rho$, and dynamic viscosity $\\mu$: $T = f(D, \\omega, \\rho, \\mu)$. Choosing $(D, \\omega, \\rho)$ as repeating variables, what is the dimensionless torque group $\\Pi_1$?",
+      "options": [
+        { "label": "A", "text": "$\\dfrac{T}{\\rho \\omega^2 D^3}$", "correct": false },
+        { "label": "B", "text": "$\\dfrac{T}{\\rho \\omega^3 D^5}$", "correct": false },
+        { "label": "C", "text": "$\\dfrac{T}{\\rho \\omega^2 D^5}$", "correct": true },
+        { "label": "D", "text": "$\\dfrac{T}{\\rho \\omega D^4}$", "correct": false }
+      ],
+      "solution": "Write the primary dimensions: $[T] = M L^2 T^{-2}$, $[D] = L$, $[\\omega] = T^{-1}$, $[\\rho] = M L^{-3}$.\nSet $\\Pi_1 = T D^a \\omega^b \\rho^c$:\n$$(M L^2 T^{-2})(L)^a (T^{-1})^b (M L^{-3})^c = M^0 L^0 T^0$$\nMatch exponents:\n- $M$: $1 + c = 0 \\implies c = -1$\n- $T$: $-2 - b = 0 \\implies b = -2$\n- $L$: $2 + a - 3c = 0 \\implies 2 + a + 3 = 0 \\implies a = -5$\nTherefore:\n$$\\Pi_1 = \\frac{T}{\\rho \\omega^2 D^5}$$\n*(Note: Option B is the power coefficient $\\dot{W}/(\\rho\\omega^3 D^5)$, since $\\dot{W} = T\\omega$.)*\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.1 (Method of Repeating Variables).*",
+      "difficulty": "medium",
+      "tags": ["buckingham-pi", "turbomachinery"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.1"
+    },
+    {
+      "key": "construct-pi-capillary-rise-barmeir",
+      "type": "mcq",
+      "prompt": "Following Bar-Meir Example 9.9, the capillary rise $h$ of a liquid in a small vertical tube depends on tube radius $r$, surface tension $\\sigma$, liquid density $\\rho$, gravity $g$, and contact angle $\\theta$: $h = f(r, \\sigma, \\rho, g, \\theta)$. Using $(r, g, \\rho)$ as repeating variables, what dimensionless group is formed by combining $\\sigma$ with the repeating variables?",
+      "options": [
+        { "label": "A", "text": "$\\dfrac{\\sigma}{\\rho g r}$", "correct": false },
+        { "label": "B", "text": "$\\dfrac{\\sigma}{\\rho g^2 r}$", "correct": false },
+        { "label": "C", "text": "$\\dfrac{\\sigma r}{\\rho g}$", "correct": false },
+        { "label": "D", "text": "$\\dfrac{\\sigma}{\\rho g r^2}$", "correct": true }
+      ],
+      "solution": "Primary dimensions: $[\\sigma] = M T^{-2}$, $[r] = L$, $[g] = L T^{-2}$, $[\\rho] = M L^{-3}$.\nSet $\\Pi_2 = \\sigma r^a g^b \\rho^c$:\n$$(M T^{-2})(L)^a (L T^{-2})^b (M L^{-3})^c = M^0 L^0 T^0$$\nMatch exponents:\n- $M$: $1 + c = 0 \\implies c = -1$\n- $T$: $-2 - 2b = 0 \\implies b = -1$\n- $L$: $a + b - 3c = 0 \\implies a - 1 + 3 = 0 \\implies a = -2$\nHence:\n$$\\Pi_2 = \\frac{\\sigma}{\\rho g r^2}$$\nwhich is the inverse of the Bond number $\\text{Bo} = \\rho g r^2 / \\sigma$. The complete relation is $h/r = \\phi(\\sigma/(\\rho g r^2), \\theta)$.\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.4, Example 9.9.*",
+      "difficulty": "medium",
+      "tags": ["buckingham-pi", "surface-tension", "bond-number"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.4, Example 9.9"
+    },
+    {
+      "key": "dimensionless-numbers-force-ratios",
+      "type": "mcq",
+      "prompt": "Which row correctly matches the **Froude number** ($\\text{Fr}^2$), **Weber number** ($\\text{We}$), and **Euler number** ($\\text{Eu}$) to their respective physical force ratios?",
+      "options": [
+        { "label": "A", "text": "$\\text{Fr}^2 = \\dfrac{\\text{Inertia}}{\\text{Gravity}},\\quad \\text{We} = \\dfrac{\\text{Inertia}}{\\text{Surface tension}},\\quad \\text{Eu} = \\dfrac{\\text{Pressure}}{\\text{Inertia}}$", "correct": true },
+        { "label": "B", "text": "$\\text{Fr}^2 = \\dfrac{\\text{Gravity}}{\\text{Viscous}},\\quad \\text{We} = \\dfrac{\\text{Viscous}}{\\text{Surface tension}},\\quad \\text{Eu} = \\dfrac{\\text{Inertia}}{\\text{Elastic}}$", "correct": false },
+        { "label": "C", "text": "$\\text{Fr}^2 = \\dfrac{\\text{Inertia}}{\\text{Gravity}},\\quad \\text{We} = \\dfrac{\\text{Surface tension}}{\\text{Gravity}},\\quad \\text{Eu} = \\dfrac{\\text{Pressure}}{\\text{Viscous}}$", "correct": false },
+        { "label": "D", "text": "$\\text{Fr}^2 = \\dfrac{\\text{Inertia}}{\\text{Viscous}},\\quad \\text{We} = \\dfrac{\\text{Inertia}}{\\text{Surface tension}},\\quad \\text{Eu} = \\dfrac{\\text{Pressure}}{\\text{Inertia}}$", "correct": false }
+      ],
+      "solution": "Using the characteristic force scales $F_I \\sim \\rho V^2 L^2$, $F_G \\sim \\rho g L^3$, $F_\\sigma \\sim \\sigma L$, and $F_P \\sim \\Delta P\\, L^2$:\n- **Froude number squared:** $\\text{Fr}^2 = \\dfrac{V^2}{g L} = \\dfrac{\\rho V^2 L^2}{\\rho g L^3} = \\dfrac{\\text{Inertial force}}{\\text{Gravitational force}}$\n- **Weber number:** $\\text{We} = \\dfrac{\\rho V^2 L}{\\sigma} = \\dfrac{\\rho V^2 L^2}{\\sigma L} = \\dfrac{\\text{Inertial force}}{\\text{Surface-tension force}}$\n- **Euler number:** $\\text{Eu} = \\dfrac{\\Delta P}{\\rho V^2} = \\dfrac{\\Delta P\\, L^2}{\\rho V^2 L^2} = \\dfrac{\\text{Pressure force}}{\\text{Inertial force}}$\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4, Table 9.8.*",
+      "difficulty": "easy",
+      "tags": ["dimensionless-numbers", "force-ratios"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4, Table 9.8"
+    },
+    {
+      "key": "dimensionless-numbers-relation-we-re-cau",
+      "type": "mcq",
+      "prompt": "Following Bar-Meir §9.4.1 (Examples 9.14 & 9.15), what dimensionless group equals the quotient $\\text{We} / \\text{Re}$, and what dimensionless number equals the square root of the Cauchy number $\\sqrt{\\text{Cau}} = \\sqrt{\\rho V^2 / E_v}$ in a liquid?",
+      "options": [
+        { "label": "A", "text": "Bond number $\\rho g L^2 / \\sigma$, and Froude number $\\text{Fr}$", "correct": false },
+        { "label": "B", "text": "Capillary number $\\mu V / \\sigma$, and Mach number $\\text{Ma}$", "correct": true },
+        { "label": "C", "text": "Capillary number $\\mu V / \\sigma$, and Euler number $\\text{Eu}$", "correct": false },
+        { "label": "D", "text": "Strouhal number $f L / V$, and Mach number $\\text{Ma}$", "correct": false }
+      ],
+      "solution": "1. **Quotient $\\text{We} / \\text{Re}$:**\n$$\\frac{\\text{We}}{\\text{Re}} = \\frac{\\rho V^2 L / \\sigma}{\\rho V L / \\mu} = \\frac{\\mu V}{\\sigma}$$\nwhich is the **Capillary number** (ratio of viscous force to surface-tension force).\n2. **Square root of Cauchy number:** Because the speed of sound in a liquid of bulk modulus $E_v$ and density $\\rho$ is $c = \\sqrt{E_v / \\rho}$,\n$$\\sqrt{\\text{Cau}} = \\sqrt{\\frac{\\rho V^2}{E_v}} = \\frac{V}{\\sqrt{E_v / \\rho}} = \\frac{V}{c} = \\text{Ma}$$\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4.1, Examples 9.14 & 9.15.*",
+      "difficulty": "medium",
+      "tags": ["dimensionless-numbers", "capillary-number", "mach-number"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4.1, Examples 9.14 & 9.15"
+    },
+    {
+      "key": "cavitation-number-evaluation",
+      "type": "mcq",
+      "prompt": "Water at $20^\\circ\\text{C}$ ($\\rho = 998\\,\\text{kg/m}^3$, vapour pressure $P_v = 2.34\\,\\text{kPa}$) flows past a submerged hydrofoil at a free-stream velocity of $V = 14.0\\,\\text{m/s}$ and local static pressure $P = 120\\,\\text{kPa}$. What is the cavitation number $\\text{Ca} = \\dfrac{P - P_v}{\\frac{1}{2}\\rho V^2}$?",
+      "options": [
+        { "label": "A", "text": "$0.602$", "correct": false },
+        { "label": "B", "text": "$0.831$", "correct": false },
+        { "label": "C", "text": "$1.203$", "correct": true },
+        { "label": "D", "text": "$1.227$", "correct": false }
+      ],
+      "solution": "Compute the dynamic pressure:\n$$\\frac{1}{2}\\rho V^2 = \\frac{1}{2}(998\\,\\text{kg/m}^3)(14.0\\,\\text{m/s})^2 = 97{,}804\\,\\text{Pa} = 97.80\\,\\text{kPa}$$\nEvaluate the cavitation number:\n$$\\text{Ca} = \\frac{P - P_v}{\\frac{1}{2}\\rho V^2} = \\frac{120\\,\\text{kPa} - 2.34\\,\\text{kPa}}{97.804\\,\\text{kPa}} = \\frac{117.66}{97.804} = 1.203$$\n*(Distractor notes: $0.602$ omits the $\\tfrac{1}{2}$ factor; $1.227$ omits $P_v$; $0.831$ is $1/\\text{Ca}$.)*\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4, Table 9.8.*",
+      "difficulty": "easy",
+      "tags": ["cavitation-number", "dimensionless-numbers"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4, Table 9.8"
+    },
+    {
+      "key": "reynolds-scaling-wind-tunnel-bus",
+      "type": "mcq",
+      "prompt": "A $1:4$ scale model of an intercity coach is tested in an atmospheric wind tunnel using air at the exact same temperature and pressure as the prototype highway air ($V_p = 18.0\\,\\text{m/s}$). Under Reynolds similarity, if the measured aerodynamic drag on the model is $F_{D,m} = 215\\,\\text{N}$, what are the required tunnel air velocity $V_m$ and the predicted prototype drag force $F_{D,p}$?",
+      "options": [
+        { "label": "A", "text": "$V_m = 72.0\\,\\text{m/s},\\quad F_{D,p} = 215\\,\\text{N}$", "correct": true },
+        { "label": "B", "text": "$V_m = 72.0\\,\\text{m/s},\\quad F_{D,p} = 3440\\,\\text{N}$", "correct": false },
+        { "label": "C", "text": "$V_m = 72.0\\,\\text{m/s},\\quad F_{D,p} = 860\\,\\text{N}$", "correct": false },
+        { "label": "D", "text": "$V_m = 9.00\\,\\text{m/s},\\quad F_{D,p} = 3440\\,\\text{N}$", "correct": false }
+      ],
+      "solution": "1. **Tunnel air velocity from $\\text{Re}_m = \\text{Re}_p$** (same fluid, so $\\nu_m = \\nu_p$):\n$$V_m = V_p\\frac{L_p}{L_m} = (18.0\\,\\text{m/s})(4) = 72.0\\,\\text{m/s}$$\n(Check compressibility: $\\text{Ma}_m = 72/343 = 0.21 < 0.3$, safely incompressible.)\n2. **Prototype drag force from $C_{D,p} = C_{D,m}$:**\n$$F_{D,p} = F_{D,m}\\left(\\frac{\\rho_p}{\\rho_m}\\right)\\left(\\frac{V_p}{V_m}\\right)^2\\left(\\frac{L_p}{L_m}\\right)^2 = (215\\,\\text{N})(1)\\left(\\frac{1}{4}\\right)^2(4)^2 = 215\\,\\text{N}$$\nWhenever the same fluid is used under exact Reynolds similarity, the velocity-squared factor and area factor cancel exactly, giving $F_{D,p} = F_{D,m}$.\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.4 (Reynolds Dynamic Similarity).*",
+      "difficulty": "medium",
+      "tags": ["reynolds-scaling", "wind-tunnel", "dynamic-similarity"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.4"
+    },
+    {
+      "key": "reynolds-scaling-two-fluid-valve-pressure",
+      "type": "mcq",
+      "prompt": "Industrial oil ($\\rho_p = 860\\,\\text{kg/m}^3$, $\\mu_p = 1.72 \\times 10^{-2}\\,\\text{Pa}\\cdot\\text{s}$) flows at $V_p = 3.00\\,\\text{m/s}$ through a full-scale pipeline control valve. A geometrically similar $1:2$ scale model ($L_r = 0.50$) is tested using water ($\\rho_m = 1000\\,\\text{kg/m}^3$, $\\mu_m = 1.00 \\times 10^{-3}\\,\\text{Pa}\\cdot\\text{s}$) under Reynolds similarity. If the measured pressure drop across the model valve is $\\Delta P_m = 450\\,\\text{Pa}$, what are the required water velocity $V_m$ and the predicted prototype pressure drop $\\Delta P_p$?",
+      "options": [
+        { "label": "A", "text": "$V_m = 0.30\\,\\text{m/s},\\quad \\Delta P_p = 3.87\\,\\text{kPa}$", "correct": false },
+        { "label": "B", "text": "$V_m = 0.15\\,\\text{m/s},\\quad \\Delta P_p = 154.8\\,\\text{kPa}$", "correct": false },
+        { "label": "C", "text": "$V_m = 0.30\\,\\text{m/s},\\quad \\Delta P_p = 52.3\\,\\text{kPa}$", "correct": false },
+        { "label": "D", "text": "$V_m = 0.30\\,\\text{m/s},\\quad \\Delta P_p = 38.7\\,\\text{kPa}$", "correct": true }
+      ],
+      "solution": "1. **Kinematic viscosities:**\n$$\\nu_p = \\frac{\\mu_p}{\\rho_p} = \\frac{1.72 \\times 10^{-2}}{860} = 2.00 \\times 10^{-5}\\,\\text{m}^2/\\text{s}, \\qquad \\nu_m = \\frac{1.00 \\times 10^{-3}}{1000} = 1.00 \\times 10^{-6}\\,\\text{m}^2/\\text{s}$$\n2. **Model water velocity from $\\text{Re}_m = \\text{Re}_p$:**\n$$V_m = V_p\\left(\\frac{\\nu_m}{\\nu_p}\\right)\\left(\\frac{L_p}{L_m}\\right) = (3.00)\\left(\\frac{1.00 \\times 10^{-6}}{2.00 \\times 10^{-5}}\\right)(2) = 0.30\\,\\text{m/s}$$\n3. **Prototype pressure drop from $\\text{Eu}_p = \\text{Eu}_m$:**\n$$\\Delta P_p = \\Delta P_m\\left(\\frac{\\rho_p}{\\rho_m}\\right)\\left(\\frac{V_p}{V_m}\\right)^2 = (450\\,\\text{Pa})\\left(\\frac{860}{1000}\\right)\\left(\\frac{3.00}{0.30}\\right)^2 = 450(0.86)(100) = 38{,}700\\,\\text{Pa} = 38.7\\,\\text{kPa}$$\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4.3, Example 9.21 style.*",
+      "difficulty": "hard",
+      "tags": ["reynolds-scaling", "euler-number", "two-fluid-modelling"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4.3, Example 9.21 style"
+    },
+    {
+      "key": "pump-similarity-flow-head-power-ratios",
+      "type": "mcq",
+      "prompt": "Two geometrically similar centrifugal pumps handle the same incompressible liquid at dynamically similar operating points (matching flow coefficient $C_Q = Q/(\\omega D^3)$, head coefficient $C_H = gH/(\\omega^2 D^2)$, and power coefficient $C_P = \\dot{W}/(\\rho\\omega^3 D^5)$). If Pump 2 has twice the impeller diameter of Pump 1 ($D_2 = 2 D_1$) and runs at half the angular speed ($\\omega_2 = 0.5\\,\\omega_1$), what are the ratios $(Q_2/Q_1,\\; H_2/H_1,\\; \\dot{W}_2/\\dot{W}_1)$?",
+      "options": [
+        { "label": "A", "text": "$(2,\\; 1,\\; 2)$", "correct": false },
+        { "label": "B", "text": "$(4,\\; 1,\\; 4)$", "correct": true },
+        { "label": "C", "text": "$(4,\\; 2,\\; 8)$", "correct": false },
+        { "label": "D", "text": "$(8,\\; 4,\\; 32)$", "correct": false }
+      ],
+      "solution": "Equating the three dimensionless pump coefficients between Pump 2 and Pump 1 (with $\\rho_2 = \\rho_1$, $g_2 = g_1$, $D_2/D_1 = 2$, and $\\omega_2/\\omega_1 = 0.5$):\n- **Discharge ratio:** $\\dfrac{Q_2}{Q_1} = \\left(\\dfrac{\\omega_2}{\\omega_1}\\right)\\left(\\dfrac{D_2}{D_1}\\right)^3 = (0.5)(2)^3 = (0.5)(8) = 4$\n- **Head ratio:** $\\dfrac{H_2}{H_1} = \\left(\\dfrac{\\omega_2}{\\omega_1}\\right)^2\\left(\\dfrac{D_2}{D_1}\\right)^2 = (0.5)^2(2)^2 = (0.25)(4) = 1$\n- **Power ratio:** $\\dfrac{\\dot{W}_2}{\\dot{W}_1} = \\left(\\dfrac{\\omega_2}{\\omega_1}\\right)^3\\left(\\dfrac{D_2}{D_1}\\right)^5 = (0.5)^3(2)^5 = (0.125)(32) = 4$\n(Quick check: $\\dot{W} \\propto Q H \\implies 4 \\times 1 = 4$.)\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4.3 (Pump Similitude).*",
+      "difficulty": "medium",
+      "tags": ["pump-similarity", "buckingham-pi", "scaling-laws"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4.3"
+    },
+    {
+      "key": "froude-scaling-spillway-discharge-velocity",
+      "type": "mcq",
+      "prompt": "A $1:20$ scale hydraulic model ($L_r = 1/20$) of a concrete dam spillway is tested in a laboratory flume with water under Froude similarity. If the prototype design discharge is $Q_p = 900\\,\\text{m}^3/\\text{s}$ and the measured water velocity at the model spillway toe is $V_m = 2.50\\,\\text{m/s}$, what are the required model discharge $Q_m$ and the predicted prototype toe velocity $V_p$?",
+      "options": [
+        { "label": "A", "text": "$Q_m = 2.250\\,\\text{m}^3/\\text{s},\\quad V_p = 50.00\\,\\text{m/s}$", "correct": false },
+        { "label": "B", "text": "$Q_m = 0.1125\\,\\text{m}^3/\\text{s},\\quad V_p = 11.18\\,\\text{m/s}$", "correct": false },
+        { "label": "C", "text": "$Q_m = 0.5031\\,\\text{m}^3/\\text{s},\\quad V_p = 11.18\\,\\text{m/s}$", "correct": true },
+        { "label": "D", "text": "$Q_m = 0.5031\\,\\text{m}^3/\\text{s},\\quad V_p = 5.59\\,\\text{m/s}$", "correct": false }
+      ],
+      "solution": "Under Froude similarity ($\\text{Fr}_m = \\text{Fr}_p$, $g_m = g_p$) with $L_r = L_m/L_p = 1/20$:\n1. **Model discharge ($Q_r = L_r^{5/2}$):**\n$$Q_m = Q_p L_r^{5/2} = \\frac{900}{20^{5/2}} = \\frac{900}{1788.85} = 0.5031\\,\\text{m}^3/\\text{s}$$\n2. **Prototype toe velocity ($V_r = L_r^{1/2}$):**\n$$V_p = V_m \\sqrt{\\frac{L_p}{L_m}} = (2.50\\,\\text{m/s})\\sqrt{20} = (2.50)(4.4721) = 11.18\\,\\text{m/s}$$\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.4 (Froude Similitude).*",
+      "difficulty": "medium",
+      "tags": ["froude-scaling", "spillway", "open-channel"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.4"
+    },
+    {
+      "key": "froude-scaling-breakwater-force-period",
+      "type": "mcq",
+      "prompt": "A $1:16$ scale model ($L_r = 1/16$) of a coastal breakwater is tested in a fresh-water wave tank ($\\rho_m = 1000\\,\\text{kg/m}^3$) to simulate ocean waves in seawater ($\\rho_p = 1025\\,\\text{kg/m}^3$) under Froude similarity. If the measured wave impact force on the model is $F_m = 8.50\\,\\text{N}$ and the model wave period is $T_m = 1.80\\,\\text{s}$, what are the predicted prototype force $F_p$ and prototype wave period $T_p$?",
+      "options": [
+        { "label": "A", "text": "$F_p = 35.69\\,\\text{kN},\\quad T_p = 7.20\\,\\text{s}$", "correct": true },
+        { "label": "B", "text": "$F_p = 34.82\\,\\text{kN},\\quad T_p = 7.20\\,\\text{s}$", "correct": false },
+        { "label": "C", "text": "$F_p = 2.23\\,\\text{kN},\\quad T_p = 28.80\\,\\text{s}$", "correct": false },
+        { "label": "D", "text": "$F_p = 35.69\\,\\text{kN},\\quad T_p = 28.80\\,\\text{s}$", "correct": false }
+      ],
+      "solution": "Under Froude similarity ($\\text{Fr}_m = \\text{Fr}_p$) with $L_p/L_m = 16$ and $\\rho_p/\\rho_m = 1025/1000 = 1.025$:\n1. **Prototype wave force ($F_r = \\rho_r L_r^3$):**\n$$F_p = F_m\\left(\\frac{\\rho_p}{\\rho_m}\\right)\\left(\\frac{L_p}{L_m}\\right)^3 = (8.50\\,\\text{N})(1.025)(16)^3 = (8.50)(1.025)(4096) = 35{,}686\\,\\text{N} \\approx 35.69\\,\\text{kN}$$\n*(Option B neglects the seawater-to-freshwater density ratio $1.025$.)*\n2. **Prototype wave period ($t_r = L_r^{1/2}$):**\n$$T_p = T_m\\sqrt{\\frac{L_p}{L_m}} = (1.80\\,\\text{s})\\sqrt{16} = (1.80)(4) = 7.20\\,\\text{s}$$\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.4 (Froude Force & Time Scaling).*",
+      "difficulty": "hard",
+      "tags": ["froude-scaling", "force-scaling", "time-scale"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.4"
+    },
+    {
+      "key": "mach-and-reynolds-pressurized-wind-tunnel",
+      "type": "mcq",
+      "prompt": "A $1:10$ scale model of a high-speed airfoil is tested in a cooled, pressurized air wind tunnel ($k = 1.4$, $R = 287\\,\\text{J/(kg}\\cdot\\text{K)}$) at $T_m = 240\\,\\text{K}$ ($\\mu_m = 1.55 \\times 10^{-5}\\,\\text{Pa}\\cdot\\text{s}$). The prototype flies at $V_p = 272\\,\\text{m/s}$ in air at $T_p = 288\\,\\text{K}$, $P_p = 100\\,\\text{kPa}$, and $\\mu_p = 1.79 \\times 10^{-5}\\,\\text{Pa}\\cdot\\text{s}$. What tunnel speed $V_m$ and tunnel static pressure $P_m$ are required to achieve **both** Mach and Reynolds similarity simultaneously?",
+      "options": [
+        { "label": "A", "text": "$V_m = 272.0\\,\\text{m/s},\\quad P_m = 865.9\\,\\text{kPa}$", "correct": false },
+        { "label": "B", "text": "$V_m = 248.3\\,\\text{m/s},\\quad P_m = 1000.0\\,\\text{kPa}$", "correct": false },
+        { "label": "C", "text": "$V_m = 226.7\\,\\text{m/s},\\quad P_m = 721.6\\,\\text{kPa}$", "correct": false },
+        { "label": "D", "text": "$V_m = 248.3\\,\\text{m/s},\\quad P_m = 790.5\\,\\text{kPa}$", "correct": true }
+      ],
+      "solution": "1. **Mach similarity ($\\text{Ma}_m = \\text{Ma}_p$)** for the same ideal gas ($c = \\sqrt{k R T}$):\n$$V_m = V_p\\sqrt{\\frac{T_m}{T_p}} = (272\\,\\text{m/s})\\sqrt{\\frac{240}{288}} = 272\\sqrt{0.8333} = 248.3\\,\\text{m/s}$$\n(At $\\text{Ma} = 272/340.2 = 0.800$.)\n2. **Simultaneous Reynolds similarity ($\\text{Re}_m = \\text{Re}_p$)** with ideal gas $\\rho = P/(RT)$:\n$$\\frac{P_m V_m L_m}{R T_m \\mu_m} = \\frac{P_p V_p L_p}{R T_p \\mu_p} \\implies P_m = P_p\\left(\\frac{\\mu_m}{\\mu_p}\\right)\\left(\\frac{T_m}{T_p}\\right)\\left(\\frac{V_p}{V_m}\\right)\\left(\\frac{L_p}{L_m}\\right)$$\nSince $V_p/V_m = \\sqrt{T_p/T_m}$, this simplifies to:\n$$P_m = P_p\\left(\\frac{\\mu_m}{\\mu_p}\\right)\\sqrt{\\frac{T_m}{T_p}}\\left(\\frac{L_p}{L_m}\\right) = (100\\,\\text{kPa})\\left(\\frac{1.55}{1.79}\\right)\\sqrt{\\frac{240}{288}}(10) = 790.5\\,\\text{kPa}$$\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.4 & §9.4 (Compressible Similitude).*",
+      "difficulty": "hard",
+      "tags": ["mach-scaling", "reynolds-scaling", "compressible-flow"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.2.4 & §9.4"
+    },
+    {
+      "key": "reynolds-froude-conflict-ship-model",
+      "type": "mcq",
+      "prompt": "A $1:25$ scale model ($L_r = 1/25$) of a $125\\,\\text{m}$-long ship cruising at $10.0\\,\\text{m/s}$ in seawater ($\\rho_p = 1025\\,\\text{kg/m}^3$, $\\nu_p = 1.19 \\times 10^{-6}\\,\\text{m}^2/\\text{s}$) is tested under Froude similarity in a fresh-water towing tank ($\\rho_m = 1000\\,\\text{kg/m}^3$, $g_m = g_p$). Determine (a) the hypothetical model fluid kinematic viscosity $\\nu_m$ required to match **both** Reynolds and Froude numbers simultaneously, and (b) the prototype wave-making drag $F_{W,p}$ if the isolated model wave-making drag is $F_{W,m} = 16.0\\,\\text{N}$.",
+      "options": [
+        { "label": "A", "text": "(a) $4.76 \\times 10^{-8}\\,\\text{m}^2/\\text{s}$, (b) $256.3\\,\\text{kN}$", "correct": false },
+        { "label": "B", "text": "(a) $9.52 \\times 10^{-9}\\,\\text{m}^2/\\text{s}$, (b) $256.3\\,\\text{kN}$", "correct": true },
+        { "label": "C", "text": "(a) $9.52 \\times 10^{-9}\\,\\text{m}^2/\\text{s}$, (b) $250.0\\,\\text{kN}$", "correct": false },
+        { "label": "D", "text": "(a) $2.38 \\times 10^{-7}\\,\\text{m}^2/\\text{s}$, (b) $10.25\\,\\text{kN}$", "correct": false }
+      ],
+      "solution": "1. **(a) Kinematic viscosity for simultaneous $\\text{Re}$ and $\\text{Fr}$ similarity** (Bar-Meir Example 9.22):\nEquating $V_m/V_p = (\\nu_m/\\nu_p)(L_p/L_m)$ and $V_m/V_p = (L_m/L_p)^{1/2}$ gives:\n$$\\frac{\\nu_m}{\\nu_p} = \\left(\\frac{L_m}{L_p}\\right)^{3/2} = \\left(\\frac{1}{25}\\right)^{3/2} = \\frac{1}{125}$$\n$$\\nu_m = \\frac{1.19 \\times 10^{-6}\\,\\text{m}^2/\\text{s}}{125} = 9.52 \\times 10^{-9}\\,\\text{m}^2/\\text{s}$$\n(No practical liquid has a kinematic viscosity $125\\times$ smaller than seawater, illustrating the Reynolds–Froude conflict.)\n2. **(b) Prototype wave-making drag via Froude force scaling ($F_r = \\rho_r L_r^3$):**\n$$F_{W,p} = F_{W,m}\\left(\\frac{\\rho_p}{\\rho_m}\\right)\\left(\\frac{L_p}{L_m}\\right)^3 = (16.0\\,\\text{N})\\left(\\frac{1025}{1000}\\right)(25)^3 = (16.0)(1.025)(15{,}625) = 256{,}250\\,\\text{N} = 256.25\\,\\text{kN} \\approx 256.3\\,\\text{kN}$$\n\n*Source: Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4.3, Example 9.22.*",
+      "difficulty": "hard",
+      "tags": ["reynolds-froude-conflict", "ship-modelling", "froude-scaling"],
+      "source": "Bar-Meir, Basics of Fluid Mechanics, Ch. 9, §9.4.3, Example 9.22"
+    }
+  ]
+}

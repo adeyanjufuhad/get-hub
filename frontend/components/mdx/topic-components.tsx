@@ -2,6 +2,7 @@
 
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   BookOpenCheck,
   CheckCircle2,
@@ -10,14 +11,16 @@ import {
   Maximize2,
   RotateCcw,
   X,
+  XCircle,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useAuth } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { MathText } from "@/components/ui/math-text";
 import { ResilientImage } from "@/components/ui/resilient-image";
+import { buildAnswerOptions } from "@/lib/answer-options";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
 
@@ -123,6 +126,118 @@ export function DiagramFigure({ src, caption }: { src: string; caption?: string 
   );
 }
 
+const OPTION_LABELS = ["A", "B", "C", "D"] as const;
+/** After this many wrong picks the right answer and the working are shown. */
+const MAX_WRONG = 2;
+
+type ChoiceOutcome = "first-try" | "later" | "revealed";
+
+/**
+ * Four-option answer picker. A wrong pick is marked and the student tries again; after
+ * MAX_WRONG misses (or "I'm stuck") the right option is shown.
+ */
+function AnswerChoices({
+  options,
+  correctIndex,
+  outcome,
+  onDone,
+}: {
+  options: string[];
+  correctIndex: number;
+  outcome: ChoiceOutcome | null;
+  onDone: (outcome: ChoiceOutcome) => void;
+}) {
+  const [wrong, setWrong] = useState<number[]>([]);
+  const finished = outcome !== null;
+
+  function pick(i: number) {
+    if (finished || wrong.includes(i)) return;
+    if (i === correctIndex) {
+      onDone(wrong.length === 0 ? "first-try" : "later");
+      return;
+    }
+    const nextWrong = [...wrong, i];
+    setWrong(nextWrong);
+    if (nextWrong.length >= MAX_WRONG) onDone("revealed");
+  }
+
+  return (
+    <div className="mt-3.5">
+      <p className="!mb-2 text-xs font-semibold text-[var(--text-primary)]">
+        {finished ? "Answer" : "Work it out, then choose the answer"}
+      </p>
+      <div className="grid gap-2">
+        {options.map((opt, i) => {
+          const isRight = i === correctIndex;
+          const isWrong = wrong.includes(i);
+          const showRight = finished && isRight;
+          return (
+            <button
+              key={i}
+              type="button"
+              onClick={() => pick(i)}
+              disabled={finished || isWrong}
+              aria-pressed={showRight || isWrong}
+              className={cn(
+                "pressable flex min-h-[48px] w-full items-center gap-3 rounded-[12px] border px-3 py-2.5 text-left text-sm transition-colors",
+                showRight
+                  ? "border-[var(--success)] bg-[var(--success-soft)] font-semibold text-[var(--text-primary)]"
+                  : isWrong
+                    ? "border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--text-secondary)]"
+                    : finished
+                      ? "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-muted)] opacity-70"
+                      : "cursor-pointer border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+              )}
+            >
+              <span
+                className={cn(
+                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold",
+                  showRight
+                    ? "bg-[var(--success)] text-white"
+                    : isWrong
+                      ? "bg-[var(--danger)] text-white"
+                      : "border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+                )}
+              >
+                {showRight ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : isWrong ? <XCircle className="h-4 w-4" aria-hidden="true" /> : OPTION_LABELS[i]}
+              </span>
+              <span className="math-scroll-x min-w-0 flex-1">
+                <MathText text={opt} />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="!mb-0 mt-2 min-h-[20px] text-xs font-medium" aria-live="polite">
+        {outcome === "first-try" && <span className="text-[var(--success)]">Correct, first try.</span>}
+        {outcome === "later" && <span className="text-[var(--success)]">Correct. Check the working below to see where the slip was.</span>}
+        {outcome === "revealed" && <span className="text-[var(--text-secondary)]">Here&apos;s the right answer. Go through the working below.</span>}
+        {!outcome && wrong.length > 0 && <span className="text-[var(--danger)]">Not quite. Try again.</span>}
+      </p>
+    </div>
+  );
+}
+
+function WorkingSteps({ steps }: { steps: string[] }) {
+  return (
+    <ol className="!pl-0 !list-none !mb-0 mt-2 space-y-2.5">
+      {steps.map((step, idx) => (
+        <li
+          key={idx}
+          className="flex gap-2.5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 p-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:gap-3 sm:p-3.5"
+        >
+          <span className="tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] font-mono text-xs font-semibold text-white">
+            {idx + 1}
+          </span>
+          <div className="math-scroll-x min-w-0 flex-1">
+            <MathText text={step} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function StepRevealExample({
   title,
   problem,
@@ -137,24 +252,37 @@ export function StepRevealExample({
   figure?: string;
   answer?: string;
 }) {
+  const choices = useMemo(() => buildAnswerOptions(answer, title + problem), [answer, title, problem]);
+  const [outcome, setOutcome] = useState<ChoiceOutcome | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  // Reveal-only examples (proofs, symbolic answers) open the working one step at a time.
   const [shown, setShown] = useState(0);
-  const done = shown >= steps.length;
+
+  const solved = outcome !== null;
+  const revealDone = shown >= steps.length;
+
+  function reset() {
+    setOutcome(null);
+    setShown(0);
+    setAttempt((a) => a + 1);
+  }
 
   return (
-    /* Concentric worked-example card: Outer 24px (12+12) / sm: 28px (12+16) -> inner blocks & buttons 12px */
-    <div className="my-7 overflow-hidden rounded-[24px] border border-[var(--border-strong)] bg-[var(--paper-plate-bg)] sm:rounded-[28px]">
+    <div className="worked-example my-7 overflow-hidden rounded-[24px] border border-[var(--border-strong)] bg-[var(--paper-plate-bg)] sm:rounded-[28px]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 px-3 py-3 sm:px-4">
         <div className="min-w-0">
           <span className="block text-xs font-medium text-[var(--accent)]">
-            Worked example
+            {choices ? "Worked example · Try it" : "Worked example"}
           </span>
           <p className="!mt-0.5 !mb-0 text-sm font-semibold leading-snug text-[var(--text-primary)] sm:text-base">
             <MathText text={title} />
           </p>
         </div>
-        <span className="tabular shrink-0 font-mono text-xs font-medium text-[var(--text-muted)]">
-          {shown} / {steps.length} steps
-        </span>
+        {!choices && (
+          <span className="tabular shrink-0 font-mono text-xs font-medium text-[var(--text-muted)]">
+            {shown} / {steps.length} steps
+          </span>
+        )}
       </div>
 
       <div className="p-3 sm:p-4">
@@ -164,72 +292,73 @@ export function StepRevealExample({
 
         {figure && <InlineFigure src={figure} alt={`Diagram for ${title}`} />}
 
-        {shown > 0 && (
-          <ol className="!pl-0 !list-none !mb-0 mt-3.5 space-y-2.5">
-            {steps.slice(0, shown).map((step, idx) => (
-              <li
-                key={idx}
-                className="flex gap-2.5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 p-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:gap-3 sm:p-3.5"
+        {choices ? (
+          <>
+            <AnswerChoices
+              key={attempt}
+              options={choices.options}
+              correctIndex={choices.correctIndex}
+              outcome={outcome}
+              onDone={setOutcome}
+            />
+            {solved ? (
+              <>
+                <p className="!mb-0 mt-3 text-xs font-semibold text-[var(--text-primary)]">The working</p>
+                <WorkingSteps steps={steps} />
+                <Button type="button" variant="secondary" size="md" className="mt-4 w-full sm:w-auto" onClick={reset}>
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  Try it again
+                </Button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setOutcome("revealed")}
+                className="mt-1 inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-[var(--accent)] cursor-pointer"
               >
-                <span className="tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] font-mono text-xs font-semibold text-white">
-                  {idx + 1}
+                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                I&apos;m stuck, show the working
+              </button>
+            )}
+          </>
+        ) : (
+          <>
+            {shown > 0 && <WorkingSteps steps={steps.slice(0, shown)} />}
+            {revealDone && answer && (
+              <div className="math-scroll-x mt-3 flex items-start gap-2 rounded-[12px] border border-[var(--success)]/30 bg-[var(--success)]/10 px-3 py-2.5 text-sm text-[var(--text-primary)]">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]" aria-hidden="true" />
+                <span className="min-w-0">
+                  <span className="mr-1.5 text-xs font-semibold text-[var(--success)]">Answer:</span>
+                  <MathText text={answer} />
                 </span>
-                <div className="math-scroll-x min-w-0 flex-1">
-                  <MathText text={step} />
-                </div>
-              </li>
-            ))}
-          </ol>
+              </div>
+            )}
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+              {!revealDone ? (
+                <>
+                  <Button
+                    type="button"
+                    variant="ink"
+                    size="md"
+                    className="w-full sm:w-auto"
+                    onClick={() => setShown((s) => Math.min(steps.length, s + 1))}
+                  >
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                    {shown === 0 ? "Show step 1" : `Next step (${shown + 1} of ${steps.length})`}
+                  </Button>
+                  <Button type="button" variant="secondary" size="md" className="w-full sm:w-auto" onClick={() => setShown(steps.length)}>
+                    Reveal full solution
+                  </Button>
+                </>
+              ) : (
+                <Button type="button" variant="secondary" size="md" className="w-full sm:w-auto" onClick={() => setShown(0)}>
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  Hide steps and retry
+                </Button>
+              )}
+            </div>
+          </>
         )}
-
-        {done && answer && (
-          <div className="math-scroll-x mt-3 flex items-start gap-2 rounded-[12px] border border-[var(--success)]/30 bg-[var(--success)]/10 px-3 py-2.5 text-sm text-[var(--text-primary)]">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]" aria-hidden="true" />
-            <span className="min-w-0">
-              <span className="mr-1.5 text-xs font-semibold text-[var(--success)]">
-                Answer:
-              </span>
-              <MathText text={answer} />
-            </span>
-          </div>
-        )}
-
-        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-          {shown < steps.length ? (
-            <>
-              <Button
-                type="button"
-                variant="ink"
-                size="md"
-                className="w-full sm:w-auto"
-                onClick={() => setShown((s) => Math.min(steps.length, s + 1))}
-              >
-                <Eye className="h-4 w-4" aria-hidden="true" />
-                {shown === 0 ? "Show step 1" : `Next step (${shown + 1} of ${steps.length})`}
-              </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                size="md"
-                className="w-full sm:w-auto"
-                onClick={() => setShown(steps.length)}
-              >
-                Reveal full solution
-              </Button>
-            </>
-          ) : (
-            <Button
-              type="button"
-              variant="secondary"
-              size="md"
-              className="w-full sm:w-auto"
-              onClick={() => setShown(0)}
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Hide steps and retry
-            </Button>
-          )}
-        </div>
       </div>
     </div>
   );
@@ -284,6 +413,11 @@ export function RuleBox({
   );
 }
 
+/**
+ * Practice questions one at a time ("Question 2 of 6"), each answered as an MCQ where
+ * possible, with a first-try score at the end. One screen per question instead of a
+ * long stacked list.
+ */
 export function ExerciseSet({
   title,
   items,
@@ -292,66 +426,138 @@ export function ExerciseSet({
   source?: string;
   items: Array<{ q: string; a: string; figure?: string }>;
 }) {
-  const [open, setOpen] = useState<Set<number>>(new Set());
-  const allOpen = open.size === items.length;
-  const toggle = (i: number) =>
-    setOpen((prev) => {
-      const next = new Set(prev);
-      if (next.has(i)) next.delete(i);
-      else next.add(i);
-      return next;
-    });
+  const [index, setIndex] = useState(0);
+  const [outcomes, setOutcomes] = useState<Record<number, ChoiceOutcome>>({});
+  const [round, setRound] = useState(0);
+  const [finished, setFinished] = useState(false);
+
+  const item = items[index];
+  const choices = useMemo(
+    () => (item ? buildAnswerOptions(item.a, title + item.q) : null),
+    [item, title]
+  );
+  if (!item) return null;
+
+  const outcome = outcomes[index] ?? null;
+  const answeredCount = Object.keys(outcomes).length;
+  const firstTry = Object.values(outcomes).filter((o) => o === "first-try").length;
+  const gradable = items.filter((it) => buildAnswerOptions(it.a, title + it.q)).length;
+  const isLast = index === items.length - 1;
+
+  function record(o: ChoiceOutcome) {
+    setOutcomes((prev) => ({ ...prev, [index]: o }));
+  }
+
+  function restart() {
+    setOutcomes({});
+    setIndex(0);
+    setFinished(false);
+    setRound((r) => r + 1);
+  }
 
   return (
-    /* Concentric exercise container: Outer 24px = Inner 12px + Header Padding 12px (p-3) */
-    <section className="my-8 overflow-hidden rounded-[24px] border border-[var(--border-strong)] bg-[var(--paper-plate-bg)]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 p-3">
-        <div className="min-w-0 px-1">
-          <span className="block text-xs font-medium text-[var(--accent)]">
-            Practice exercises · {items.length} questions
-          </span>
-          <p className="!mb-0 !mt-0.5 text-sm font-semibold text-[var(--text-primary)] sm:text-base">
-            <MathText text={title} />
-          </p>
+    <section className="practice-set my-8 overflow-hidden rounded-[24px] border border-[var(--border-strong)] bg-[var(--paper-plate-bg)]">
+      <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 p-3">
+        <div className="flex items-center justify-between gap-2 px-1">
+          <div className="min-w-0">
+            <span className="block text-xs font-medium text-[var(--accent)]">
+              Practice · {finished ? `${items.length} questions` : `Question ${index + 1} of ${items.length}`}
+            </span>
+            <p className="!mb-0 !mt-0.5 text-sm font-semibold text-[var(--text-primary)] sm:text-base">
+              <MathText text={title} />
+            </p>
+          </div>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="md"
-          onClick={() => setOpen(allOpen ? new Set() : new Set(items.map((_, i) => i)))}
-        >
-          {allOpen ? "Hide all answers" : "Show all answers"}
-        </Button>
+        <div className="mt-2.5 flex gap-1 px-1" aria-hidden="true">
+          {items.map((_, i) => (
+            <span
+              key={i}
+              className={cn(
+                "h-1.5 flex-1 rounded-full",
+                outcomes[i] === "first-try"
+                  ? "bg-[var(--success)]"
+                  : outcomes[i]
+                    ? "bg-[var(--warning)]"
+                    : i === index && !finished
+                      ? "bg-[var(--accent)]"
+                      : "bg-[var(--border-hairline)]"
+              )}
+            />
+          ))}
+        </div>
       </div>
-      <ol className="!list-none !pl-0 !mb-0 divide-y divide-[var(--border-hairline)]">
-        {items.map((item, i) => (
-          <li key={i} className="px-4 py-3.5 sm:px-5">
-            <div className="flex gap-3">
-              <span className="tabular mt-0.5 w-6 shrink-0 font-mono text-xs font-medium text-[var(--text-muted)]">{i + 1}.</span>
-              <div className="min-w-0 flex-1">
-                <div className="math-scroll-x text-sm leading-relaxed text-[var(--text-primary)]">
-                  <MathText text={item.q} />
-                </div>
-                {item.figure && <InlineFigure src={item.figure} alt={`Diagram for exercise ${i + 1}`} />}
-                {open.has(i) ? (
-                  <div className="math-scroll-x mt-2 rounded-lg bg-[var(--success)]/10 px-3 py-2 text-sm text-[var(--text-primary)]">
-                    <span className="mr-1.5 text-xs font-semibold text-[var(--success)]">Answer:</span>
-                    <MathText text={item.a} />
-                  </div>
-                ) : null}
-                <button
-                  type="button"
-                  onClick={() => toggle(i)}
-                  className="mt-1.5 inline-flex min-h-[32px] items-center gap-1.5 text-xs font-medium text-[var(--accent)] cursor-pointer"
-                >
-                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                  {open.has(i) ? "Hide answer" : "Check answer"}
-                </button>
-              </div>
+
+      {finished ? (
+        <div className="p-4 text-center sm:p-5">
+          <p className="!mb-1 text-2xl font-semibold tabular text-[var(--text-primary)]">
+            {firstTry} / {gradable}
+          </p>
+          <p className="!mb-0 text-sm text-[var(--text-secondary)]">right on the first try</p>
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-center">
+            <Button type="button" variant="ink" size="md" onClick={restart}>
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              Practise again
+            </Button>
+            <Button type="button" variant="secondary" size="md" onClick={() => { setFinished(false); setIndex(0); }}>
+              Review questions
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="p-3 sm:p-4">
+          <div className="math-scroll-x rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 text-sm leading-relaxed text-[var(--text-primary)] sm:p-3.5">
+            <MathText text={item.q} />
+          </div>
+          {item.figure && <InlineFigure src={item.figure} alt={`Diagram for question ${index + 1}`} />}
+
+          {choices ? (
+            <AnswerChoices
+              key={`${round}-${index}`}
+              options={choices.options}
+              correctIndex={choices.correctIndex}
+              outcome={outcome}
+              onDone={record}
+            />
+          ) : outcome ? (
+            <div className="math-scroll-x mt-3 rounded-lg bg-[var(--success)]/10 px-3 py-2 text-sm text-[var(--text-primary)]">
+              <span className="mr-1.5 text-xs font-semibold text-[var(--success)]">Answer:</span>
+              <MathText text={item.a} />
             </div>
-          </li>
-        ))}
-      </ol>
+          ) : (
+            <button
+              type="button"
+              onClick={() => record("revealed")}
+              className="mt-2 inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-[var(--accent)] cursor-pointer"
+            >
+              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+              Work it out, then check the answer
+            </button>
+          )}
+
+          <div className="mt-4 flex items-center gap-2">
+            <Button
+              type="button"
+              variant="secondary"
+              size="md"
+              disabled={index === 0}
+              onClick={() => setIndex((i) => Math.max(0, i - 1))}
+              aria-label="Previous question"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </Button>
+            <Button
+              type="button"
+              variant={outcome ? "ink" : "secondary"}
+              size="md"
+              className="flex-1"
+              onClick={() => (isLast ? setFinished(true) : setIndex((i) => i + 1))}
+            >
+              {isLast ? (answeredCount > 0 ? "See my score" : "Finish") : outcome ? "Next question" : "Skip"}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -17,6 +17,7 @@ import {
   StepRevealExample,
   TopicActionBar,
 } from "@/components/mdx/topic-components";
+import { BookReader } from "@/components/notes/book-reader";
 import { Badge } from "@/components/ui/badge";
 import { MathText } from "@/components/ui/math-text";
 import { cn } from "@/lib/cn";
@@ -78,8 +79,69 @@ export default async function TopicReaderPage({
   const headings = listTopicHeadings(content);
   const totalFolios = String(Math.max(1, topicList.length)).padStart(2, "0");
 
-  return (
-    <article className="mx-auto max-w-4xl">
+  const sectionCount = headings.filter((h) => h.level === 3).length;
+
+  const cover = (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[var(--border-hairline)] pb-3.5 sm:pb-4">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Badge variant="accent" className="tabular font-mono">
+            {frontmatter.courseCode} · Topic {folioNumber} of {totalFolios}
+          </Badge>
+          <span className="tabular font-mono text-xs text-[var(--text-muted)]">~{readMins} min read</span>
+        </div>
+      </div>
+
+      <h1 className="mt-3.5 text-xl font-semibold leading-snug tracking-[-0.02em] text-[var(--text-primary)] text-balance sm:mt-4 sm:text-[28px] sm:leading-[1.2]">
+        {frontmatter.title}
+      </h1>
+
+      {frontmatter.outcomes.length > 0 && (
+        <div className="mt-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80 p-4">
+          <p className="text-xs font-semibold text-[var(--accent)]">What you will learn in this topic</p>
+          <ul className="mt-2.5 grid gap-2 sm:grid-cols-1">
+            {frontmatter.outcomes.map((outcome) => (
+              <li
+                key={outcome}
+                className="flex items-start gap-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm"
+              >
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]" />
+                <span className="min-w-0">
+                  <MathText text={outcome} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  );
+
+  const notes = (
+    <MDXRemote
+      source={content}
+      components={{
+        DiagramFigure,
+        StepRevealExample,
+        Callout,
+        RuleBox,
+        ExerciseSet,
+        h2: H2,
+        h3: H3,
+      }}
+      options={{
+        blockJS: false,
+        blockDangerousJS: true,
+        mdxOptions: {
+          remarkPlugins: [remarkMath],
+          rehypePlugins: [rehypeKatex],
+        },
+      }}
+    />
+  );
+
+  const scrollTop = (
+    <>
       {/* Top Breadcrumb + Quick Actions */}
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <Link
@@ -145,159 +207,92 @@ export default async function TopicReaderPage({
           </div>
         </nav>
       )}
+    </>
+  );
 
-      {/* ==================== LINED NOTEBOOK SHEET ==================== */}
-      <div className="notebook-sheet overflow-hidden rounded-[20px] sm:rounded-[24px] sm:rounded-tl-none">
-        {/* Top Study Header Band */}
-        <header className="border-b-2 border-[var(--border-hairline)] bg-[var(--paper-bg)] px-4 pb-5 pt-4 sm:px-10 sm:pb-6 sm:pt-7">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[var(--border-hairline)] pb-3.5 sm:pb-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Badge variant="accent" className="tabular font-mono">
-                {frontmatter.courseCode} · Topic {folioNumber} of {totalFolios}
-              </Badge>
-              <span className="tabular font-mono text-xs text-[var(--text-muted)]">
-                ~{readMins} min read
-              </span>
-            </div>
-          </div>
+  const scrollToc =
+    sectionCount >= 4 ? (
+      <details className="mb-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80 p-3.5 sm:p-4">
+        <summary className="cursor-pointer text-xs font-semibold text-[var(--accent)]">
+          In this topic · {sectionCount} sections
+        </summary>
+        <ol className="mt-3 grid gap-1 text-xs sm:grid-cols-2">
+          {headings.map((h) => (
+            <li key={h.id} className={h.level === 2 ? "sm:col-span-2 mt-1.5 font-semibold" : "pl-2"}>
+              <a
+                href={`#${h.id}`}
+                className="inline-flex min-h-[28px] items-center text-[var(--text-secondary)] hover:text-[var(--accent)]"
+              >
+                <MathText text={h.text} />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    ) : null;
 
-          <h1 className="mt-3.5 text-xl font-semibold leading-snug tracking-[-0.02em] text-[var(--text-primary)] text-balance sm:mt-4 sm:text-[28px] sm:leading-[1.2]">
-            {frontmatter.title}
-          </h1>
+  const scrollSheetFooter = (
+    <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--paper-bg)] px-4 py-3 font-mono text-xs text-[var(--text-muted)] sm:px-10">
+      <span className="tabular">
+        {frontmatter.courseCode} · Topic {folioNumber} of {totalFolios}
+      </span>
+      <span>OAU Faculty of Technology</span>
+    </footer>
+  );
 
-          {/* Learning Outcomes Summary Card */}
-          {frontmatter.outcomes.length > 0 && (
-            <div className="mt-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80 p-4">
-              <p className="text-xs font-semibold text-[var(--accent)]">
-                What you will learn in this topic
-              </p>
-              <ul className="mt-2.5 grid gap-2 sm:grid-cols-1">
-                {frontmatter.outcomes.map((outcome) => (
-                  <li
-                    key={outcome}
-                    className="flex items-start gap-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]" />
-                    <span className="min-w-0">
-                      <MathText text={outcome} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </header>
-
-        {/* Ruled Paper Body with Binder Holes + Margin Rule */}
-        <div className="notebook-ruled-surface relative flex">
-          {/* Left Binder Gutter (Desktop/Tablet) */}
-          <div
-            aria-hidden="true"
-            className="hidden w-12 shrink-0 flex-col items-center justify-around border-r border-transparent py-12 sm:flex"
+  const scrollAfter =
+    prevTopic || nextTopic ? (
+      <nav aria-label="Topic pagination" className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {prevTopic ? (
+          <Link
+            href={`/courses/${slug}/${prevTopic.slug}`}
+            className="pressable hover-lift flex min-h-[60px] flex-col justify-center rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3"
           >
-            {[1, 2, 3, 4, 5, 6].map((hole) => (
-              <span
-                key={hole}
-                className="h-3.5 w-3.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)]"
-              />
-            ))}
-          </div>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-muted)]">
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Previous topic
+            </span>
+            <span className="mt-0.5 truncate text-sm font-semibold text-[var(--text-primary)]">
+              {prevTopic.title}
+            </span>
+          </Link>
+        ) : (
+          <div className="hidden sm:block" />
+        )}
 
-          {/* Main Ruled Reading Column to the right of the vertical margin rule */}
-          <div className="notebook-margin-line min-w-0 flex-1 px-4 py-5 sm:px-9 sm:py-9">
-            {headings.filter((h) => h.level === 3).length >= 4 && (
-              <details className="mb-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80 p-3.5 sm:p-4">
-                <summary className="cursor-pointer text-xs font-semibold text-[var(--accent)]">
-                  In this topic · {headings.filter((h) => h.level === 3).length} sections
-                </summary>
-                <ol className="mt-3 grid gap-1 text-xs sm:grid-cols-2">
-                  {headings.map((h) => (
-                    <li key={h.id} className={h.level === 2 ? "sm:col-span-2 mt-1.5 font-semibold" : "pl-2"}>
-                      <a
-                        href={`#${h.id}`}
-                        className="inline-flex min-h-[28px] items-center text-[var(--text-secondary)] hover:text-[var(--accent)]"
-                      >
-                        <MathText text={h.text} />
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </details>
-            )}
-            <div className="prose-study notebook-prose">
-              <MDXRemote
-                source={content}
-                components={{
-                  DiagramFigure,
-                  StepRevealExample,
-                  Callout,
-                  RuleBox,
-                  ExerciseSet,
-                  h2: H2,
-                  h3: H3,
-                }}
-                options={{
-                  blockJS: false,
-                  blockDangerousJS: true,
-                  mdxOptions: {
-                    remarkPlugins: [remarkMath],
-                    rehypePlugins: [rehypeKatex],
-                  },
-                }}
-              />
-            </div>
-          </div>
-        </div>
+        {nextTopic && (
+          <Link
+            href={`/courses/${slug}/${nextTopic.slug}`}
+            className="pressable hover-lift flex min-h-[60px] flex-col justify-center rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:items-end sm:text-right"
+          >
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)]">
+              Next topic <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+            <span className="mt-0.5 truncate text-sm font-semibold text-[var(--text-primary)]">
+              {nextTopic.title}
+            </span>
+          </Link>
+        )}
+      </nav>
+    ) : null;
 
-        {/* Bottom Sheet Footer */}
-        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--paper-bg)] px-4 py-3 font-mono text-xs text-[var(--text-muted)] sm:px-10">
-          <span className="tabular">
-            {frontmatter.courseCode} · Topic {folioNumber} of {totalFolios}
-          </span>
-          <span>OAU Faculty of Technology</span>
-        </footer>
-      </div>
-
-      {/* Mark complete + Practice CTA */}
-      <TopicActionBar topicId={frontmatter.topicId} courseSlug={slug} />
-
-      {/* Previous / Next Topic Turners */}
-      {(prevTopic || nextTopic) && (
-        <nav
-          aria-label="Topic pagination"
-          className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2"
-        >
-          {prevTopic ? (
-            <Link
-              href={`/courses/${slug}/${prevTopic.slug}`}
-              className="pressable hover-lift flex min-h-[60px] flex-col justify-center rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3"
-            >
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-muted)]">
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Previous topic
-              </span>
-              <span className="mt-0.5 truncate text-sm font-semibold text-[var(--text-primary)]">
-                {prevTopic.title}
-              </span>
-            </Link>
-          ) : (
-            <div className="hidden sm:block" />
-          )}
-
-          {nextTopic && (
-            <Link
-              href={`/courses/${slug}/${nextTopic.slug}`}
-              className="pressable hover-lift flex min-h-[60px] flex-col justify-center rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:items-end sm:text-right"
-            >
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)]">
-                Next topic <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-              <span className="mt-0.5 truncate text-sm font-semibold text-[var(--text-primary)]">
-                {nextTopic.title}
-              </span>
-            </Link>
-          )}
-        </nav>
-      )}
+  return (
+    <article className="mx-auto max-w-4xl">
+      <BookReader
+        topicId={frontmatter.topicId}
+        courseCode={frontmatter.courseCode}
+        courseHref={`/courses/${slug}`}
+        title={frontmatter.title}
+        readMins={readMins}
+        headings={headings}
+        cover={cover}
+        body={notes}
+        endMatter={<TopicActionBar topicId={frontmatter.topicId} courseSlug={slug} />}
+        nextTopic={nextTopic ? { href: `/courses/${slug}/${nextTopic.slug}`, title: nextTopic.title } : null}
+        scrollTop={scrollTop}
+        scrollToc={scrollToc}
+        scrollSheetFooter={scrollSheetFooter}
+        scrollAfter={scrollAfter}
+      />
     </article>
   );
 }

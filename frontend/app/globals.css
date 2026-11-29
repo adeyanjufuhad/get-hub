@@ -644,3 +644,138 @@ button,
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ==========================================================================
+   Book reader: notes as fixed pages on phones. The notes flow through CSS
+   columns exactly one screen wide, and the reader turns pages sideways, so a
+   student sees one calm page at a time instead of an endless scroll.
+   ========================================================================== */
+.book-page {
+  /* Soft spine shadow on the binding edge. */
+  background-image: linear-gradient(to right, rgba(20, 20, 19, 0.06), transparent 18px);
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dark .book-page {
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.35), transparent 18px);
+}
+
+.book-columns {
+  box-sizing: border-box;
+  column-gap: 0;
+  column-fill: auto;
+  padding: 20px 0 16px;
+}
+
+/* Inline padding repeats on every page the flow is split across. */
+.book-flow {
+  padding-inline: 22px;
+}
+
+@media (min-width: 640px) {
+  .book-flow {
+    padding-inline: 44px;
+  }
+}
+
+/* The title and outcomes get a page of their own, like a book's title page. */
+.book-cover {
+  padding-top: 8px;
+  break-after: column;
+}
+
+.book-end {
+  padding-top: 8px;
+}
+
+.prose-study.notebook-prose.book-prose {
+  max-width: none;
+  font-size: var(--book-font, 1rem);
+  line-height: 1.75;
+}
+
+.prose-study.notebook-prose.book-prose p,
+.prose-study.notebook-prose.book-prose li,
+.prose-study.notebook-prose.book-prose ul,
+.prose-study.notebook-prose.book-prose ol {
+  line-height: 1.75;
+}
+
+.prose-study.notebook-prose.book-prose p,
+.prose-study.notebook-prose.book-prose ul,
+.prose-study.notebook-prose.book-prose ol {
+  margin-bottom: 0.95em;
+}
+
+.prose-study.notebook-prose.book-prose h2 {
+  line-height: 1.35;
+  margin-top: 1.4em;
+  margin-bottom: 0.6em;
+  break-after: avoid;
+}
+
+.prose-study.notebook-prose.book-prose h3 {
+  line-height: 1.4;
+  margin-top: 1.2em;
+  margin-bottom: 0.4em;
+  break-after: avoid;
+}
+
+/* Keep figures, equations and tables whole on one page; long blocks flow on like a printed book. */
+.book-flow figure,
+.book-flow table,
+.book-flow pre,
+.book-flow blockquote,
+.book-flow .katex-display {
+  break-inside: avoid;
+}
+
+/* Diagrams never take more than about half a page. */
+.book-flow figure img {
+  max-height: calc(var(--book-page-h, 600px) * 0.45);
+}
+
+/* A scroll box can't be split across pages, so a tall one (a theorem, an exercise list)
+   would be cut off at the bottom of a page. In the book, blocks flow freely across
+   pages and only equations, tables and code keep their own sideways scrolling. */
+.book-flow :where(div, section, article, aside, li, ol, ul, figure, details, p):not(.katex-display) {
+  overflow: visible;
+}
+
+.book-flow .katex-display,
+.book-flow table,
+.book-flow pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Page turn: the leaf is hinged on the spine (left edge) and folds over it. */
+.book-leaf {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform;
+  box-shadow: 0 0 28px rgba(20, 20, 19, 0.22);
+  contain: strict;
+}
+
+/* The outer edge darkens as the page lifts, like light falling across a curling sheet. */
+.book-leaf-shade {
+  background: linear-gradient(
+    to left,
+    rgba(20, 20, 19, 0.38),
+    rgba(20, 20, 19, 0.12) 45%,
+    rgba(255, 255, 255, 0) 85%
+  );
+}
+
+/* Each worked example and practice set gets a page of its own, so a student faces one
+   problem at a time instead of a stack of them. */
+.book-flow .worked-example,
+.book-flow .practice-set {
+  break-before: column;
+  break-after: column;
+  margin-top: 0;
+  margin-bottom: 0;
+}

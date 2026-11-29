@@ -1,0 +1,267 @@
+{
+  "topicSlug": "flow-in-pipes",
+  "questions": [
+    {
+      "key": "prob-14-31-laminar-pipe-losses",
+      "type": "mcq",
+      "prompt": "Water at $10^\\circ\\text{C}$ ($\\rho = 999.7\\,\\text{kg/m}^3$, $\\mu = 1.307 \\times 10^{-3}\\,\\text{kg/m}\\cdot\\text{s}$) flows steadily in a $0.20\\,\\text{cm}$-diameter, $15\\,\\text{m}$-long horizontal pipe at an average velocity of $1.2\\,\\text{m/s}$. Determine (a) the pressure drop $\\Delta P$, (b) the head loss $h_L$, and (c) the pumping power $\\dot{W}_{\\text{pump}}$ required to overcome this pressure drop.",
+      "options": [
+        { "label": "A", "text": "(a) $47.1\\,\\text{kPa}$, (b) $4.8\\,\\text{m}$, (c) $0.18\\,\\text{W}$", "correct": false },
+        { "label": "B", "text": "(a) $188\\,\\text{kPa}$, (b) $19.2\\,\\text{m}$, (c) $0.71\\,\\text{W}$", "correct": true },
+        { "label": "C", "text": "(a) $275\\,\\text{kPa}$, (b) $28.0\\,\\text{m}$, (c) $1.03\\,\\text{W}$", "correct": false },
+        { "label": "D", "text": "(a) $376\\,\\text{kPa}$, (b) $38.4\\,\\text{m}$, (c) $1.42\\,\\text{W}$", "correct": false }
+      ],
+      "solution": "1. **Determine the flow regime:**\n$$\\text{Re} = \\frac{\\rho V_m D}{\\mu} = \\frac{(999.7)(1.2)(0.0020)}{1.307 \\times 10^{-3}} = 1836 < 2300$$\nThe flow is **laminar**, so the Darcy friction factor is:\n$$f = \\frac{64}{\\text{Re}} = \\frac{64}{1836} = 0.03486$$\n2. **(a) Pressure drop** (horizontal, constant-diameter pipe, $\\Delta P = \\Delta P_L$):\n$$\\Delta P = f\\frac{L}{D}\\frac{\\rho V_m^2}{2} = (0.03486)\\frac{15}{0.0020}\\frac{(999.7)(1.2)^2}{2} = 1.882 \\times 10^5\\,\\text{Pa} \\approx 188\\,\\text{kPa}$$\n3. **(b) Head loss:**\n$$h_L = \\frac{\\Delta P}{\\rho g} = \\frac{188{,}200}{(999.7)(9.81)} = 19.2\\,\\text{m}$$\n4. **(c) Pumping power:**\n$$\\dot{V} = V_m\\frac{\\pi D^2}{4} = (1.2)\\frac{\\pi(0.0020)^2}{4} = 3.770 \\times 10^{-6}\\,\\text{m}^3/\\text{s}$$\n$$\\dot{W}_{\\text{pump}} = \\dot{V}\\Delta P = (3.770 \\times 10^{-6})(188{,}200) = 0.71\\,\\text{W}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–31.*",
+      "difficulty": "medium",
+      "tags": ["laminar-flow", "darcy-weisbach", "pumping-power"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–31"
+    },
+    {
+      "key": "prob-14-34-laminar-centerline-velocity",
+      "type": "mcq",
+      "prompt": "In fully developed laminar flow in a circular pipe of radius $R$, the axial velocity at $r = R/2$ (midway between the pipe wall and the centerline) is measured to be $6\\,\\text{m/s}$. What is the velocity at the center of the pipe?",
+      "options": [
+        { "label": "A", "text": "$6\\,\\text{m/s}$", "correct": false },
+        { "label": "B", "text": "$9\\,\\text{m/s}$", "correct": false },
+        { "label": "C", "text": "$8\\,\\text{m/s}$", "correct": true },
+        { "label": "D", "text": "$12\\,\\text{m/s}$", "correct": false }
+      ],
+      "solution": "For fully developed laminar flow in a circular pipe, the velocity profile is parabolic (Eqs. 14–17 & 14–18):\n$$u(r) = u_{\\max}\\left(1 - \\frac{r^2}{R^2}\\right)$$\nEvaluating at $r = R/2$ where $u(R/2) = 6\\,\\text{m/s}$:\n$$6 = u_{\\max}\\left(1 - \\frac{(R/2)^2}{R^2}\\right) = u_{\\max}\\left(1 - \\frac{1}{4}\\right) = \\frac{3}{4}u_{\\max}$$\n$$u_{\\max} = \\frac{4}{3}(6\\,\\text{m/s}) = 8\\,\\text{m/s}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–34.*",
+      "difficulty": "easy",
+      "tags": ["laminar-flow", "velocity-profile"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–34"
+    },
+    {
+      "key": "prob-14-41-rectangular-duct-fan-power",
+      "type": "mcq",
+      "prompt": "Air at $1\\,\\text{atm}$ and $35^\\circ\\text{C}$ ($\\rho = 1.145\\,\\text{kg/m}^3$, $\\nu = 1.655 \\times 10^{-5}\\,\\text{m}^2/\\text{s}$) enters a $7\\,\\text{m}$-long rectangular duct of cross section $15\\,\\text{cm} \\times 20\\,\\text{cm}$ made of commercial steel ($\\varepsilon = 0.045\\,\\text{mm}$) at an average velocity of $7\\,\\text{m/s}$. Disregarding entrance effects, what is the fan power needed to overcome the pressure losses in this section of the duct?",
+      "image": "/diagrams/get-205/flow-in-pipes-p14-41.png",
+      "options": [
+        { "label": "A", "text": "$4.9\\,\\text{W}$", "correct": true },
+        { "label": "B", "text": "$2.1\\,\\text{W}$", "correct": false },
+        { "label": "C", "text": "$5.8\\,\\text{W}$", "correct": false },
+        { "label": "D", "text": "$9.8\\,\\text{W}$", "correct": false }
+      ],
+      "solution": "1. **Hydraulic diameter and flow area:**\n$$A_c = ab = (0.15)(0.20) = 0.030\\,\\text{m}^2, \\qquad D_h = \\frac{2ab}{a+b} = \\frac{2(0.15)(0.20)}{0.15 + 0.20} = 0.1714\\,\\text{m}$$\n2. **Reynolds number and relative roughness:**\n$$\\text{Re} = \\frac{V D_h}{\\nu} = \\frac{(7)(0.1714)}{1.655 \\times 10^{-5}} = 72{,}510 > 4000 \\quad (\\text{turbulent})$$\n$$\\frac{\\varepsilon}{D_h} = \\frac{0.045 \\times 10^{-3}}{0.1714} = 0.000263$$\n3. **Friction factor from the Colebrook equation (Eq. 14–49):**\n$$\\frac{1}{\\sqrt{f}} = -2.0\\log\\!\\left(\\frac{0.000263}{3.7} + \\frac{2.51}{72{,}510\\sqrt{f}}\\right) \\implies f = 0.02036$$\n4. **Pressure drop and fan power:**\n$$\\Delta P_L = f\\frac{L}{D_h}\\frac{\\rho V^2}{2} = (0.02036)\\frac{7}{0.1714}\\frac{(1.145)(7)^2}{2} = 23.33\\,\\text{Pa}$$\n$$\\dot{V} = V A_c = (7)(0.030) = 0.21\\,\\text{m}^3/\\text{s}, \\qquad \\dot{W}_{\\text{fan}} = \\dot{V}\\Delta P_L = (0.21)(23.33) = 4.9\\,\\text{W}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–41.*",
+      "difficulty": "medium",
+      "tags": ["turbulent-flow", "hydraulic-diameter", "colebrook-equation"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–41"
+    },
+    {
+      "key": "prob-14-49-ammonia-tube-pumping-power",
+      "type": "mcq",
+      "prompt": "Liquid ammonia at $-20^\\circ\\text{C}$ ($\\rho = 665.1\\,\\text{kg/m}^3$, $\\mu = 2.361 \\times 10^{-4}\\,\\text{kg/m}\\cdot\\text{s}$) flows through a $30\\,\\text{m}$-long section of a $5\\,\\text{mm}$-diameter copper tube ($\\varepsilon = 0.0015\\,\\text{mm}$) at a mass flow rate of $0.15\\,\\text{kg/s}$. Determine the pumping power required to overcome the frictional losses in the tube.",
+      "options": [
+        { "label": "A", "text": "$0.27\\,\\text{kW}$", "correct": false },
+        { "label": "B", "text": "$0.72\\,\\text{kW}$", "correct": false },
+        { "label": "C", "text": "$2.16\\,\\text{kW}$", "correct": false },
+        { "label": "D", "text": "$1.08\\,\\text{kW}$", "correct": true }
+      ],
+      "solution": "1. **Volumetric flow rate and mean velocity:**\n$$\\dot{V} = \\frac{\\dot{m}}{\\rho} = \\frac{0.15}{665.1} = 2.255 \\times 10^{-4}\\,\\text{m}^3/\\text{s}$$\n$$A_c = \\frac{\\pi D^2}{4} = \\frac{\\pi(0.005)^2}{4} = 1.9635 \\times 10^{-5}\\,\\text{m}^2, \\qquad V = \\frac{\\dot{V}}{A_c} = 11.49\\,\\text{m/s}$$\n2. **Reynolds number and relative roughness:**\n$$\\text{Re} = \\frac{\\rho V D}{\\mu} = \\frac{(665.1)(11.49)(0.005)}{2.361 \\times 10^{-4}} = 161{,}800 > 4000 \\quad (\\text{turbulent})$$\n$$\\frac{\\varepsilon}{D} = \\frac{0.0015\\,\\text{mm}}{5\\,\\text{mm}} = 0.00030$$\n3. **Friction factor from the Colebrook equation:**\n$$\\frac{1}{\\sqrt{f}} = -2.0\\log\\!\\left(\\frac{0.00030}{3.7} + \\frac{2.51}{161{,}800\\sqrt{f}}\\right) \\implies f = 0.0182$$\n4. **Pressure loss and pumping power:**\n$$\\Delta P_L = f\\frac{L}{D}\\frac{\\rho V^2}{2} = (0.0182)\\frac{30}{0.005}\\frac{(665.1)(11.49)^2}{2} = 4791\\,\\text{kPa}$$\n$$\\dot{W}_{\\text{pump}} = \\dot{V}\\Delta P_L = (2.255 \\times 10^{-4}\\,\\text{m}^3/\\text{s})(4791\\,\\text{kPa}) = 1.08\\,\\text{kW}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–49.*",
+      "difficulty": "hard",
+      "tags": ["turbulent-flow", "colebrook-equation", "pumping-power"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–49"
+    },
+    {
+      "key": "prob-14-61-abrupt-expansion-pressure-error",
+      "type": "mcq",
+      "prompt": "A horizontal pipe has an abrupt expansion from $D_1 = 8\\,\\text{cm}$ to $D_2 = 16\\,\\text{cm}$. Turbulent water ($\\rho = 1000\\,\\text{kg/m}^3$) flows in the smaller section at $V_1 = 10\\,\\text{m/s}$ and $P_1 = 300\\,\\text{kPa}$. Determine the downstream pressure $P_2$ and the error that would occur if the frictionless Bernoulli equation were used.",
+      "image": "/diagrams/get-205/flow-in-pipes-p14-61.png",
+      "options": [
+        { "label": "A", "text": "$P_2 = 334\\,\\text{kPa}$, error $= 12\\,\\text{kPa}$", "correct": false },
+        { "label": "B", "text": "$P_2 = 319\\,\\text{kPa}$, error $= 28\\,\\text{kPa}$", "correct": true },
+        { "label": "C", "text": "$P_2 = 345\\,\\text{kPa}$, error $= 2\\,\\text{kPa}$", "correct": false },
+        { "label": "D", "text": "$P_2 = 347\\,\\text{kPa}$, error $= 28\\,\\text{kPa}$", "correct": false }
+      ],
+      "solution": "1. **Downstream velocity from continuity:**\n$$V_2 = \\left(\\frac{D_1}{D_2}\\right)^2 V_1 = \\left(\\frac{8}{16}\\right)^2 (10) = 2.50\\,\\text{m/s}$$\n2. **Sudden expansion loss coefficient (Eq. 14–59) and head loss (based on $V_1$):**\n$$K_L = \\left(1 - \\frac{D_1^2}{D_2^2}\\right)^2 = \\left(1 - \\frac{1}{4}\\right)^2 = 0.5625$$\n$$\\Delta P_L = \\rho g h_L = K_L\\frac{\\rho V_1^2}{2} = (0.5625)\\frac{(1000)(10)^2}{2} = 28{,}125\\,\\text{Pa} \\approx 28\\,\\text{kPa}$$\n3. **Downstream pressure from the horizontal energy equation:**\n$$P_2 = P_1 + \\frac{\\rho(V_1^2 - V_2^2)}{2} - \\Delta P_L = 300 + \\frac{1000(10^2 - 2.5^2)}{2(1000)} - 28.125 = 300 + 46.875 - 28.125 = 318.8\\,\\text{kPa} \\approx 319\\,\\text{kPa}$$\n4. **Bernoulli error:** Ignoring $h_L$ would give $P_{2,\\text{Bernoulli}} = 346.9\\,\\text{kPa}$, overpredicting $P_2$ by $\\Delta P_L \\approx 28\\,\\text{kPa}$.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–61.*",
+      "difficulty": "medium",
+      "tags": ["minor-losses", "sudden-expansion", "energy-equation"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–61"
+    },
+    {
+      "key": "prob-14-90-compressor-intake-duct-power",
+      "type": "mcq",
+      "prompt": "A $150\\,\\text{hp}$ air compressor draws outside air at $0.27\\,\\text{m}^3/\\text{s}$, $15^\\circ\\text{C}$ ($\\mu = 1.802 \\times 10^{-5}\\,\\text{kg/m}\\cdot\\text{s}$), and $95\\,\\text{kPa}$ ($R = 0.287\\,\\text{kJ/kg}\\cdot\\text{K}$) through an $8\\,\\text{m}$-long, $20\\,\\text{cm}$-diameter galvanized iron duct ($\\varepsilon = 0.15\\,\\text{mm}$). Disregarding minor losses, what is the useful power required to overcome the frictional losses in this duct?",
+      "image": "/diagrams/get-205/flow-in-pipes-p14-90.png",
+      "options": [
+        { "label": "A", "text": "$2.42\\,\\text{W}$", "correct": false },
+        { "label": "B", "text": "$8.09\\,\\text{W}$", "correct": false },
+        { "label": "C", "text": "$9.66\\,\\text{W}$", "correct": true },
+        { "label": "D", "text": "$19.32\\,\\text{W}$", "correct": false }
+      ],
+      "solution": "1. **Air density (ideal gas) and mean velocity:**\n$$\\rho = \\frac{P}{RT} = \\frac{95\\,\\text{kPa}}{(0.287\\,\\text{kJ/kg}\\cdot\\text{K})(15 + 273.15\\,\\text{K})} = 1.1487\\,\\text{kg/m}^3$$\n$$V = \\frac{\\dot{V}}{\\pi D^2/4} = \\frac{0.27}{\\pi(0.20)^2/4} = 8.594\\,\\text{m/s}$$\n2. **Reynolds number and relative roughness:**\n$$\\text{Re} = \\frac{\\rho V D}{\\mu} = \\frac{(1.1487)(8.594)(0.20)}{1.802 \\times 10^{-5}} = 109{,}600 > 4000 \\quad (\\text{turbulent})$$\n$$\\frac{\\varepsilon}{D} = \\frac{0.15\\,\\text{mm}}{200\\,\\text{mm}} = 0.00075$$\n3. **Friction factor (Colebrook equation):**\n$$\\frac{1}{\\sqrt{f}} = -2.0\\log\\!\\left(\\frac{0.00075}{3.7} + \\frac{2.51}{109{,}600\\sqrt{f}}\\right) \\implies f = 0.02109$$\n4. **Pressure loss and useful power:**\n$$\\Delta P_L = f\\frac{L}{D}\\frac{\\rho V^2}{2} = (0.02109)\\frac{8}{0.20}\\frac{(1.1487)(8.594)^2}{2} = 35.79\\,\\text{Pa}$$\n$$\\dot{W}_{\\text{useful}} = \\dot{V}\\Delta P_L = (0.27\\,\\text{m}^3/\\text{s})(35.79\\,\\text{Pa}) = 9.66\\,\\text{W}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–90.*",
+      "difficulty": "medium",
+      "tags": ["turbulent-flow", "colebrook-equation", "pumping-power"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–90"
+    },
+    {
+      "key": "prob-14-96-reservoir-bend-flow-rate",
+      "type": "mcq",
+      "prompt": "Water is withdrawn from a $5\\,\\text{m}$-high open reservoir through a well-rounded $3\\,\\text{cm}$-diameter bottom hole (negligible loss) attached to a horizontal $90^\\circ$ bend of negligible length. Determine the water volume flow rate through the bend if (a) it is a flanged smooth bend ($K_L = 0.3$) and (b) it is a miter bend without vanes ($K_L = 1.1$).",
+      "image": "/diagrams/get-205/flow-in-pipes-p14-96.png",
+      "options": [
+        { "label": "A", "text": "(a) $0.00614\\,\\text{m}^3/\\text{s}$, (b) $0.00483\\,\\text{m}^3/\\text{s}$", "correct": true },
+        { "label": "B", "text": "(a) $0.00700\\,\\text{m}^3/\\text{s}$, (b) $0.00483\\,\\text{m}^3/\\text{s}$", "correct": false },
+        { "label": "C", "text": "(a) $0.00434\\,\\text{m}^3/\\text{s}$, (b) $0.00342\\,\\text{m}^3/\\text{s}$", "correct": false },
+        { "label": "D", "text": "(a) $0.01278\\,\\text{m}^3/\\text{s}$, (b) $0.00668\\,\\text{m}^3/\\text{s}$", "correct": false }
+      ],
+      "solution": "Apply the steady-flow energy equation from the reservoir free surface (point 1: $P_1 = P_{\\text{atm}}$, $V_1 \\approx 0$, $z_1 = 5\\,\\text{m}$) to the bend exit jet (point 2: $P_2 = P_{\\text{atm}}$, $z_2 = 0$):\n$$z_1 = \\frac{V_2^2}{2g} + h_L = \\frac{V_2^2}{2g} + K_L\\frac{V_2^2}{2g} = (1 + K_L)\\frac{V_2^2}{2g} \\implies V_2 = \\sqrt{\\frac{2gz_1}{1 + K_L}}$$\nCross-sectional area: $A_c = \\frac{\\pi D^2}{4} = \\frac{\\pi(0.03)^2}{4} = 7.069 \\times 10^{-4}\\,\\text{m}^2$.\n- **(a) Flanged smooth bend ($K_L = 0.3$):**\n  $$V_2 = \\sqrt{\\frac{2(9.81)(5)}{1 + 0.3}} = 8.687\\,\\text{m/s}, \\qquad \\dot{V} = V_2 A_c = 0.00614\\,\\text{m}^3/\\text{s}$$\n- **(b) Miter bend without vanes ($K_L = 1.1$):**\n  $$V_2 = \\sqrt{\\frac{2(9.81)(5)}{1 + 1.1}} = 6.835\\,\\text{m/s}, \\qquad \\dot{V} = V_2 A_c = 0.00483\\,\\text{m}^3/\\text{s}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–96.*",
+      "difficulty": "hard",
+      "tags": ["minor-losses", "bends", "energy-equation"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–96"
+    },
+    {
+      "key": "ex-14-1-inclined-laminar-oil-pipe",
+      "type": "mcq",
+      "prompt": "Oil at $20^\\circ\\text{C}$ ($\\rho = 888\\,\\text{kg/m}^3$, $\\mu = 0.8\\,\\text{kg/m}\\cdot\\text{s}$) flows steadily in laminar flow through a $5\\,\\text{cm}$-diameter, $40\\,\\text{m}$-long pipe with inlet pressure $P_1 = 745\\,\\text{kPa}$ and exit pressure $P_2 = 97\\,\\text{kPa}$. What are the volume flow rates when the pipe is (a) horizontal and (b) inclined $15^\\circ$ upward?",
+      "image": "/diagrams/get-205/flow-in-pipes-fig-14-17-ex-14-1.png",
+      "options": [
+        { "label": "A", "text": "(a) $0.00311\\,\\text{m}^3/\\text{s}$, (b) $0.00354\\,\\text{m}^3/\\text{s}$", "correct": false },
+        { "label": "B", "text": "(a) $0.00311\\,\\text{m}^3/\\text{s}$, (b) $0.00311\\,\\text{m}^3/\\text{s}$", "correct": false },
+        { "label": "C", "text": "(a) $0.01244\\,\\text{m}^3/\\text{s}$, (b) $0.01070\\,\\text{m}^3/\\text{s}$", "correct": false },
+        { "label": "D", "text": "(a) $0.00311\\,\\text{m}^3/\\text{s}$, (b) $0.00267\\,\\text{m}^3/\\text{s}$", "correct": true }
+      ],
+      "solution": "Pressure drop: $\\Delta P = 745 - 97 = 648\\,\\text{kPa} = 648{,}000\\,\\text{Pa}$. Using Poiseuille's law for inclined pipes (Eq. 14–33):\n$$\\dot{V} = \\frac{(\\Delta P - \\rho g L \\sin\\theta)\\pi D^4}{128\\mu L}$$\n- **(a) Horizontal ($\\theta = 0^\\circ$):**\n  $$\\dot{V}_{\\text{horiz}} = \\frac{(648{,}000)\\pi(0.05)^4}{128(0.8)(40)} = 0.00311\\,\\text{m}^3/\\text{s}$$\n- **(b) Inclined $15^\\circ$ upward ($\\theta = +15^\\circ$):**\n  $$\\rho g L \\sin 15^\\circ = (888)(9.81)(40)\\sin 15^\\circ = 90{,}173\\,\\text{Pa}$$\n  $$\\dot{V}_{\\text{uphill}} = \\frac{(648{,}000 - 90{,}173)\\pi(0.05)^4}{128(0.8)(40)} = 0.00267\\,\\text{m}^3/\\text{s}$$\n(Verify laminar: even at the higher horizontal velocity, $\\text{Re} < 100 < 2300$.)\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Example 14–1.*",
+      "difficulty": "medium",
+      "tags": ["laminar-flow", "poiseuilles-law", "inclined-pipes"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Example 14–1"
+    },
+    {
+      "key": "ex-14-4-plastic-air-duct-diameter",
+      "type": "mcq",
+      "prompt": "Heated air at $1\\,\\text{atm}$ and $35^\\circ\\text{C}$ ($\\nu = 1.655 \\times 10^{-5}\\,\\text{m}^2/\\text{s}$) is transported through a $150\\,\\text{m}$-long smooth circular plastic duct ($\\varepsilon = 0$) at a rate of $0.35\\,\\text{m}^3/\\text{s}$. If the head loss is not to exceed $20\\,\\text{m}$, what is the minimum duct diameter from the Colebrook equation?",
+      "image": "/diagrams/get-205/flow-in-pipes-fig-14-31-ex-14-4.png",
+      "options": [
+        { "label": "A", "text": "$0.195\\,\\text{m}$", "correct": false },
+        { "label": "B", "text": "$0.231\\,\\text{m}$", "correct": false },
+        { "label": "C", "text": "$0.267\\,\\text{m}$", "correct": true },
+        { "label": "D", "text": "$0.342\\,\\text{m}$", "correct": false }
+      ],
+      "solution": "This is a Type 3 pipe-flow problem (given $L, \\dot{V}, h_L$; find $D$). Coupling $V = \\frac{0.35}{\\pi D^2/4}$, $\\text{Re} = \\frac{VD}{1.655 \\times 10^{-5}}$, smooth Colebrook $\\frac{1}{\\sqrt{f}} = -2.0\\log\\!\\left(\\frac{2.51}{\\text{Re}\\sqrt{f}}\\right)$, and $20 = f\\frac{150}{D}\\frac{V^2}{2(9.81)}$ gives:\n$$D = 0.267\\,\\text{m}, \\quad f = 0.0180, \\quad V = 6.24\\,\\text{m/s}, \\quad \\text{Re} = 100{,}800 > 4000$$\n(The explicit third Swamee–Jain relation gives $D = 0.271\\,\\text{m}$, within $1.5\\%$ of the exact Colebrook solution.)\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Example 14–4.*",
+      "difficulty": "hard",
+      "tags": ["turbulent-flow", "type-3-problem", "colebrook-equation"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Example 14–4"
+    },
+    {
+      "key": "ex-14-5-doubled-duct-length-flow-drop",
+      "type": "mcq",
+      "prompt": "A $150\\,\\text{m}$-long smooth circular plastic duct of diameter $D = 0.267\\,\\text{m}$ carries air ($\\nu = 1.655 \\times 10^{-5}\\,\\text{m}^2/\\text{s}$) at $0.35\\,\\text{m}^3/\\text{s}$ with a head loss of $20\\,\\text{m}$. If the duct length is doubled to $300\\,\\text{m}$ while $D$ and $h_L$ remain constant, what is the resulting drop in flow rate?",
+      "options": [
+        { "label": "A", "text": "$0.07\\,\\text{m}^3/\\text{s}$ (a drop of $20\\%$)", "correct": false },
+        { "label": "B", "text": "$0.11\\,\\text{m}^3/\\text{s}$ (a drop of $31\\%$)", "correct": true },
+        { "label": "C", "text": "$0.175\\,\\text{m}^3/\\text{s}$ (a drop of $50\\%$)", "correct": false },
+        { "label": "D", "text": "$0.24\\,\\text{m}^3/\\text{s}$ (a drop of $69\\%$)", "correct": false }
+      ],
+      "solution": "This is a Type 2 problem ($L = 300\\,\\text{m}$, $D = 0.267\\,\\text{m}$, $h_L = 20\\,\\text{m}$). Iterating $V = \\sqrt{\\frac{2gh_L}{fL/D}}$ with the smooth Colebrook equation (or using the second Swamee–Jain relation, Eq. 14–52) converges to:\n$$f = 0.0195, \\qquad V = 4.23\\,\\text{m/s}, \\qquad \\text{Re} = 68{,}300$$\n$$\\dot{V}_{\\text{new}} = V\\frac{\\pi D^2}{4} = (4.23)\\frac{\\pi(0.267)^2}{4} = 0.24\\,\\text{m}^3/\\text{s}$$\nTherefore, the drop in flow rate is:\n$$\\dot{V}_{\\text{drop}} = 0.35 - 0.24 = 0.11\\,\\text{m}^3/\\text{s} \\quad (31\\% \\text{ drop})$$\n(Notice that in turbulent flow, doubling $L$ at fixed $h_L$ reduces $\\dot{V}$ roughly by a factor of $1/\\sqrt{2} \\approx 0.71$, i.e., about $30\\%$—not $50\\%$.)\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Example 14–5.*",
+      "difficulty": "hard",
+      "tags": ["turbulent-flow", "type-2-problem", "swamee-jain"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Example 14–5"
+    },
+    {
+      "key": "ex-14-6-gradual-expansion-pressure-rise",
+      "type": "mcq",
+      "prompt": "A $6\\,\\text{cm}$-diameter horizontal water pipe ($\\rho = 1000\\,\\text{kg/m}^3$) expands gradually to a $9\\,\\text{cm}$-diameter pipe with walls angled $30^\\circ$ from the horizontal ($K_L = 0.07$ for $\\theta = 60^\\circ$). If the upstream mean velocity is $7\\,\\text{m/s}$ and upstream pressure is $150\\,\\text{kPa}$, determine the head loss $h_L$ and downstream pressure $P_2$.",
+      "image": "/diagrams/get-205/flow-in-pipes-fig-14-40-ex-14-6.png",
+      "options": [
+        { "label": "A", "text": "$h_L = 0.175\\,\\text{m}$, $P_2 = 168\\,\\text{kPa}$", "correct": true },
+        { "label": "B", "text": "$h_L = 0.035\\,\\text{m}$, $P_2 = 169\\,\\text{kPa}$", "correct": false },
+        { "label": "C", "text": "$h_L = 0.175\\,\\text{m}$, $P_2 = 130\\,\\text{kPa}$", "correct": false },
+        { "label": "D", "text": "$h_L = 0.000\\,\\text{m}$, $P_2 = 170\\,\\text{kPa}$", "correct": false }
+      ],
+      "solution": "1. **Downstream velocity:**\n$$V_2 = \\frac{D_1^2}{D_2^2}V_1 = \\frac{(0.06)^2}{(0.09)^2}(7) = 3.11\\,\\text{m/s}$$\n2. **Minor head loss (based on the smaller-pipe velocity $V_1$):**\n$$h_L = K_L\\frac{V_1^2}{2g} = (0.07)\\frac{7^2}{2(9.81)} = 0.175\\,\\text{m}$$\n3. **Downstream pressure from the energy equation ($z_1 = z_2$):**\n$$P_2 = P_1 + \\rho\\left(\\frac{V_1^2 - V_2^2}{2} - gh_L\\right) = 150 + 1000\\left[\\frac{7^2 - 3.11^2}{2} - (9.81)(0.175)\\right]\\times 10^{-3} = 168\\,\\text{kPa}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Example 14–6.*",
+      "difficulty": "medium",
+      "tags": ["minor-losses", "gradual-expansion", "energy-equation"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Example 14–6"
+    },
+    {
+      "key": "prob-14-4c-reynolds-number-mass-flow",
+      "type": "mcq",
+      "prompt": "For steady flow of a fluid with dynamic viscosity $\\mu$ through a circular pipe of inner diameter $D$ at mass flow rate $\\dot{m}$, which expression correctly gives the Reynolds number $\\text{Re}$?",
+      "options": [
+        { "label": "A", "text": "$\\text{Re} = \\dfrac{\\dot{m}}{\\pi D\\mu}$", "correct": false },
+        { "label": "B", "text": "$\\text{Re} = \\dfrac{2\\dot{m}}{\\pi D\\mu}$", "correct": false },
+        { "label": "C", "text": "$\\text{Re} = \\dfrac{4\\dot{m}}{\\pi D^2\\mu}$", "correct": false },
+        { "label": "D", "text": "$\\text{Re} = \\dfrac{4\\dot{m}}{\\pi D\\mu}$", "correct": true }
+      ],
+      "solution": "From $\\dot{m} = \\rho V_m A_c = \\rho V_m(\\pi D^2/4)$, we have $\\rho V_m = \\dfrac{4\\dot{m}}{\\pi D^2}$. Substituting into Eq. 14–3:\n$$\\text{Re} = \\frac{\\rho V_m D}{\\mu} = \\left(\\frac{4\\dot{m}}{\\pi D^2}\\right)\\frac{D}{\\mu} = \\frac{4\\dot{m}}{\\pi D\\mu}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–4C.*",
+      "difficulty": "easy",
+      "tags": ["reynolds-number", "conceptual"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–4C"
+    },
+    {
+      "key": "prob-14-8c-hydraulic-diameter-rectangular",
+      "type": "mcq",
+      "prompt": "How is the hydraulic diameter $D_h$ defined for a noncircular conduit of cross-sectional area $A_c$ and wetted perimeter $p$, and what does it equal for a rectangular duct of sides $a$ and $b$?",
+      "options": [
+        { "label": "A", "text": "$D_h = \\dfrac{A_c}{p} = \\dfrac{ab}{2(a+b)}$", "correct": false },
+        { "label": "B", "text": "$D_h = \\dfrac{2A_c}{p} = \\dfrac{ab}{a+b}$", "correct": false },
+        { "label": "C", "text": "$D_h = \\dfrac{4A_c}{p} = \\dfrac{2ab}{a+b}$", "correct": true },
+        { "label": "D", "text": "$D_h = \\dfrac{4A_c}{p} = \\dfrac{a+b}{2}$", "correct": false }
+      ],
+      "solution": "By Eq. 14–4, the hydraulic diameter is defined as $D_h = \\dfrac{4A_c}{p}$ so that it reduces to $D$ for a circular pipe. For a rectangular duct of cross section $a \\times b$, $A_c = ab$ and $p = 2(a+b)$, giving:\n$$D_h = \\frac{4ab}{2(a+b)} = \\frac{2ab}{a+b}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Probs. 14–2C & 14–8C.*",
+      "difficulty": "easy",
+      "tags": ["hydraulic-diameter", "conceptual"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Probs. 14–2C & 14–8C"
+    },
+    {
+      "key": "prob-14-9c-10c-entrance-region-shear",
+      "type": "mcq",
+      "prompt": "How does the wall shear stress $\\tau_w$ vary along a circular pipe from the inlet into the fully developed region, and how does the hydrodynamic entry length $L_h$ compare between laminar and turbulent pipe flows?",
+      "options": [
+        { "label": "A", "text": "$\\tau_w$ is lowest at the inlet and increases to a constant value; $L_h$ is longer in turbulent flow.", "correct": false },
+        { "label": "B", "text": "$\\tau_w$ is highest at the inlet and decreases to a constant fully developed value; $L_h$ is much longer in laminar flow.", "correct": true },
+        { "label": "C", "text": "$\\tau_w$ remains constant from the inlet to the exit; $L_h \\approx 10D$ for both laminar and turbulent flows.", "correct": false },
+        { "label": "D", "text": "$\\tau_w$ is highest at the inlet in laminar flow but lowest at the inlet in turbulent flow; $L_h$ is identical in both regimes.", "correct": false }
+      ],
+      "solution": "At the pipe inlet, the boundary layer thickness is zero, producing the steepest wall velocity gradient and hence the **highest** wall shear stress $\\tau_w$ in both laminar and turbulent flow. As the boundary layer grows, $\\tau_w$ decreases monotonically until it reaches a constant value in the fully developed region ($\\partial u/\\partial x = 0$). Because intense eddy mixing develops the profile much faster in turbulent flow, $L_{h,\\text{turbulent}} \\approx 10D$ is much shorter than $L_{h,\\text{laminar}} \\approx 0.05\\,\\text{Re}_D\\,D$ (which reaches $115D$ at $\\text{Re} = 2300$).\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Probs. 14–9C & 14–10C.*",
+      "difficulty": "easy",
+      "tags": ["entrance-region", "wall-shear-stress", "conceptual"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Probs. 14–9C & 14–10C"
+    },
+    {
+      "key": "prob-14-21c-laminar-diameter-halved",
+      "type": "mcq",
+      "prompt": "Consider fully developed laminar flow in a circular pipe. If the diameter of the pipe is reduced by half while the volumetric flow rate $\\dot{V}$ and pipe length $L$ are held constant, the head loss $h_L$ will:",
+      "options": [
+        { "label": "A", "text": "double (increase by a factor of $2$)", "correct": false },
+        { "label": "B", "text": "quadruple (increase by a factor of $4$)", "correct": false },
+        { "label": "C", "text": "increase by a factor of $8$", "correct": false },
+        { "label": "D", "text": "increase by a factor of $16$", "correct": true }
+      ],
+      "solution": "From Poiseuille's law (Eq. 14–26), for fully developed laminar flow in a circular pipe:\n$$\\Delta P_L = \\frac{128\\mu L\\dot{V}}{\\pi D^4} \\implies h_L = \\frac{\\Delta P_L}{\\rho g} = \\frac{128\\mu L\\dot{V}}{\\pi\\rho g D^4} \\propto \\frac{1}{D^4}$$\nHalving the diameter ($D_{\\text{new}} = D/2$) at constant $\\dot{V}$ and $L$ multiplies $h_L$ by $(1/2)^{-4} = 16$.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–21C.*",
+      "difficulty": "easy",
+      "tags": ["laminar-flow", "poiseuilles-law", "conceptual"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Prob. 14–21C"
+    },
+    {
+      "key": "prob-14-11c-28c-roughness-moody-regimes",
+      "type": "mcq",
+      "prompt": "According to the Moody chart and the Colebrook equation, how does pipe surface roughness $\\varepsilon/D$ affect the Darcy friction factor $f$ in laminar flow compared with completely turbulent (fully rough) flow at very large Reynolds numbers?",
+      "options": [
+        { "label": "A", "text": "In laminar flow, $f = 64/\\text{Re}$ is independent of $\\varepsilon/D$; in completely turbulent flow, $f$ depends only on $\\varepsilon/D$ and is independent of $\\text{Re}$.", "correct": true },
+        { "label": "B", "text": "In both laminar and completely turbulent flows, $f$ increases strongly with both $\\text{Re}$ and $\\varepsilon/D$.", "correct": false },
+        { "label": "C", "text": "In laminar flow, $f$ depends only on $\\varepsilon/D$; in completely turbulent flow, $f$ depends only on $\\text{Re}$ because the viscous sublayer thickens.", "correct": false },
+        { "label": "D", "text": "In completely turbulent flow, $f$ drops to zero for smooth pipes and depends equally on $\\text{Re}$ and $\\varepsilon/D$ for rough pipes.", "correct": false }
+      ],
+      "solution": "In **laminar flow** ($\\text{Re} < 2300$), viscous forces dominate across the entire pipe and $f = 64/\\text{Re}$ is completely independent of surface roughness. In **completely turbulent (fully rough) flow** (very large $\\text{Re}$), the viscous sublayer becomes so thin that roughness elements protrude completely into the turbulent core; the $2.51/(\\text{Re}\\sqrt{f})$ term in the Colebrook equation becomes negligible, the Moody curves flatten horizontally, and $f$ depends **only on relative roughness** $\\varepsilon/D$ via $\\frac{1}{\\sqrt{f}} = -2.0\\log[(\\varepsilon/D)/3.7]$.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Probs. 14–11C & 14–28C.*",
+      "difficulty": "medium",
+      "tags": ["moody-chart", "colebrook-equation", "surface-roughness", "conceptual"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Probs. 14–11C & 14–28C"
+    },
+    {
+      "key": "prob-14-53c-54c-inlet-exit-rounding",
+      "type": "mcq",
+      "prompt": "What is the effect of rounding the edges on the minor loss coefficient $K_L$ for (i) a pipe inlet from a reservoir and (ii) a submerged pipe exit discharging into a reservoir?",
+      "options": [
+        { "label": "A", "text": "Very significant at both the inlet and the exit ($K_L$ drops to $0.03$ for both).", "correct": false },
+        { "label": "B", "text": "Negligible at the inlet, but very significant at the exit.", "correct": false },
+        { "label": "C", "text": "Very significant at the inlet ($K_L$ drops from $0.50$ to $0.03$), but negligible at the exit ($K_L = 1.0$ regardless of shape).", "correct": true },
+        { "label": "D", "text": "Negligible at both the inlet and the exit because minor losses depend only on Reynolds number.", "correct": false }
+      ],
+      "solution": "At a **pipe inlet**, rounding prevents flow separation and the *vena contracta*, cutting $K_L$ dramatically from $0.50$ (sharp-edged) or $0.80$ (reentrant) down to $0.03$ ($r/D > 0.2$)—a **very significant** effect. At a **submerged pipe exit**, the exiting fluid jet decelerates and dissipates all of its kinetic energy through mixing in the large reservoir regardless of exit geometry, so $K_L = 1.0$ for reentrant, sharp-edged, and rounded exits alike—a **negligible** effect.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Probs. 14–53C & 14–54C.*",
+      "difficulty": "easy",
+      "tags": ["minor-losses", "pipe-inlet", "pipe-exit", "conceptual"],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 14, Probs. 14–53C & 14–54C"
+    }
+  ]
+}

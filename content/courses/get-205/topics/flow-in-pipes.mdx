@@ -1,0 +1,512 @@
+---
+title: "Flow in Pipes"
+order: 5
+topicId: "22222222-2222-4222-8222-222222250005"
+courseCode: "GET 205"
+courseSlug: "get-205"
+ccmasRef: "Laminar and turbulent pipe flow; Reynolds number; entrance region; Darcy-Weisbach equation, Moody chart, Colebrook equation, and minor losses"
+textbookRef: "Çengel, Turner & Cimbala · Ch. 14 (§14-1–14-6)"
+outcomes:
+  - "Classify internal pipe and duct flows as laminar, transitional, or turbulent using the Reynolds number and hydraulic diameter $D_h = 4A_c/p$"
+  - "Determine hydrodynamic entry lengths and distinguish developing entrance flow from hydrodynamically fully developed flow"
+  - "Derive and apply Poiseuille's law, the parabolic velocity profile, and Darcy-Weisbach head-loss relations for horizontal, inclined, and noncircular laminar pipes"
+  - "Calculate friction factors, pressure drops, flow rates, and pipe diameters in turbulent pipe flow using the Colebrook equation, Haaland approximation, Moody chart, and Swamee-Jain explicit relations"
+  - "Evaluate minor head losses and equivalent lengths across pipe inlets, exits, expansions, contractions, bends, and valves using representative loss coefficients $K_L$"
+status: "published"
+isFree: true
+---
+
+## Overview
+
+Internal fluid flow through circular pipes and noncircular ducts is central to water distribution networks, oil and gas pipelines, HVAC ductwork, heat exchangers, and hydraulic machinery. Unlike open-channel flow—where the conduit is only partially filled and gravity alone drives motion—**internal flow** completely fills the conduit and is driven primarily by a pressure difference (often supplied by a pump or fan). Because viscous friction along pipe walls and flow separation across fittings cause irreversible **pressure drop** and **head loss**, predicting both major (frictional) and minor (component) losses is essential for sizing pipes and determining required pumping power.
+
+---
+
+### 14-1 Introduction
+
+Although the words *pipe*, *duct*, and *conduit* are frequently used interchangeably, circular cross sections transporting liquids are usually called **pipes**, noncircular cross sections transporting gases are called **ducts**, and small-diameter pipes are called **tubes**. Liquids are almost always carried in circular pipes because a circular cross section can withstand large internal-to-external pressure differences without significant structural distortion; noncircular ducts are used mainly in low-pressure HVAC applications where fabrication cost and space constraints dominate.
+
+Closed-form analytical solutions exist only for a few simple cases such as fully developed laminar flow in a circular pipe. Most engineering pipe-flow calculations rely on experimental correlations and empirical charts, where an uncertainty of about $10\%$ in friction factors is the norm rather than the exception.
+
+Because of the no-slip condition, fluid velocity varies from zero at the pipe wall to a maximum at the pipe centerline. For engineering calculations it is convenient to work with a constant **average (mean) velocity** $V_m$ (constant in incompressible flow through a constant-area pipe) defined from conservation of mass. Friction converts a small fraction of mechanical energy into sensible thermal energy (*frictional heating*), but the resulting temperature rise is usually negligible in isothermal pipe flow; the primary practical consequence of friction is pressure drop.
+
+<RuleBox kind="definition" title="§14-1 Mean (Average) Velocity in a Pipe (Eqs. 14–1 & 14–2)">
+Conservation of mass defines the mean velocity $V_m$ across cross-sectional area $A_c$:
+
+$$\dot{m} = \rho V_m A_c = \int_{A_c} \rho u(r,x)\,dA_c$$
+
+For incompressible flow ($\rho = \text{constant}$) in a circular pipe of radius $R$ ($dA_c = 2\pi r\,dr$, $A_c = \pi R^2$):
+
+$$V_m = \frac{\displaystyle\int_{A_c} \rho u(r,x)\,dA_c}{\rho A_c} = \frac{2}{R^2}\int_0^R u(r,x)\,r\,dr$$
+</RuleBox>
+
+---
+
+### 14-2 Laminar and Turbulent Flow
+
+Observations such as rising smoke plumes and Osborne Reynolds's classic dye-injection experiments in a glass pipe reveal three distinct flow regimes:
+
+- **Laminar flow:** smooth, parallel streamlines and highly ordered fluid motion (encountered with high-viscosity fluids such as oils in small pipes or narrow passages).
+- **Transitional flow:** the flow fluctuates intermittently between laminar and turbulent bursts.
+- **Turbulent flow:** highly disordered motion characterized by rapid velocity fluctuations and swirling fluid eddies. Intense radial mixing enhances momentum transfer, raising wall shear stress, friction factor, and required pumping power.
+
+Reynolds showed that transition depends primarily on the dimensionless ratio of inertial forces to viscous forces—the **Reynolds number**. For noncircular ducts, the pipe diameter $D$ is replaced by the **hydraulic diameter** $D_h$, defined so that it reduces to the ordinary inner diameter $D$ for circular pipes.
+
+<RuleBox kind="definition" title="§14-2 Reynolds Number, Hydraulic Diameter & Flow Regimes (Eqs. 14–3 & 14–4)">
+For internal flow in a circular pipe of inner diameter $D$:
+
+$$\text{Re} = \frac{\text{Inertial forces}}{\text{Viscous forces}} = \frac{V_m D}{\nu} = \frac{\rho V_m D}{\mu}$$
+
+where $V_m$ is the mean velocity ($\text{m/s}$), $D$ is the pipe inner diameter ($\text{m}$), $\mu$ is dynamic viscosity ($\text{kg/m}\cdot\text{s}$), and $\nu = \mu/\rho$ is kinematic viscosity ($\text{m}^2\text{/s}$).
+
+For **noncircular conduits**, replace $D$ by the **hydraulic diameter**:
+
+$$D_h = \frac{4A_c}{p}$$
+
+where $A_c$ is the flow cross-sectional area and $p$ is the wetted perimeter:
+- Circular pipe of diameter $D$: $D_h = \dfrac{4(\pi D^2/4)}{\pi D} = D$
+- Square duct of side $a$: $D_h = \dfrac{4a^2}{4a} = a$
+- Rectangular duct of sides $a$ and $b$: $D_h = \dfrac{4ab}{2(a+b)} = \dfrac{2ab}{a+b}$
+
+Under most practical conditions in a circular pipe (critical Reynolds number $\text{Re}_{\text{cr}} = 2300$):
+
+$$
+\begin{aligned}
+\text{Re} &< 2300 && \text{laminar flow} \\
+2300 \le \text{Re} &\le 4000 && \text{transitional flow} \\
+\text{Re} &> 4000 && \text{turbulent flow}
+\end{aligned}
+$$
+</RuleBox>
+
+<DiagramFigure
+  src="/diagrams/get-205/flow-in-pipes-fig-14-6-hydraulic-diameter.png"
+  caption="Çengel Fig. 14–6 — The hydraulic diameter $D_h = 4A_c/p$ reduces to ordinary diameter $D$ for circular tubes, $a$ for square ducts, and $2ab/(a+b)$ for rectangular ducts."
+/>
+
+In carefully controlled laboratory experiments with very smooth pipes free of vibration and disturbances, laminar flow has been maintained up to $\text{Re} \approx 100{,}000$; for idealized inviscid flow ($\mu \to 0$), $\text{Re} \to \infty$.
+
+---
+
+### 14-3 The Entrance Region
+
+When a fluid enters a circular pipe with a uniform velocity profile, the no-slip condition stops the fluid layer at the wall and slows adjacent layers through viscosity. To preserve constant mass flow rate, the fluid near the centerline accelerates. A **velocity boundary layer**—the region where viscous shearing forces are felt—grows inward from the wall around an **irrotational (inviscid) core** until the boundary layers merge at the centerline.
+
+- The distance from the pipe inlet to where the boundary layer fills the entire pipe is the **hydrodynamic entrance region**, of length $L_h$ (**hydrodynamic entry length**). Flow here is *hydrodynamically developing*.
+- Beyond $x = L_h$, the velocity profile no longer changes with axial position and the flow is **hydrodynamically fully developed**. In isothermal flow (no heating or cooling), hydrodynamically fully developed flow is equivalent to fully developed flow.
+
+<DiagramFigure
+  src="/diagrams/get-205/flow-in-pipes-fig-14-8-entrance-region.png"
+  caption="Çengel Fig. 14–8 — Development of the velocity boundary layer in a circular pipe from the hydrodynamic entrance region into the hydrodynamically fully developed region."
+/>
+
+Because the boundary layer thickness is zero at the pipe inlet, the wall velocity gradient and wall shear stress $\tau_w$ are **highest at the inlet** and decrease asymptotically to a constant value in the fully developed region. Consequently, entrance effects always *increase* the average friction factor and pressure drop—significant in short pipes, but negligible in long pipes ($L \gg L_h$).
+
+<DiagramFigure
+  src="/diagrams/get-205/flow-in-pipes-fig-14-10-wall-shear.png"
+  caption="Çengel Fig. 14–10 — Variation of wall shear stress $\tau_w$ in the flow direction from the pipe inlet into the fully developed region."
+/>
+
+<RuleBox kind="formula" title="§14-3 Fully Developed Condition & Hydrodynamic Entry Lengths (Eqs. 14–5 to 14–8)">
+**Hydrodynamically fully developed condition:**
+
+$$\frac{\partial u(r,x)}{\partial x} = 0 \implies u = u(r) \quad \text{and} \quad \tau_w = \text{constant}$$
+
+The **hydrodynamic entry length** $L_h$ is typically taken where the friction factor reaches within about $2\%$ of its fully developed value:
+
+- **Laminar flow:**
+  $$L_{h,\text{laminar}} \approx 0.05\,\text{Re}_D\,D$$
+  (Ranges from $\approx D$ at $\text{Re} = 20$ up to $115D$ at the laminar limit $\text{Re} = 2300$.)
+
+- **Turbulent flow:** Intense eddy mixing makes entry lengths much shorter and only weakly dependent on $\text{Re}$:
+  $$\frac{L_{h,\text{turbulent}}}{D} = 1.359\,\text{Re}_D^{1/4} \qquad \text{(written as } L_{h,\text{turbulent}} \approx 10D \text{ in most engineering pipe flows)}$$
+</RuleBox>
+
+---
+
+### 14-4 Laminar Flow in Pipes
+
+Consider steady, incompressible, fully developed laminar flow ($\text{Re} < 2300$) of a constant-property fluid in a straight horizontal circular pipe of radius $R$ and diameter $D = 2R$. Since streamlines are parallel and flow is fully developed, there is zero radial velocity and zero acceleration; pressure forces and viscous shear forces must balance exactly.
+
+Applying an axial force balance to a coaxial ring-shaped differential element of radius $r$, thickness $dr$, and length $dx$, taking the limit $dr, dx \to 0$, and substituting Newton's viscosity law $\tau = -\mu(du/dr)$ (negative sign because $du/dr < 0$ toward the wall) yields the governing differential equation:
+
+$$\frac{\mu}{r}\frac{d}{dr}\!\left(r\frac{du}{dr}\right) = \frac{dP}{dx} = \text{constant} = -\frac{2\tau_w}{R}$$
+
+Integrating twice with boundary conditions $\partial u/\partial r = 0$ at $r = 0$ (centerline symmetry) and $u = 0$ at $r = R$ (no-slip at wall) gives the **parabolic velocity profile**, mean velocity, pressure drop, and **Poiseuille's law**.
+
+<RuleBox kind="formula" title="§14-4 Fully Developed Laminar Flow in Horizontal Circular Pipes (Eqs. 14–15 to 14–26)">
+**Velocity profile and maximum velocity:**
+
+$$u(r) = -\frac{R^2}{4\mu}\left(\frac{dP}{dx}\right)\left(1 - \frac{r^2}{R^2}\right) = 2V_m\left(1 - \frac{r^2}{R^2}\right), \qquad u_{\max} = 2V_m$$
+
+**Mean velocity and pressure drop ($\Delta P = P_1 - P_2$ over length $L$):**
+
+$$V_m = \frac{\Delta P\,R^2}{8\mu L} = \frac{\Delta P\,D^2}{32\mu L}, \qquad \Delta P = P_1 - P_2 = \frac{8\mu L V_m}{R^2} = \frac{32\mu L V_m}{D^2}$$
+
+**Poiseuille's Law (Hagen–Poiseuille flow):**
+
+$$\dot{V} = V_m A_c = \frac{\Delta P\,\pi D^4}{128\mu L}$$
+
+**General Darcy–Weisbach pressure loss and head loss** (valid for *both* laminar and turbulent, circular and noncircular, smooth and rough, horizontal and inclined pipes):
+
+$$\Delta P_L = f\frac{L}{D}\frac{\rho V_m^2}{2}, \qquad h_L = \frac{\Delta P_L}{\rho g} = f\frac{L}{D}\frac{V_m^2}{2g}$$
+
+where the **Darcy friction factor** is $f = \dfrac{8\tau_w}{\rho V_m^2}$ (distinct from the Fanning friction coefficient $C_f = \dfrac{2\tau_w}{\rho V_m^2} = \dfrac{f}{4}$).
+
+**Laminar Darcy friction factor (circular pipe):**
+
+$$f = \frac{64\mu}{\rho D V_m} = \frac{64}{\text{Re}} \qquad (\text{independent of surface roughness})$$
+
+**Required pumping power to overcome pressure (head) loss:**
+
+$$\dot{W}_{\text{pump},L} = \dot{V}\,\Delta P_L = \dot{V}\rho g h_L = \dot{m} g h_L$$
+</RuleBox>
+
+Notice from Poiseuille's law that for a specified flow rate $\dot{V}$, the pressure drop and pumping power are inversely proportional to $D^4$: **doubling the pipe diameter reduces pumping power by a factor of $16$**.
+
+<DiagramFigure
+  src="/diagrams/get-205/flow-in-pipes-fig-14-14-pumping-power-diameter.png"
+  caption="Çengel Fig. 14–14 — For a fixed laminar flow rate, doubling the pipe diameter reduces the required pumping power by a factor of $16$."
+/>
+
+#### Pressure Drop vs. Pressure Loss and Inclined Pipes
+
+Writing the steady incompressible 1-D energy equation in head form (Eq. 14–27):
+
+$$\frac{P_1}{\rho g} + \frac{V_1^2}{2g} + z_1 + h_{\text{pump},u} = \frac{P_2}{\rho g} + \frac{V_2^2}{2g} + z_2 + h_{\text{turbine},e} + h_L$$
+
+shows that the pressure drop $\Delta P = P_1 - P_2$ equals the frictional pressure loss $\Delta P_L = \rho g h_L$ **only when** (1) the pipe is horizontal ($z_1 = z_2$), (2) no pump or turbine is present ($h_{\text{pump},u} = h_{\text{turbine},e} = 0$), and (3) the cross-sectional area is constant ($V_1 = V_2$).
+
+For an **inclined pipe** at angle $\theta$ from the horizontal ($\theta > 0$ for uphill flow, $\theta < 0$ for downhill flow), adding the axial weight component $-W\sin\theta = -\rho g(2\pi r\,dr\,dx)\sin\theta$ to the force balance simply replaces $\Delta P$ by $\Delta P - \rho g L \sin\theta$.
+
+<DiagramFigure
+  src="/diagrams/get-205/flow-in-pipes-fig-14-15-inclined-pipe.png"
+  caption="Çengel Fig. 14–15 — Free-body diagram of a coaxial differential fluid element in an inclined circular pipe at angle $\theta$ to the horizontal."
+/>
+
+<RuleBox kind="formula" title="§14-4 Laminar Flow in Inclined Pipes (Eqs. 14–32 & 14–33)">
+Replace $\Delta P$ with $\Delta P - \rho g L \sin\theta$ (with $\theta > 0$ uphill, $\theta < 0$ downhill):
+
+$$V_m = \frac{(\Delta P - \rho g L \sin\theta)\,D^2}{32\mu L}, \qquad \dot{V} = \frac{(\Delta P - \rho g L \sin\theta)\,\pi D^4}{128\mu L}$$
+
+Gravity opposes uphill flow ($\sin\theta > 0$) and assists downhill flow ($\sin\theta < 0$). In the hydrostatic limit ($\dot{V} = 0$), $\Delta P = \rho g L \sin\theta$.
+</RuleBox>
+
+#### Laminar Flow in Noncircular Pipes
+
+For fully developed laminar flow in noncircular ducts, use the Darcy–Weisbach equation with hydraulic diameter $D_h = 4A_c/p$, $\text{Re} = V_m D_h/\nu$, and the exact geometry-specific friction factors in **Table 14–1**.
+
+| Tube Geometry | Aspect Ratio $a/b$ or Angle $\theta$ | Friction Factor $f$ |
+|---|---|---|
+| **Circle** | — | $64.00/\text{Re}$ |
+| **Rectangle** ($a \times b$) | $a/b = 1$ (square) | $56.92/\text{Re}$ |
+| | $a/b = 2$ | $62.20/\text{Re}$ |
+| | $a/b = 3$ | $68.36/\text{Re}$ |
+| | $a/b = 4$ | $72.92/\text{Re}$ |
+| | $a/b = 6$ | $78.80/\text{Re}$ |
+| | $a/b = 8$ | $82.32/\text{Re}$ |
+| | $a/b = \infty$ (parallel plates) | $96.00/\text{Re}$ |
+| **Ellipse** (axes $a, b$) | $a/b = 1$ | $64.00/\text{Re}$ |
+| | $a/b = 2$ | $67.28/\text{Re}$ |
+| | $a/b = 4$ | $72.96/\text{Re}$ |
+| | $a/b = 8$ | $76.60/\text{Re}$ |
+| | $a/b = 16$ | $78.16/\text{Re}$ |
+| **Isosceles Triangle** (apex $\theta$) | $\theta = 10^\circ$ | $50.80/\text{Re}$ |
+| | $\theta = 30^\circ$ | $52.28/\text{Re}$ |
+| | $\theta = 60^\circ$ (equilateral) | $53.32/\text{Re}$ |
+| | $\theta = 90^\circ$ | $52.60/\text{Re}$ |
+| | $\theta = 120^\circ$ | $50.96/\text{Re}$ |
+
+*Table 14–1: Friction factor for fully developed laminar flow in pipes of various cross sections ($D_h = 4A_c/p$ and $\text{Re} = V_m D_h/\nu$). Source: Çengel, Turner & Cimbala, Ch. 14.*
+
+<StepRevealExample
+  title="Example 14–1 (§14-4) — Flow Rates in Horizontal and Inclined Pipes"
+  source="Çengel, Turner & Cimbala, Ch. 14, Example 14–1"
+  figure="/diagrams/get-205/flow-in-pipes-fig-14-17-ex-14-1.png"
+  problem="Oil at $20^\circ\text{C}$ ($\rho = 888\,\text{kg/m}^3$ and $\mu = 0.8\,\text{kg/m}\cdot\text{s}$) is flowing steadily through a $5\,\text{cm}$-diameter, $40\,\text{m}$-long pipe. During the flow, the pressure at the pipe inlet and exit are measured to be $745\,\text{kPa}$ and $97\,\text{kPa}$, respectively. Determine the flow rate of oil through the pipe assuming the pipe is (a) horizontal, (b) inclined $15^\circ$ upward, and (c) inclined $15^\circ$ downward. Also verify that the flow through the pipe is laminar."
+  steps={[
+    "Compute the pressure drop and pipe cross-sectional area: $\\Delta P = P_1 - P_2 = 745 - 97 = 648\\,\\text{kPa} = 648{,}000\\,\\text{Pa}$, and $A_c = \\frac{\\pi D^2}{4} = \\frac{\\pi(0.05\\,\\text{m})^2}{4} = 0.001963\\,\\text{m}^2$.",
+    "(a) For a horizontal pipe ($\\theta = 0^\\circ$, $\\sin\\theta = 0$), apply Poiseuille's law (Eq. 14–33): $\\dot{V}_{\\text{horiz}} = \\frac{\\Delta P\\,\\pi D^4}{128\\mu L} = \\frac{(648{,}000\\,\\text{Pa})\\pi(0.05\\,\\text{m})^4}{128(0.8\\,\\text{kg/m}\\cdot\\text{s})(40\\,\\text{m})} = 0.00311\\,\\text{m}^3/\\text{s}$.",
+    "(b) For $15^\\circ$ uphill flow ($\\theta = +15^\\circ$), $\\rho g L \\sin 15^\\circ = (888)(9.81)(40)\\sin 15^\\circ = 90{,}173\\,\\text{Pa}$. Thus $\\dot{V}_{\\text{uphill}} = \\frac{(648{,}000 - 90{,}173)\\pi(0.05)^4}{128(0.8)(40)} = 0.00267\\,\\text{m}^3/\\text{s}$.",
+    "(c) For $15^\\circ$ downhill flow ($\\theta = -15^\\circ$), $\\sin(-15^\\circ) = -\\sin 15^\\circ$, so gravity assists the flow: $\\dot{V}_{\\text{downhill}} = \\frac{(648{,}000 + 90{,}173)\\pi(0.05)^4}{128(0.8)(40)} = 0.00354\\,\\text{m}^3/\\text{s}$.",
+    "Verify the laminar assumption using the highest flow rate (downhill): $V_m = \\frac{\\dot{V}}{A_c} = \\frac{0.00354\\,\\text{m}^3/\\text{s}}{0.001963\\,\\text{m}^2} = 1.80\\,\\text{m/s}$, giving $\\text{Re} = \\frac{\\rho V_m D}{\\mu} = \\frac{(888)(1.80)(0.05)}{0.8} = 100 < 2300$. Therefore, the flow is laminar in all three cases."
+  ]}
+  answer="(a) $0.00311\,\text{m}^3/\text{s}$, (b) $0.00267\,\text{m}^3/\text{s}$, (c) $0.00354\,\text{m}^3/\text{s}$; $\text{Re}_{\max} = 100 < 2300$ (laminar)"
+/>
+
+---
+
+### 14-5 Turbulent Flow in Pipes
+
+Most practical engineering pipe flows are turbulent ($\text{Re} > 4000$). Turbulent flow is governed by swirling eddies that create random, rapid fluctuations in velocity, pressure, and temperature. Instantaneous velocity is decomposed into a time-averaged mean value $\bar{u}$ and a fluctuating component $u'$ (whose time average is zero, $\overline{u'} = 0$):
+
+$$u = \bar{u} + u' \qquad \text{(Eq. 14–34)}$$
+
+#### Turbulent Shear Stress and Velocity Profiles
+
+Because turbulent eddies transport momentum rapidly across streamlines, the total shear stress consists of a laminar (viscous) part plus a turbulent (**Reynolds stress**) part:
+
+$$\tau_{\text{total}} = \tau_{\text{lam}} + \tau_{\text{turb}} = -\mu\frac{d\bar{u}}{dr} - \rho\overline{u'v'} = (\mu + \mu_t)\frac{\partial\bar{u}}{\partial y} = \rho(\nu + \nu_t)\frac{\partial\bar{u}}{\partial y} \qquad \text{(Eqs. 14–35 to 14–38)}$$
+
+where $\mu_t$ is the **eddy (turbulent) viscosity** (a flow property, *not* a fluid property, that vanishes at the wall) and Prandtl's mixing-length model writes $\tau_{\text{turb}} = \rho l_m^2(\partial\bar{u}/\partial y)^2$ (Eq. 14–39).
+
+Unlike the parabolic laminar profile, the time-averaged turbulent velocity profile is much **fuller (flatter)** across the core with a very steep velocity gradient near the wall. It is divided into four wall regions measured by distance $y = R - r$ from the wall, normalized using the **friction velocity** $u_* = \sqrt{\tau_w/\rho}$ and **viscous length** $\nu/u_*$ ($y^+ = yu_*/\nu$, $u^+ = u/u_*$):
+
+1. **Viscous (laminar/wall) sublayer** ($0 \le y^+ \le 5$): viscous effects dominate; linear **law of the wall** $u^+ = y^+$, thickness $\delta_{\text{sublayer}} = 5\nu/u_*$ (decreases as $\text{Re}$ increases).
+2. **Buffer layer** ($5 < y^+ < 30$): turbulent effects become significant, though viscous effects remain important.
+3. **Overlap (inertial/logarithmic) layer** ($y^+ > 30$): follows the **logarithmic law** $\dfrac{u}{u_*} = \dfrac{1}{\kappa}\ln\dfrac{yu_*}{\nu} + B = 2.5\ln\dfrac{yu_*}{\nu} + 5.0$ (Eqs. 14–45 & 14–46).
+4. **Outer (turbulent) layer**: eddy motion dominates; follows the **velocity defect law** $\dfrac{u_{\max} - u}{u_*} = 2.5\ln\dfrac{R}{R - r}$ (Eq. 14–47).
+
+A simple empirical profile widely used across the entire cross section is the **power-law velocity profile** (Eq. 14–48):
+
+$$\frac{u}{u_{\max}} = \left(\frac{y}{R}\right)^{1/n} = \left(1 - \frac{r}{R}\right)^{1/n}$$
+
+where $n$ increases with $\text{Re}$, and $n = 7$ (**one-seventh power law**) approximates many practical turbulent flows well.
+
+<DiagramFigure
+  src="/diagrams/get-205/flow-in-pipes-fig-14-24-velocity-profiles.png"
+  caption="Çengel Fig. 14–24 — Comparison of the parabolic laminar velocity profile with the much fuller turbulent velocity profile and its four near-wall layers."
+/>
+
+#### The Moody Chart, Colebrook Equation, and Haaland Approximation
+
+In turbulent pipe flow, surface roughness elements of mean height $\varepsilon$ disturb the thin viscous sublayer once $\varepsilon$ becomes comparable to $\delta_{\text{sublayer}}$. Thus, the turbulent friction factor $f$ depends on both $\text{Re}$ and the **relative roughness** $\varepsilon/D$.
+
+<RuleBox kind="formula" title="§14-5 Colebrook & Haaland Equations for Turbulent Friction Factor (Eqs. 14–49 & 14–50)">
+**Colebrook equation (implicit in $f$, turbulent flow):**
+
+$$\frac{1}{\sqrt{f}} = -2.0\log\!\left(\frac{\varepsilon/D}{3.7} + \frac{2.51}{\text{Re}\sqrt{f}}\right)$$
+
+**Haaland explicit approximation (within $2\%$ of Colebrook; also an excellent initial guess for iteration):**
+
+$$\frac{1}{\sqrt{f}} \approx -1.8\log\!\left[\frac{6.9}{\text{Re}} + \left(\frac{\varepsilon/D}{3.7}\right)^{1.11}\right]$$
+
+**Important limiting regimes on the Moody chart:**
+- **Smooth pipes ($\varepsilon = 0$):** $\dfrac{1}{\sqrt{f}} = 2.0\log(\text{Re}\sqrt{f}) - 0.8$ (minimum friction factor for a given $\text{Re}$, still nonzero due to no-slip).
+- **Completely turbulent / fully rough flow ($\text{Re} \to \infty$):** the curves flatten horizontally and $f$ becomes **independent of $\text{Re}$**, reducing explicitly to
+  $$\frac{1}{\sqrt{f}} = -2.0\log\!\left(\frac{\varepsilon/D}{3.7}\right)$$
+</RuleBox>
+
+L. F. Moody plotted the Colebrook equation together with $f = 64/\text{Re}$ to produce the **Moody chart** (accurate to roughly $\pm 15\%$ due to commercial roughness uncertainty; applicable to noncircular ducts by replacing $D$ with $D_h$).
+
+<DiagramFigure
+  src="/diagrams/get-205/flow-in-pipes-fig-14-28-moody-chart.png"
+  caption="Çengel Fig. 14–28 — Schematic Moody chart showing laminar, transitional ($2300 \le \text{Re} \le 4000$), smooth turbulent, and fully rough (completely turbulent) regimes."
+/>
+
+| Material (New Commercial Pipe) | Equivalent Roughness $\varepsilon$ ($\text{mm}$) | Equivalent Roughness $\varepsilon$ ($\text{ft}$) |
+|---|---|---|
+| Glass, plastic | $0$ (smooth) | $0$ (smooth) |
+| Concrete | $0.9\text{–}9$ | $0.003\text{–}0.03$ |
+| Wood stave | $0.5$ | $0.0016$ |
+| Rubber, smoothed | $0.01$ | $0.000033$ |
+| Copper or brass tubing | $0.0015$ | $0.000005$ |
+| Cast iron | $0.26$ | $0.00085$ |
+| Galvanized iron | $0.15$ | $0.0005$ |
+| Wrought iron | $0.046$ | $0.00015$ |
+| Stainless steel | $0.002$ | $0.000007$ |
+| Commercial steel | $0.045$ | $0.00015$ |
+
+*Table 14–2: Equivalent roughness values for new commercial pipes (uncertainty can be up to $\pm 60\%$, and roughness may increase by a factor of $5$–$10$ with corrosion and scale buildup). Source: Çengel, Turner & Cimbala, Ch. 14.*
+
+#### Three Types of Pipe Flow Problems and Swamee–Jain Explicit Relations
+
+With fluid properties ($\rho, \nu$) and pipe roughness ($\varepsilon$) specified, pipe flow calculations fall into three standard categories:
+
+1. **Type 1:** Given $L, D, \dot{V}$ (or $V$), find $\Delta P$ (or $h_L$). **Direct** (no iteration needed).
+2. **Type 2:** Given $L, D, \Delta P$ (or $h_L$), find $\dot{V}$. **Iterative** with Colebrook/Moody (guess $f$ from fully rough limit, solve $V = \sqrt{2gh_L/(fL/D)}$, update $\text{Re}$ and $f$ until converged).
+3. **Type 3:** Given $L, \Delta P$ (or $h_L$), $\dot{V}$, find $D$. **Iterative** with Colebrook/Moody (guess $D$, check $h_L$, refine $D$ until converged).
+
+To bypass manual iteration, Swamee and Jain (1976) proposed three explicit dimensional relations accurate to within $2\%$ of the Moody chart when consistent SI (or English) units are used:
+
+<RuleBox kind="formula" title="§14-5 Swamee–Jain Explicit Pipe-Flow Relations (Eqs. 14–51 to 14–53)">
+1. **Head loss** ($10^{-6} < \varepsilon/D < 10^{-2}$, $3000 < \text{Re} < 3\times 10^8$):
+   $$h_L = 1.07\,\frac{\dot{V}^2 L}{g D^5}\left\{\ln\!\left[\frac{\varepsilon}{3.7D} + 4.62\left(\frac{\nu D}{\dot{V}}\right)^{0.9}\right]\right\}^{-2}$$
+2. **Volume flow rate** ($\text{Re} > 2000$):
+   $$\dot{V} = -0.965\left(\frac{g D^5 h_L}{L}\right)^{0.5}\ln\!\left[\frac{\varepsilon}{3.7D} + \left(\frac{3.17\nu^2 L}{g D^3 h_L}\right)^{0.5}\right]$$
+3. **Pipe diameter** ($10^{-6} < \varepsilon/D < 10^{-2}$, $5000 < \text{Re} < 3\times 10^8$):
+   $$D = 0.66\left[\varepsilon^{1.25}\left(\frac{L\dot{V}^2}{g h_L}\right)^{4.75} + \nu\dot{V}^{9.4}\left(\frac{L}{g h_L}\right)^{5.2}\right]^{0.04}$$
+</RuleBox>
+
+<StepRevealExample
+  title="Example 14–4 (§14-5) — Determining the Diameter of an Air Duct"
+  source="Çengel, Turner & Cimbala, Ch. 14, Example 14–4"
+  figure="/diagrams/get-205/flow-in-pipes-fig-14-31-ex-14-4.png"
+  problem="Heated air at $1\,\text{atm}$ and $35^\circ\text{C}$ ($\rho = 1.145\,\text{kg/m}^3$, $\mu = 1.895\times 10^{-5}\,\text{kg/m}\cdot\text{s}$, $\nu = 1.655\times 10^{-5}\,\text{m}^2/\text{s}$) is to be transported in a $150\,\text{m}$-long circular plastic duct at a rate of $0.35\,\text{m}^3/\text{s}$. If the head loss in the pipe is not to exceed $20\,\text{m}$, determine the minimum diameter of the duct."
+  steps={[
+    "Recognize this as a Type 3 problem (given $L$, $\\dot{V}$, $h_L$; find $D$). For a plastic duct, $\\varepsilon = 0$ (Table 14–2). Write the four governing relations in terms of $D$, $V$, $\\text{Re}$, and $f$:",
+    "$V = \\frac{\\dot{V}}{\\pi D^2/4} = \\frac{0.35}{\\pi D^2/4}$, $\\quad \\text{Re} = \\frac{VD}{\\nu} = \\frac{VD}{1.655\\times 10^{-5}}$, $\\quad \\frac{1}{\\sqrt{f}} = -2.0\\log\\!\\left(\\frac{2.51}{\\text{Re}\\sqrt{f}}\\right)$, and $20 = f\\frac{150}{D}\\frac{V^2}{2(9.81)}$.",
+    "Solving these four coupled equations simultaneously (or iterating from an initial guess) gives $D = 0.267\\,\\text{m}$, $f = 0.0180$, $V = 6.24\\,\\text{m/s}$, and $\\text{Re} = 100{,}800$. Since $\\text{Re} > 4000$, turbulent flow is confirmed.",
+    "Check using the explicit third Swamee–Jain relation (Eq. 14–53) with $\\varepsilon = 0$: $D = 0.66\\left[0 + (1.655\\times 10^{-5})(0.35)^{9.4}\\left(\\frac{150}{9.81\\times 20}\\right)^{5.2}\\right]^{0.04} = 0.271\\,\\text{m}$ (within $1.5\\%$ of the exact Colebrook result, and an ideal starting guess for iteration)."
+  ]}
+  answer="$D = 0.267\,\text{m}$ (or $26.7\,\text{cm}$; Swamee–Jain gives $0.271\,\text{m}$)"
+/>
+
+<StepRevealExample
+  title="Example 14–5 (§14-5) — Determining the Flow Rate of Air in a Duct"
+  source="Çengel, Turner & Cimbala, Ch. 14, Example 14–5"
+  problem="Reconsider Example 14–4 ($D = 0.267\,\text{m}$, smooth plastic duct, air at $1\,\text{atm}$ and $35^\circ\text{C}$ with $\nu = 1.655\times 10^{-5}\,\text{m}^2/\text{s}$). Now the duct length is doubled to $L = 300\,\text{m}$ while its diameter is maintained constant. If the total head loss is to remain constant at $h_L = 20\,\text{m}$, determine the drop in the flow rate through the duct."
+  steps={[
+    "Recognize this as a Type 2 problem (given $L = 300\\,\\text{m}$, $D = 0.267\\,\\text{m}$, $h_L = 20\\,\\text{m}$; find $\\dot{V}$). Rearrange Darcy–Weisbach for velocity: $V = \\sqrt{\\frac{2gh_L}{fL/D}} = \\sqrt{\\frac{2(9.81)(20)}{f(300/0.267)}}$.",
+    "Perform manual iteration starting with a guess $f = 0.04$: Iteration 1 gives $V = 2.955\\,\\text{m/s}$, $\\text{Re} = 4.77\\times 10^4$, Colebrook $f = 0.0211$. Iteration 2 gives $V = 4.07\\,\\text{m/s}$, $\\text{Re} = 6.56\\times 10^4$, $f = 0.0197$. Iteration 3 converges to $V = 4.21\\text{–}4.23\\,\\text{m/s}$, $\\text{Re} = 6.83\\times 10^4$, $f = 0.0195$.",
+    "Calculate the new flow rate: $\\dot{V}_{\\text{new}} = V\\frac{\\pi D^2}{4} = (4.23\\,\\text{m/s})\\frac{\\pi(0.267\\,\\text{m})^2}{4} = 0.24\\,\\text{m}^3/\\text{s}$. (The second Swamee–Jain relation, Eq. 14–52, directly gives $\\dot{V} = -0.965\\left(\\frac{9.81(0.267)^5(20)}{300}\\right)^{0.5}\\ln\\!\\left[\\left(\\frac{3.17(1.655\\times 10^{-5})^2(300)}{9.81(0.267)^3(20)}\\right)^{0.5}\\right] = 0.24\\,\\text{m}^3/\\text{s}$.)",
+    "Compute the drop in flow rate: $\\dot{V}_{\\text{drop}} = \\dot{V}_{\\text{old}} - \\dot{V}_{\\text{new}} = 0.35 - 0.24 = 0.11\\,\\text{m}^3/\\text{s}$ (a drop of $31\\%$)."
+  ]}
+  answer="$\dot{V}_{\text{drop}} = 0.11\,\text{m}^3/\text{s}$ (a drop of $31\%$, from $0.35$ to $0.24\,\text{m}^3/\text{s}$)"
+/>
+
+---
+
+### 14-6 Minor Losses
+
+In addition to frictional **major losses** along straight pipe sections, fluid passing through inlets, exits, elbows, tees, expansions, contractions, and valves undergoes flow separation, secondary swirling, and irreversible mixing. The resulting losses are called **minor losses**—though in short piping systems with many fittings or partially closed valves, minor losses can easily exceed major losses.
+
+<RuleBox kind="formula" title="§14-6 Minor Loss Coefficient, Equivalent Length & Total Head Loss (Eqs. 14–54 to 14–59)">
+**Minor loss coefficient $K_L$ and component head loss:**
+
+$$K_L = \frac{h_L}{V^2/(2g)} = \frac{\Delta P_L}{\frac{1}{2}\rho V^2} \quad (\text{for equal inlet/outlet } D), \qquad h_L = K_L\frac{V^2}{2g}$$
+
+**Equivalent pipe length $L_{\text{equiv}}$:**
+
+$$h_L = K_L\frac{V^2}{2g} = f\frac{L_{\text{equiv}}}{D}\frac{V^2}{2g} \implies L_{\text{equiv}} = \frac{D}{f}K_L$$
+
+**Total head loss in a piping system (general):**
+
+$$h_{L,\text{total}} = h_{L,\text{major}} + h_{L,\text{minor}} = \sum f_i\frac{L_i}{D_i}\frac{V_i^2}{2g} + \sum K_{L,j}\frac{V_j^2}{2g}$$
+
+**Total head loss for a constant-diameter piping system ($D = \text{constant}$):**
+
+$$h_{L,\text{total}} = \left(f\frac{L}{D} + \sum K_L\right)\frac{V^2}{2g}$$
+
+**Sudden expansion exact loss coefficient** (based on the velocity in the **smaller-diameter** pipe):
+
+$$K_L = \left(1 - \frac{A_{\text{small}}}{A_{\text{large}}}\right)^2 = \left(1 - \frac{d^2}{D^2}\right)^2$$
+</RuleBox>
+
+#### Key Physical Behavior of Pipe Components
+
+- **Pipe inlets:** Geometry strongly controls inlet losses. A **sharp-edged inlet** ($K_L = 0.50$) forces flow separation and creates a constricted *vena contracta* followed by irreversible turbulent mixing. A **reentrant** pipe protruding into a reservoir forces a $180^\circ$ turn ($K_L = 0.80$). Rounding the inlet edge ($r/D > 0.2$) virtually eliminates separation and cuts the loss to $K_L = 0.03$.
+- **Pipe exits:** When a pipe discharges into a large submerged reservoir ($A_{\text{large}} \gg A_{\text{small}}$), the entire kinetic energy of the jet is dissipated through mixing. Thus **$K_L = 1.0$ regardless of exit shape** (reentrant, sharp-edged, or rounded)—there is no hydraulic benefit to rounding a pipe exit.
+- **Expansions and contractions:** Both use the velocity in the **smaller-diameter** pipe in $h_L = K_L V_{\text{small}}^2/(2g)$. Losses are generally larger in expansions than contractions due to flow separation, and can be reduced sharply by using conical diffusers/nozzles.
+- **Bends and valves:** Smooth circular elbows cause far less loss than sharp $90^\circ$ miter bends ($K_L = 0.3$ flanged smooth vs. $K_L = 1.1$ miter without vanes), and guide vanes dramatically reduce miter-bend loss ($K_L = 0.2$). Valve loss coefficients vary widely by design and increase drastically when partially closed (e.g., a gate valve jumps from $K_L = 0.2$ fully open to $K_L = 17$ at $\frac{3}{4}$ closed).
+
+<DiagramFigure
+  src="/diagrams/get-205/flow-in-pipes-fig-14-34-inlet-loss.png"
+  caption="Çengel Fig. 14–34 — A sharp-edged pipe inlet ($K_L = 0.50$) causes flow separation and recirculation, whereas a well-rounded inlet ($r/D > 0.2$) lowers the loss coefficient to $K_L = 0.03$."
+/>
+
+| Component Category | Geometry / Valve State | Representative $K_L$ |
+|---|---|---|
+| **Pipe Entrance** | Reentrant ($t \ll D$, $l \sim 0.1D$) | $0.80$ |
+| | Sharp-edged | $0.50$ |
+| | Slightly rounded ($r/D = 0.1$) | $0.12$ |
+| | Well-rounded ($r/D > 0.2$) | $0.03$ |
+| **Pipe Exit** | Reentrant, sharp-edged, or rounded | $1.0$ |
+| **Sudden Expansion** | Diameter $d \to D$ (based on smaller pipe $V$) | $(1 - d^2/D^2)^2$ |
+| **Gradual Expansion** | Conical diffuser, total included angle $\theta = 20^\circ$ | $0.02$ |
+| (based on smaller pipe $V$) | $\theta = 45^\circ$ | $0.04$ |
+| | $\theta = 60^\circ$ | $0.07$ |
+| **Gradual Contraction** | $\theta = 20^\circ$, $d/D = 0.2$ | $0.30$ |
+| (based on smaller pipe $V$) | $\theta = 20^\circ$, $d/D = 0.4$ | $0.25$ |
+| | $\theta = 20^\circ$, $d/D = 0.6$ | $0.15$ |
+| | $\theta = 20^\circ$, $d/D = 0.8$ | $0.10$ |
+| **Bends & Branches** | $90^\circ$ smooth bend: flanged / threaded | $0.3$ / $0.9$ |
+| | $90^\circ$ miter bend: without vanes / with vanes | $1.1$ / $0.2$ |
+| | $45^\circ$ threaded elbow | $0.4$ |
+| | $180^\circ$ return bend: flanged / threaded | $0.2$ / $1.5$ |
+| | Tee (branch flow): flanged / threaded | $1.0$ / $2.0$ |
+| | Tee (line flow): flanged / threaded | $0.2$ / $0.9$ |
+| | Threaded union | $0.08$ |
+| **Valves** | Globe valve, fully open | $10$ |
+| | Angle valve, fully open | $5$ |
+| | Ball valve, fully open | $0.05$ |
+| | Swing check valve | $2$ |
+| | Gate valve: fully open / $\frac{1}{4}$ closed / $\frac{1}{2}$ closed / $\frac{3}{4}$ closed | $0.2$ / $0.3$ / $2.1$ / $17$ |
+
+*Table 14–4: Representative loss coefficients $K_L$ of pipe components for turbulent flow ($h_L = K_L V^2/(2g)$). Source: Çengel, Turner & Cimbala, Ch. 14.*
+
+<StepRevealExample
+  title="Example 14–6 (§14-6) — Head Loss and Pressure Rise during Gradual Expansion"
+  source="Çengel, Turner & Cimbala, Ch. 14, Example 14–6"
+  figure="/diagrams/get-205/flow-in-pipes-fig-14-40-ex-14-6.png"
+  problem="A $6\,\text{cm}$-diameter horizontal water pipe ($\rho = 1000\,\text{kg/m}^3$) expands gradually to a $9\,\text{cm}$-diameter pipe. The walls of the expansion section are angled $30^\circ$ from the horizontal. The mean velocity and pressure of water before the expansion section are $7\,\text{m/s}$ and $150\,\text{kPa}$, respectively. Determine the head loss in the expansion section and the pressure in the larger-diameter pipe."
+  steps={[
+    "Identify the total included angle of the conical expansion: since each wall is angled $30^\\circ$ from the horizontal centerline, $\\theta = 2 \\times 30^\\circ = 60^\\circ$. From Table 14–4, $K_L = 0.07$ (based on the smaller-pipe velocity $V_1$).",
+    "Apply conservation of mass for incompressible flow to find the downstream velocity $V_2$: $V_2 = \\frac{A_1}{A_2}V_1 = \\frac{D_1^2}{D_2^2}V_1 = \\frac{(0.06\\,\\text{m})^2}{(0.09\\,\\text{m})^2}(7\\,\\text{m/s}) = 3.11\\,\\text{m/s}$.",
+    "Compute the minor head loss using the smaller-diameter velocity $V_1$: $h_L = K_L\\frac{V_1^2}{2g} = (0.07)\\frac{(7\\,\\text{m/s})^2}{2(9.81\\,\\text{m/s}^2)} = 0.175\\,\\text{m}$.",
+    "Apply the steady-flow energy equation between sections 1 and 2 ($z_1 = z_2$, $h_{\\text{pump}} = h_{\\text{turbine}} = 0$): $\\frac{P_1}{\\rho g} + \\frac{V_1^2}{2g} = \\frac{P_2}{\\rho g} + \\frac{V_2^2}{2g} + h_L$.",
+    "Solve for $P_2$: $P_2 = P_1 + \\rho\\left(\\frac{V_1^2 - V_2^2}{2} - g h_L\\right) = 150\\,\\text{kPa} + (1000\\,\\text{kg/m}^3)\\left[\\frac{7^2 - 3.11^2}{2} - (9.81)(0.175)\\right]\\left(\\frac{1\\,\\text{kPa}}{1000\\,\\text{N/m}^2}\\right) = 150 + 17.95 \\approx 168\\,\\text{kPa}$. Despite the head loss, static pressure rises because kinetic energy recovery exceeds the irreversible loss."
+  ]}
+  answer="$h_L = 0.175\,\text{m}$, $P_2 = 168\,\text{kPa}$"
+/>
+
+---
+
+<ExerciseSet
+  title="Chapter 14 Practice Problems (§14-1–14-6)"
+  source="Çengel, Turner & Cimbala, Ch. 14 Problems (SI, verified printed answers)"
+  items={[
+    {
+      q: "Prob. 14–31: Water at $10^\\circ\\text{C}$ ($\\rho = 999.7\\,\\text{kg/m}^3$, $\\mu = 1.307\\times 10^{-3}\\,\\text{kg/m}\\cdot\\text{s}$) is flowing steadily in a $0.20\\,\\text{cm}$-diameter, $15\\,\\text{m}$-long horizontal pipe at an average velocity of $1.2\\,\\text{m/s}$. Determine (a) the pressure drop, (b) the head loss, and (c) the pumping power requirement to overcome this pressure drop.",
+      a: "(a) $188\\,\\text{kPa}$, (b) $19.2\\,\\text{m}$, (c) $0.71\\,\\text{W}$"
+    },
+    {
+      q: "Prob. 14–34: In fully developed laminar flow in a circular pipe, the velocity at $R/2$ (midway between the wall surface and the centerline) is measured to be $6\\,\\text{m/s}$. Determine the velocity at the center of the pipe.",
+      a: "$8\\,\\text{m/s}$"
+    },
+    {
+      q: "Prob. 14–41: Air enters a $7\\,\\text{m}$-long section of a rectangular duct of cross section $15\\,\\text{cm} \\times 20\\,\\text{cm}$ made of commercial steel ($\\varepsilon = 0.045\\,\\text{mm}$) at $1\\,\\text{atm}$ and $35^\\circ\\text{C}$ ($\\rho = 1.145\\,\\text{kg/m}^3$, $\\nu = 1.655\\times 10^{-5}\\,\\text{m}^2/\\text{s}$) at an average velocity of $7\\,\\text{m/s}$. Disregarding the entrance effects, determine the fan power needed to overcome the pressure losses in this section of the duct.",
+      a: "$4.9\\,\\text{W}$",
+      figure: "/diagrams/get-205/flow-in-pipes-p14-41.png"
+    },
+    {
+      q: "Prob. 14–61: A horizontal pipe has an abrupt expansion from $D_1 = 8\\,\\text{cm}$ to $D_2 = 16\\,\\text{cm}$. The water velocity in the smaller section is $10\\,\\text{m/s}$, and the flow is turbulent. The pressure in the smaller section is $P_1 = 300\\,\\text{kPa}$. Determine the downstream pressure $P_2$, and estimate the error that would have occurred if Bernoulli's equation had been used.",
+      a: "$P_2 = 319\\,\\text{kPa}$, Bernoulli error $= 28\\,\\text{kPa}$",
+      figure: "/diagrams/get-205/flow-in-pipes-p14-61.png"
+    },
+    {
+      q: "Prob. 14–90 (Review): A $150\\,\\text{hp}$ air compressor draws in outside air at $0.27\\,\\text{m}^3/\\text{s}$, $15^\\circ\\text{C}$ ($\\mu = 1.802\\times 10^{-5}\\,\\text{kg/m}\\cdot\\text{s}$), and $95\\,\\text{kPa}$ ($R = 0.287\\,\\text{kJ/kg}\\cdot\\text{K}$) through an $8\\,\\text{m}$-long, $20\\,\\text{cm}$-diameter duct made of galvanized iron ($\\varepsilon = 0.15\\,\\text{mm}$). Disregarding any minor losses, determine the useful power used by the compressor to overcome the frictional losses in this duct.",
+      a: "$9.66\\,\\text{W}$",
+      figure: "/diagrams/get-205/flow-in-pipes-p14-90.png"
+    },
+    {
+      q: "Prob. 14–96 (Review): Water is to be withdrawn from a $5\\,\\text{m}$-high water reservoir by drilling a well-rounded $3\\,\\text{cm}$-diameter hole with negligible loss at the bottom surface and attaching a horizontal $90^\\circ$ bend of negligible length. Determine the flow rate of water through the bend if (a) the bend is a flanged smooth bend ($K_L = 0.3$) and (b) the bend is a miter bend without vanes ($K_L = 1.1$).",
+      a: "(a) $0.00614\\,\\text{m}^3/\\text{s}$, (b) $0.00483\\,\\text{m}^3/\\text{s}$",
+      figure: "/diagrams/get-205/flow-in-pipes-p14-96.png"
+    }
+  ]}
+/>
+
+---
+
+## Common Exam Pitfalls
+
+<Callout variant="warning" title="Frequent mistakes in GET 205 Pipe Flow exams">
+- **Confusing Darcy friction factor $f$ with Fanning friction coefficient $C_f$:** Çengel uses the **Darcy friction factor** $f = 64/\text{Re}$ for circular laminar flow and $h_L = f\frac{L}{D}\frac{V^2}{2g}$. Using $16/\text{Re}$ (Fanning $C_f = f/4$) underpredicts head loss by a factor of $4$.
+- **Forgetting to check the flow regime first:** Never apply $f = 64/\text{Re}$ or Poiseuille's law without verifying $\text{Re} < 2300$, and never apply the Colebrook equation to laminar flow.
+- **Wrong velocity in sudden/gradual expansions and contractions:** In Table 14–4, $K_L$ for both expansions and contractions is always referenced to the mean velocity in the **smaller-diameter pipe** ($h_L = K_L V_{\text{small}}^2/(2g)$).
+- **Half-angle vs. total included angle in conical diffusers:** Table 14–4 lists gradual-expansion $K_L$ against the **total included angle** $\theta$. If walls are angled $30^\circ$ from the horizontal centerline (as in Example 14–6), then $\theta = 60^\circ$, not $30^\circ$.
+- **Confusing $\log_{10}$ and $\ln$:** The Colebrook and Haaland equations (Eqs. 14–49 & 14–50) use base-10 logarithm ($\log_{10}$), whereas the Swamee–Jain relations (Eqs. 14–51 & 14–52) and the logarithmic velocity law use natural logarithm ($\ln$).
+- **Equating $\Delta P$ to $\Delta P_L$ in inclined or expanding pipes:** $\Delta P = P_1 - P_2$ equals $\Delta P_L = \rho g h_L$ *only* for horizontal, constant-diameter pipes with no pump or turbine. In an expanding pipe (Example 14–6, Prob. 14–61), static pressure can *increase* downstream ($P_2 > P_1$) even though head loss is positive!
+- **Forgetting $D_h$ or mixing units on $\varepsilon/D$:** For noncircular ducts use $D_h = 4A_c/p$ (for a rectangle, $D_h = \frac{2ab}{a+b}$, *not* $\frac{a+b}{2}$), and convert $\varepsilon$ (often in $\text{mm}$) and $D$ (often in $\text{cm}$ or $\text{m}$) to the same length unit before computing $\varepsilon/D$.
+</Callout>
+
+---
+
+## Summary of Formulas
+
+<RuleBox kind="formula" title="Chapter 14 (§14-1–14-6) Quick Formula Reference">
+- **Mean velocity:** $\dot{m} = \rho V_m A_c$, $\quad V_m = \dfrac{2}{R^2}\displaystyle\int_0^R u(r,x)\,r\,dr$
+- **Reynolds number & hydraulic diameter:** $\text{Re} = \dfrac{V_m D_h}{\nu} = \dfrac{\rho V_m D_h}{\mu}$, $\quad D_h = \dfrac{4A_c}{p}$ (laminar $\text{Re} < 2300$, transitional $2300 \le \text{Re} \le 4000$, turbulent $\text{Re} > 4000$)
+- **Hydrodynamic entry lengths:** $L_{h,\text{laminar}} \approx 0.05\,\text{Re}_D\,D$, $\quad L_{h,\text{turbulent}} \approx 10D$
+- **Laminar circular pipe (fully developed):** $u(r) = 2V_m\!\left(1 - \dfrac{r^2}{R^2}\right)$, $\quad u_{\max} = 2V_m$, $\quad f = \dfrac{64}{\text{Re}}$
+- **Poiseuille's law (horizontal & inclined):**
+  $$V_m = \frac{(\Delta P - \rho g L \sin\theta)\,D^2}{32\mu L}, \qquad \dot{V} = \frac{(\Delta P - \rho g L \sin\theta)\,\pi D^4}{128\mu L}$$
+- **Darcy–Weisbach pressure loss, head loss & pumping power:**
+  $$\Delta P_L = f\frac{L}{D}\frac{\rho V_m^2}{2}, \qquad h_L = \frac{\Delta P_L}{\rho g} = f\frac{L}{D}\frac{V_m^2}{2g}, \qquad \dot{W}_{\text{pump},L} = \dot{V}\Delta P_L = \dot{V}\rho g h_L = \dot{m} g h_L$$
+- **Colebrook & Haaland equations (turbulent):**
+  $$\frac{1}{\sqrt{f}} = -2.0\log\!\left(\frac{\varepsilon/D}{3.7} + \frac{2.51}{\text{Re}\sqrt{f}}\right), \qquad \frac{1}{\sqrt{f}} \approx -1.8\log\!\left[\frac{6.9}{\text{Re}} + \left(\frac{\varepsilon/D}{3.7}\right)^{1.11}\right]$$
+- **Minor losses & total system head loss:**
+  $$h_L = K_L\frac{V^2}{2g}, \qquad L_{\text{equiv}} = \frac{D}{f}K_L, \qquad h_{L,\text{total}} = \sum f_i\frac{L_i}{D_i}\frac{V_i^2}{2g} + \sum K_{L,j}\frac{V_j^2}{2g}$$
+- **Sudden expansion loss coefficient:** $K_L = \left(1 - \dfrac{d^2}{D^2}\right)^2$ (using smaller-pipe velocity)
+</RuleBox>

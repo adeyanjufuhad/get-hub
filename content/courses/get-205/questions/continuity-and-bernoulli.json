@@ -1,0 +1,712 @@
+{
+  "topicSlug": "continuity-and-bernoulli",
+  "questions": [
+    {
+      "key": "prob-4-50-air-nozzle-continuity",
+      "type": "mcq",
+      "prompt": "Air enters a nozzle steadily at a density of $2.21\\,\\text{kg/m}^3$ and velocity $30\\,\\text{m/s}$, and leaves at $0.762\\,\\text{kg/m}^3$ and $180\\,\\text{m/s}$. If the inlet area of the nozzle is $80\\,\\text{cm}^2$, determine (a) the mass flow rate through the nozzle and (b) the exit area of the nozzle.",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.5304\\,\\text{kg/s}$ and $13.3\\,\\text{cm}^2$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$0.5304\\,\\text{kg/s}$ and $38.7\\,\\text{cm}^2$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$0.1829\\,\\text{kg/s}$ and $38.7\\,\\text{cm}^2$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$0.5304\\,\\text{kg/s}$ and $112\\,\\text{cm}^2$",
+          "correct": false
+        }
+      ],
+      "solution": "1. Apply the mass flow rate definition at the inlet (with $A_1 = 80\\,\\text{cm}^2 = 80 \\times 10^{-4}\\,\\text{m}^2$):\n$$\\dot{m} = \\rho_1 V_1 A_1 = (2.21\\,\\text{kg/m}^3)(30\\,\\text{m/s})(80 \\times 10^{-4}\\,\\text{m}^2) = 0.5304\\,\\text{kg/s}$$\n2. For steady single-stream flow, mass flow rate is conserved ($\\dot{m}_1 = \\dot{m}_2 = \\rho_2 V_2 A_2$), so:\n$$A_2 = \\frac{\\dot{m}}{\\rho_2 V_2} = \\frac{0.5304\\,\\text{kg/s}}{(0.762\\,\\text{kg/m}^3)(180\\,\\text{m/s})} = 3.867 \\times 10^{-3}\\,\\text{m}^2 = 38.7\\,\\text{cm}^2$$\n*(Note: treating air as incompressible would wrongly give $A_2 = A_1 V_1/V_2 = 13.3\\,\\text{cm}^2$.)*\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 4, Problem 4–50.*",
+      "difficulty": "medium",
+      "tags": [
+        "conservation-of-mass",
+        "compressible-flow",
+        "nozzle"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 4, Problem 4–50"
+    },
+    {
+      "key": "prob-4-53-rigid-tank-air-mass",
+      "type": "mcq",
+      "prompt": "A $1\\text{-m}^3$ rigid tank initially contains air at a density of $1.18\\,\\text{kg/m}^3$. A valve connected to a high-pressure supply line is opened, allowing air to enter until the density inside the tank rises to $7.20\\,\\text{kg/m}^3$. Determine the mass of air that has entered the tank.",
+      "options": [
+        {
+          "label": "A",
+          "text": "$6.02\\,\\text{kg}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$7.20\\,\\text{kg}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$8.38\\,\\text{kg}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$6.10\\,\\text{kg}$",
+          "correct": false
+        }
+      ],
+      "solution": "Apply the conservation of mass principle for a control volume with no exit ($m_{\\text{out}} = 0$):\n$$m_{\\text{in}} - m_{\\text{out}} = \\Delta m_{\\text{CV}} = m_2 - m_1$$\nSince the tank is rigid ($V_{\\text{tank}} = 1\\,\\text{m}^3 = \\text{const}$):\n$$m_{\\text{in}} = (\\rho_2 - \\rho_1)V_{\\text{tank}} = (7.20 - 1.18)\\,\\text{kg/m}^3 \\times 1\\,\\text{m}^3 = 6.02\\,\\text{kg}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 4, Problem 4–53.*",
+      "difficulty": "easy",
+      "tags": [
+        "conservation-of-mass",
+        "unsteady-flow"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 4, Problem 4–53"
+    },
+    {
+      "key": "prob-4-56-computer-fan-mass-diameter",
+      "type": "mcq",
+      "prompt": "A desktop computer is cooled by a fan delivering $0.34\\,\\text{m}^3/\\text{min}$ of air at an elevation of $3400\\,\\text{m}$, where the air density is $0.7\\,\\text{kg/m}^3$. If the mean velocity of air is not to exceed $110\\,\\text{m/min}$, determine the mass flow rate of air through the fan and the required casing diameter of the fan.",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-p4-56.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.238\\,\\text{kg/min}$ and $0.031\\,\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$0.486\\,\\text{kg/min}$ and $0.063\\,\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$0.238\\,\\text{kg/min}$ and $0.063\\,\\text{m}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$0.238\\,\\text{kg/min}$ and $0.125\\,\\text{m}$",
+          "correct": false
+        }
+      ],
+      "solution": "1. Compute the mass flow rate from $\\dot{m} = \\rho \\dot{V}$:\n$$\\dot{m} = (0.7\\,\\text{kg/m}^3)(0.34\\,\\text{m}^3/\\text{min}) = 0.238\\,\\text{kg/min}$$\n2. Find the minimum cross-sectional area from $\\dot{V} = V A$:\n$$A = \\frac{\\dot{V}}{V} = \\frac{0.34\\,\\text{m}^3/\\text{min}}{110\\,\\text{m/min}} = 3.091 \\times 10^{-3}\\,\\text{m}^2$$\n3. Solve for the circular casing diameter from $A = \\pi D^2/4$:\n$$D = \\sqrt{\\frac{4A}{\\pi}} = \\sqrt{\\frac{4(3.091 \\times 10^{-3}\\,\\text{m}^2)}{\\pi}} = 0.0627\\,\\text{m} \\approx 0.063\\,\\text{m}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 4, Problem 4–56.*",
+      "difficulty": "easy",
+      "tags": [
+        "conservation-of-mass",
+        "volume-flow-rate"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 4, Problem 4–56"
+    },
+    {
+      "key": "ex-4-12-garden-hose-nozzle-velocity",
+      "type": "mcq",
+      "prompt": "A garden hose with an inner diameter of $2\\,\\text{cm}$ reduces to $0.8\\,\\text{cm}$ at the nozzle exit and fills a $10\\text{-gallon}$ bucket with water in $50\\,\\text{s}$ ($1\\,\\text{gal} = 3.7854\\,\\text{L}$). Assuming steady incompressible flow with no splashing, determine the mean velocity of water at the nozzle exit.",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-4-46.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$2.41\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$3.77\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$7.53\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$15.1\\,\\text{m/s}$",
+          "correct": true
+        }
+      ],
+      "solution": "1. Compute the volume flow rate:\n$$\\dot{V} = \\frac{10\\,\\text{gal}}{50\\,\\text{s}}\\left(\\frac{3.7854\\,\\text{L}}{1\\,\\text{gal}}\\right) = 0.757\\,\\text{L/s} = 0.757 \\times 10^{-3}\\,\\text{m}^3/\\text{s}$$\n2. Compute the nozzle exit area ($r_e = 0.4\\,\\text{cm} = 0.004\\,\\text{m}$):\n$$A_e = \\pi r_e^2 = \\pi(0.004\\,\\text{m})^2 = 5.027 \\times 10^{-5}\\,\\text{m}^2$$\n3. Determine the exit velocity:\n$$V_e = \\frac{\\dot{V}}{A_e} = \\frac{0.757 \\times 10^{-3}\\,\\text{m}^3/\\text{s}}{5.027 \\times 10^{-5}\\,\\text{m}^2} = 15.1\\,\\text{m/s}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 4, Example 4–12.*",
+      "difficulty": "easy",
+      "tags": [
+        "conservation-of-mass",
+        "incompressible-flow",
+        "nozzle"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 4, Example 4–12"
+    },
+    {
+      "key": "prob-12-5-river-power-potential",
+      "type": "mcq",
+      "prompt": "A river flows toward a lake at an average velocity of $3\\,\\text{m/s}$ and a volume flow rate of $500\\,\\text{m}^3/\\text{s}$ at a location $90\\,\\text{m}$ above the lake surface. Taking $\\rho = 1000\\,\\text{kg/m}^3$ and $g = 9.81\\,\\text{m/s}^2$, determine the power generation potential of the entire river at that location.",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-p12-5.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$441\\,\\text{MW}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$444\\,\\text{MW}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$446\\,\\text{MW}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$222\\,\\text{MW}$",
+          "correct": false
+        }
+      ],
+      "solution": "1. Using the lake surface as the reference datum ($z = 0$) and atmospheric pressure at both free surfaces, the mechanical energy of river water per unit mass is:\n$$e_{\\text{mech}} = \\frac{V^2}{2} + gz = \\frac{(3\\,\\text{m/s})^2}{2} + (9.81\\,\\text{m/s}^2)(90\\,\\text{m}) = 4.5 + 882.9 = 887.4\\,\\text{J/kg} = 0.8874\\,\\text{kJ/kg}$$\n2. The mass flow rate is $\\dot{m} = \\rho \\dot{V} = (1000\\,\\text{kg/m}^3)(500\\,\\text{m}^3/\\text{s}) = 5.0 \\times 10^5\\,\\text{kg/s}$.\n3. The maximum power generation potential is:\n$$\\dot{W}_{\\max} = \\dot{m}\\,e_{\\text{mech}} = (5.0 \\times 10^5\\,\\text{kg/s})(0.8874\\,\\text{kJ/kg}) = 443{,}700\\,\\text{kW} \\approx 444\\,\\text{MW}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–5.*",
+      "difficulty": "medium",
+      "tags": [
+        "mechanical-energy",
+        "hydropower"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–5"
+    },
+    {
+      "key": "ex-12-1-hydraulic-turbine-efficiency",
+      "type": "mcq",
+      "prompt": "Water from a large lake of depth $50\\,\\text{m}$ is supplied to a hydraulic turbine-generator at a mass flow rate of $5000\\,\\text{kg/s}$. The electrical power generated is $1862\\,\\text{kW}$ and the generator efficiency is $95\\%$. Taking $g = 9.81\\,\\text{m/s}^2$ and negligible exit mechanical energy, determine the overall turbine-generator efficiency and the mechanical efficiency of the turbine.",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-12-5.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$76\\%$ and $80\\%$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$76\\%$ and $72\\%$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$80\\%$ and $76\\%$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$72\\%$ and $80\\%$",
+          "correct": false
+        }
+      ],
+      "solution": "1. Mechanical energy change per unit mass of water across the turbine:\n$$e_{\\text{mech,in}} - e_{\\text{mech,out}} = gh = (9.81\\,\\text{m/s}^2)(50\\,\\text{m})\\left(\\frac{1\\,\\text{kJ/kg}}{1000\\,\\text{m}^2/\\text{s}^2}\\right) = 0.491\\,\\text{kJ/kg}$$\n2. Rate of mechanical energy supplied to the turbine:\n$$|\\Delta \\dot{E}_{\\text{mech,fluid}}| = \\dot{m}(0.491\\,\\text{kJ/kg}) = (5000\\,\\text{kg/s})(0.491\\,\\text{kJ/kg}) = 2455\\,\\text{kW}$$\n3. Overall efficiency:\n$$\\eta_{\\text{overall}} = \\frac{\\dot{W}_{\\text{elect,out}}}{|\\Delta \\dot{E}_{\\text{mech,fluid}}|} = \\frac{1862\\,\\text{kW}}{2455\\,\\text{kW}} = 0.76 \\;(76\\%)$$\n4. Mechanical efficiency of the turbine (since $\\eta_{\\text{overall}} = \\eta_{\\text{turbine}}\\eta_{\\text{generator}}$):\n$$\\eta_{\\text{turbine}} = \\frac{\\eta_{\\text{overall}}}{\\eta_{\\text{generator}}} = \\frac{0.76}{0.95} = 0.80 \\;(80\\%)$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Example 12–1.*",
+      "difficulty": "medium",
+      "tags": [
+        "mechanical-energy",
+        "turbine-efficiency",
+        "overall-efficiency"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Example 12–1"
+    },
+    {
+      "key": "prob-12-27-gasoline-tank-torricelli",
+      "type": "mcq",
+      "prompt": "A small hole develops at the bottom of an open car gasoline tank when the height of gasoline inside the tank is $30\\,\\text{cm}$. Neglecting frictional losses and taking $g = 9.81\\,\\text{m/s}^2$, determine the initial velocity of the gasoline leaving the hole.",
+      "options": [
+        {
+          "label": "A",
+          "text": "$1.72\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$5.89\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$2.43\\,\\text{m/s}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$24.3\\,\\text{m/s}$",
+          "correct": false
+        }
+      ],
+      "solution": "Applying the Bernoulli equation between the free surface of gasoline ($P_1 = P_{\\text{atm}}$, $V_1 \\approx 0$, $z_1 = 0.30\\,\\text{m}$) and the exit hole ($P_2 = P_{\\text{atm}}$, $z_2 = 0$) gives Torricelli's equation:\n$$V_2 = \\sqrt{2gz_1} = \\sqrt{2(9.81\\,\\text{m/s}^2)(0.30\\,\\text{m})} = \\sqrt{5.886} = 2.43\\,\\text{m/s}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–27.*",
+      "difficulty": "easy",
+      "tags": [
+        "bernoulli-equation",
+        "torricelli"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–27"
+    },
+    {
+      "key": "prob-12-31-pressurized-tank-discharge",
+      "type": "mcq",
+      "prompt": "A pressurized tank of water has a $10\\text{-cm}$-diameter orifice at the bottom discharging to the atmosphere ($100\\,\\text{kPa}$). The water level is $3\\,\\text{m}$ above the outlet, and the air pressure above the water surface is $300\\,\\text{kPa}$ (absolute). Neglecting frictional effects and taking $\\rho = 1000\\,\\text{kg/m}^3$ and $g = 9.81\\,\\text{m/s}^2$, determine the initial discharge rate of water from the tank.",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-p12-31.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.060\\,\\text{m}^3/\\text{s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$0.119\\,\\text{m}^3/\\text{s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$0.202\\,\\text{m}^3/\\text{s}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$0.168\\,\\text{m}^3/\\text{s}$",
+          "correct": true
+        }
+      ],
+      "solution": "1. Apply Bernoulli between the water surface (point 1: $P_1 = 300\\,\\text{kPa}$, $V_1 \\approx 0$, $z_1 = 3\\,\\text{m}$) and the orifice exit (point 2: $P_2 = 100\\,\\text{kPa}$, $z_2 = 0$):\n$$\\frac{P_1 - P_2}{\\rho} + gz_1 = \\frac{V_2^2}{2}$$\n$$V_2 = \\sqrt{2\\left[\\frac{(300 - 100) \\times 10^3\\,\\text{Pa}}{1000\\,\\text{kg/m}^3} + (9.81\\,\\text{m/s}^2)(3\\,\\text{m})\\right]} = \\sqrt{2(200 + 29.43)} = 21.42\\,\\text{m/s}$$\n2. Multiply by the orifice area $A_2 = \\pi D^2/4 = \\pi(0.10\\,\\text{m})^2/4 = 7.854 \\times 10^{-3}\\,\\text{m}^2$:\n$$\\dot{V} = A_2 V_2 = (7.854 \\times 10^{-3}\\,\\text{m}^2)(21.42\\,\\text{m/s}) = 0.168\\,\\text{m}^3/\\text{s}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–31.*",
+      "difficulty": "medium",
+      "tags": [
+        "bernoulli-equation",
+        "orifice-discharge"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–31"
+    },
+    {
+      "key": "prob-12-45-pressurized-tank-vertical-jet",
+      "type": "mcq",
+      "prompt": "The water level in an airtight tank is $20\\,\\text{m}$ above the ground, and the air pressure above the water surface is $2\\,\\text{atm}$ gage ($1\\,\\text{atm} = 101.325\\,\\text{kPa}$). A hose connected to the bottom of the tank ends in a nozzle pointed straight upward at ground level. Neglecting losses and taking $\\rho = 1000\\,\\text{kg/m}^3$ and $g = 9.81\\,\\text{m/s}^2$, determine the maximum height to which the water stream could rise.",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-p12-45.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$40.7\\,\\text{m}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$20.7\\,\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$30.3\\,\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$51.0\\,\\text{m}$",
+          "correct": false
+        }
+      ],
+      "solution": "Apply the head form of the Bernoulli equation between the tank water surface (point 1: $P_{1,\\text{gage}} = 2 \\times 101.325\\,\\text{kPa} = 202.65\\,\\text{kPa}$, $V_1 \\approx 0$, $z_1 = 20\\,\\text{m}$) and the peak of the vertical jet (point 2: $P_{2,\\text{gage}} = 0$, $V_2 = 0$, $z_2 = h$):\n$$\\frac{P_{1,\\text{gage}}}{\\rho g} + z_1 = z_2$$\n$$h = 20\\,\\text{m} + \\frac{202.65 \\times 10^3\\,\\text{Pa}}{(1000\\,\\text{kg/m}^3)(9.81\\,\\text{m/s}^2)} = 20 + 20.66 = 40.7\\,\\text{m}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–45.*",
+      "difficulty": "medium",
+      "tags": [
+        "bernoulli-equation",
+        "pressure-head"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–45"
+    },
+    {
+      "key": "ex-12-6-pitot-tube-water-velocity",
+      "type": "mcq",
+      "prompt": "A piezometer and a Pitot tube are tapped into a horizontal water pipe as shown. For the measured water column heights $h_1 = 3\\,\\text{cm}$, $h_2 = 7\\,\\text{cm}$, and $h_3 = 12\\,\\text{cm}$, determine the water velocity at the centerline of the pipe ($g = 9.81\\,\\text{m/s}^2$).",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-12-27.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$1.08\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$1.93\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$2.08\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$1.53\\,\\text{m/s}$",
+          "correct": true
+        }
+      ],
+      "solution": "1. Along the horizontal centerline ($z_1 = z_2$), point 1 has static pressure $P_1 = \\rho g(h_1 + h_2)$ and point 2 (Pitot tip) is a stagnation point ($V_2 = 0$) with $P_2 = \\rho g(h_1 + h_2 + h_3)$.\n2. From the Bernoulli equation between points 1 and 2:\n$$\\frac{V_1^2}{2g} = \\frac{P_2 - P_1}{\\rho g} = h_3$$\n3. Solving for $V_1$ using only the differential column height $h_3 = 0.12\\,\\text{m}$:\n$$V_1 = \\sqrt{2 g h_3} = \\sqrt{2(9.81\\,\\text{m/s}^2)(0.12\\,\\text{m})} = 1.53\\,\\text{m/s}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Example 12–6.*",
+      "difficulty": "easy",
+      "tags": [
+        "bernoulli-equation",
+        "pitot-tube",
+        "stagnation-pressure"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Example 12–6"
+    },
+    {
+      "key": "prob-12-76-air-reducer-water-manometer",
+      "type": "mcq",
+      "prompt": "Air ($\\rho_{\\text{air}} = 1.20\\,\\text{kg/m}^3$) flows steadily at $200\\,\\text{L/s}$ through a horizontal pipe whose diameter smoothly reduces from $20\\,\\text{cm}$ to $10\\,\\text{cm}$. The pressure difference between the two sections is measured by a water manometer ($\\rho_w = 1000\\,\\text{kg/m}^3$, $g = 9.81\\,\\text{m/s}^2$). Neglecting friction, determine the differential height $h$ of the water column.",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-p12-76.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$1.9\\,\\text{cm}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$3.7\\,\\text{cm}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$4.0\\,\\text{cm}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$7.4\\,\\text{cm}$",
+          "correct": false
+        }
+      ],
+      "solution": "1. Compute the air velocities at sections 1 ($D_1 = 0.20\\,\\text{m}$) and 2 ($D_2 = 0.10\\,\\text{m}$) with $\\dot{V} = 0.200\\,\\text{m}^3/\\text{s}$:\n$$V_1 = \\frac{\\dot{V}}{\\pi D_1^2/4} = \\frac{0.200}{\\pi(0.20)^2/4} = 6.366\\,\\text{m/s}, \\qquad V_2 = 4 V_1 = 25.465\\,\\text{m/s}$$\n2. Apply the Bernoulli equation along the horizontal pipe ($z_1 = z_2$):\n$$P_1 - P_2 = \\frac{1}{2}\\rho_{\\text{air}}(V_2^2 - V_1^2) = \\frac{1}{2}(1.20\\,\\text{kg/m}^3)\\left(25.465^2 - 6.366^2\\right)\\,\\text{m}^2/\\text{s}^2 = 364.8\\,\\text{Pa}$$\n3. Relate the pressure drop to the water manometer column height $h$:\n$$h = \\frac{P_1 - P_2}{\\rho_w g} = \\frac{364.8\\,\\text{Pa}}{(1000\\,\\text{kg/m}^3)(9.81\\,\\text{m/s}^2)} = 0.0372\\,\\text{m} \\approx 3.7\\,\\text{cm}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–76.*",
+      "difficulty": "hard",
+      "tags": [
+        "bernoulli-equation",
+        "continuity",
+        "manometer"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–76"
+    },
+    {
+      "key": "prob-12-60-lake-pump-efficiency",
+      "type": "mcq",
+      "prompt": "Water ($\\rho = 1000\\,\\text{kg/m}^3$) is pumped from a large lake to a reservoir $25\\,\\text{m}$ above at a flow rate of $25\\,\\text{L/s}$ by a pump receiving $10\\,\\text{kW}$ of shaft power. If the piping system head loss is $7\\,\\text{m}$, determine the mechanical efficiency of the pump ($g = 9.81\\,\\text{m/s}^2$).",
+      "options": [
+        {
+          "label": "A",
+          "text": "$44.1\\%$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$61.3\\%$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$78.5\\%$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$88.3\\%$",
+          "correct": false
+        }
+      ],
+      "solution": "1. Apply the head form of the steady-flow energy equation between the lake surface ($z_1 = 0$, $P_1 = P_{\\text{atm}}$, $V_1 \\approx 0$) and the upper reservoir surface ($z_2 = 25\\,\\text{m}$, $P_2 = P_{\\text{atm}}$, $V_2 \\approx 0$):\n$$h_{\\text{pump,u}} = z_2 + h_L = 25\\,\\text{m} + 7\\,\\text{m} = 32\\,\\text{m}$$\n2. Compute the useful pumping power delivered to the water ($\\dot{m} = \\rho\\dot{V} = 25\\,\\text{kg/s}$):\n$$\\dot{W}_{\\text{pump,u}} = \\dot{m} g h_{\\text{pump,u}} = (25\\,\\text{kg/s})(9.81\\,\\text{m/s}^2)(32\\,\\text{m}) = 7848\\,\\text{W} = 7.848\\,\\text{kW}$$\n3. Determine the pump mechanical efficiency:\n$$\\eta_{\\text{pump}} = \\frac{\\dot{W}_{\\text{pump,u}}}{\\dot{W}_{\\text{pump}}} = \\frac{7.848\\,\\text{kW}}{10\\,\\text{kW}} = 0.785 \\;(78.5\\%)$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–60.*",
+      "difficulty": "medium",
+      "tags": [
+        "energy-equation",
+        "pump-efficiency",
+        "head-loss"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–60"
+    },
+    {
+      "key": "prob-12-63-horizontal-reducer-head-loss",
+      "type": "mcq",
+      "prompt": "Water ($\\rho = 1000\\,\\text{kg/m}^3$) flows steadily at $0.035\\,\\text{m}^3/\\text{s}$ in a horizontal pipe whose diameter is reduced from $15\\,\\text{cm}$ to $8\\,\\text{cm}$ by a reducer. If the centerline pressure is $470\\,\\text{kPa}$ before the reducer and $440\\,\\text{kPa}$ after the reducer, determine the head loss in the reducer ($g = 9.81\\,\\text{m/s}^2$, take $\\alpha_1 = \\alpha_2 = 1$).",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.79\\,\\text{m}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$3.06\\,\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$5.33\\,\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$1.49\\,\\text{m}$",
+          "correct": false
+        }
+      ],
+      "solution": "1. Compute the inlet and exit mean velocities:\n$$V_1 = \\frac{0.035}{\\pi(0.15)^2/4} = 1.981\\,\\text{m/s}, \\qquad V_2 = \\frac{0.035}{\\pi(0.08)^2/4} = 6.963\\,\\text{m/s}$$\n2. Apply the head form of the energy equation across the horizontal reducer ($z_1 = z_2$, no pump or turbine):\n$$h_L = \\frac{P_1 - P_2}{\\rho g} + \\frac{V_1^2 - V_2^2}{2g}$$\n$$h_L = \\frac{(470 - 440) \\times 10^3}{(1000)(9.81)} + \\frac{1.981^2 - 6.963^2}{2(9.81)} = 3.058 - 2.271 = 0.787\\,\\text{m} \\approx 0.79\\,\\text{m}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–63.*",
+      "difficulty": "hard",
+      "tags": [
+        "energy-equation",
+        "head-loss",
+        "reducer"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–63"
+    },
+    {
+      "key": "prob-12-67-valve-head-loss-pumping-power",
+      "type": "mcq",
+      "prompt": "Water ($\\rho = 1000\\,\\text{kg/m}^3$) flows at a rate of $20\\,\\text{L/s}$ through a horizontal constant-diameter ($3\\,\\text{cm}$) pipe. The pressure drop measured across a valve in the pipe is $2\\,\\text{kPa}$. Determine the head loss of the valve and the useful pumping power required to overcome this pressure drop ($g = 9.81\\,\\text{m/s}^2$).",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-p12-67.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.204\\,\\text{m}$ and $20\\,\\text{W}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$2.04\\,\\text{m}$ and $400\\,\\text{W}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$0.204\\,\\text{m}$ and $4.08\\,\\text{W}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$0.204\\,\\text{m}$ and $40\\,\\text{W}$",
+          "correct": true
+        }
+      ],
+      "solution": "1. Since the pipe is horizontal ($z_1 = z_2$) and has constant diameter ($V_1 = V_2$), the energy equation across the valve reduces to:\n$$h_L = \\frac{P_1 - P_2}{\\rho g} = \\frac{2000\\,\\text{Pa}}{(1000\\,\\text{kg/m}^3)(9.81\\,\\text{m/s}^2)} = 0.204\\,\\text{m}$$\n2. The useful pumping power needed to overcome this loss is:\n$$\\dot{W}_{\\text{pump,u}} = \\dot{V}\\,\\Delta P = (0.020\\,\\text{m}^3/\\text{s})(2000\\,\\text{N/m}^2) = 40\\,\\text{W}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–67.*",
+      "difficulty": "easy",
+      "tags": [
+        "energy-equation",
+        "head-loss",
+        "valve"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–67"
+    },
+    {
+      "key": "prob-12-71-turbulent-ke-correction-factor",
+      "type": "mcq",
+      "prompt": "The velocity profile for fully developed turbulent flow in a circular pipe of radius $R$ is often represented by the power-law profile $u(r) = u_{\\max}(1 - r/R)^{1/n}$ with $n = 7$. Determine the kinetic energy correction factor $\\alpha$ for this flow.",
+      "options": [
+        {
+          "label": "A",
+          "text": "$1.00$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$1.06$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$1.33$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$2.00$",
+          "correct": false
+        }
+      ],
+      "solution": "1. Using $dA = 2\\pi r\\,dr$ and substituting $y = 1 - r/R$ (so $r/R = 1 - y$ and $dr = -R\\,dy$), the mean velocity ratio is:\n$$\\frac{V_m}{u_{\\max}} = \\frac{1}{\\pi R^2}\\int_0^R \\left(1 - \\frac{r}{R}\\right)^{1/n} 2\\pi r\\,dr = 2\\int_0^1 (1 - y)y^{1/n}\\,dy = \\frac{2n^2}{(n+1)(2n+1)}$$\nFor $n = 7$: $V_m/u_{\\max} = 98/(8 \\times 15) = 0.8167$.\n2. Similarly, the cubed-velocity integral gives:\n$$\\frac{1}{A}\\int_A \\left(\\frac{u}{u_{\\max}}\\right)^3 dA = 2\\int_0^1 (1 - y)y^{3/n}\\,dy = \\frac{2n^2}{(n+3)(2n+3)} = \\frac{98}{10 \\times 17} = 0.5765$$\n3. Therefore, the kinetic energy correction factor is:\n$$\\alpha = \\frac{1}{A}\\int_A \\left(\\frac{u}{V_m}\\right)^3 dA = \\frac{0.5765}{(0.8167)^3} = 1.058 \\approx 1.06$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–71.*",
+      "difficulty": "hard",
+      "tags": [
+        "kinetic-energy-correction-factor",
+        "turbulent-flow"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–71"
+    },
+    {
+      "key": "prob-12-74-fireboat-pump-power-velocity",
+      "type": "mcq",
+      "prompt": "A fireboat draws seawater ($\\rho = 1030\\,\\text{kg/m}^3$) at $0.1\\,\\text{m}^3/\\text{s}$ through a $20\\text{-cm}$-diameter pipe and discharges it through a hose nozzle of exit diameter $5\\,\\text{cm}$ positioned $4\\,\\text{m}$ above sea level. The total head loss of the system is $3\\,\\text{m}$ and the pump efficiency is $70\\%$. Taking $g = 9.81\\,\\text{m/s}^2$, determine the water discharge velocity and the required shaft power input to the pump.",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-p12-74.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$50.9\\,\\text{m/s}$ and $141\\,\\text{kW}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$50.9\\,\\text{m/s}$ and $98.5\\,\\text{kW}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$50.9\\,\\text{m/s}$ and $200\\,\\text{kW}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$12.7\\,\\text{m/s}$ and $200\\,\\text{kW}$",
+          "correct": false
+        }
+      ],
+      "solution": "1. Compute the nozzle exit velocity ($D_2 = 0.05\\,\\text{m}$):\n$$V_2 = \\frac{\\dot{V}}{\\pi D_2^2/4} = \\frac{0.1\\,\\text{m}^3/\\text{s}}{\\pi(0.05\\,\\text{m})^2/4} = 50.93\\,\\text{m/s} \\approx 50.9\\,\\text{m/s}$$\n2. Apply the head form of the energy equation from the sea surface ($P_1 = P_{\\text{atm}}$, $V_1 \\approx 0$, $z_1 = 0$) to the nozzle exit ($P_2 = P_{\\text{atm}}$, $z_2 = 4\\,\\text{m}$, $h_L = 3\\,\\text{m}$):\n$$h_{\\text{pump,u}} = z_2 + \\frac{V_2^2}{2g} + h_L = 4 + \\frac{(50.93)^2}{2(9.81)} + 3 = 4 + 132.2 + 3 = 139.2\\,\\text{m}$$\n3. Compute the useful pumping power and required shaft power ($\\dot{m} = \\rho\\dot{V} = 103\\,\\text{kg/s}$):\n$$\\dot{W}_{\\text{pump,u}} = \\dot{m} g h_{\\text{pump,u}} = (103)(9.81)(139.2) = 140.7\\,\\text{kW}$$\n$$\\dot{W}_{\\text{pump}} = \\frac{\\dot{W}_{\\text{pump,u}}}{\\eta_{\\text{pump}}} = \\frac{140.7\\,\\text{kW}}{0.70} = 200.9\\,\\text{kW} \\approx 200\\,\\text{kW}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–74.*",
+      "difficulty": "hard",
+      "tags": [
+        "energy-equation",
+        "pump-head",
+        "head-loss"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–74"
+    },
+    {
+      "key": "prob-12-83-tank-pipe-discharge-head-loss",
+      "type": "mcq",
+      "prompt": "A large open tank is initially filled with water to a height of $2\\,\\text{m}$ above a sharp-edged $10\\text{-cm}$-diameter bottom orifice that drains to the atmosphere through a horizontal $100\\text{-m}$-long pipe. If the total head loss of the system is $1.5\\,\\text{m}$, determine the initial discharge velocity of water from the pipe ($g = 9.81\\,\\text{m/s}^2$).",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-p12-83.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$3.13\\,\\text{m/s}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$6.26\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$8.29\\,\\text{m/s}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$2.21\\,\\text{m/s}$",
+          "correct": false
+        }
+      ],
+      "solution": "Apply the head form of the steady-flow energy equation between the tank free surface (point 1: $P_1 = P_{\\text{atm}}$, $V_1 \\approx 0$, $z_1 = 2\\,\\text{m}$) and the pipe outlet (point 2: $P_2 = P_{\\text{atm}}$, $z_2 = 0$, $h_L = 1.5\\,\\text{m}$):\n$$z_1 = \\frac{V_2^2}{2g} + h_L \\implies V_2 = \\sqrt{2g(z_1 - h_L)}$$\n$$V_2 = \\sqrt{2(9.81\\,\\text{m/s}^2)(2.0 - 1.5)\\,\\text{m}} = \\sqrt{9.81} = 3.13\\,\\text{m/s}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–83.*",
+      "difficulty": "medium",
+      "tags": [
+        "energy-equation",
+        "head-loss",
+        "tank-discharge"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Problem 12–83"
+    },
+    {
+      "key": "ex-12-10-pump-efficiency-temp-rise",
+      "type": "mcq",
+      "prompt": "A water pump is driven by a $15\\,\\text{kW}$ electric motor with a motor efficiency of $90\\%$. Water ($\\rho = 1000\\,\\text{kg/m}^3$, $C = 4.18\\,\\text{kJ/(kg}\\cdot^\\circ\\text{C)}$) flows at $50\\,\\text{L/s}$ through equal-diameter inlet and outlet pipes with negligible elevation change, while pressure rises from $100\\,\\text{kPa}$ to $300\\,\\text{kPa}$ (absolute). Determine the mechanical efficiency of the pump and the temperature rise of the water due to mechanical inefficiency.",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-12-34.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$66.7\\%$ and $0.024^\\circ\\text{C}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$74.1\\%$ and $0.024^\\circ\\text{C}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$74.1\\%$ and $0.017^\\circ\\text{C}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$81.5\\%$ and $0.017^\\circ\\text{C}$",
+          "correct": false
+        }
+      ],
+      "solution": "1. Mass flow rate: $\\dot{m} = \\rho\\dot{V} = (1\\,\\text{kg/L})(50\\,\\text{L/s}) = 50\\,\\text{kg/s}$.\n2. Shaft power delivered to the pump: $\\dot{W}_{\\text{pump,shaft}} = \\eta_{\\text{motor}}\\dot{W}_{\\text{elect}} = (0.90)(15\\,\\text{kW}) = 13.5\\,\\text{kW}$.\n3. Useful mechanical power increase of water ($V_1 = V_2$, $z_1 = z_2$):\n$$\\Delta \\dot{E}_{\\text{mech,fluid}} = \\dot{m}\\frac{P_2 - P_1}{\\rho} = (50\\,\\text{kg/s})\\frac{(300 - 100)\\,\\text{kPa}}{1000\\,\\text{kg/m}^3} = 10\\,\\text{kW}$$\n4. Pump mechanical efficiency:\n$$\\eta_{\\text{pump}} = \\frac{10\\,\\text{kW}}{13.5\\,\\text{kW}} = 0.741 \\;(74.1\\%)$$\n5. Mechanical power converted to thermal energy: $\\dot{E}_{\\text{mech,loss}} = 13.5 - 10 = 3.5\\,\\text{kW}$, giving:\n$$\\Delta T = \\frac{\\dot{E}_{\\text{mech,loss}}}{\\dot{m}C} = \\frac{3.5\\,\\text{kW}}{(50\\,\\text{kg/s})(4.18\\,\\text{kJ/kg}\\cdot^\\circ\\text{C})} = 0.017^\\circ\\text{C}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Example 12–10.*",
+      "difficulty": "medium",
+      "tags": [
+        "energy-equation",
+        "pump-efficiency",
+        "frictional-heating"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Example 12–10"
+    },
+    {
+      "key": "ex-12-11-hydroelectric-dam-power",
+      "type": "mcq",
+      "prompt": "In a hydroelectric power plant, $100\\,\\text{m}^3/\\text{s}$ of water ($\\rho = 1000\\,\\text{kg/m}^3$) flows from an upper reservoir at an elevation of $120\\,\\text{m}$ to a tailwater level at $0\\,\\text{m}$. The total piping head loss excluding the turbine unit is $35\\,\\text{m}$, and the combined turbine-generator efficiency is $80\\%$. Estimate the electrical power output ($g = 9.81\\,\\text{m/s}^2$).",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-12-35.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$83.4\\,\\text{MW}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$94.2\\,\\text{MW}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$104\\,\\text{MW}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$66.7\\,\\text{MW}$",
+          "correct": true
+        }
+      ],
+      "solution": "1. Apply the head form of the energy equation between the two open reservoir surfaces ($P_1 = P_2 = P_{\\text{atm}}$, $V_1 = V_2 \\approx 0$, $z_2 = 0$):\n$$h_{\\text{turbine,e}} = z_1 - h_L = 120\\,\\text{m} - 35\\,\\text{m} = 85\\,\\text{m}$$\n2. Compute the mechanical power extracted from the water ($\\dot{m} = \\rho\\dot{V} = 10^5\\,\\text{kg/s}$):\n$$\\dot{W}_{\\text{turbine,e}} = \\dot{m} g h_{\\text{turbine,e}} = (10^5\\,\\text{kg/s})(9.81\\,\\text{m/s}^2)(85\\,\\text{m}) = 83.4\\,\\text{MW}$$\n3. Multiply by the combined turbine-generator efficiency:\n$$\\dot{W}_{\\text{electric}} = \\eta_{\\text{turbine-gen}}\\dot{W}_{\\text{turbine,e}} = (0.80)(83.4\\,\\text{MW}) = 66.7\\,\\text{MW}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Example 12–11.*",
+      "difficulty": "medium",
+      "tags": [
+        "energy-equation",
+        "turbine-head",
+        "head-loss"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Example 12–11"
+    },
+    {
+      "key": "ex-12-13-pumping-head-and-power-loss",
+      "type": "mcq",
+      "prompt": "Water ($\\rho = 1000\\,\\text{kg/m}^3$) is pumped at $0.03\\,\\text{m}^3/\\text{s}$ from a lower reservoir to an upper reservoir whose free surface is $45\\,\\text{m}$ higher, using a pump that supplies $20\\,\\text{kW}$ of useful mechanical power to the water. Determine the lost mechanical power and the head loss of the piping system ($g = 9.81\\,\\text{m/s}^2$).",
+      "image": "/diagrams/get-205/continuity-and-bernoulli-fig-12-37.png",
+      "options": [
+        {
+          "label": "A",
+          "text": "$13.2\\,\\text{kW}$ and $45.0\\,\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$6.76\\,\\text{kW}$ and $23.0\\,\\text{m}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$6.76\\,\\text{kW}$ and $68.0\\,\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$33.2\\,\\text{kW}$ and $113\\,\\text{m}$",
+          "correct": false
+        }
+      ],
+      "solution": "1. Mass flow rate: $\\dot{m} = \\rho\\dot{V} = (1000\\,\\text{kg/m}^3)(0.03\\,\\text{m}^3/\\text{s}) = 30\\,\\text{kg/s}$.\n2. Apply the rate form of the steady-flow energy equation between the two open reservoir surfaces ($P_1 = P_2 = P_{\\text{atm}}$, $V_1 = V_2 \\approx 0$, $z_1 = 0$, $z_2 = 45\\,\\text{m}$):\n$$\\dot{W}_{\\text{pump,u}} = \\dot{m}g z_2 + \\dot{E}_{\\text{mech,loss}}$$\n$$\\dot{E}_{\\text{mech,loss}} = 20\\,\\text{kW} - (30\\,\\text{kg/s})(9.81\\,\\text{m/s}^2)(45\\,\\text{m})\\left(\\frac{1\\,\\text{kW}}{1000\\,\\text{W}}\\right) = 20 - 13.24 = 6.76\\,\\text{kW}$$\n3. Convert lost power to system head loss:\n$$h_L = \\frac{\\dot{E}_{\\text{mech,loss}}}{\\dot{m}g} = \\frac{6757\\,\\text{W}}{(30\\,\\text{kg/s})(9.81\\,\\text{m/s}^2)} = 23.0\\,\\text{m}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Example 12–13.*",
+      "difficulty": "medium",
+      "tags": [
+        "energy-equation",
+        "head-loss",
+        "pumping"
+      ],
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 12, Example 12–13"
+    }
+  ]
+}

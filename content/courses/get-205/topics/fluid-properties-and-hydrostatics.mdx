@@ -1,97 +1,618 @@
 ---
-title: "Fluid Properties, Hydrostatic Pressure & Manometry"
+title: "Fluid Properties, Pressure & Manometry"
 order: 1
 topicId: "22222222-2222-4222-8222-222222220205"
 courseCode: "GET 205"
 courseSlug: "get-205"
-ccmasRef: "Fluid properties; hydrostatics, pressure measurement & forces on submerged surfaces"
+ccmasRef: "Classification of fluid flows; no-slip condition; vapor pressure and cavitation; viscosity; surface tension and capillarity; pressure, manometers, and barometers"
+textbookRef: "Çengel, Turner & Cimbala · Ch. 10 (§10-1–10-6) & Ch. 2 (§2-8–2-10)"
 outcomes:
-  - "Calculate fluid density, specific gravity, and viscous shear stress from Newton's law of viscosity"
-  - "Apply Pascal's principle and U-tube / differential manometers to determine absolute and gauge pressures"
-  - "Compute resultant hydrostatic forces FR and pressure centers yP on submerged tilted, vertical, and horizontal plates"
+  - "Classify fluid flows as viscous or inviscid, internal or external, compressible or incompressible, laminar or turbulent, natural or forced, steady or unsteady, and one-, two-, or three-dimensional."
+  - "Explain the no-slip and no-temperature-jump conditions at solid boundaries and determine minimum safe operating pressures to prevent cavitation using saturation vapor pressure data."
+  - "Apply Newton's law of viscosity ($\\tau = \\mu\\,du/dy$) to parallel-plate flows, laminar pipe profiles, and concentric-cylinder viscometers, and distinguish Newtonian from non-Newtonian fluids."
+  - "Compute excess pressures inside spherical droplets and soap bubbles and calculate capillary rise or depression ($h = \\frac{2\\sigma_s}{\\rho g R}\\cos\\phi$) in small-diameter tubes."
+  - "Relate absolute, gage, and vacuum pressures, evaluate hydrostatic pressure variation with depth, and analyze simple, differential, and multifluid manometers as well as mercury barometers and piston-cylinder systems."
 status: "published"
 isFree: true
 ---
 
-## 1. Overview
+## Overview
 
-A **fluid** is a substance in the liquid or gas phase that deforms continuously under any applied shear stress, no matter how small. In **GET 205**, every piping, dam-gate, and pump calculation rests on two foundations : **fluid properties** and **fluid statics & manometry** (Chapters 2 & 11).
+Fluid mechanics is the science that deals with the behavior of fluids at rest or in motion and the interaction of fluids with solids or other fluids at their boundaries. This opening topic brings together two foundational parts of Çengel, Turner & Cimbala: **Chapter 10 (§10-1 to §10-6)**, which establishes how fluid flows are classified and introduces the key transport and interfacial properties of fluids (no-slip behavior, vapor pressure and cavitation, viscosity, surface tension, and capillarity), and **Chapter 2 (§2-8 to §2-10)**, which develops fluid pressure, hydrostatic pressure variation with depth, Pascal's principle, manometry, and barometry. Mastering these definitions, sign conventions, and force balances is essential for all subsequent fluid statics and fluid dynamics topics in GET 205.
 
----
+### 10-1 Classification of Fluid Flows
 
-## 2. Key Concepts
+Because practical fluid flow problems span a huge range of geometries and operating regimes, it is convenient to classify flows by common physical characteristics before selecting an analytical model.
 
-### Fundamental Fluid Properties
-- **Density ($\rho$) & Specific Gravity ($SG$):** Mass per unit volume ($\text{kg/m}^3$), with standard water density $\rho_{\text{H}_2\text{O}} = 1000\,\text{kg/m}^3$:
-  $$SG = \frac{\rho}{\rho_{\text{H}_2\text{O}}}, \qquad \gamma = \rho g \;\;(\text{N/m}^3)$$
-- **Newton's Law of Viscosity:** For laminar shear between parallel layers with velocity gradient $\frac{du}{dy}$, the shear stress $\tau$ ($\text{Pa}$ or $\text{N/m}^2$) is:
-  $$\tau = \mu \frac{du}{dy}, \qquad \nu = \frac{\mu}{\rho} \;\;(\text{m}^2\text{/s})$$
-  where $\mu$ is **dynamic viscosity** ($\text{kg/m}\cdot\text{s}$ or $\text{Pa}\cdot\text{s}$) and $\nu$ is **kinematic viscosity**.
+#### Viscous versus Inviscid Regions of Flow
 
-### Hydrostatic Pressure & Differential Manometers
-In a static incompressible fluid, pressure increases linearly with depth ($\Delta P = \rho g h$) and remains identical at all points on the same horizontal plane connected by the same continuous fluid (**Pascal's Law**). Across a horizontal flow section tapped by a differential U-tube manometer (fluid density $\rho_1$, heavy gage fluid $\rho_2$, column differential $h$):
+When adjacent fluid layers move relative to one another, an internal friction force develops in which the slower layer retards the faster layer. This internal resistance to flow is **viscosity** — caused by cohesive intermolecular forces in liquids and by molecular collisions in gases. No real fluid has zero viscosity, so all real flows involve viscous effects to some extent.
 
-$$P_1 - P_2 = (\rho_2 - \rho_1)\,g h$$
+<RuleBox kind="definition" title="§10-1 Viscous Flows and Inviscid Flow Regions">
+- **Viscous flows:** Flows in which frictional (viscous) effects are significant, especially near solid boundaries.
+- **Inviscid flow regions:** Regions of a flow (typically far from solid surfaces) where viscous forces are negligibly small compared to inertial or pressure forces, allowing the viscous terms to be neglected without significant loss of accuracy.
+</RuleBox>
 
-<DiagramFigure
-  src="/images/textbook-figures/get-205/cengel-fig-2-49-diff-manometer.webp"
-  caption="Measuring the pressure drop P₁ − P₂ = (ρ₂ − ρ₁)gh across a pipe flow device by jumping horizontally from meniscus A to B."
-/>
+#### Internal versus External Flow
 
-### Hydrostatic Forces on Submerged Plane Plates
-For a submerged rectangular plate of width $a$ and height $b$ tilted at angle $\theta$ from the horizontal with its top edge at slant distance $s$ from the free surface (surface pressure $P_0$), the resultant hydrostatic force equals the centroid pressure $P_C$ times area $A = ab$:
+Flow geometry determines whether solid walls completely confine the fluid or whether the fluid flows freely over a body.
 
-$$F_R = P_C A = \left[P_0 + \rho g\!\left(s + \frac{b}{2}\right)\sin\theta\right]ab$$
+<RuleBox kind="definition" title="§10-1 Internal, External, and Open-Channel Flows">
+- **Internal flow:** Flow in which the fluid is completely bounded by solid surfaces (for example, water flowing in a full pipe or air in a duct).
+- **External flow:** Flow of an unbounded fluid over a surface such as a flat plate, a wire, or the exterior of an exposed pipe.
+- **Open-channel flow:** Flow of a liquid in a duct or channel that is only partially filled, leaving a free surface exposed to the atmosphere (for example, rivers and irrigation ditches).
+</RuleBox>
 
-When atmospheric pressure $P_0$ acts on both sides and cancels ($P_0 = 0$), the **center of pressure** $y_P$ along the plate lies below the centroid at:
+<DiagramFigure src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-10-1-internal-external.png" caption="Çengel, Turner & Cimbala Fig. 10–1 — Internal flow of water in a pipe and external flow of air over the same pipe." />
 
-$$y_P = s + \frac{b}{2} + \frac{b^2}{12(s + b/2)}$$
+#### Compressible versus Incompressible Flow
 
-<DiagramFigure
-  src="/images/textbook-figures/get-205/cengel-fig-11-8-submerged-plates.webp"
-  caption="Linear hydrostatic pressure distributions and resultant forces FR on (a) tilted, (b) vertical, and (c) horizontal submerged rectangular plates."
-/>
+A flow is classified as **compressible** or **incompressible** depending on how much the fluid density changes during the flow — not solely on whether the fluid is a gas or a liquid.
 
----
+<RuleBox kind="working-rule" title="§10-1 Incompressibility Criterion">
+- Liquids are generally modeled as **incompressible substances** because their densities remain nearly constant (a pressure of $210\,\text{atm}$ changes the density of liquid water at $1\,\text{atm}$ by only about $1\%$).
+- Gases are highly compressible, yet a **gas flow** may be treated as **incompressible** when density changes remain under about $5\%$, which typically holds when the flow speed is less than $30\%$ of the speed of sound (Mach number $\text{Ma} < 0.3$). For room-temperature air ($c = 346\,\text{m/s}$), compressibility effects can be neglected below about $100\,\text{m/s}$.
+</RuleBox>
 
-## 3. Worked Examples
+Even small density changes in liquids under large, sudden pressure changes can have major practical consequences — for instance, **water hammer** in pipelines, caused by pressure-wave reflections following sudden valve closure.
+
+#### Laminar versus Turbulent Flow
+
+- **Laminar flow:** Highly ordered fluid motion characterized by smooth streamlines. High-viscosity fluids such as oils moving at low velocities are typically laminar.
+- **Turbulent flow:** Highly disordered fluid motion that typically occurs at high velocities and is characterized by random velocity fluctuations. Low-viscosity fluids such as air at high speeds are typically turbulent. The flow regime strongly affects pumping power requirements.
+
+#### Natural (or Unforced) versus Forced Flow
+
+- **Forced flow:** Fluid motion is driven by an external mechanical means such as a pump, fan, or compressor.
+- **Natural (unforced) flow:** Fluid motion arises from natural causes such as the buoyancy effect, in which warmer (less dense) fluid rises and cooler (denser) fluid sinks — as in thermosiphoning solar water heaters.
+
+#### Steady versus Unsteady Flow
+
+Engineering analyses distinguish carefully between time variation and spatial variation:
+
+<RuleBox kind="definition" title="§10-1 Steady, Unsteady, Transient, Periodic, and Uniform Flows">
+- **Steady:** Implies *no change at a point with time*. During steady flow, fluid properties may vary from point to point within a device, but at any fixed point they remain constant, so the volume, mass, and total energy content of a steady-flow device remain constant.
+- **Unsteady:** The opposite of steady; the general term for any time-varying flow.
+- **Transient:** Typically refers to developing unsteady flows (for example, startup of a rocket engine before steady operation is reached).
+- **Periodic:** An unsteady flow that oscillates about a steady mean (such as reciprocating engines or compressors, which can often be analyzed on a time-averaged steady-flow basis).
+- **Uniform:** Implies *no change with location* over a specified region.
+</RuleBox>
+
+#### One-, Two-, and Three-Dimensional Flows
+
+A flow field is classified as one-, two-, or three-dimensional according to how many primary spatial coordinates the velocity vector varies with — in general $\vec{\mathcal{V}}(x, y, z)$ in rectangular coordinates or $\vec{\mathcal{V}}(r, \theta, z)$ in cylindrical coordinates.
+
+- **One-dimensional flow:** Fully developed flow in a circular pipe varies only with radial distance $r$ (not with $\theta$ or $z$), so $\mathcal{V} = \mathcal{V}(r)$ is one-dimensional (though non-uniform across the cross section because of the no-slip condition). At a well-rounded pipe entrance, the velocity profile is nearly **uniform** except very close to the wall.
+- **Two-dimensional flow:** Occurs when a body has a large aspect ratio and negligible variation along its long dimension (such as airflow over a car antenna away from its ends), or in **axisymmetric** flows where velocity depends on axial coordinate $x$ and radial coordinate $r$ but not on azimuth angle $\theta$.
 
 <StepRevealExample
-  title="Measuring Pressure with a Manometer"
-  problem="A manometer is used to measure the pressure in a tank. The fluid used has a specific gravity of $0.85$, and the manometer column height is $h = 55\,\text{cm}$. If the local atmospheric pressure is $P_{\text{atm}} = 96\,\text{kPa}$, determine the absolute pressure within the tank."
+  title="Example 10-1 (§10-1) — Axisymmetric Flow over a Bullet"
+  source="Çengel, Turner & Cimbala, Ch. 10, Example 10-1"
+  figure="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-10-7-bullet.png"
+  problem="Consider a bullet piercing through calm air. Determine if airflow over the bullet during its flight is one-, two-, or three-dimensional."
   steps={[
-    "Convert the fluid's specific gravity to density using $\\rho_{\\text{H}_2\\text{O}} = 1000\\,\\text{kg/m}^3$: $\\rho = SG \\cdot \\rho_{\\text{H}_2\\text{O}} = 0.85 \\times 1000 = 850\\,\\text{kg/m}^3$.",
-    "Convert column height to SI metres: $h = 55\\,\\text{cm} = 0.55\\,\\text{m}$.Since the tank contains a gas of negligible weight, pressure at the left meniscus equals tank pressure $P$.",
-    "Apply $P = P_{\\text{atm}} + \\rho g h$ (Eq. 2–29), converting $\\text{Pa}$ to $\\text{kPa}$: $\\rho g h = (850\\,\\text{kg/m}^3)(9.81\\,\\text{m/s}^2)(0.55\\,\\text{m}) = 4586\\,\\text{Pa} \\approx 4.59\\,\\text{kPa}$.",
-    "Add local atmospheric pressure: $P = 96\\,\\text{kPa} + 4.59\\,\\text{kPa} = 100.6\\,\\text{kPa}$."
+    "State the assumptions: there are no significant crosswinds, and the bullet is not spinning.",
+    "Inspect the geometry and incoming flow: the bullet possesses an axis of symmetry along its flight axis $x$, and the approaching airflow is parallel to this axis.",
+    "Apply cylindrical coordinates $(x, r, \\theta)$: because the flow is symmetric about the bullet axis (axisymmetric), fluid velocity varies with the axial distance $x$ and the radial distance $r$, but is independent of the angular coordinate $\\theta$.",
+    "Since the velocity depends on two spatial coordinates ($x$ and $r$), the airflow over the bullet is two-dimensional."
+  ]}
+  answer="Two-dimensional (axisymmetric flow)"
+/>
+
+### 10-2 The No-Slip Condition
+
+Experimental observation shows that when a real fluid flows inside a stationary nonporous pipe or over a solid surface, the fluid directly in contact with the wall comes to a complete stop relative to the surface.
+
+<RuleBox kind="definition" title="§10-2 No-Slip Condition and No-Temperature-Jump Condition">
+- **No-slip condition:** A fluid in direct contact with a nonporous solid surface sticks to the surface and assumes zero velocity relative to that surface (it moves at the same velocity as the surface if the surface is moving). The no-slip condition is caused by **fluid viscosity** and is responsible for the development of the velocity profile and boundary layer adjacent to solid walls. Its only exception occurs in extremely rarefied gases.
+- **No-temperature-jump condition:** Analogously for heat transfer, a fluid and a solid surface in contact assume the same temperature at every point of contact.
+</RuleBox>
+
+<DiagramFigure src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-10-8-no-slip.png" caption="Çengel, Turner & Cimbala Fig. 10–8 — A fluid flowing over a stationary surface comes to a complete stop at the surface because of the no-slip condition." />
+
+### 10-3 History of Fluid Mechanics
+
+Fluid mechanics evolved from practical ancient engineering into a unified theoretical and computational discipline:
+
+- **Antiquity:** Driven by irrigation systems and oared ships. **Archimedes (285–212 B.C.)** formulated the principles of buoyancy and flotation (famously determining the gold content of King Hiero I's crown). Roman engineers built extensive fresh-water aqueduct networks.
+- **Renaissance:** **Leonardo da Vinci (1459–1519)** performed flow experiments and derived the conservation of mass equation for one-dimensional steady flow.
+- **Classical Theory (17th–19th centuries):** **Isaac Newton (1649–1727)** established the laws of motion and the linear law of viscosity for Newtonian fluids. **Leonhard Euler (1707–1783)** derived the differential equations of inviscid fluid motion (1755), and **Daniel Bernoulli (1700–1782)** formulated the incompressible energy equation (1738). **Lord Rayleigh (1849–1919)** developed dimensional analysis, and **Osborne Reynolds (1849–1912)** conducted pipe-flow experiments and introduced the Reynolds number in 1883.
+- **Navier–Stokes and Boundary-Layer Revolution:** **Claude Louis Marie Navier (1785–1836)** in 1827 and **George Gabriel Stokes (1819–1903)** independently in 1845 formulated the general viscous equations of motion (**Navier–Stokes equations**). In 1904, **Ludwig Prandtl (1875–1953)** bridged idealized theory and real viscous flow by showing that flow can be divided into a thin wall **boundary layer** where friction dominates and an outer region where the Euler and Bernoulli equations apply.
+- **Twentieth Century and Beyond:** **Theodore von Karman (1889–1963)** and **Sir Geoffrey I. Taylor (1886–1975)** made foundational advances in turbulence and fluid dynamics, and modern high-speed computers enabled numerical simulation (CFD) for complex design and optimization.
+
+### 10-4 Vapor Pressure and Cavitation
+
+During phase change of a pure substance, temperature and pressure are dependent properties with a one-to-one correspondence.
+
+<RuleBox kind="definition" title="§10-4 Saturation Temperature, Saturation Pressure, and Vapor Pressure">
+- **Saturation temperature ($T_{\text{sat}}$):** The temperature at which a pure substance changes phase at a given pressure (for water at $1\,\text{atm} = 101.325\,\text{kPa}$, $T_{\text{sat}} = 100^\circ\text{C}$).
+- **Saturation pressure ($P_{\text{sat}}$):** The pressure at which a pure substance changes phase at a given temperature.
+- **Vapor pressure ($P_v$):** The pressure exerted by a vapor, whether alone or in a mixture with other gases. For phase-change equilibrium between the liquid and vapor phases of a pure substance, the vapor pressure equals the saturation pressure ($P_v = P_{\text{sat}}$) at that temperature. Vapor pressure increases strongly with temperature.
+</RuleBox>
+
+In liquid-flow systems such as pumps, propellers, and hydraulic turbines, local static pressure can drop below the liquid's vapor pressure at the operating temperature. When $P < P_v$, the liquid flashes locally into vapor, forming **cavitation bubbles**. As these bubbles are swept into higher-pressure regions, they collapse violently, generating destructive high-pressure shock waves.
+
+<RuleBox kind="definition" title="§10-4 Cavitation and Safe Operating Condition">
+**Cavitation** is the formation and subsequent violent collapse of vapor bubbles in a flowing liquid when local pressure falls below $P_v$. It reduces performance, produces characteristic rumbling noise and vibration, and causes surface pitting, erosion, and fatigue failure of impellers and blades.
+
+To **avoid cavitation**, the absolute pressure everywhere in the liquid flow must satisfy:
+$$P_{\min} > P_v = P_{\text{sat}}(T)$$
+</RuleBox>
+
+| Temperature, $T$ ($^\circ\text{C}$) | Saturation Pressure, $P_{\text{sat}}$ ($\text{kPa}$) | Temperature, $T$ ($^\circ\text{C}$) | Saturation Pressure, $P_{\text{sat}}$ ($\text{kPa}$) |
+|---:|---:|---:|---:|
+| $-10$ | $0.260$ | $30$ | $4.25$ |
+| $-5$ | $0.403$ | $40$ | $7.38$ |
+| $0$ | $0.611$ | $50$ | $12.35$ |
+| $5$ | $0.872$ | $100$ | $101.3\text{ (1 atm)}$ |
+| $10$ | $1.23$ | $150$ | $475.8$ |
+| $15$ | $1.71$ | $200$ | $1554$ |
+| $20$ | $2.34$ | $250$ | $3973$ |
+| $25$ | $3.17$ | $300$ | $8581$ |
+
+*Table 10–1: Saturation (boiling) pressure of water at various temperatures (Çengel, Turner & Cimbala, Ch. 10).*
+
+<StepRevealExample
+  title="Example 10-2 (§10-4) — Minimum Pressure to Avoid Cavitation"
+  source="Çengel, Turner & Cimbala, Ch. 10, Example 10-2"
+  problem="In a water distribution system, the temperature of water is observed to be as high as $30^\circ\text{C}$. Determine the minimum pressure allowed in the system to avoid cavitation."
+  steps={[
+    "Look up the vapor (saturation) pressure of water at the maximum temperature $T = 30^\\circ\\text{C}$ from Table 10–1: $P_{\\text{sat}@30^\\circ\\text{C}} = 4.25\\,\\text{kPa}$.",
+    "To avoid cavitation, the pressure anywhere in the flow must not be allowed to drop below the vapor pressure at the given temperature: $P_{\\min} = P_{\\text{sat}@30^\\circ\\text{C}} = 4.25\\,\\text{kPa}$.",
+    "Therefore, the absolute pressure must be maintained above $4.25\\,\\text{kPa}$ everywhere in the water flow. Because vapor pressure increases with temperature, cavitation risk is highest at the highest fluid temperature."
+  ]}
+  answer="$4.25\,\text{kPa}$"
+/>
+
+### 10-5 Viscosity
+
+When a fluid moves relative to a solid body, it exerts a force in the flow direction called the **drag force**, which depends in part on the fluid's **viscosity** — its internal resistance to shear deformation ("stickiness").
+
+Consider a fluid layer trapped between two very large parallel plates separated by a distance $\ell$. The lower plate is stationary ($u = 0$), and a constant parallel force $F$ moves the upper plate of contact area $A$ at a steady velocity $\mathcal{V}$ ($u = \mathcal{V}$ by the no-slip condition).
+
+<DiagramFigure src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-10-12-parallel-plates.png" caption="Çengel, Turner & Cimbala Fig. 10–12 — Behavior of a fluid layer between two parallel plates when the upper plate moves at constant velocity." />
+
+In steady parallel-plate flow, the velocity varies linearly across the gap:
+
+$$u(y) = \frac{y}{\ell}\mathcal{V} \qquad \text{and} \qquad \frac{du}{dy} = \frac{\mathcal{V}}{\ell} \qquad \text{(10-2)}$$
+
+During a differential time $dt$, a vertical line $MN$ of fluid particles rotates through a shear strain angle $d\beta \approx \tan\beta = da/\ell = (\mathcal{V}\,dt)/\ell = (du/dy)\,dt$, so the **rate of deformation** equals the velocity gradient:
+
+$$\frac{d\beta}{dt} = \frac{du}{dy} \qquad \text{(10-4)}$$
+
+<RuleBox kind="formula" title="§10-5 Newton's Law of Viscosity, Shear Force, and Kinematic Viscosity">
+Fluids for which shear stress is directly proportional to the rate of deformation ($\tau \propto d\beta/dt = du/dy$) are called **Newtonian fluids** (e.g., water, air, gasoline, and oils). For one-dimensional Newtonian flow:
+
+$$\tau = \frac{F}{A} \qquad \text{(10-1)}$$
+
+$$\tau = \mu \frac{du}{dy} \quad (\text{N/m}^2) \qquad \text{(10-6)}$$
+
+$$F = \tau A = \mu A \frac{du}{dy} \quad (\text{N}) \qquad \text{(10-7)}$$
+
+For parallel plates separated by gap $\ell$ with the upper plate moving at speed $\mathcal{V}$ over a stationary lower plate:
+
+$$F = \mu A \frac{\mathcal{V}}{\ell} \quad (\text{N}) \qquad \text{(10-8)}$$
+
+**Units of dynamic (absolute) viscosity $\mu$:** $\text{kg/(m}\cdot\text{s)} = \text{N}\cdot\text{s/m}^2 = \text{Pa}\cdot\text{s}$. Also $1\,\text{poise} = 0.1\,\text{Pa}\cdot\text{s}$ and $1\,\text{centipoise (cP)} = 0.001\,\text{Pa}\cdot\text{s}$.
+
+**Kinematic viscosity $\nu$:** Ratio of dynamic viscosity to density:
+
+$$\nu = \frac{\mu}{\rho} \quad (\text{m}^2/\text{s})$$
+
+Also $1\,\text{stoke} = 1\,\text{cm}^2/\text{s} = 0.0001\,\text{m}^2/\text{s}$.
+</RuleBox>
+
+#### Non-Newtonian Fluids
+
+For **non-Newtonian fluids**, the relationship between $\tau$ and $du/dy$ is nonlinear, and the local slope on the $\tau$ versus $du/dy$ curve is called the **apparent viscosity**:
+
+- **Dilatant (shear-thickening) fluids:** Apparent viscosity increases with rate of deformation (e.g., starch or sand suspensions).
+- **Pseudoplastic (shear-thinning) fluids:** Apparent viscosity decreases as the fluid is sheared harder (e.g., paints, polymer solutions, blood, and particle suspensions).
+- **Bingham plastic:** Resists a finite yield shear stress like a solid before deforming continuously like a fluid once the yield stress is exceeded (e.g., toothpaste and electrorheological fluids).
+
+<DiagramFigure src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-10-14-newtonian.png" caption="Çengel, Turner & Cimbala Fig. 10–14 — Variation of shear stress with rate of deformation for Newtonian and non-Newtonian fluids." />
+
+#### Effect of Temperature and Pressure on Viscosity
+
+- **Pressure dependence:** For liquids, both $\mu$ and $\nu$ are practically independent of pressure (except at extremely high pressures). For gases at low to moderate pressures, dynamic viscosity $\mu$ is essentially independent of pressure, whereas **kinematic viscosity $\nu = \mu/\rho$ decreases with pressure** because gas density is proportional to pressure.
+- **Temperature dependence:** The viscosity of **liquids decreases** with increasing temperature (more energetic molecules overcome cohesive forces more easily), whereas the viscosity of **gases increases** with increasing temperature (faster random motion produces more frequent molecular collisions).
+
+<RuleBox kind="formula" title="§10-5 Temperature Correlations for Viscosity">
+- **Gases (Sutherland correlation):**
+  $$\mu = \frac{a T^{1/2}}{1 + b/T} \qquad \text{(10-9)}$$
+  where $T$ is absolute temperature ($\text{K}$). For atmospheric air, $a = 1.458 \times 10^{-6}\,\text{kg/(m}\cdot\text{s}\cdot\text{K}^{1/2})$ and $b = 110.4\,\text{K}$.
+- **Liquids:**
+  $$\mu = a\,10^{b/(T - c)} \qquad \text{(10-10)}$$
+  For water ($0^\circ\text{C}$ to $370^\circ\text{C}$, within $2.5\%$ error): $a = 2.414 \times 10^{-5}\,\text{N}\cdot\text{s/m}^2$, $b = 247.8\,\text{K}$, and $c = 140\,\text{K}$.
+</RuleBox>
+
+#### Concentric-Cylinder Viscometer
+
+Consider a fluid layer of small thickness $\ell$ filling the annular gap between two concentric cylinders of length $L$, where the inner cylinder of outer radius $R$ rotates at angular speed $\omega = 2\pi \dot{n}$ ($\dot{n}$ in revolutions per second). Modeling the thin gap as parallel plates with tangential velocity $\mathcal{V} = \omega R$ and wetted area $A = 2\pi R L$ (neglecting end effects), the torque $\mathbf{T} = F R$ is:
+
+<RuleBox kind="formula" title="§10-5 Torque in a Concentric-Cylinder Viscometer">
+$$\mathbf{T} = FR = \mu \frac{2\pi R^3 \omega L}{\ell} = \mu \frac{4\pi^2 R^3 \dot{n} L}{\ell} \qquad \text{(10-11)}$$
+where $R$ is the radius of the inner cylinder, $L$ is the cylinder length, $\ell$ is the radial gap thickness, $\omega = 2\pi\dot{n}$ is the angular speed ($\text{rad/s}$), and $\dot{n}$ is the rotational speed in $\text{rev/s}$ (convert $\text{rpm}$ by dividing by $60$).
+</RuleBox>
+
+| Fluid | Dynamic Viscosity, $\mu$ ($\text{kg/(m}\cdot\text{s)}$) | Fluid | Dynamic Viscosity, $\mu$ ($\text{kg/(m}\cdot\text{s)}$) |
+|---|---:|---|---:|
+| Glycerin ($-20^\circ\text{C}$) | $134.0$ | Water ($0^\circ\text{C}$) | $0.0018$ |
+| Glycerin ($0^\circ\text{C}$) | $10.5$ | Water ($20^\circ\text{C}$) | $0.0010$ |
+| Glycerin ($20^\circ\text{C}$) | $1.52$ | Water ($100^\circ\text{C}$, liquid) | $0.00028$ |
+| Glycerin ($40^\circ\text{C}$) | $0.31$ | Water ($100^\circ\text{C}$, vapor) | $0.000012$ |
+| Engine oil: SAE 10W | $0.10$ | Blood ($37^\circ\text{C}$) | $0.00040$ |
+| Engine oil: SAE 10W30 | $0.17$ | Gasoline | $0.00029$ |
+| Engine oil: SAE 30 | $0.29$ | Ammonia | $0.00015$ |
+| Engine oil: SAE 50 | $0.86$ | Air | $0.000018$ |
+| Mercury | $0.0015$ | Hydrogen ($0^\circ\text{C}$) | $0.0000088$ |
+| Ethyl alcohol | $0.0012$ | | |
+
+*Table 10–2: Dynamic viscosities of some fluids at $1\,\text{atm}$ and $20^\circ\text{C}$ unless otherwise stated (Çengel, Turner & Cimbala, Ch. 10).*
+
+<StepRevealExample
+  title="Example 10-3 (§10-5) — Determining the Viscosity of a Fluid"
+  source="Çengel, Turner & Cimbala, Ch. 10, Example 10-3"
+  figure="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-10-18-viscometer.png"
+  problem="The viscosity of a fluid is to be measured by a viscometer constructed of two $40\text{-cm}$-long concentric cylinders. The outer diameter of the inner cylinder is $12\,\text{cm}$, and the gap between the two cylinders is $0.15\,\text{cm}$. The inner cylinder is rotated at $300\,\text{rpm}$, and the torque is measured to be $1.8\,\text{N}\cdot\text{m}$. Determine the viscosity of the fluid."
+  steps={[
+    "List the given quantities in SI units: $L = 40\\,\\text{cm} = 0.4\\,\\text{m}$, $R = D/2 = 6\\,\\text{cm} = 0.06\\,\\text{m}$, $\\ell = 0.15\\,\\text{cm} = 0.0015\\,\\text{m}$, $\\dot{n} = 300\\,\\text{rpm} = 300/60 = 5\\,\\text{s}^{-1}$, and $\\mathbf{T} = 1.8\\,\\text{N}\\cdot\\text{m}$. Assume the inner cylinder is completely submerged and viscous effects on its two ends are negligible.",
+    "Solve Eq. 10–11 for dynamic viscosity $\\mu$: $\\mu = \\dfrac{\\mathbf{T}\\ell}{4\\pi^2 R^3 \\dot{n} L}$.",
+    "Substitute the given values: $\\mu = \\dfrac{(1.8\\,\\text{N}\\cdot\\text{m})(0.0015\\,\\text{m})}{4\\pi^2 (0.06\\,\\text{m})^3 (300/60\\,\\text{s}^{-1})(0.4\\,\\text{m})} = \\dfrac{0.0027}{0.0170547} = 0.1583\\,\\text{N}\\cdot\\text{s/m}^2 \\approx 0.158\\,\\text{N}\\cdot\\text{s/m}^2$."
+  ]}
+  answer="$0.158\,\text{N}\cdot\text{s/m}^2$"
+/>
+
+### 10-6 Surface Tension and Capillary Effect
+
+At a liquid–gas or liquid–liquid interface, molecules on the surface experience an unbalanced net inward cohesive attraction toward the interior of the liquid, unlike interior molecules whose surrounding attractions cancel by symmetry. Consequently, the liquid surface behaves like a stretched elastic membrane tending to minimize its surface area — explaining why small liquid droplets and soap bubbles take spherical shapes.
+
+<RuleBox kind="definition" title="§10-6 Surface Tension and Surface Energy">
+- **Surface tension ($\sigma_s$):** The magnitude of the pulling force parallel to a liquid interface per unit length, expressed in $\text{N/m}$ (or equivalently as **surface energy** in $\text{N}\cdot\text{m/m}^2 = \text{J/m}^2$, the work done per unit increase in surface area).
+- For a liquid film with **two surfaces** stretched on a U-shaped wire frame with a movable wire of length $b$:
+  $$\sigma_s = \frac{F}{2b} \qquad \text{(10-12)}$$
+  and the work required to pull the wire by $\Delta x$ (creating area $\Delta A = 2b\,\Delta x$) is $W = F\,\Delta x = 2b\sigma_s\,\Delta x = \sigma_s\,\Delta A$.
+- Surface tension decreases with increasing temperature (becoming zero at the critical point), is nearly independent of pressure, and can be lowered significantly by impurities or **surfactants** (such as soaps and detergents).
+</RuleBox>
+
+| Fluid | Surface Tension, $\sigma_s$ ($\text{N/m}$) | Fluid | Surface Tension, $\sigma_s$ ($\text{N/m}$) |
+|---|---:|---|---:|
+| Water ($0^\circ\text{C}$) | $0.076$ | Ethyl alcohol | $0.023$ |
+| Water ($20^\circ\text{C}$) | $0.073$ | Blood ($37^\circ\text{C}$) | $0.058$ |
+| Water ($100^\circ\text{C}$) | $0.059$ | Gasoline | $0.022$ |
+| Water ($300^\circ\text{C}$) | $0.014$ | Ammonia | $0.021$ |
+| Glycerin | $0.063$ | Soap solution | $0.025$ |
+| SAE 30 oil | $0.035$ | Kerosene | $0.028$ |
+| Mercury | $0.440$ | | |
+
+*Table 10–3: Surface tension of some fluids in air at $1\,\text{atm}$ and $20^\circ\text{C}$ unless otherwise stated (Çengel, Turner & Cimbala, Ch. 10).*
+
+#### Pressure Difference Across a Curved Interface (Droplets and Bubbles)
+
+A curved liquid interface sustains a pressure jump with higher pressure on the concave side. Balancing the surface tension force around the cut circumference against the pressure force on the circular cross section of a hemisphere gives:
+
+<DiagramFigure src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-10-22-droplet-bubble.png" caption="Çengel, Turner & Cimbala Fig. 10–22 — Free-body diagram of half a spherical droplet (one interface) and half a soap bubble (two interfaces)." />
+
+<RuleBox kind="formula" title="§10-6 Excess Pressure Inside a Spherical Droplet and a Soap Bubble">
+- **Spherical droplet** (one liquid–gas interface):
+  $$(2\pi R)\sigma_s = (\pi R^2)\Delta P_{\text{droplet}} \implies \Delta P_{\text{droplet}} = P_i - P_o = \frac{2\sigma_s}{R} \qquad \text{(10-13)}$$
+- **Spherical soap bubble** (two interfaces — inner and outer film surfaces):
+  $$2(2\pi R)\sigma_s = (\pi R^2)\Delta P_{\text{bubble}} \implies \Delta P_{\text{bubble}} = P_i - P_o = \frac{4\sigma_s}{R} \qquad \text{(10-14)}$$
+where $R$ is the radius and $P_i, P_o$ are the pressures inside and outside, respectively.
+</RuleBox>
+
+#### Capillary Effect
+
+The **capillary effect** is the rise or fall of a liquid inside a narrow tube (**capillary**) inserted into a liquid reservoir. The curved free surface inside the tube is called the **meniscus**, and its shape is governed by the balance between **cohesive forces** (between like liquid molecules) and **adhesive forces** (between liquid and solid wall molecules).
+
+- **Contact (wetting) angle ($\phi$):** The angle that the tangent to the liquid surface makes with the solid surface at the line of contact.
+- **Wetting liquid ($\phi < 90^\circ$):** Adhesive forces exceed cohesive forces; the liquid curves upward at the wall and rises in the tube (e.g., water–glass in air has $\phi \approx 0^\circ$; kerosene–glass has $\phi = 26^\circ$).
+- **Nonwetting liquid ($\phi > 90^\circ$):** Cohesive forces dominate; the liquid curves downward at the wall and experiences a **capillary drop** (e.g., mercury–glass in air has $\phi = 130^\circ$).
+
+<DiagramFigure src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-10-25-capillary-rise-fall.png" caption="Çengel, Turner & Cimbala Fig. 10–25 — Capillary rise of water (wetting) and capillary fall of mercury (nonwetting) in a small-diameter glass tube." />
+
+Equating the upward vertical component of the surface tension force ($2\pi R \sigma_s \cos\phi$) to the weight of the raised liquid column ($W = \rho g \pi R^2 h$) yields the capillary rise equation:
+
+<RuleBox kind="formula" title="§10-6 Capillary Rise (or Drop) in a Circular Tube">
+$$h = \frac{2\sigma_s}{\rho g R}\cos\phi \qquad (R = \text{constant}) \qquad \text{(10-15)}$$
+- Positive $h$ ($\phi < 90^\circ$) denotes capillary rise; negative $h$ ($\phi > 90^\circ$) denotes capillary drop.
+- Capillary rise is inversely proportional to tube radius $R$ and liquid density $\rho$. In practice, capillary effects are usually **negligible for tubes with diameter greater than $1\,\text{cm}$**.
+</RuleBox>
+
+<StepRevealExample
+  title="Example 10-4 (§10-6) — The Capillary Rise of Water in a Tube"
+  source="Çengel, Turner & Cimbala, Ch. 10, Example 10-4"
+  figure="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-10-27-ex-10-4.png"
+  problem="A $0.6\text{-mm}$-diameter glass tube is inserted into water at $20^\circ\text{C}$ in a cup. Determine the capillary rise of water in the tube."
+  steps={[
+    "Obtain properties for clean water at $20^\\circ\\text{C}$ in glass (Table 10–3 and text): $\\sigma_s = 0.073\\,\\text{N/m}$, $\\rho = 1000\\,\\text{kg/m}^3$, and $\\phi = 0^\\circ$.",
+    "Convert the diameter to radius in meters: $R = D/2 = 0.3\\,\\text{mm} = 0.3 \\times 10^{-3}\\,\\text{m}$.",
+    "Substitute into Eq. 10–15: $h = \\dfrac{2\\sigma_s}{\\rho g R}\\cos\\phi = \\dfrac{2(0.073\\,\\text{N/m})}{(1000\\,\\text{kg/m}^3)(9.81\\,\\text{m/s}^2)(0.3 \\times 10^{-3}\\,\\text{m})}\\cos 0^\\circ$.",
+    "Evaluate: $h = \\dfrac{0.146}{2.943} = 0.0496\\,\\text{m} \\approx 0.050\\,\\text{m} = 5.0\\,\\text{cm}$."
+  ]}
+  answer="$5.0\,\text{cm}$"
+/>
+
+<ExerciseSet
+  title="Chapter 10 Practice Problems (§10-1–10-6)"
+  source="Çengel, Turner & Cimbala, Ch. 10 Problems (SI with Printed Answers)"
+  items={[
+    {
+      q: "10-24: A multidisk electrorheological (ER) clutch uses a Bingham plastic fluid ($\\tau = \\tau_y + \\mu\\,du/dy$) in the gap $h = 1.2\\,\\text{mm}$ between parallel disks of inner radius $R_1 = 50\\,\\text{mm}$ and outer radius $R_2 = 200\\,\\text{mm}$, with $N = 11$ disks attached to the input shaft rotating at $\\dot{n} = 2400\\,\\text{rpm}$ while the output shaft is stationary. For SAE 10 oil with $\\mu = 0.1\\,\\text{Pa}\\cdot\\text{s}$ and $\\tau_y = 2.5\\,\\text{kPa}$, (a) find a relationship for the torque generated and (b) calculate the torque.",
+      a: "(a) $\\mathbf{T} = 4\\pi N\\left[\\dfrac{\\tau_y}{3}(R_2^3 - R_1^3) + \\dfrac{\\mu\\omega}{4h}(R_2^4 - R_1^4)\\right]$; (b) $2060\\,\\text{N}\\cdot\\text{m}$",
+      figure: "/diagrams/get-205/fluid-properties-and-hydrostatics-fig-p10-24.png"
+    },
+    {
+      q: "10-29 (with 10-28 setup): In regions far from the entrance, laminar flow through a circular pipe has velocity profile $u(r) = u_{\\max}(1 - r^2/R^2)$, where $R = 0.08\\,\\text{m}$ is the pipe radius, $r$ is radial distance from the centerline, $L = 15\\,\\text{m}$ is the pipe length, and $\\mu = 0.0010\\,\\text{kg/(m}\\cdot\\text{s)}$ for water at $20^\\circ\\text{C}$. Obtain (a) a relation for the drag force applied by the fluid on a section of length $L$, and (b) its value for $u_{\\max} = 5\\,\\text{m/s}$.",
+      a: "(a) $F_D = 4\\pi\\mu u_{\\max} L$; (b) $0.942\\,\\text{N}$",
+      figure: "/diagrams/get-205/fluid-properties-and-hydrostatics-fig-p10-28.png"
+    },
+    {
+      q: "10-38: Nutrients dissolved in water are carried to upper parts of plants by tiny tubes partly because of the capillary effect. Determine how high the water solution will rise in a tree in a $0.005\\text{-mm}$-diameter tube as a result of the capillary effect. Treat the solution as water at $20^\\circ\\text{C}$ with a contact angle of $15^\\circ$.",
+      a: "$5.75\\,\\text{m}$",
+      figure: "/diagrams/get-205/fluid-properties-and-hydrostatics-fig-p10-38.png"
+    }
   ]}
 />
 
-<DiagramFigure
-  src="/images/textbook-figures/get-205/cengel-fig-11-9-car-door.webp"
-  caption="Submerged car at the bottom of a lake with its 1.2 m × 1 m door 8 m below the free surface."
+### 2-8 Pressure
+
+**Pressure** is defined as the normal force exerted by a fluid per unit area. Its counterpart in solids is normal stress.
+
+<RuleBox kind="definition" title="§2-8 Pressure Units and Conversions">
+The SI unit of pressure is the **pascal** ($\text{Pa}$):
+$$1\,\text{Pa} = 1\,\text{N/m}^2$$
+Common multiples and alternative units:
+- $1\,\text{kPa} = 10^3\,\text{Pa}$, $\quad 1\,\text{MPa} = 10^6\,\text{Pa}$
+- $1\,\text{bar} = 10^5\,\text{Pa} = 0.1\,\text{MPa} = 100\,\text{kPa}$
+- $1\,\text{atm} = 101{,}325\,\text{Pa} = 101.325\,\text{kPa} = 1.01325\,\text{bars} = 14.696\,\text{psi}$
+- $1\,\text{kgf/cm}^2 = 9.807\,\text{N/cm}^2 = 9.807 \times 10^4\,\text{Pa} = 0.9807\,\text{bar} = 0.96788\,\text{atm} = 14.223\,\text{psi}$
+</RuleBox>
+
+#### Absolute, Gage, and Vacuum Pressures
+
+The actual pressure at a given position is the **absolute pressure** ($P_{\text{abs}}$), measured relative to absolute vacuum ($P_{\text{abs}} = 0$). Most pressure-measuring devices read zero when open to the atmosphere and therefore indicate the difference between the absolute pressure and the local atmospheric pressure ($P_{\text{atm}}$).
+
+<DiagramFigure src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-39-pressure-scales.png" caption="Çengel, Turner & Cimbala Fig. 2–39 — Relationships among absolute, gage, vacuum, and local atmospheric pressures." />
+
+<RuleBox kind="formula" title="§2-8 Gage and Vacuum Pressure Relations">
+Absolute, gage, and vacuum pressures are all positive quantities related by:
+$$P_{\text{gage}} = P_{\text{abs}} - P_{\text{atm}} \qquad (\text{for pressures above } P_{\text{atm}}) \qquad \text{(2-18)}$$
+$$P_{\text{vac}} = P_{\text{atm}} - P_{\text{abs}} \qquad (\text{for pressures below } P_{\text{atm}}) \qquad \text{(2-19)}$$
+Unless stated otherwise, $P$ denotes absolute pressure in thermodynamic and fluid relations.
+</RuleBox>
+
+<StepRevealExample
+  title="Example 2-4 (§2-8) — Absolute Pressure of a Vacuum Chamber"
+  source="Çengel, Turner & Cimbala, Ch. 2, Example 2-4"
+  problem="A vacuum gage connected to a chamber reads $5.8\,\text{psi}$ at a location where the atmospheric pressure is $14.5\,\text{psi}$. Determine the absolute pressure in the chamber."
+  steps={[
+    "Identify the given values: $P_{\\text{vac}} = 5.8\\,\\text{psi}$ and $P_{\\text{atm}} = 14.5\\,\\text{psi}$.",
+    "Apply Eq. 2–19 rearranged for absolute pressure: $P_{\\text{abs}} = P_{\\text{atm}} - P_{\\text{vac}}$.",
+    "Substitute: $P_{\\text{abs}} = 14.5 - 5.8 = 8.7\\,\\text{psi}$."
+  ]}
+  answer="$8.7\,\text{psi}$"
+/>
+
+#### Pressure at a Point
+
+Although pressure acts as a compressive force per unit area on any surface, a force balance on an infinitesimal wedge-shaped fluid element in equilibrium shows that as $\Delta z \to 0$,
+
+$$P_1 = P_2 = P_3 = P \qquad \text{(2-22)}$$
+
+independently of angle $\theta$. Therefore, **pressure at a point in a fluid has the same magnitude in all directions** (it is a scalar quantity). In the absence of shear forces, this holds for fluids in motion as well as fluids at rest.
+
+#### Variation of Pressure with Depth
+
+In a static fluid in a gravitational field, pressure does not vary horizontally, but it increases linearly with depth in a constant-density fluid because of the weight of the fluid column above.
+
+<RuleBox kind="formula" title="§2-8 Hydrostatic Pressure Variation">
+For a fluid of constant density $\rho$ and specific weight $\gamma = \rho g$ across a vertical depth $\Delta z$:
+$$\Delta P = P_2 - P_1 = \rho g \Delta z = \gamma \Delta z \qquad \text{(2-24)}$$
+At a depth $h$ below a free surface exposed to atmospheric pressure $P_{\text{atm}}$:
+$$P = P_{\text{atm}} + \rho g h \qquad \text{or} \qquad P_{\text{gage}} = \rho g h \qquad \text{(2-25)}$$
+When density varies with upward elevation $z$ (taking $+z$ upward):
+$$\frac{dP}{dz} = -\rho g \qquad \text{(2-26)}$$
+$$\Delta P = P_2 - P_1 = -\int_1^2 \rho g\,dz \qquad \text{(2-27)}$$
+For gases over small to moderate heights, $\rho g \Delta z$ is usually negligible, so gas pressure inside a tank or room can be treated as uniform.
+</RuleBox>
+
+Pressure in a static fluid is independent of the shape or cross section of the container; it depends only on vertical depth. Therefore, **the pressure is the same at all points on a horizontal plane in a given fluid, provided those points are interconnected by the same continuous fluid**.
+
+<DiagramFigure src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-44-horizontal-pressure.png" caption="Çengel, Turner & Cimbala Fig. 2–44 — Equal pressure along a horizontal plane in a continuous fluid ($P_A = P_B = \dots = P_G$), whereas $P_H \neq P_I$ because mercury separates $H$ from $I$." />
+
+#### Pascal's Principle
+
+A direct consequence of horizontal pressure uniformity is **Pascal's principle**: *the pressure applied to a confined fluid increases the pressure throughout by the same amount*. In a hydraulic lift whose two pistons sit at the same elevation ($P_1 = P_2$),
+
+<RuleBox kind="formula" title="§2-8 Pascal's Principle (Hydraulic Lift)">
+$$P_1 = P_2 \implies \frac{F_1}{A_1} = \frac{F_2}{A_2} \implies \frac{F_2}{F_1} = \frac{A_2}{A_1} \qquad \text{(2-28)}$$
+The area ratio $A_2/A_1$ is the **ideal mechanical advantage** of the hydraulic lift.
+</RuleBox>
+
+<DiagramFigure src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-45-pascal-lift.png" caption="Çengel, Turner & Cimbala Fig. 2–45 — Lifting a large weight by a small force using Pascal's principle." />
+
+### 2-9 The Manometer
+
+Because an elevation change $\Delta z$ in a fluid column corresponds to $\Delta P / (\rho g)$, a U-tube filled with one or more fluids (water, oil, alcohol, or mercury) — called a **manometer** — is widely used to measure small and moderate pressure differences. Heavy fluids like mercury keep column heights compact when larger pressures are measured, and tube diameters should exceed a few millimeters to keep capillary effects negligible.
+
+<RuleBox kind="working-rule" title="§2-9 Manometer Rules (Single, Stacked, and Differential)">
+1. **Basic U-tube manometer** measuring gas tank pressure (open to $P_{\text{atm}}$ with differential height $h$):
+   $$P_2 = P_{\text{atm}} + \rho g h \qquad \text{(2-29)}$$
+2. **Stacked immiscible layers and multifluid manometers:** Start at a point of known pressure, move continuously along the tube **adding** $\rho g h$ when moving **downward** and **subtracting** $\rho g h$ when moving **upward**, and **jump horizontally** across legs at the same elevation inside the same continuous fluid at rest. For three stacked layers open to $P_{\text{atm}}$:
+   $$P_{\text{atm}} + \rho_1 g h_1 + \rho_2 g h_2 + \rho_3 g h_3 = P_1$$
+3. **Differential manometer** across a horizontal flow section (working fluid density $\rho_1$, manometer fluid density $\rho_2$, differential height $h$):
+   $$P_1 + \rho_1 g(a + h) - \rho_2 g h - \rho_1 g a = P_2 \qquad \text{(2-30)}$$
+   $$P_1 - P_2 = (\rho_2 - \rho_1) g h \qquad \text{(2-31)}$$
+   When the pipe fluid is a gas ($\rho_1 \ll \rho_2$), this simplifies to $P_1 - P_2 = \rho_2 g h$.
+</RuleBox>
+
+<DiagramFigure src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-49-diff-manometer.png" caption="Çengel, Turner & Cimbala Fig. 2–49 — Measuring the pressure drop across a horizontal flow section using a differential manometer." />
+
+<StepRevealExample
+  title="Example 2-5 (§2-9) — Measuring Pressure with a Manometer"
+  source="Çengel, Turner & Cimbala, Ch. 2, Example 2-5"
+  figure="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-47-ex-2-5.png"
+  problem="A manometer is used to measure the pressure in a tank. The fluid used has a specific gravity of $0.85$, and the manometer column height is $55\,\text{cm}$. If the local atmospheric pressure is $96\,\text{kPa}$, determine the absolute pressure within the tank."
+  steps={[
+    "Assume the fluid inside the tank is a gas whose density is negligible compared to the manometer oil.",
+    "Compute the density of the manometer fluid from its specific gravity: $\\rho = \\text{SG}(\\rho_{\\text{H}_2\\text{O}}) = (0.85)(1000\\,\\text{kg/m}^3) = 850\\,\\text{kg/m}^3$.",
+    "Apply Eq. 2–29 with $h = 55\\,\\text{cm} = 0.55\\,\\text{m}$ and $g = 9.81\\,\\text{m/s}^2$: $P = P_{\\text{atm}} + \\rho g h = 96\\,\\text{kPa} + (850\\,\\text{kg/m}^3)(9.81\\,\\text{m/s}^2)(0.55\\,\\text{m})\\left(\\dfrac{1\\,\\text{kPa}}{1000\\,\\text{N/m}^2}\\right)$.",
+    "Evaluate: $P = 96 + 4.586 = 100.59\\,\\text{kPa} \\approx 100.6\\,\\text{kPa}$."
+  ]}
+  answer="$100.6\,\text{kPa}$"
 />
 
 <StepRevealExample
-  title="Hydrostatic Force on the Door of a Submerged Car"
-  problem="A heavy car plunges into a lake during an accident and lands at the bottom of the lake on its wheels). The door is $b = 1.2\,\text{m}$ high and $a = 1\,\text{m}$ wide, and the top edge of the door is $s = 8\,\text{m}$ below the free surface of the water ($\rho = 1000\,\text{kg/m}^3$). Assuming the cabin remains sealed at atmospheric pressure, determine the resultant hydrostatic force $F_R$ on the door and the depth $y_P$ of the pressure center."
+  title="Example 2-6 (§2-9) — Measuring Pressure with a Multifluid Manometer"
+  source="Çengel, Turner & Cimbala, Ch. 2, Example 2-6"
+  figure="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-50-ex-2-6.png"
+  problem="The water in a tank is pressurized by air, and the pressure is measured by a multifluid manometer. The tank is located on a mountain at an altitude of $1400\,\text{m}$ where the atmospheric pressure is $85.6\,\text{kPa}$. Determine the air pressure in the tank if $h_1 = 0.1\,\text{m}$, $h_2 = 0.2\,\text{m}$, and $h_3 = 0.35\,\text{m}$. Take the densities of water, oil, and mercury to be $1000\,\text{kg/m}^3$, $850\,\text{kg/m}^3$, and $13{,}600\,\text{kg/m}^3$, respectively."
   steps={[
-    "Atmospheric pressure acts both on the lake surface and inside the sealed car cabin, so $P_0$ cancels out ($P_0 = 0$).",
-    "Compute the gauge pressure at the centroid (midpoint) of the vertical door, $h_C = s + b/2 = 8 + 1.2/2 = 8.6\\,\\text{m}$: $P_{\\text{ave}} = \\rho g h_C = (1000)(9.81)(8.6) = 84\\,366\\,\\text{N/m}^2 \\approx 84.4\\,\\text{kN/m}^2$.",
-    "Multiply by door area $A = (1\\,\\text{m})(1.2\\,\\text{m}) = 1.2\\,\\text{m}^2$: $F_R = P_{\\text{ave}} A = (84.366\\,\\text{kN/m}^2)(1.2\\,\\text{m}^2) = 101.24\\,\\text{kN} \\approx 101.3\\,\\text{kN}$.",
-    "Locate the pressure center depth from Eq. 11–9: $y_P = s + \\frac{b}{2} + \\frac{b^2}{12(s + b/2)} = 8.6 + \\frac{1.2^2}{12(8.6)} = 8.6 + 0.014 = 8.61\\,\\text{m}$ (impossible for a person to push open until water floods the cabin to equalize pressure!)."
+    "Assume air pressure in the tank is uniform so $P_{\\text{air}} = P_1$ at the air–water interface.",
+    "Start at point 1 and trace along the manometer to the open atmosphere at point 2, jumping horizontally across identical fluid levels: $P_1 + \\rho_{\\text{water}} g h_1 + \\rho_{\\text{oil}} g h_2 - \\rho_{\\text{mercury}} g h_3 = P_{\\text{atm}}$.",
+    "Solve for $P_1$: $P_1 = P_{\\text{atm}} + g(\\rho_{\\text{mercury}} h_3 - \\rho_{\\text{water}} h_1 - \\rho_{\\text{oil}} h_2)$.",
+    "Substitute numerical values: $P_1 = 85.6\\,\\text{kPa} + (9.81\\,\\text{m/s}^2)\\big[(13{,}600)(0.35) - (1000)(0.1) - (850)(0.2)\\big]\\dfrac{1\\,\\text{kPa}}{1000\\,\\text{Pa}}$.",
+    "Compute the bracketed term: $4760 - 100 - 170 = 4490\\,\\text{kg/m}^2$, giving $\\Delta P = 9.81 \\times 4490 / 1000 = 44.047\\,\\text{kPa}$.",
+    "Add to atmospheric pressure: $P_1 = 85.6 + 44.047 = 129.65\\,\\text{kPa} \\approx 129.6\\,\\text{kPa}$."
+  ]}
+  answer="$129.6\,\text{kPa}$"
+/>
+
+<StepRevealExample
+  title="Example 2-7 (§2-9) — Analyzing a Multifluid Manometer (Replacing Mercury with Seawater)"
+  source="Çengel, Turner & Cimbala, Ch. 2, Example 2-7"
+  problem="Reconsider the multifluid manometer of Example 2-6 ($P_{\text{atm}} = 85.6\,\text{kPa}$, $h_1 = 0.1\,\text{m}$, $h_2 = 0.2\,\text{m}$, $h_3 = 0.35\,\text{m}$, $\rho_{\text{water}} = 1000\,\text{kg/m}^3$, $\rho_{\text{oil}} = 850\,\text{kg/m}^3$, $\rho_{\text{mercury}} = 13{,}600\,\text{kg/m}^3$). Verify the air pressure $P_1$ in pascals, and determine what the differential fluid height $h_3$ would be for the same air pressure if the mercury in the last column were replaced by seawater with a density of $1030\,\text{kg/m}^3$."
+  steps={[
+    "Write the hydrostatic balance from Example 2-6 in consistent SI units (pascals): $P_1 + \\rho_w g h_1 + \\rho_{\\text{oil}} g h_2 - \\rho_m g h_3 = P_{\\text{atm}}$, with $P_{\\text{atm}} = 85{,}600\\,\\text{Pa}$ and $g = 9.81\\,\\text{m/s}^2$.",
+    "Solve for $P_1$ with mercury ($\\rho_m = 13{,}600\\,\\text{kg/m}^3$, $h_3 = 0.35\\,\\text{m}$): $P_1 = 85{,}600 + 9.81(13{,}600 \\times 0.35 - 1000 \\times 0.1 - 850 \\times 0.2) = 129{,}647\\,\\text{Pa} \\cong 129.6\\,\\text{kPa}$.",
+    "Now keep $P_1 = 129{,}647\\,\\text{Pa}$ fixed and replace mercury by seawater ($\\rho_{\\text{sw}} = 1030\\,\\text{kg/m}^3$). Notice from the hydrostatic equation that $\\rho_{\\text{sw}} g h_{3,\\text{sw}} = \\rho_m g h_{3,\\text{Hg}}$ (since $P_1, P_{\\text{atm}}, h_1, h_2$ are unchanged).",
+    "Solve for the new column height: $h_3 = \\dfrac{P_1 - P_{\\text{atm}} + \\rho_w g h_1 + \\rho_{\\text{oil}} g h_2}{\\rho_{\\text{sw}} g} = \\dfrac{13{,}600}{1030}(0.35\\,\\text{m}) = 4.621\\,\\text{m} \\approx 4.62\\,\\text{m}$."
+  ]}
+  answer="$P_1 = 129{,}647\,\text{Pa} \cong 129.6\,\text{kPa}$, $h_3 = 4.62\,\text{m}$"
+/>
+
+#### Other Pressure Measurement Devices
+
+- **Bourdon tube:** A hollow, bent metal tube (C-type, spiral, twisted, or helical) sealed at one end and linked to a dial needle; calibrated to read zero (gage pressure) when open to the atmosphere.
+- **Pressure transducers:** Semiconductor devices that convert mechanical pressure into an electrical output (voltage, resistance, or capacitance). Available as **gage** (vented to atmosphere), **absolute** (referenced to vacuum), and **differential** transducers.
+- **Piezoelectric and strain-gage transducers:** Utilize the piezoelectric effect (electric potential induced in crystals under mechanical pressure, discovered by Pierre and Jacques Curie in 1880) or resistance changes in strained thin metal wire/foil sensors.
+
+### 2-10 Barometer and the Atmospheric Pressure
+
+Atmospheric pressure is measured by a **barometer** and is therefore also called **barometric pressure**. Following Torricelli's method, inverting a mercury-filled glass tube into an open mercury dish leaves a near-vacuum space (negligible mercury vapor pressure) at the closed top $C$, while point $B$ at the free surface level sits at $P_{\text{atm}}$.
+
+<DiagramFigure src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-52-barometer.png" caption="Çengel, Turner & Cimbala Fig. 2–52 — The basic mercury barometer and free-body balance of the supported mercury column." />
+
+<RuleBox kind="formula" title="§2-10 Barometer Equation and Standard Atmosphere">
+Balancing vertical forces on the mercury column gives:
+$$P_{\text{atm}} = \rho g h \qquad \text{(2-32)}$$
+where $\rho$ is the density of mercury, $g$ is local gravitational acceleration, and $h$ is the mercury column height above the free surface. **Neither the tube length nor its cross-sectional area affects $h$.**
+
+- **Standard atmosphere ($1\,\text{atm}$):** Pressure produced by a $760\,\text{mm}$ column of mercury at $0^\circ\text{C}$ ($\rho_{\text{Hg}} = 13{,}595\,\text{kg/m}^3$) under standard gravity ($g = 9.807\,\text{m/s}^2$), corresponding to $101.325\,\text{kPa}$ (or about $10.3\,\text{m}$ of water).
+- **Torr:** $1\,\text{torr} = 1\,\text{mmHg} = 133.3\,\text{Pa}$, so $1\,\text{atm} = 760\,\text{torr} = 760\,\text{mmHg} = 29.92\,\text{inHg}$.
+</RuleBox>
+
+Because atmospheric pressure represents the weight of the air column above a unit horizontal area, $P_{\text{atm}}$ declines rapidly with altitude — from $101.325\,\text{kPa}$ at sea level to $89.88$, $79.50$, $54.05$, $26.5$, and $5.53\,\text{kPa}$ at altitudes of $1000$, $2000$, $5000$, $10{,}000$, and $20{,}000\,\text{m}$, respectively. Lower atmospheric pressure and lower air density at high altitudes reduce water boiling temperatures, reduce naturally aspirated engine power and fan mass flow rates, and require longer aircraft takeoff runways while decreasing cruising drag.
+
+<StepRevealExample
+  title="Example 2-8 (§2-10) — Measuring Atmospheric Pressure with a Barometer"
+  source="Çengel, Turner & Cimbala, Ch. 2, Example 2-8"
+  problem="Determine the atmospheric pressure at a location where the barometric reading is $740\,\text{mmHg}$ and the gravitational acceleration is $g = 9.81\,\text{m/s}^2$. Assume the temperature of mercury to be $10^\circ\text{C}$, at which its density is $13{,}570\,\text{kg/m}^3$."
+  steps={[
+    "Convert the mercury column height to meters: $h = 740\\,\\text{mm} = 0.74\\,\\text{m}$.",
+    "Apply Eq. 2–32: $P_{\\text{atm}} = \\rho g h = (13{,}570\\,\\text{kg/m}^3)(9.81\\,\\text{m/s}^2)(0.74\\,\\text{m})\\left(\\dfrac{1\\,\\text{kPa}}{1000\\,\\text{N/m}^2}\\right)$.",
+    "Evaluate: $P_{\\text{atm}} = 98.51\\,\\text{kPa} \\approx 98.5\\,\\text{kPa}$."
+  ]}
+  answer="$98.5\,\text{kPa}$"
+/>
+
+<StepRevealExample
+  title="Example 2-9 (§2-10) — Effect of Piston Weight on Pressure in a Cylinder"
+  source="Çengel, Turner & Cimbala, Ch. 2, Example 2-9"
+  figure="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-55-ex-2-9.png"
+  problem="The piston of a vertical piston-cylinder device containing a gas has a mass of $60\,\text{kg}$ and a cross-sectional area of $0.04\,\text{m}^2$. The local atmospheric pressure is $0.97\,\text{bar}$, and the gravitational acceleration is $9.81\,\text{m/s}^2$. (a) Determine the pressure inside the cylinder. (b) If some heat is transferred to the gas and its volume is doubled, do you expect the pressure inside the cylinder to change?"
+  steps={[
+    "Assume friction between the piston and the cylinder wall is negligible.",
+    "(a) Draw the free-body diagram of the piston and balance vertical forces: upward gas force $PA$ equals downward atmospheric force $P_{\\text{atm}}A$ plus piston weight $W = mg$, so $PA = P_{\\text{atm}}A + mg$.",
+    "Divide by $A$ and substitute: $P = P_{\\text{atm}} + \\dfrac{mg}{A} = 0.97\\,\\text{bar} + \\dfrac{(60\\,\\text{kg})(9.81\\,\\text{m/s}^2)}{0.04\\,\\text{m}^2}\\left(\\dfrac{1\\,\\text{bar}}{10^5\\,\\text{N/m}^2}\\right)$.",
+    "Evaluate: $P = 0.97 + 0.14715 = 1.117\\,\\text{bar} \\approx 1.12\\,\\text{bars}$.",
+    "(b) Doubling the gas volume merely raises the piston without altering $P_{\\text{atm}}$, $m$, $g$, or $A$ in the vertical force balance; therefore, the pressure inside the cylinder remains the same ($1.12\\,\\text{bars}$)."
+  ]}
+  answer="(a) $1.12\,\text{bars}$; (b) No, the pressure remains the same"
+/>
+
+<ExerciseSet
+  title="Chapter 2 Practice Problems (§2-8–2-10 & Review)"
+  source="Çengel, Turner & Cimbala, Ch. 2 Problems (SI with Printed Answers)"
+  items={[
+    {
+      q: "2-51: A vacuum gage connected to a tank reads $30\\,\\text{kPa}$ at a location where the barometric reading is $755\\,\\text{mmHg}$. Determine the absolute pressure in the tank. Take $\\rho_{\\text{Hg}} = 13{,}590\\,\\text{kg/m}^3$.",
+      a: "$70.6\\,\\text{kPa}$"
+    },
+    {
+      q: "2-54: The barometer of a mountain hiker reads $930\\,\\text{mbars}$ at the beginning of a hiking trip and $780\\,\\text{mbars}$ at the end. Neglecting the effect of altitude on local gravitational acceleration, determine the vertical distance climbed. Assume an average air density of $1.20\\,\\text{kg/m}^3$.",
+      a: "$1274\\,\\text{m}$"
+    },
+    {
+      q: "2-57: Determine the pressure exerted on a diver at $30\\,\\text{m}$ below the free surface of the sea. Assume a barometric pressure of $101\\,\\text{kPa}$ and a specific gravity of $1.03$ for seawater.",
+      a: "$404.0\\,\\text{kPa}$"
+    },
+    {
+      q: "2-59: A gas is contained in a vertical, frictionless piston-cylinder device. The piston has a mass of $4\\,\\text{kg}$ and cross-sectional area of $35\\,\\text{cm}^2$. A compressed spring above the piston exerts a force of $60\\,\\text{N}$ on the piston. If the atmospheric pressure is $95\\,\\text{kPa}$, determine the pressure inside the cylinder.",
+      a: "$123.4\\,\\text{kPa}$",
+      figure: "/diagrams/get-205/fluid-properties-and-hydrostatics-fig-p2-59.png"
+    },
+    {
+      q: "2-63: A manometer containing oil ($\\rho = 850\\,\\text{kg/m}^3$) is attached to a tank filled with air. If the oil-level difference between the two columns is $45\\,\\text{cm}$ and the atmospheric pressure is $98\\,\\text{kPa}$, determine the absolute pressure of the air in the tank.",
+      a: "$101.75\\,\\text{kPa}$"
+    },
+    {
+      q: "2-94: The basic barometer can be used as an altitude-measuring device in airplanes. The ground control reports a barometric reading of $753\\,\\text{mmHg}$ while the pilot's reading is $690\\,\\text{mmHg}$. Estimate the altitude of the plane from ground level if the average air density is $1.20\\,\\text{kg/m}^3$.",
+      a: "$714\\,\\text{m}$"
+    },
+    {
+      q: "2-95: The lower half of a $10\\text{-m}$-high cylindrical container is filled with water ($\\rho = 1000\\,\\text{kg/m}^3$) and the upper half with oil that has a specific gravity of $0.85$. Determine the pressure difference between the top and bottom of the cylinder.",
+      a: "$90.7\\,\\text{kPa}$",
+      figure: "/diagrams/get-205/fluid-properties-and-hydrostatics-fig-p2-95.png"
+    },
+    {
+      q: "2-97: A pressure cooker operates at $100\\,\\text{kPa}$ gage and has a lid opening of cross-sectional area $4\\,\\text{mm}^2$ sealed by a metal petcock. Assuming an atmospheric pressure of $101\\,\\text{kPa}$, determine the mass of the petcock.",
+      a: "$40.8\\,\\text{g}$",
+      figure: "/diagrams/get-205/fluid-properties-and-hydrostatics-fig-p2-97.png"
+    }
   ]}
 />
 
----
+## Common Exam Pitfalls
 
-## 4. Common Exam Pitfalls
-
-<Callout variant="warning" title="Three high-frequency GET 205 mistakes">
-- **Jumping across two different fluids in a manometer:** You may only equate pressures horizontally at $A$ and $B$ if a **single continuous static fluid** connects $A$ and $B$ without an intervening meniscus.
-- **Forgetting to convert $\text{Pa}$ to $\text{kPa}$ before adding $P_{\text{atm}}$:** $\rho g h$ in SI base units always yields **Pascals ($\text{N/m}^2$)**—divide by $1000$ before adding to $96\,\text{kPa}$ or $101.3\,\text{kPa}$!
-- **Confusing centroid depth $h_C$ with pressure center $y_P$:** Force magnitude uses $h_C$, whereas moment/hinge equilibrium uses the deeper line of action $y_P$.
+<Callout variant="warning" title="Avoid These Frequent Fluid Properties & Manometry Mistakes">
+- **Diameter vs. Radius ($D$ vs. $R$):** In the viscometer torque formula ($\mathbf{T} \propto R^3$), capillary rise ($h = 2\sigma_s\cos\phi/(\rho g R)$), and droplet/bubble excess pressure ($\Delta P = 2\sigma_s/R$ or $4\sigma_s/R$), textbooks almost always *give the diameter* while the formulas use the **radius $R = D/2$**. Forgetting to halve $D$ causes an $8\times$ error in viscometers and a $2\times$ error in capillarity!
+- **Droplet vs. Soap Bubble Factor of 2:** A liquid droplet has **one** interface ($\Delta P = 2\sigma_s/R$), whereas a soap bubble has **two** interfaces — inner and outer ($\Delta P = 4\sigma_s/R$). Similarly, a liquid film on a U-shaped wire frame has two surfaces ($F = 2b\sigma_s$), and each rotating clutch disk immersed in oil is sheared on both faces ($2N$ wetted faces).
+- **rpm vs. rev/s ($\dot{n}$):** In Eq. 10–11 ($\mathbf{T} = \mu\,4\pi^2 R^3 \dot{n} L/\ell$), always convert rotational speed from $\text{rpm}$ to $\text{rev/s}$ ($\dot{n} = \text{rpm}/60$) so the units match $\text{N}\cdot\text{s/m}^2$.
+- **Gage vs. Vacuum vs. Absolute Pressure:** Always check whether a gage reads *above* or *below* atmospheric pressure: $P_{\text{abs}} = P_{\text{atm}} + P_{\text{gage}}$ for a pressure gage, but $P_{\text{abs}} = P_{\text{atm}} - P_{\text{vac}}$ for a vacuum gage. Also remember that doubling liquid depth $h$ doubles *gage* pressure $\rho g h$, **not** absolute pressure $P_{\text{atm}} + \rho g h$.
+- **Manometer Sign Errors & Horizontal Jumps:** Moving **down** in a fluid *adds* $\rho g h$; moving **up** *subtracts* $\rho g h$. You may jump horizontally between two points at the same level **only** if a single continuous fluid connects them underneath (or above).
+- **Unit Conversions for Area & Pressure:** Watch out for $\text{cm}^2 \to \text{m}^2$ ($\times 10^{-4}$), $\text{mm}^2 \to \text{m}^2$ ($\times 10^{-6}$), $\text{mbar} \to \text{Pa}$ ($\times 100$), and $\text{bar} \to \text{kPa}$ ($\times 100$).
 </Callout>
 
----
+## Summary of Formulas
 
+<RuleBox kind="formula" title="Key Equations — Fluid Properties, Pressure & Manometry">
+| Concept | Formula | Equation |
+|---|---|---|
+| Shear stress (Newtonian, 1D) | $\tau = \dfrac{F}{A} = \mu \dfrac{du}{dy}$ | (10–1), (10–6) |
+| Parallel-plate shear force | $F = \mu A \dfrac{\mathcal{V}}{\ell}$ | (10–8) |
+| Kinematic viscosity | $\nu = \dfrac{\mu}{\rho}$ | §10-5 |
+| Gas viscosity (Sutherland) | $\mu = \dfrac{a T^{1/2}}{1 + b/T}$ | (10–9) |
+| Liquid viscosity correlation | $\mu = a\,10^{b/(T-c)}$ | (10–10) |
+| Concentric-cylinder viscometer | $\mathbf{T} = FR = \mu \dfrac{2\pi R^3 \omega L}{\ell} = \mu \dfrac{4\pi^2 R^3 \dot{n} L}{\ell}$ | (10–11) |
+| Liquid film surface tension | $\sigma_s = \dfrac{F}{2b}$ | (10–12) |
+| Excess pressure: droplet / bubble | $\Delta P_{\text{droplet}} = \dfrac{2\sigma_s}{R}, \qquad \Delta P_{\text{bubble}} = \dfrac{4\sigma_s}{R}$ | (10–13), (10–14) |
+| Capillary rise / drop | $h = \dfrac{2\sigma_s}{\rho g R}\cos\phi$ | (10–15) |
+| Gage and vacuum pressures | $P_{\text{gage}} = P_{\text{abs}} - P_{\text{atm}}, \qquad P_{\text{vac}} = P_{\text{atm}} - P_{\text{abs}}$ | (2–18), (2–19) |
+| Hydrostatic pressure variation | $\Delta P = \rho g \Delta z = \gamma \Delta z, \qquad \dfrac{dP}{dz} = -\rho g$ | (2–24), (2–26) |
+| Depth below free surface | $P = P_{\text{atm}} + \rho g h, \qquad P_{\text{gage}} = \rho g h$ | (2–25) |
+| Pascal's principle (hydraulic lift) | $\dfrac{F_2}{F_1} = \dfrac{A_2}{A_1}$ | (2–28) |
+| Basic & differential manometers | $P_2 = P_{\text{atm}} + \rho g h, \qquad P_1 - P_2 = (\rho_2 - \rho_1) g h$ | (2–29), (2–31) |
+| Barometer equation | $P_{\text{atm}} = \rho g h$ | (2–32) |
+</RuleBox>

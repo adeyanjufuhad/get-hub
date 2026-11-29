@@ -1,0 +1,288 @@
+{
+  "topicSlug": "momentum-analysis-of-flow-systems",
+  "questions": [
+    {
+      "key": "cengel-13-7c-rtt-linear-momentum",
+      "type": "mcq",
+      "prompt": "In applying the Reynolds transport theorem (RTT) to derive the control-volume linear momentum equation from Newton's second law, which pair of extensive property $B$ and intensive property $b = B/m$ must be substituted into the RTT?",
+      "options": [
+        { "label": "A", "text": "$B = m$ and $b = 1$", "correct": false },
+        { "label": "B", "text": "$B = m\\vec{V}$ and $b = \\vec{V}$", "correct": true },
+        { "label": "C", "text": "$B = \\vec{H}$ and $b = \\vec{r} \\times \\vec{V}$", "correct": false },
+        { "label": "D", "text": "$B = \\frac{1}{2}mV^2$ and $b = \\frac{1}{2}V^2$", "correct": false }
+      ],
+      "solution": "The Reynolds transport theorem links the rate of change of an extensive property $B$ for a system to the rate of change inside a control volume plus the net flux across the control surface:\n\n$$\\frac{dB_{\\text{sys}}}{dt} = \\frac{d}{dt}\\int_{\\text{CV}} \\rho b\\,dV + \\int_{\\text{CS}} \\rho b(\\vec{V}_r \\cdot \\vec{n})\\,dA$$\n\nTo obtain the linear momentum equation, we set the extensive property to linear momentum $B = m\\vec{V}$ and the corresponding intensive property (momentum per unit mass) to $b = B/m = \\vec{V}$, while equating $d(m\\vec{V})_{\\text{sys}}/dt$ to $\\sum\\vec{F}$. (Option A yields conservation of mass, option C yields the angular momentum equation, and option D represents kinetic energy.)\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, §13-5 & Prob. 13-7C*",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, §13-5 & Prob. 13-7C",
+      "tags": ["reynolds-transport-theorem", "linear-momentum"]
+    },
+    {
+      "key": "cengel-13-12c-gage-pressure-cancellation",
+      "type": "mcq",
+      "prompt": "Why can atmospheric pressure usually be disregarded and gage pressures used directly when applying the linear momentum equation to a control volume?",
+      "options": [
+        { "label": "A", "text": "Uniform atmospheric pressure acts over the entire closed control surface, so its resultant force cancels out in every direction.", "correct": true },
+        { "label": "B", "text": "Atmospheric pressure is always negligible compared to the fluid's dynamic pressure $\\frac{1}{2}\\rho V^2$.", "correct": false },
+        { "label": "C", "text": "Atmospheric pressure acts only perpendicular to the flow direction and therefore has no component along the streamlines.", "correct": false },
+        { "label": "D", "text": "Pressure is a body force that is automatically absorbed into the weight term $\\sum\\vec{F}_{\\text{gravity}}$.", "correct": false }
+      ],
+      "solution": "Atmospheric pressure $P_{\\text{atm}}$ is a uniform surface pressure acting inward everywhere on a closed control surface. Because the surface integral of a constant pressure over any closed surface is identically zero ($\\oint_{\\text{CS}} P_{\\text{atm}}\\vec{n}\\,dA = 0$), subtracting $P_{\\text{atm}}$ from all surface pressures leaves the net force unchanged. We therefore work with gage pressures $P_{\\text{gage}} = P - P_{\\text{atm}}$, which conveniently vanish at any subsonic outlet discharging to the atmosphere.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, §13-4 & Prob. 13-12C*",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, §13-4 & Prob. 13-12C",
+      "tags": ["control-volume-forces", "gage-pressure"]
+    },
+    {
+      "key": "cengel-13-10c-momentum-flux-beta",
+      "type": "mcq",
+      "prompt": "For fully developed flow through a round pipe, what is the exact value of the momentum-flux correction factor $\\beta$ for laminar flow, and how does it compare with fully developed turbulent pipe flow?",
+      "options": [
+        { "label": "A", "text": "$\\beta = 1.00$ for laminar flow and $\\beta = 4/3$ for turbulent flow", "correct": false },
+        { "label": "B", "text": "$\\beta = 2.00$ for laminar flow and $\\beta \\approx 1.33$ for turbulent flow", "correct": false },
+        { "label": "C", "text": "$\\beta = 4/3$ for laminar flow and $\\beta \\approx 1.01\\text{–}1.04$ for turbulent flow", "correct": true },
+        { "label": "D", "text": "$\\beta = 3/4$ for laminar flow and $\\beta \\approx 0.96\\text{–}0.99$ for turbulent flow", "correct": false }
+      ],
+      "solution": "By definition (Eq. 13-34), $\\beta = \\frac{1}{A_c}\\int_{A_c}(V/V_m)^2\\,dA_c \\ge 1$ for every velocity profile. For fully developed laminar flow in a round pipe, $V = 2V_m(1 - r^2/R^2)$, which integrates to:\n\n$$\\beta = \\frac{1}{\\pi R^2}\\int_0^R 4\\left(1 - \\frac{r^2}{R^2}\\right)^2 (2\\pi r\\,dr) = \\frac{4}{3} \\approx 1.333$$\n\nFor fully developed turbulent pipe flow, the flatter velocity profile yields $\\beta \\approx 1.01\\text{–}1.04$. Thus $\\beta$ is significant in laminar flow and should not be neglected there.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-1 & Prob. 13-10C*",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-1 & Prob. 13-10C",
+      "tags": ["momentum-flux-correction-factor", "laminar-flow"]
+    },
+    {
+      "key": "cengel-13-13c-firemen-hose-direction",
+      "type": "mcq",
+      "prompt": "Two firemen fight a fire with identical water hoses and nozzles at the same flow rate. Fireman 1 holds the nozzle straight so water exits in the same $+x$ direction it enters, while Fireman 2 bends the hose backward so water makes a $180^\\circ$ U-turn before discharging in the $-x$ direction. Which fireman experiences the greater horizontal reaction force?",
+      "options": [
+        { "label": "A", "text": "Fireman 1, because the exiting water accelerates straight forward without losing speed in a bend.", "correct": false },
+        { "label": "B", "text": "Both experience the exact same force, because the inlet pressure $P_1$ and mass flow rate $\\dot{m}$ are identical.", "correct": false },
+        { "label": "C", "text": "Fireman 1, because reversing the flow causes the inlet and exit momentum fluxes to cancel out.", "correct": false },
+        { "label": "D", "text": "Fireman 2, because reversing the exit velocity changes the momentum-flux difference from $\\dot{m}(V_2 - V_1)$ to $-\\dot{m}(V_2 + V_1)$.", "correct": true }
+      ],
+      "solution": "Writing the steady $x$-momentum equation for a control volume enclosing each nozzle/bend with inlet gage pressure $P_1$:\n\n- **Straight nozzle (Fireman 1):** $F_{Rx} + P_1 A_1 = \\dot{m}V_2 - \\dot{m}V_1 \\implies F_{Rx} = \\dot{m}(V_2 - V_1) - P_1 A_1$.\n- **$180^\\circ$ U-turn (Fireman 2):** $F_{Rx} + P_1 A_1 = \\dot{m}(-V_2) - \\dot{m}V_1 \\implies F_{Rx} = -\\dot{m}(V_2 + V_1) - P_1 A_1$.\n\nIn the U-turn case, the momentum-flux term and the inlet pressure force act in the same direction (both negative), producing a much larger magnitude $|F_{Rx}|$ than for the straight nozzle.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-3 Discussion & Prob. 13-13C*",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-3 Discussion & Prob. 13-13C",
+      "tags": ["linear-momentum", "sign-convention", "reversing-flow"]
+    },
+    {
+      "key": "cengel-13-18c-jet-force-velocity-doubled",
+      "type": "mcq",
+      "prompt": "A horizontal water jet emerging from a nozzle of constant exit cross-sectional area $A$ impinges normally on a stationary vertical flat plate, requiring a horizontal holding force $F$. If the water velocity is doubled while the exit area remains constant, what holding force is required?",
+      "options": [
+        { "label": "A", "text": "$2F$", "correct": false },
+        { "label": "B", "text": "$4F$", "correct": true },
+        { "label": "C", "text": "$8F$", "correct": false },
+        { "label": "D", "text": "$\\sqrt{2}\\,F$", "correct": false }
+      ],
+      "solution": "For a water jet impinging normally on a stationary flat plate ($V_{2,x} = 0$, atmospheric pressure everywhere), the horizontal holding force is:\n\n$$F = \\dot{m}V = (\\rho A V)V = \\rho A V^2$$\n\nBecause both the mass flow rate $\\dot{m} = \\rho A V$ and the velocity $V$ double when $V$ is doubled, the required force scales with $V^2$: $F_{\\text{new}} = \\rho A (2V)^2 = 4\\rho A V^2 = 4F$.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-18C & Prob. 13-21*",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-18C & Prob. 13-21",
+      "tags": ["water-jet", "stationary-plate", "scaling"]
+    },
+    {
+      "key": "cengel-13-24-u-turn-elbow-force",
+      "type": "mcq",
+      "prompt": "Two identical $90^\\circ$ elbows of constant diameter $D = 10\\,\\text{cm}$ and centerline radius $35\\,\\text{cm}$ are joined to form a $180^\\circ$ U-turn elbow (giving a vertical elevation rise of $70\\,\\text{cm}$ between the inlet and exit centers). Water ($\\rho = 1000\\,\\text{kg/m}^3$) enters horizontally at $\\dot{m} = 25\\,\\text{kg/s}$ and discharges horizontally back to the atmosphere. Neglecting friction and weight (with $\\beta \\approx 1$), what are (a) the inlet gage pressure $P_{1,\\text{gage}}$ and (b) the magnitude of the horizontal anchoring force $|F_{Rx}|$ needed to hold the U-turn elbow in place?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-23-elbow.png",
+      "options": [
+        { "label": "A", "text": "$P_{1,\\text{gage}} = 6.87\\,\\text{kPa}$ and $|F_{Rx}| = 213\\,\\text{N}$", "correct": true },
+        { "label": "B", "text": "$P_{1,\\text{gage}} = 6.87\\,\\text{kPa}$ and $|F_{Rx}| = 159\\,\\text{N}$", "correct": false },
+        { "label": "C", "text": "$P_{1,\\text{gage}} = 3.43\\,\\text{kPa}$ and $|F_{Rx}| = 186\\,\\text{N}$", "correct": false },
+        { "label": "D", "text": "$P_{1,\\text{gage}} = 6.87\\,\\text{kPa}$ and $|F_{Rx}| = 105\\,\\text{N}$", "correct": false }
+      ],
+      "solution": "1. **Cross-sectional area and velocity:** Since the diameter is constant ($D = 0.10\\,\\text{m}$), $A = \\frac{\\pi(0.10)^2}{4} = 0.007854\\,\\text{m}^2$, and $V_1 = V_2 = V = \\frac{\\dot{m}}{\\rho A} = \\frac{25}{(1000)(0.007854)} = 3.183\\,\\text{m/s}$.\n2. **Inlet gage pressure via Bernoulli:** With $V_1 = V_2$, $P_{2,\\text{gage}} = 0$, and $z_2 - z_1 = 2(0.35\\,\\text{m}) = 0.70\\,\\text{m}$:\n\n$$P_{1,\\text{gage}} = \\rho g(z_2 - z_1) = (1000)(9.81)(0.70) = 6867\\,\\text{Pa} = 6.87\\,\\text{kPa}$$\n\n3. **Horizontal anchoring force:** Taking $+x$ along the inlet flow, $V_{1,x} = +V$ and $V_{2,x} = -V$:\n\n$$F_{Rx} + P_{1,\\text{gage}}A = \\dot{m}(-V) - \\dot{m}(+V) = -2\\dot{m}V$$\n$$F_{Rx} = -2(25)(3.183) - (6867)(0.007854) = -159.2 - 53.9 = -213.1\\,\\text{N} \\approx -213\\,\\text{N}$$\n\nThus $|F_{Rx}| = 213\\,\\text{N}$ acting in the $-x$ direction.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-24*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-24",
+      "tags": ["pipe-elbow", "reversing-flow", "bernoulli", "linear-momentum"]
+    },
+    {
+      "key": "cengel-13-28a-moving-cart-brake-force",
+      "type": "mcq",
+      "prompt": "Water accelerated by a nozzle to $15\\,\\text{m/s}$ strikes the vertical back surface of a cart moving horizontally at a constant velocity of $5\\,\\text{m/s}$ in the same direction as the jet. The mass flow rate of water striking the cart is $25\\,\\text{kg/s}$, and after impact the water splatters in all directions in the plane of the back surface. Taking $\\beta \\approx 1$, what braking force must be applied to the cart to prevent it from accelerating?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-28-cart.png",
+      "options": [
+        { "label": "A", "text": "$375\\,\\text{N}$", "correct": false },
+        { "label": "B", "text": "$500\\,\\text{N}$", "correct": false },
+        { "label": "C", "text": "$125\\,\\text{N}$", "correct": false },
+        { "label": "D", "text": "$250\\,\\text{N}$", "correct": true }
+      ],
+      "solution": "Choose a moving control volume enclosing the cart and traveling at $V_{\\text{CV}} = 5\\,\\text{m/s}$ in the $+x$ direction. The relative velocity of the incoming water jet crossing the moving control surface is:\n\n$$V_r = V_{\\text{jet}} - V_{\\text{cart}} = 15 - 5 = 10\\,\\text{m/s}$$\n\nAfter hitting the vertical plate, the water leaves purely in the vertical plane of the plate, so its horizontal velocity relative to the cart is $V_{r2,x} = 0$. Applying the steady $x$-momentum equation to the moving CV (all boundaries at $P_{\\text{atm}}$, brake force $F_R$ acting in the $-x$ direction):\n\n$$-F_R = 0 - \\dot{m}V_r \\implies F_R = \\dot{m}V_r = (25\\,\\text{kg/s})(10\\,\\text{m/s}) = 250\\,\\text{N}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-28(a)*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-28(a)",
+      "tags": ["moving-control-volume", "relative-velocity", "water-jet"]
+    },
+    {
+      "key": "cengel-13-28b-moving-cart-power",
+      "type": "mcq",
+      "prompt": "A horizontal water jet at $15\\,\\text{m/s}$ strikes the vertical back of a cart moving at a constant $5\\,\\text{m/s}$ in the flow direction (mass flow rate striking the cart $\\dot{m} = 25\\,\\text{kg/s}$), exerting a steady horizontal force of $250\\,\\text{N}$ on the cart. If this force is used to drive a generator instead of being dissipated in brakes, what is the maximum power that can be generated?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-28-cart.png",
+      "options": [
+        { "label": "A", "text": "$3.75\\,\\text{kW}$", "correct": false },
+        { "label": "B", "text": "$2.50\\,\\text{kW}$", "correct": false },
+        { "label": "C", "text": "$1.25\\,\\text{kW}$", "correct": true },
+        { "label": "D", "text": "$0.625\\,\\text{kW}$", "correct": false }
+      ],
+      "solution": "The mechanical power transmitted by a constant force $F_R = 250\\,\\text{N}$ acting on a body moving at velocity $V_{\\text{cart}} = 5\\,\\text{m/s}$ is:\n\n$$\\dot{W} = F_R V_{\\text{cart}} = (250\\,\\text{N})(5\\,\\text{m/s}) = 1250\\,\\text{W} = 1.25\\,\\text{kW}$$\n\n(Using $V_{\\text{jet}} = 15\\,\\text{m/s}$ gives $3.75\\,\\text{kW}$, and using $V_r = 10\\,\\text{m/s}$ gives $2.50\\,\\text{kW}$—both are common errors because work rate is force times the velocity of the moving body, $V_{\\text{cart}}$.)\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-28(b)*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-28(b)",
+      "tags": ["moving-control-volume", "power-generation", "water-jet"]
+    },
+    {
+      "key": "cengel-13-37-firemen-nozzle-force",
+      "type": "mcq",
+      "prompt": "Firemen hold a horizontal fire-hose nozzle of exit diameter $D = 6\\,\\text{cm}$ discharging water ($\\rho = 1000\\,\\text{kg/m}^3$) into the atmosphere at a volumetric flow rate of $\\dot{V} = 5\\,\\text{m}^3\\text{/min}$. Assuming the water approaches through a vertical/curved hose section with negligible horizontal inlet momentum (and $\\beta \\approx 1$), what are (a) the average exit velocity and (b) the horizontal resistance force required of the firemen?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-37-firemen.png",
+      "options": [
+        { "label": "A", "text": "$V = 29.5\\,\\text{m/s}$ and $F_R = 1228\\,\\text{N}$", "correct": false },
+        { "label": "B", "text": "$V = 29.5\\,\\text{m/s}$ and $F_R = 2457\\,\\text{N}$", "correct": true },
+        { "label": "C", "text": "$V = 7.37\\,\\text{m/s}$ and $F_R = 614\\,\\text{N}$", "correct": false },
+        { "label": "D", "text": "$V = 29.5\\,\\text{m/s}$ and $F_R = 4912\\,\\text{N}$", "correct": false }
+      ],
+      "solution": "1. **Flow rate and exit area:** Convert the volumetric flow rate to $\\text{m}^3\\text{/s}$:\n\n$$\\dot{V} = \\frac{5\\,\\text{m}^3\\text{/min}}{60\\,\\text{s/min}} = 0.08333\\,\\text{m}^3\\text{/s}, \\qquad \\dot{m} = \\rho\\dot{V} = 83.33\\,\\text{kg/s}$$\n\nThe nozzle exit area is $A = \\frac{\\pi D^2}{4} = \\frac{\\pi(0.06\\,\\text{m})^2}{4} = 2.827 \\times 10^{-3}\\,\\text{m}^2$.\n\n2. **Average exit velocity:**\n\n$$V = \\frac{\\dot{V}}{A} = \\frac{0.08333}{2.827 \\times 10^{-3}} = 29.47\\,\\text{m/s} \\approx 29.5\\,\\text{m/s}$$\n\n3. **Horizontal resistance force:** For a CV enclosing the nozzle and firemen's hands cutting vertically across the incoming hose (zero horizontal inlet momentum) and normally across the atmospheric jet exit ($P_{2,\\text{gage}} = 0$):\n\n$$F_R = \\dot{m}V = (83.3\\,\\text{kg/s})(29.5\\,\\text{m/s}) \\approx 2457\\,\\text{N}$$\n\n(Unrounded: $83.333 \\times 29.473 = 2456\\,\\text{N}$.)\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-37*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-37",
+      "tags": ["nozzle-reaction", "linear-momentum", "continuity"]
+    },
+    {
+      "key": "cengel-13-43-sluice-gate-force",
+      "type": "mcq",
+      "prompt": "A vertical sluice gate of width $w$ controls steady, uniform water flow (mass flow rate $\\dot{m}$, density $\\rho$) in a horizontal open channel. Upstream of the gate the depth is $y_1$ and velocity is $V_1$; downstream the depth is $y_2$ and velocity is $V_2$. Neglecting channel-wall shear forces and taking $\\beta = 1$, what is the horizontal force $F_R$ exerted by the water on the sluice gate?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-43-sluice-gate.png",
+      "options": [
+        { "label": "A", "text": "$F_R = \\dot{m}(V_1 - V_2) + \\dfrac{w}{2}\\rho g(y_1^2 - y_2^2)$", "correct": true },
+        { "label": "B", "text": "$F_R = \\dot{m}(V_2 - V_1) + \\dfrac{w}{2}\\rho g(y_1^2 - y_2^2)$", "correct": false },
+        { "label": "C", "text": "$F_R = \\dot{m}(V_1 - V_2) + w\\rho g(y_1^2 - y_2^2)$", "correct": false },
+        { "label": "D", "text": "$F_R = \\dot{m}(V_2 - V_1) - \\dfrac{w}{2}\\rho g(y_1^2 - y_2^2)$", "correct": false }
+      ],
+      "solution": "Draw a fixed control volume around the water between section 1 (upstream) and section 2 (downstream), excluding the gate itself so the gate exerts a horizontal force $-F_R$ (to the left) on the water.\n\n1. **Hydrostatic pressure forces** on vertical cross sections of width $w$ and depths $y_1, y_2$ (using average gage pressure $P_{\\text{avg}} = \\frac{1}{2}\\rho g y$ times area $wy$):\n\n$$F_{P1} = \\frac{1}{2}\\rho g y_1 (w y_1) = \\frac{w}{2}\\rho g y_1^2 \\quad (+x), \\qquad F_{P2} = \\frac{w}{2}\\rho g y_2^2 \\quad (-x)$$\n\n2. **Steady $x$-momentum equation:**\n\n$$F_{P1} - F_{P2} - F_R = \\dot{m}V_2 - \\dot{m}V_1$$\n\n3. **Solve for $F_R$:**\n\n$$F_R = \\dot{m}(V_1 - V_2) + \\frac{w}{2}\\rho g(y_1^2 - y_2^2)$$\n\nBy Newton's third law, the water exerts an equal force $F_R$ to the right on the sluice gate.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-43*",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-43",
+      "tags": ["sluice-gate", "hydrostatic-force", "linear-momentum"]
+    },
+    {
+      "key": "cengel-13-60-tripod-nozzle-impact-speed",
+      "type": "mcq",
+      "prompt": "A tripod rated to resist a maximum horizontal force of $1800\\,\\text{N}$ holds a water nozzle whose total mass when filled with water is $10\\,\\text{kg}$, discharging a horizontal $5\\,\\text{cm}$-diameter water jet. When the flow rate rises until the tripod suddenly collapses at $1800\\,\\text{N}$ and releases the nozzle, the nozzle accelerates backward under this constant $1800\\,\\text{N}$ thrust and strikes a fireman standing $60\\,\\text{cm}$ behind it. What is the velocity of the nozzle when it hits the fireman?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-60-tripod.png",
+      "options": [
+        { "label": "A", "text": "$10.4\\,\\text{m/s}$", "correct": false },
+        { "label": "B", "text": "$30.3\\,\\text{m/s}$", "correct": false },
+        { "label": "C", "text": "$14.7\\,\\text{m/s}$", "correct": true },
+        { "label": "D", "text": "$20.8\\,\\text{m/s}$", "correct": false }
+      ],
+      "solution": "1. **Backward acceleration of the released nozzle:** Immediately after the tripod collapses at $F_{\\text{thrust}} = 1800\\,\\text{N}$, the net unbalanced horizontal thrust acting on the $m = 10\\,\\text{kg}$ filled nozzle produces an acceleration:\n\n$$a = \\frac{F_{\\text{thrust}}}{m} = \\frac{1800\\,\\text{N}}{10\\,\\text{kg}} = 180\\,\\text{m/s}^2$$\n\n2. **Impact velocity after traveling $d = 60\\,\\text{cm} = 0.60\\,\\text{m}$ from rest:**\n\n$$V_{\\text{nozzle}} = \\sqrt{2ad} = \\sqrt{2(180\\,\\text{m/s}^2)(0.60\\,\\text{m})} = \\sqrt{216} = 14.70\\,\\text{m/s} \\approx 14.7\\,\\text{m/s}$$\n\n*(Note: Option A omits the factor of 2 in $v^2 = 2ad$, and option B is the water jet exit velocity $V_{\\text{water}} = \\sqrt{F/(\\rho A)} \\approx 30.3\\,\\text{m/s}$.)*\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-60*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-60",
+      "tags": ["nozzle-reaction", "acceleration", "linear-momentum"]
+    },
+    {
+      "key": "cengel-13-66a-ice-skater-hose-motion",
+      "type": "mcq",
+      "prompt": "A $60\\,\\text{kg}$ ice skater stands initially at rest on frictionless ice holding a nearly weightless flexible hose that discharges a $2\\,\\text{cm}$-diameter water jet ($\\rho = 1000\\,\\text{kg/m}^3$) horizontally at $10\\,\\text{m/s}$ parallel to her skates. Assuming constant jet velocity relative to the nozzle ($\\beta = 1$), what are the skater's velocity and distance traveled after $5\\,\\text{s}$?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-66-skater.png",
+      "options": [
+        { "label": "A", "text": "$V = 5.24\\,\\text{m/s}$ and $x = 13.1\\,\\text{m}$", "correct": false },
+        { "label": "B", "text": "$V = 2.62\\,\\text{m/s}$ and $x = 13.1\\,\\text{m}$", "correct": false },
+        { "label": "C", "text": "$V = 1.31\\,\\text{m/s}$ and $x = 3.27\\,\\text{m}$", "correct": false },
+        { "label": "D", "text": "$V = 2.62\\,\\text{m/s}$ and $x = 6.54\\,\\text{m}$", "correct": true }
+      ],
+      "solution": "1. **Jet mass flow rate and thrust:** With $D = 0.02\\,\\text{m}$ and $A = \\frac{\\pi(0.02)^2}{4} = 3.1416 \\times 10^{-4}\\,\\text{m}^2$:\n\n$$\\dot{m} = \\rho A V_{\\text{jet}} = (1000)(3.1416 \\times 10^{-4})(10) = 3.1416\\,\\text{kg/s}$$\n\nWith no external horizontal forces (frictionless ice), Eq. (13-39) gives the thrust force propelling the skater backward:\n\n$$F_{\\text{thrust}} = \\dot{m}V_{\\text{jet}} = (3.1416\\,\\text{kg/s})(10\\,\\text{m/s}) = 31.42\\,\\text{N}$$\n\n2. **Acceleration, velocity, and distance at $t = 5\\,\\text{s}$:**\n\n$$a = \\frac{F_{\\text{thrust}}}{m} = \\frac{31.42\\,\\text{N}}{60\\,\\text{kg}} = 0.5236\\,\\text{m/s}^2$$\n$$V = at = (0.5236)(5) = 2.618\\,\\text{m/s} \\approx 2.62\\,\\text{m/s}$$\n$$x = \\frac{1}{2}at^2 = \\frac{1}{2}(0.5236)(5)^2 = 6.545\\,\\text{m} \\approx 6.54\\,\\text{m}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-66(a)*",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-66(a)",
+      "tags": ["no-external-forces", "propulsion", "linear-momentum"]
+    },
+    {
+      "key": "cengel-13-67a-lifting-platform-min-velocity",
+      "type": "mcq",
+      "prompt": "A square platform carrying a rider and four downward-pointing water nozzles (one at each corner, each of exit diameter $D = 5\\,\\text{cm}$) has a total combined mass of $150\\,\\text{kg}$. Taking water density $\\rho = 1000\\,\\text{kg/m}^3$, $g = 9.81\\,\\text{m/s}^2$, and $\\beta = 1$, what is the minimum water jet exit velocity required from each nozzle just to lift the platform off the ground?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-67-platform.png",
+      "options": [
+        { "label": "A", "text": "$27.4\\,\\text{m/s}$", "correct": false },
+        { "label": "B", "text": "$13.7\\,\\text{m/s}$", "correct": true },
+        { "label": "C", "text": "$6.85\\,\\text{m/s}$", "correct": false },
+        { "label": "D", "text": "$19.4\\,\\text{m/s}$", "correct": false }
+      ],
+      "solution": "To just lift the platform ($a = 0$), the total upward thrust from the four downward-pointing jets must balance the total weight $W = mg$:\n\n$$4\\dot{m}_{\\text{nozzle}}V_{\\min} = mg \\implies 4\\rho A_{\\text{nozzle}} V_{\\min}^2 = mg$$\n\nThe total exit area of the four $5\\,\\text{cm}$ nozzles is:\n\n$$A_{\\text{total}} = 4\\left(\\frac{\\pi D^2}{4}\\right) = \\pi(0.05\\,\\text{m})^2 = 7.854 \\times 10^{-3}\\,\\text{m}^2$$\n\nSolving for $V_{\\min}$:\n\n$$V_{\\min} = \\sqrt{\\frac{mg}{\\rho A_{\\text{total}}}} = \\sqrt{\\frac{(150\\,\\text{kg})(9.81\\,\\text{m/s}^2)}{(1000\\,\\text{kg/m}^3)(7.854 \\times 10^{-3}\\,\\text{m}^2)}} = \\sqrt{187.36} = 13.69\\,\\text{m/s} \\approx 13.7\\,\\text{m/s}$$\n\n*(Option A results from forgetting there are 4 nozzles, giving $2 \\times 13.7 = 27.4\\,\\text{m/s}$.)*\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-67(a)*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Prob. 13-67(a)",
+      "tags": ["jet-thrust", "vertical-force-balance", "linear-momentum"]
+    },
+    {
+      "key": "cengel-13-ex2-deflector-elbow-forces",
+      "type": "mcq",
+      "prompt": "Water ($\\rho = 1000\\,\\text{kg/m}^3$) flows at $\\dot{m} = 14\\,\\text{kg/s}$ through a reducing elbow that deflects the flow upward by $30^\\circ$ and discharges into the atmosphere. The inlet and exit areas are $A_1 = 113\\,\\text{cm}^2$ and $A_2 = 7\\,\\text{cm}^2$, the exit center is $30\\,\\text{cm}$ above the inlet center, and the inlet gage pressure is $P_{1,\\text{gage}} = 202.2\\,\\text{kPa}$. Neglecting weight and taking $\\beta \\approx 1$, what are the anchoring force components $(F_{Rx}, F_{Rz})$ required to hold the elbow in place?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-25-deflector-elbow.png",
+      "options": [
+        { "label": "A", "text": "$F_{Rx} = +225\\,\\text{N}$ and $F_{Rz} = 140\\,\\text{N}$", "correct": false },
+        { "label": "B", "text": "$F_{Rx} = -2060\\,\\text{N}$ and $F_{Rz} = 242\\,\\text{N}$", "correct": false },
+        { "label": "C", "text": "$F_{Rx} = -2060\\,\\text{N}$ and $F_{Rz} = 140\\,\\text{N}$", "correct": true },
+        { "label": "D", "text": "$F_{Rx} = -2510\\,\\text{N}$ and $F_{Rz} = 140\\,\\text{N}$", "correct": false }
+      ],
+      "solution": "1. **Velocities:**\n\n$$V_1 = \\frac{\\dot{m}}{\\rho A_1} = \\frac{14}{(1000)(0.0113)} = 1.24\\,\\text{m/s}, \\qquad V_2 = \\frac{\\dot{m}}{\\rho A_2} = \\frac{14}{(1000)(7 \\times 10^{-4})} = 20.0\\,\\text{m/s}$$\n\n2. **Horizontal ($x$) momentum equation** (using gage pressures, $P_{2,\\text{gage}} = 0$):\n\n$$F_{Rx} + P_{1,\\text{gage}}A_1 = \\dot{m}V_2\\cos 30^\\circ - \\dot{m}V_1$$\n$$F_{Rx} = (14)(20.0\\cos 30^\\circ - 1.24) - (202\\,200)(0.0113) = 225 - 2285 = -2060\\,\\text{N}$$\n\n3. **Vertical ($z$) momentum equation:**\n\n$$F_{Rz} = \\dot{m}V_2\\sin 30^\\circ - 0 = (14)(20.0)(0.5) = 140\\,\\text{N}$$\n\n*(Notice that forgetting the inlet gage-pressure force $P_1 A_1 = 2285\\,\\text{N}$ gives the wrong answer $+225\\,\\text{N}$ in option A, while swapping $\\sin 30^\\circ$ and $\\cos 30^\\circ$ gives $242\\,\\text{N}$ in option B.)*\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-2*",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-2",
+      "tags": ["reducing-elbow", "gage-pressure", "linear-momentum"]
+    },
+    {
+      "key": "cengel-13-ex6-satellite-repositioning",
+      "type": "mcq",
+      "prompt": "An orbiting satellite of mass $m_{\\text{sat}} = 5000\\,\\text{kg}$ fires an attached rocket for $2\\,\\text{s}$, steadily discharging $100\\,\\text{kg}$ of solid fuel at $3000\\,\\text{m/s}$ opposite to its direction of motion. Neglecting external forces and the small change in satellite mass ($\\beta \\approx 1$), what are (a) the satellite's acceleration, (b) its velocity change over the $2\\,\\text{s}$ burn, and (c) the rocket thrust?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-30-satellite.png",
+      "options": [
+        { "label": "A", "text": "$a = 30\\,\\text{m/s}^2$, $\\Delta V = 60\\,\\text{m/s}$, and $\\text{Thrust} = 150\\,\\text{kN}$", "correct": true },
+        { "label": "B", "text": "$a = 60\\,\\text{m/s}^2$, $\\Delta V = 120\\,\\text{m/s}$, and $\\text{Thrust} = 300\\,\\text{kN}$", "correct": false },
+        { "label": "C", "text": "$a = 30\\,\\text{m/s}^2$, $\\Delta V = 15\\,\\text{m/s}$, and $\\text{Thrust} = 150\\,\\text{kN}$", "correct": false },
+        { "label": "D", "text": "$a = 15\\,\\text{m/s}^2$, $\\Delta V = 30\\,\\text{m/s}$, and $\\text{Thrust} = 75\\,\\text{kN}$", "correct": false }
+      ],
+      "solution": "1. **Fuel mass flow rate:** $\\dot{m}_f = \\dfrac{m_f}{\\Delta t} = \\dfrac{100\\,\\text{kg}}{2\\,\\text{s}} = 50\\,\\text{kg/s}$.\n2. **No-external-forces momentum equation (Eqs. 13-38, 13-39):** With exhaust leaving in the $-x$ direction ($V_{f,x} = -3000\\,\\text{m/s}$):\n\n$$m_{\\text{sat}}a_{\\text{sat}} = -\\dot{m}_f(-V_f) = \\dot{m}_f V_f$$\n\n3. **Compute acceleration, velocity change, and thrust:**\n\n$$a_{\\text{sat}} = \\frac{\\dot{m}_f V_f}{m_{\\text{sat}}} = \\frac{(50)(3000)}{5000} = 30\\,\\text{m/s}^2$$\n$$\\Delta V_{\\text{sat}} = a_{\\text{sat}}\\Delta t = (30)(2) = 60\\,\\text{m/s}$$\n$$\\text{Thrust} = \\dot{m}_f V_f = (50\\,\\text{kg/s})(3000\\,\\text{m/s}) = 150\\,000\\,\\text{N} = 150\\,\\text{kN}$$\n\n*(Forgetting to divide $100\\,\\text{kg}$ by $\\Delta t = 2\\,\\text{s}$ doubles every quantity to option B.)*\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-6*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-6",
+      "tags": ["no-external-forces", "rocket-propulsion", "linear-momentum"]
+    },
+    {
+      "key": "cengel-13-ex8-water-pipe-base-moment",
+      "type": "mcq",
+      "prompt": "Water ($\\rho = 1000\\,\\text{kg/m}^3$) is pumped up through a $10\\,\\text{cm}$-diameter L-shaped pipe consisting of a $2\\,\\text{m}$-long vertical section and a $1\\,\\text{m}$-long horizontal section discharging horizontally to atmosphere at $3\\,\\text{m/s}$. The filled horizontal section has a mass of $12\\,\\text{kg/m}$. Taking counterclockwise moments as positive, what is the reaction moment $M_A$ exerted by the concrete base on the pipe at point $A$?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-38-water-pipe.png",
+      "options": [
+        { "label": "A", "text": "$M_A = +200.3\\,\\text{N}\\cdot\\text{m}$ (counterclockwise)", "correct": false },
+        { "label": "B", "text": "$M_A = -141.4\\,\\text{N}\\cdot\\text{m}$ (clockwise)", "correct": false },
+        { "label": "C", "text": "$M_A = +82.5\\,\\text{N}\\cdot\\text{m}$ (counterclockwise)", "correct": false },
+        { "label": "D", "text": "$M_A = -82.5\\,\\text{N}\\cdot\\text{m}$ (clockwise)", "correct": true }
+      ],
+      "solution": "1. **Mass flow rate and weight of the $1\\,\\text{m}$ horizontal section:**\n\n$$\\dot{m} = \\rho A_c V = (1000)\\left[\\frac{\\pi(0.10)^2}{4}\\right](3) = 23.56\\,\\text{kg/s}$$\n$$W = (12\\,\\text{kg/m})(1\\,\\text{m})(9.81\\,\\text{m/s}^2) = 117.7\\,\\text{N} \\approx 118\\,\\text{N}$$\n\n2. **Scalar angular momentum equation about base point $A$ (CCW positive, Eq. 13-52):** All forces and momentum fluxes passing through $A$ have zero moment arm. The weight $W$ acts downward at horizontal moment arm $r_W = 0.5\\,\\text{m}$ (CW, negative), and the exit jet $\\dot{m}V_2$ acts horizontally to the right at vertical moment arm $r_{\\text{jet}} = 2\\,\\text{m}$ (CW, negative):\n\n$$M_A - r_W W = -r_{\\text{jet}}\\dot{m}V_2$$\n$$M_A = (0.5)(117.7) - (2)(23.56)(3) = 58.9 - 141.4 = -82.5\\,\\text{N}\\cdot\\text{m}$$\n\nThe negative sign confirms that the concrete base applies a $82.5\\,\\text{N}\\cdot\\text{m}$ **clockwise** reaction moment on the pipe stem.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-8*",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-8",
+      "tags": ["angular-momentum", "reaction-moment", "pipe-bend"]
+    },
+    {
+      "key": "cengel-13-ex9-sprinkler-torque-power",
+      "type": "mcq",
+      "prompt": "A four-armed horizontal lawn sprinkler coupled to an electric generator receives water ($\\rho = 1000\\,\\text{kg/m}^3$) axially at a total flow rate of $20\\,\\text{L/s}$ and discharges it tangentially through four identical $1\\,\\text{cm}$-diameter nozzles located at radius $r = 0.6\\,\\text{m}$ from the shaft axis. If the sprinkler rotates steadily at $300\\,\\text{rpm}$ and losses are neglected, what are the shaft torque $T_{\\text{shaft}}$ and electric power $\\dot{W}$ generated?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-39-sprinkler.png",
+      "options": [
+        { "label": "A", "text": "$T_{\\text{shaft}} = 764\\,\\text{N}\\cdot\\text{m}$ and $\\dot{W} = 24.0\\,\\text{kW}$", "correct": false },
+        { "label": "B", "text": "$T_{\\text{shaft}} = 537.7\\,\\text{N}\\cdot\\text{m}$ and $\\dot{W} = 16.9\\,\\text{kW}$", "correct": true },
+        { "label": "C", "text": "$T_{\\text{shaft}} = 990\\,\\text{N}\\cdot\\text{m}$ and $\\dot{W} = 31.1\\,\\text{kW}$", "correct": false },
+        { "label": "D", "text": "$T_{\\text{shaft}} = 134.4\\,\\text{N}\\cdot\\text{m}$ and $\\dot{W} = 4.22\\,\\text{kW}$", "correct": false }
+      ],
+      "solution": "1. **Jet velocity relative to each nozzle:** Each of the 4 nozzles carries $\\dot{V}_{\\text{nozzle}} = 20/4 = 5\\,\\text{L/s} = 0.005\\,\\text{m}^3\\text{/s}$:\n\n$$V_{\\text{jet}} = \\frac{0.005}{\\pi(0.01)^2/4} = 63.66\\,\\text{m/s}$$\n\n2. **Nozzle tangential velocity and absolute exit velocity:**\n\n$$\\omega = 2\\pi\\dot{n} = 2\\pi\\left(\\frac{300}{60}\\right) = 31.42\\,\\text{rad/s}, \\qquad V_{\\text{nozzle}} = r\\omega = (0.6)(31.42) = 18.85\\,\\text{m/s}$$\n$$V_r = V_{\\text{jet}} - V_{\\text{nozzle}} = 63.66 - 18.85 = 44.81\\,\\text{m/s}$$\n\n3. **Shaft torque and electric power (Eq. 13-52):** With $\\dot{m}_{\\text{total}} = 20\\,\\text{kg/s}$ and zero inlet angular momentum:\n\n$$T_{\\text{shaft}} = r\\dot{m}_{\\text{total}}V_r = (0.6)(20)(44.81) = 537.7\\,\\text{N}\\cdot\\text{m}$$\n$$\\dot{W} = \\omega T_{\\text{shaft}} = (31.42)(537.7) = 16\\,895\\,\\text{W} \\approx 16.9\\,\\text{kW}$$\n\n*(Forgetting to subtract $r\\omega$ gives option A; adding $r\\omega$ gives option C; counting only one arm gives option D.)*\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-9*",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-9",
+      "tags": ["angular-momentum", "sprinkler-turbine", "shaft-power"]
+    },
+    {
+      "key": "cengel-13-ex9-sprinkler-limiting-cases",
+      "type": "mcq",
+      "prompt": "Consider the two limiting operating cases for the four-armed lawn sprinkler of Example 13-9 ($\\dot{m}_{\\text{total}} = 20\\,\\text{kg/s}$, $r = 0.6\\,\\text{m}$, relative jet exit velocity $V_{\\text{jet}} = 63.66\\,\\text{m/s}$): (1) the shaft is locked stationary ($\\omega = 0$), and (2) the shaft is disconnected from the generator ($T_{\\text{shaft}} = 0$, zero friction). What are the maximum (locked-rotor) torque $T_{\\text{max}}$ and the free-spinning rotational speed $\\dot{n}_{\\text{free}}$?",
+      "image": "/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-39-sprinkler.png",
+      "options": [
+        { "label": "A", "text": "$T_{\\text{max}} = 537.7\\,\\text{N}\\cdot\\text{m}$ and $\\dot{n}_{\\text{free}} = 600\\,\\text{rpm}$", "correct": false },
+        { "label": "B", "text": "$T_{\\text{max}} = 764\\,\\text{N}\\cdot\\text{m}$ and $\\dot{n}_{\\text{free}} = 507\\,\\text{rpm}$", "correct": false },
+        { "label": "C", "text": "$T_{\\text{max}} = 764\\,\\text{N}\\cdot\\text{m}$ and $\\dot{n}_{\\text{free}} = 1013\\,\\text{rpm}$", "correct": true },
+        { "label": "D", "text": "$T_{\\text{max}} = 1273\\,\\text{N}\\cdot\\text{m}$ and $\\dot{n}_{\\text{free}} = 1013\\,\\text{rpm}$", "correct": false }
+      ],
+      "solution": "From the sprinkler angular momentum relation $T_{\\text{shaft}} = r\\dot{m}_{\\text{total}}(V_{\\text{jet}} - r\\omega)$:\n\n1. **Locked rotor ($\\omega = 0$):** $V_{\\text{nozzle}} = 0$, so the torque reaches its maximum:\n\n$$T_{\\text{max}} = r\\dot{m}_{\\text{total}}V_{\\text{jet}} = (0.6\\,\\text{m})(20\\,\\text{kg/s})(63.66\\,\\text{m/s}) = 763.9\\,\\text{N}\\cdot\\text{m} \\approx 764\\,\\text{N}\\cdot\\text{m}$$\n\n2. **Free-spinning ($T_{\\text{shaft}} = 0$):** Setting $V_{\\text{jet}} - r\\omega = 0$ gives $r\\omega = V_{\\text{jet}} = 63.66\\,\\text{m/s}$, so:\n\n$$\\dot{n}_{\\text{free}} = \\frac{\\omega}{2\\pi} = \\frac{V_{\\text{jet}}}{2\\pi r}\\left(\\frac{60\\,\\text{s}}{1\\,\\text{min}}\\right) = \\frac{63.66}{2\\pi(0.6)}(60) = 1013\\,\\text{rpm}$$\n\n*(Note: Maximum power occurs halfway between these limits, at about $507\\,\\text{rpm}$ — the distractor in option B.)*\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-9 Discussion*",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 13, Example 13-9 Discussion",
+      "tags": ["angular-momentum", "sprinkler-turbine", "limiting-cases"]
+    }
+  ]
+}

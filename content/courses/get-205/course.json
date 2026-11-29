@@ -2,32 +2,56 @@
   "code": "GET 205",
   "slug": "get-205",
   "title": "Fundamentals of Fluid Mechanics",
-  "description": "Master fluid properties, hydrostatics, manometry, forces on submerged surfaces, buoyancy, Bernoulli's equation, pipe flow measurement, and dimensional analysis.",
+  "description": "Master fluid properties, pressure and manometry, hydrostatic forces on plane and curved surfaces, buoyancy and stability, fluids in rigid-body motion, conservation of mass, Bernoulli and energy equations, control-volume momentum analysis, and laminar and turbulent pipe flow.",
+  "retireLegacyQuestions": true,
   "topics": [
     {
       "slug": "fluid-properties-and-hydrostatics",
       "topicId": "22222222-2222-4222-8222-222222220205",
-      "title": "Fluid Properties, Hydrostatic Pressure & Manometry",
+      "title": "Fluid Properties, Pressure & Manometry",
       "order": 1,
-      "ccmasRef": "Fluid properties; hydrostatics, pressure measurement & forces on submerged surfaces",
+      "ccmasRef": "Classification of fluid flows; no-slip condition; vapor pressure and cavitation; viscosity; surface tension and capillarity; pressure, manometers, and barometers",
+      "bookRef": "Çengel, Turner & Cimbala · Ch. 10 (§10-1–10-6) & Ch. 2 (§2-8–2-10)",
       "status": "published",
       "isFree": true
     },
     {
       "slug": "buoyancy-and-stability",
       "topicId": "22222222-2222-4222-8222-222222250002",
-      "title": "Buoyancy, Archimedes' Principle & Stability of Floating Bodies",
+      "title": "Fluid Statics: Hydrostatic Forces, Buoyancy & Stability",
       "order": 2,
-      "ccmasRef": "Buoyancy, Archimedes' principle & stability of floating and submerged bodies",
+      "ccmasRef": "Hydrostatic forces on submerged plane and curved surfaces; buoyancy and stability; fluids in rigid-body motion",
+      "bookRef": "Çengel, Turner & Cimbala · Ch. 11 (§11-1–11-5)",
       "status": "published",
       "isFree": true
     },
     {
       "slug": "continuity-and-bernoulli",
       "topicId": "22222222-2222-4222-8222-222222250003",
-      "title": "Continuity, Bernoulli's Equation & Flow Measurement",
+      "title": "Conservation of Mass, Bernoulli & Energy Equations",
       "order": 3,
-      "ccmasRef": "Control-volume continuity; Bernoulli's equation, Venturi meters & Pitot tubes",
+      "ccmasRef": "Conservation of mass principle; mechanical energy and efficiency; Bernoulli equation and applications; steady-flow energy equation and head loss",
+      "bookRef": "Çengel, Turner & Cimbala · Ch. 4 (§4-5) & Ch. 12 (§12-1–12-4)",
+      "status": "published",
+      "isFree": true
+    },
+    {
+      "slug": "momentum-analysis-of-flow-systems",
+      "topicId": "22222222-2222-4222-8222-222222250004",
+      "title": "Momentum Analysis of Flow Systems",
+      "order": 4,
+      "ccmasRef": "Newton's laws and conservation of momentum; Reynolds transport theorem; control-volume forces; linear and angular momentum equations",
+      "bookRef": "Çengel, Turner & Cimbala · Ch. 13 (§13-1–13-6)",
+      "status": "published",
+      "isFree": true
+    },
+    {
+      "slug": "flow-in-pipes",
+      "topicId": "22222222-2222-4222-8222-222222250005",
+      "title": "Flow in Pipes",
+      "order": 5,
+      "ccmasRef": "Laminar and turbulent pipe flow; Reynolds number; entrance region; Darcy-Weisbach equation, Moody chart, Colebrook equation, and minor losses",
+      "bookRef": "Çengel, Turner & Cimbala · Ch. 14 (§14-1–14-6)",
       "status": "published",
       "isFree": true
     }

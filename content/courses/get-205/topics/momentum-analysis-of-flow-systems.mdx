@@ -1,0 +1,413 @@
+---
+title: "Momentum Analysis of Flow Systems"
+order: 4
+topicId: "22222222-2222-4222-8222-222222250004"
+courseCode: "GET 205"
+courseSlug: "get-205"
+ccmasRef: "Newton's laws and conservation of momentum; Reynolds transport theorem; control-volume forces; linear and angular momentum equations"
+textbookRef: "Çengel, Turner & Cimbala · Ch. 13 (§13-1–13-6)"
+outcomes:
+  - "Relate system (Lagrangian) and control-volume (Eulerian) rates of change using the Reynolds transport theorem for fixed, moving, and deforming control volumes"
+  - "Select an optimal control volume and resolve body, gage-pressure, viscous, and reaction forces acting on it"
+  - "Evaluate the momentum-flux correction factor $\\beta$ and apply the steady and unsteady linear momentum equations to pipe bends, nozzles, water jets, moving vanes, and propulsion systems"
+  - "Apply the control-volume angular momentum equation to determine reaction moments on piping assemblies and torque and power output of rotating sprinkler turbines"
+  - "Use Euler's turbine formula to analyze torque and shaft power in radial-flow turbomachines such as centrifugal pumps and blowers"
+status: "published"
+isFree: true
+---
+
+## Overview
+
+Engineering fluid-flow problems can be solved through three broad approaches: differential analysis (exact partial differential equations, usually requiring numerical solvers), experimental testing (accurate but costly), and **finite control volume analysis**. Control volume momentum analysis yields fast, reliable forces and moments using pen and paper without needing the detailed internal flow field.
+
+In this topic we start from Newton's laws for rigid bodies and systems, derive the **Reynolds transport theorem (RTT)** to convert system conservation laws to control volume form, discuss how to select a control volume and account for external forces (including the atmospheric-pressure cancellation rule), and apply both the **linear momentum equation** and the **angular momentum equation** to practical thermal-fluid systems.
+
+---
+
+### 13-1 Newton's Laws and Conservation of Momentum
+
+Newton's three laws of motion connect the forces acting on a body to its motion:
+
+1. **First law (inertia):** A body at rest remains at rest, and a body in motion remains in motion at constant velocity in a straight path when the net force acting on it is zero.
+2. **Second law (linear momentum):** The acceleration of a body is proportional to the net force acting on it and inversely proportional to its mass—equivalently, *the rate of change of the linear momentum of a body equals the net force acting on it*.
+3. **Third law (action–reaction):** When one body exerts a force on a second body, the second body exerts an equal and opposite force on the first. Consequently, the sign of an exposed reaction force depends on which body is chosen as the system.
+
+<RuleBox kind="formula" title="§13-1 Linear and Angular Momentum Laws for Rigid Bodies">
+For a rigid body of mass $m$ moving with velocity $\vec{V}$, the **linear momentum** is $m\vec{V}$, and Newton's second law is:
+
+$$\vec{F} = m\vec{a} = m\frac{d\vec{V}}{dt} = \frac{d(m\vec{V})}{dt} \qquad \text{(13–1)}$$
+
+When $\vec{F} = 0$, $m\vec{V} = \text{constant}$ (**conservation of linear momentum**). Because Eq. (13–1) is a vector equation, it can be written in scalar form along any coordinate axis, e.g., $F_x = ma_x = d(mV_x)/dt$.
+
+For a rigid body with moment of inertia $I$, angular velocity $\vec{\omega}$, and angular acceleration $\vec{\alpha}$, the **angular momentum** is $\vec{H} = I\vec{\omega}$, and the rotational counterpart of Newton's second law is:
+
+$$\vec{M} = I\vec{\alpha} = I\frac{d\vec{\omega}}{dt} = \frac{d(I\vec{\omega})}{dt} = \frac{d\vec{H}}{dt} \qquad \text{(13–2)}$$
+
+About a fixed $x$-axis, Eq. (13–2) takes the scalar form:
+
+$$M_x = I_x\frac{d\omega_x}{dt} = \frac{dH_x}{dt} \qquad \text{(13–3)}$$
+
+When the net torque $\vec{M} = 0$, the total angular momentum remains constant ($I\omega = \text{constant}$, **conservation of angular momentum**).
+</RuleBox>
+
+---
+
+### 13-2 The Reynolds Transport Theorem
+
+Fundamental laws of mechanics (conservation of mass, linear momentum, angular momentum, and energy) are naturally stated for a **system** (closed system)—a fixed quantity of matter whose boundary moves and deforms with the fluid (Lagrangian viewpoint). In fluid mechanics it is far more convenient to analyze a **control volume** (open system)—a chosen region in space bounded by a **control surface (CS)** across which mass can flow (Eulerian viewpoint).
+
+The **Reynolds transport theorem (RTT)** links the time rate of change of any extensive property $B$ (with corresponding intensive property $b = B/m$) for a system to the rate of change inside a control volume plus the net flux of $B$ across the control surface.
+
+<DiagramFigure
+  src="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-06-rtt-cv.png"
+  caption="Çengel Fig. 13–6 — A moving system (hatched) and fixed control volume (shaded) that coincide at time t; at t + Δt the system occupies CV − I + II."
+/>
+
+Consider fluid flowing through a diverging streamtube with a fixed CV between sections (1) and (2). At time $t$, the system coincides with the CV, so $B_{\text{sys},t} = B_{\text{CV},t}$. At time $t + \Delta t$, the system has moved to occupy $\text{CV} - \text{I} + \text{II}$:
+
+$$B_{\text{sys},t+\Delta t} = B_{\text{CV},t+\Delta t} - B_{\text{I},t+\Delta t} + B_{\text{II},t+\Delta t} \qquad \text{(13–4)}$$
+
+Subtracting $B_{\text{sys},t}$ from both sides, dividing by $\Delta t$, and taking the limit $\Delta t \to 0$ gives:
+
+$$\frac{dB_{\text{sys}}}{dt} = \frac{dB_{\text{CV}}}{dt} - \dot{B}_{\text{in}} + \dot{B}_{\text{out}} = \frac{dB_{\text{CV}}}{dt} - b_1 \rho_1 V_1 A_1 + b_2 \rho_2 V_2 A_2 \qquad \text{(13–6, 13–7)}$$
+
+To generalize to arbitrary 3-D geometries with multiple inlets/outlets and nonuniform properties, we introduce the outward unit normal vector $\vec{n}$ on each differential control surface area $dA$. Because $\vec{V} \cdot \vec{n} = |\vec{V}|\cos\theta$, the dot product is positive for outflow ($\theta < 90^\circ$), negative for inflow ($\theta > 90^\circ$), and zero for tangential flow ($\theta = 90^\circ$).
+
+<DiagramFigure
+  src="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-08-inflow-outflow.png"
+  caption="Çengel Fig. 13–8 — Sign of the normal velocity component V · n across a differential area dA of a control surface."
+/>
+
+<RuleBox kind="theorem" title="§13-2 The Reynolds Transport Theorem (RTT)">
+With $B_{\text{CV}} = \int_{\text{CV}} \rho b\,dV$ and $\dot{B}_{\text{net}} = \dot{B}_{\text{out}} - \dot{B}_{\text{in}} = \int_{\text{CS}} \rho b (\vec{V}\cdot\vec{n})\,dA$:
+
+- **Fixed control volume:**
+
+$$\frac{dB_{\text{sys}}}{dt} = \frac{d}{dt}\int_{\text{CV}} \rho b\,dV + \int_{\text{CS}} \rho b (\vec{V}\cdot\vec{n})\,dA = \int_{\text{CV}} \frac{\partial}{\partial t}(\rho b)\,dV + \int_{\text{CS}} \rho b (\vec{V}\cdot\vec{n})\,dA \qquad \text{(13–10, 13–11)}$$
+
+- **Moving and/or deforming (nonfixed) control volume:** Replace $\vec{V}$ in the surface integral with the **relative velocity** $\vec{V}_r = \vec{V} - \vec{V}_{\text{CS}}$ (where $\vec{V}_{\text{CS}}$ is the local velocity of the control surface):
+
+$$\frac{dB_{\text{sys}}}{dt} = \frac{d}{dt}\int_{\text{CV}} \rho b\,dV + \int_{\text{CS}} \rho b (\vec{V}_r\cdot\vec{n})\,dA \qquad \text{(13–13)}$$
+
+- **Special Case 1 — Steady flow:** The CV storage derivative vanishes:
+
+$$\frac{dB_{\text{sys}}}{dt} = \int_{\text{CS}} \rho b (\vec{V}\cdot\vec{n})\,dA \qquad \text{(13–15)}$$
+
+- **Special Case 2 — Uniform inlets and outlets:** Replacing the surface integral with sums over well-defined inlets and outlets (using $\dot{m} = \rho V A$ relative to the CS):
+
+$$\frac{dB_{\text{sys}}}{dt} = \frac{d}{dt}\int_{\text{CV}} \rho b\,dV + \sum_{\text{out}} \dot{m}b - \sum_{\text{in}} \dot{m}b \qquad \text{(13–17)}$$
+</RuleBox>
+
+#### Application: Conservation of Mass from RTT
+
+Setting $B = m$ gives $b = m/m = 1$. Since the mass of a closed system is constant ($dm_{\text{sys}}/dt = 0$), Eq. (13–10) yields the general control-volume **conservation of mass** equation:
+
+$$\frac{d}{dt}\int_{\text{CV}} \rho\,dV + \int_{\text{CS}} \rho(\vec{V}\cdot\vec{n})\,dA = 0 \qquad \text{(13–18)}$$
+
+For discrete inlets and outlets, this becomes $\dfrac{dm_{\text{CV}}}{dt} = \sum_{\text{in}} \dot{m} - \sum_{\text{out}} \dot{m}$ (Eq. 13–20), and for steady flow $\sum_{\text{in}} \dot{m} = \sum_{\text{out}} \dot{m}$.
+
+---
+
+### 13-3 Choosing a Control Volume
+
+A control volume is an arbitrary region in space chosen to simplify bookkeeping of mass, momentum, or angular momentum. Depending on the hardware, we select one of three types:
+
+- **Fixed control volume** ($\vec{V}_{\text{CS}} = 0$): Best for stationary hardware anchored to the ground (such as a tripod-mounted fire nozzle or stationary pipe elbow). Fluid velocity relative to the ground equals velocity relative to the control surface.
+- **Moving (nondeforming) control volume** ($\vec{V}_{\text{CS}} = \vec{V}_{\text{CV}} = \text{constant}$): Ideal for steadily moving vehicles such as a cruising airplane or moving cart. The flow crossing the control surface must be evaluated using the vector **relative velocity** $\vec{V}_r = \vec{V} - \vec{V}_{\text{CV}}$. For example, if an airplane cruises at $500\,\text{km/h}$ to the left ($\vec{V}_{\text{CV}} = -500\vec{i}\,\text{km/h}$) while exhaust gases move at $800\,\text{km/h}$ to the right relative to the ground ($\vec{V} = 800\vec{i}\,\text{km/h}$), the exhaust leaves the nozzle at $\vec{V}_r = 800\vec{i} - (-500\vec{i}) = 1300\vec{i}\,\text{km/h}$.
+- **Deforming control volume**: Used when part of the boundary moves relative to another part (such as gas inside a reciprocating piston-cylinder assembly), where $\vec{V}_r = \vec{V} - \vec{V}_{\text{CS}}$ on the moving face.
+
+<DiagramFigure
+  src="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-13-cv-types.png"
+  caption="Çengel Fig. 13–13 — Examples of (a) fixed, (b) moving, and (c) deforming control volumes."
+/>
+
+---
+
+### 13-4 Forces Acting on a Control Volume
+
+The resultant external force $\sum\vec{F}$ acting on a control volume at any instant is the vector sum of **body forces** (acting throughout the volume, primarily gravity/weight) and **surface forces** (acting on the control surface: pressure forces, viscous shear forces, and reaction forces at solid cuts):
+
+<RuleBox kind="working-rule" title="§13-4 Force Decomposition and Gage-Pressure Simplification">
+$$\underbrace{\sum\vec{F}}_{\text{total force}} = \underbrace{\sum\vec{F}_{\text{gravity}}}_{\text{body force}} + \underbrace{\sum\vec{F}_{\text{pressure}} + \sum\vec{F}_{\text{viscous}} + \sum\vec{F}_{\text{other}}}_{\text{surface forces}} \qquad \text{(13–22)}$$
+
+1. **Expose only what you need:** Only *external* forces crossing the control surface appear in $\sum\vec{F}$. Slicing the control surface *outside* solid walls and directly through mounting bolts, flanges, or supports keeps internal wall pressures and viscous stresses inside the CV so they cancel out automatically.
+2. **Work with gage pressures:** Uniform atmospheric pressure $P_{\text{atm}}$ acting over the entire closed control surface produces zero net force in every direction. Subtracting $P_{\text{atm}}$ everywhere lets us use **gage pressures** on every inlet/outlet and completely ignore pressure forces on any subsonic outlet discharging into the atmosphere ($P_{\text{gage}} = 0$).
+</RuleBox>
+
+<DiagramFigure
+  src="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-15-gage-pressure.png"
+  caption="Çengel Fig. 13–15 — Atmospheric pressure acts uniformly in all directions and cancels out on a closed control surface, leaving only gage pressures."
+/>
+
+<DiagramFigure
+  src="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-16-faucet-cv.png"
+  caption="Çengel Fig. 13–16 — Wise control-volume choice: CV B encloses the entire faucet and cuts the flange bolts, exposing only the flange reaction force, inlet gage pressure, and total weight."
+/>
+
+---
+
+### 13-5 The Linear Momentum Equation
+
+For a system in an **inertial reference frame** (stationary or moving at constant velocity), Newton's second law is $\sum\vec{F} = \dfrac{d}{dt}\int_{\text{sys}} \rho\vec{V}\,dV$ (Eq. 13–24). Substituting the extensive property $B = m\vec{V}$ and intensive property $b = \vec{V}$ into the Reynolds transport theorem (Eq. 13–13) gives the control-volume **linear momentum equation**.
+
+<RuleBox kind="formula" title="§13-5 Control-Volume Linear Momentum Equations">
+- **General (fixed, moving, or deforming CV):**
+
+$$\sum\vec{F} = \frac{d}{dt}\int_{\text{CV}} \rho\vec{V}\,dV + \int_{\text{CS}} \rho\vec{V}(\vec{V}_r\cdot\vec{n})\,dA \qquad \text{(13–26)}$$
+
+  *(Note: $\vec{V}$ is the absolute velocity in an inertial frame, while $\vec{V}_r = \vec{V} - \vec{V}_{\text{CS}}$ gives the mass flow rate crossing the control surface. For a fixed CV, $\vec{V}_r = \vec{V}$, giving Eq. 13–27.)*
+
+- **Steady flow (integral form):**
+
+$$\sum\vec{F} = \int_{\text{CS}} \rho\vec{V}(\vec{V}_r\cdot\vec{n})\,dA \qquad \text{(13–28)}$$
+
+- **Momentum-flux correction factor $\beta$:** When velocity is nonuniform across an inlet or outlet of cross-sectional area $A_c$ (with uniform density and unidirectional velocity normal to $A_c$), the exact momentum flux is written algebraically using the dimensionless factor $\beta \ge 1$:
+
+$$\int_{A_c} \rho\vec{V}(\vec{V}\cdot\vec{n})\,dA_c = \beta \dot{m}\vec{V}_m, \qquad \beta = \frac{1}{A_c}\int_{A_c} \left(\frac{V}{V_m}\right)^2 dA_c \qquad \text{(13–32, 13–34)}$$
+
+  Typical values: $\beta = 1$ (uniform flow), $\beta = \dfrac{4}{3} \approx 1.333$ (fully developed laminar pipe flow), and $\beta \approx 1.01\text{–}1.04$ (fully developed turbulent pipe flow).
+
+- **Algebraic form for a fixed CV (unsteady and steady):**
+
+$$\sum\vec{F} = \frac{d}{dt}\int_{\text{CV}} \rho\vec{V}\,dV + \sum_{\text{out}} \beta\dot{m}\vec{V} - \sum_{\text{in}} \beta\dot{m}\vec{V} \qquad \text{(13–31)}$$
+
+$$\text{Steady flow:} \qquad \sum\vec{F} = \sum_{\text{out}} \beta\dot{m}\vec{V} - \sum_{\text{in}} \beta\dot{m}\vec{V} \qquad \text{(13–35)}$$
+
+- **Steady flow with one inlet (1) and one outlet (2):**
+
+$$\sum\vec{F} = \dot{m}(\beta_2\vec{V}_2 - \beta_1\vec{V}_1), \qquad \sum F_x = \dot{m}(\beta_2 V_{2,x} - \beta_1 V_{1,x}) \qquad \text{(13–36, 13–37)}$$
+
+- **No external forces (propulsion / rockets):** When $\sum\vec{F} = 0$ and $m_{\text{CV}} = \text{constant}$, the CV accelerates like a rigid body subjected to a thrust force:
+
+$$0 = \frac{d(m\vec{V})_{\text{CV}}}{dt} + \sum_{\text{out}} \beta\dot{m}\vec{V} - \sum_{\text{in}} \beta\dot{m}\vec{V} \implies (m\vec{a})_{\text{CV}} = \sum_{\text{in}} \beta\dot{m}\vec{V} - \sum_{\text{out}} \beta\dot{m}\vec{V} \qquad \text{(13–38, 13–39)}$$
+</RuleBox>
+
+#### Worked Examples (§13-5)
+
+<StepRevealExample
+  title="Example 13-1 — Momentum-Flux Correction Factor for Laminar Pipe Flow"
+  source="Çengel, Turner & Cimbala, Ch. 13, Example 13-1"
+  figure="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-21-laminar-beta.png"
+  problem="Consider fully developed laminar flow through a very long straight section of round pipe of inner radius $R$, whose parabolic axial velocity profile is $V = 2V_m\left(1 - \frac{r^2}{R^2}\right)$, where $V_m$ is the mean velocity. Calculate the momentum-flux correction factor $\beta$ through a cross section normal to the pipe axis."
+  steps={[
+    "Start from the definition of the momentum-flux correction factor (Eq. 13-34) with cross-sectional area $A_c = \\pi R^2$ and annular differential area $dA_c = 2\\pi r\\,dr$: $\\beta = \\frac{1}{A_c}\\int_{A_c} \\left(\\frac{V}{V_m}\\right)^2 dA_c$.",
+    "Substitute $\\frac{V}{V_m} = 2\\left(1 - \\frac{r^2}{R^2}\\right)$: $\\beta = \\frac{1}{\\pi R^2}\\int_0^R 4\\left(1 - \\frac{r^2}{R^2}\\right)^2 (2\\pi r\\,dr) = \\frac{4}{\\pi R^2}\\int_0^R \\left(1 - \\frac{r^2}{R^2}\\right)^2 2\\pi r\\,dr$.",
+    "Introduce the substitution $y = 1 - \\frac{r^2}{R^2}$, so $dy = -\\frac{2r\\,dr}{R^2}$ (giving $2\\pi r\\,dr = -\\pi R^2\\,dy$). The limits transform to $y = 1$ at $r = 0$ and $y = 0$ at $r = R$.",
+    "Evaluate the integral: $\\beta = -4\\int_1^0 y^2\\,dy = -4\\left[\\frac{y^3}{3}\\right]_1^0 = -4\\left(0 - \\frac{1}{3}\\right) = \\frac{4}{3} \\approx 1.333$."
+  ]}
+  answer="$\beta = \frac{4}{3}$ (valid for either an inlet or an outlet)"
+/>
+
+<StepRevealExample
+  title="Example 13-2 — The Force to Hold a Deflector Elbow in Place"
+  source="Çengel, Turner & Cimbala, Ch. 13, Example 13-2"
+  figure="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-25-deflector-elbow.png"
+  problem="A reducing elbow deflects water ($\rho = 1000\,\text{kg/m}^3$) flowing at $\dot{m} = 14\,\text{kg/s}$ in a horizontal pipe upward by $\theta = 30^\circ$ while accelerating it and discharging into the atmosphere. The cross-sectional areas are $A_1 = 113\,\text{cm}^2$ at the inlet and $A_2 = 7\,\text{cm}^2$ at the exit, and the exit center lies $30\,\text{cm}$ above the inlet center. Neglecting friction, weight of the elbow and water, and taking $\beta \approx 1$, determine (a) the gage pressure at the center of the inlet and (b) the anchoring force components $(F_{Rx}, F_{Rz})$ needed to hold the elbow in place."
+  steps={[
+    "Compute inlet and exit velocities from continuity ($\\dot{m} = \\rho A V$): $V_1 = \\frac{14}{(1000)(0.0113)} = 1.24\\,\\text{m/s}$ and $V_2 = \\frac{14}{(1000)(7 \\times 10^{-4})} = 20.0\\,\\text{m/s}$.",
+    "Part (a): Apply Bernoulli's equation along the centerline from inlet (1, $z_1 = 0$) to atmospheric outlet (2, $P_2 = P_{\\text{atm}}$, $z_2 = 0.30\\,\\text{m}$): $P_{1,\\text{gage}} = P_1 - P_{\\text{atm}} = \\rho g\\left(\\frac{V_2^2 - V_1^2}{2g} + z_2 - z_1\\right) = (1000)(9.81)\\left(\\frac{20.0^2 - 1.24^2}{2(9.81)} + 0.30\\right) = 202.2\\,\\text{kPa}$ (gage).",
+    "Part (b): Choose the elbow and its enclosed water as the fixed CV, assume $F_{Rx}$ and $F_{Rz}$ act in the $+x$ and $+z$ directions, and use gage pressures ($P_{2,\\text{gage}} = 0$). Write Eq. (13-35) along $x$ and $z$: $F_{Rx} + P_{1,\\text{gage}}A_1 = \\dot{m}V_2\\cos 30^\\circ - \\dot{m}V_1$ and $F_{Rz} = \\dot{m}V_2\\sin 30^\\circ - 0$.",
+    "Solve for $F_{Rx}$: $F_{Rx} = \\dot{m}(V_2\\cos 30^\\circ - V_1) - P_{1,\\text{gage}}A_1 = (14)(20.0\\cos 30^\\circ - 1.24) - (202\\,200)(0.0113) = 225 - 2285 = -2060\\,\\text{N}$ (acts in the $-x$ direction).",
+    "Solve for $F_{Rz}$: $F_{Rz} = (14)(20.0\\sin 30^\\circ) = 140\\,\\text{N}$ (acts in the $+z$ direction)."
+  ]}
+  answer="(a) $P_{1,\text{gage}} = 202.2\,\text{kPa}$; (b) $F_{Rx} = -2060\,\text{N}$, $F_{Rz} = 140\,\text{N}$"
+/>
+
+<StepRevealExample
+  title="Example 13-3 — The Force to Hold a Reversing Elbow in Place"
+  source="Çengel, Turner & Cimbala, Ch. 13, Example 13-3"
+  figure="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-26-reversing-elbow.png"
+  problem="The deflector elbow in Example 13-2 ($\dot{m} = 14\,\text{kg/s}$, $A_1 = 113\,\text{cm}^2$, $A_2 = 7\,\text{cm}^2$, $\Delta z = 0.3\,\text{m}$, $V_1 = 1.24\,\text{m/s}$, $V_2 = 20.0\,\text{m/s}$, $P_{1,\text{gage}} = 202.2\,\text{kPa}$) is replaced by a $180^\circ$ reversing U-turn elbow discharging horizontally in the $-x$ direction. Determine the anchoring force needed to hold the elbow in place."
+  steps={[
+    "Because inlet and exit velocities and elevation difference are unchanged, $P_{1,\\text{gage}} = 202.2\\,\\text{kPa}$ remains the same. Neither the inlet nor exit stream has a vertical velocity component and weight is neglected, so $F_{Rz} = 0$.",
+    "Write the steady $x$-momentum equation noting that the exit velocity is in the negative $x$-direction ($V_{2,x} = -V_2$): $F_{Rx} + P_{1,\\text{gage}}A_1 = \\dot{m}(-V_2) - \\dot{m}(+V_1)$.",
+    "Solve for $F_{Rx}$: $F_{Rx} = -\\dot{m}(V_2 + V_1) - P_{1,\\text{gage}}A_1 = -(14)(20.0 + 1.24) - (202\\,200)(0.0113) = -297 - 2285 = -2582\\,\\text{N}$.",
+    "The negative sign shows the flange must exert $2582\\,\\text{N}$ in the $-x$ direction to keep the reversing elbow from separating from the pipe."
+  ]}
+  answer="$F_{Rx} = -2582\,\text{N}$, $F_{Rz} = 0$"
+/>
+
+<StepRevealExample
+  title="Example 13-4 — Water Jet Striking a Stationary Plate"
+  source="Çengel, Turner & Cimbala, Ch. 13, Example 13-4"
+  figure="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-27-jet-plate.png"
+  problem="Water accelerated by a nozzle strikes a stationary vertical flat plate normally at a mass flow rate of $\dot{m} = 10\,\text{kg/s}$ and velocity $V_1 = 20\,\text{m/s}$. After impact, the water splatters in all directions in the plane of the plate. Determine the horizontal force $F_R$ needed to hold the plate stationary."
+  steps={[
+    "Draw a fixed control volume enclosing the entire plate and cutting normally through the incoming water jet and the support bar behind the plate. The entire fluid boundary is exposed to $P_{\\text{atm}}$, so gage pressure forces are zero everywhere.",
+    "Take $+x$ along the incoming jet and draw the reaction force $F_R$ of the support bar on the CV in the $-x$ direction. Because the splattered water leaves purely in the vertical plane of the plate, $V_{2,x} = 0$ while $V_{1,x} = +V_1$.",
+    "Apply Eq. (13-35) with $\\beta \\approx 1$ along the $x$-axis: $-F_R = 0 - \\dot{m}V_1 \\implies F_R = \\dot{m}V_1$.",
+    "Substitute the given data: $F_R = (10\\,\\text{kg/s})(20\\,\\text{m/s}) = 200\\,\\text{N}$ (acting in the $-x$ direction to oppose the jet)."
+  ]}
+  answer="$F_R = 200\,\text{N}$ (in the $-x$ direction)"
+/>
+
+<StepRevealExample
+  title="Example 13-6 — Repositioning of a Satellite"
+  source="Çengel, Turner & Cimbala, Ch. 13, Example 13-6"
+  figure="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-30-satellite.png"
+  problem="An orbiting satellite of mass $m_{\text{sat}} = 5000\,\text{kg}$ travels at constant velocity $V_0$. To alter its orbit, an attached rocket steadily discharges $m_f = 100\,\text{kg}$ of solid fuel over $\Delta t = 2\,\text{s}$ at a relative velocity $V_f = 3000\,\text{m/s}$ opposite to $V_0$. Neglecting external forces and the small change in satellite mass ($\beta \approx 1$), determine (a) the acceleration of the satellite during the 2-s burn, (b) the change in velocity, and (c) the thrust exerted on the satellite."
+  steps={[
+    "Choose a control volume enclosing the satellite and take the $+x$ direction along $\\vec{V}_0$. Because there are no external forces and $m_{\\text{sat}} \\gg m_f$, Eq. (13-38) reduces to $0 = m_{\\text{sat}}\\frac{d\\vec{V}_{\\text{sat}}}{dt} + \\dot{m}_f\\vec{V}_f \\implies m_{\\text{sat}}\\frac{d\\vec{V}_{\\text{sat}}}{dt} = -\\dot{m}_f\\vec{V}_f$.",
+    "Part (a): Since the exhaust leaves in the $-x$ direction ($V_{f,x} = -V_f$) at $\\dot{m}_f = \\frac{m_f}{\\Delta t} = \\frac{100\\,\\text{kg}}{2\\,\\text{s}} = 50\\,\\text{kg/s}$, the scalar acceleration in the $+x$ direction is $a_{\\text{sat}} = \\frac{\\dot{m}_f}{m_{\\text{sat}}}V_f = \\frac{50\\,\\text{kg/s}}{5000\\,\\text{kg}}(3000\\,\\text{m/s}) = 30\\,\\text{m/s}^2$.",
+    "Part (b): For constant acceleration over $\\Delta t = 2\\,\\text{s}$, the velocity increase is $\\Delta V_{\\text{sat}} = a_{\\text{sat}}\\Delta t = (30\\,\\text{m/s}^2)(2\\,\\text{s}) = 60\\,\\text{m/s}$.",
+    "Part (c): The forward thrust equals the negative of the outgoing exhaust momentum flux: $\\text{Thrust} = F_R = -\\dot{m}_f(-V_f) = (50\\,\\text{kg/s})(3000\\,\\text{m/s}) = 150\\,000\\,\\text{N} = 150\\,\\text{kN}$."
+  ]}
+  answer="(a) $30\,\text{m/s}^2$; (b) $60\,\text{m/s}$; (c) $150\,\text{kN}$"
+/>
+
+*(Note: Examples 13-5 and 13-7 in the textbook are stated in English units and are omitted from this SI edition.)*
+
+---
+
+### 13-6 The Angular Momentum Equation
+
+Rotational devices such as sprinklers, elbows cantilevered from supports, centrifugal pumps, fans, and turbines involve moments of forces and moments of momentum. The **moment of a force** $\vec{F}$ about a point $O$ is $\vec{M} = \vec{r} \times \vec{F}$ (Eq. 13–40), with magnitude $M = Fr\sin\theta$ and direction given by the right-hand rule. Replacing $\vec{F}$ by linear momentum $m\vec{V}$ defines the **moment of momentum (angular momentum)** $\vec{H} = \vec{r} \times m\vec{V}$ (Eq. 13–42).
+
+For a system in an inertial frame, $\sum\vec{M} = \dfrac{d\vec{H}_{\text{sys}}}{dt} = \dfrac{d}{dt}\int_{\text{sys}} (\vec{r}\times\vec{V})\rho\,dV$ (Eqs. 13–44, 13–45). Setting $B = \vec{H}$ and $b = \vec{r}\times\vec{V}$ in the Reynolds transport theorem gives the control-volume **angular momentum equation**.
+
+<RuleBox kind="formula" title="§13-6 Control-Volume Angular Momentum & Euler's Turbine Formula">
+- **General control volume:**
+
+$$\sum\vec{M} = \frac{d}{dt}\int_{\text{CV}} (\vec{r}\times\vec{V})\rho\,dV + \int_{\text{CS}} (\vec{r}\times\vec{V})\rho(\vec{V}_r\cdot\vec{n})\,dA \qquad \text{(13–47)}$$
+
+  *(For a fixed CV, $\vec{V}_r = \vec{V}$, Eq. 13–48; for steady flow, the volume integral vanishes, Eq. 13–49.)*
+
+- **Steady, uniform inlets and outlets:**
+
+$$\sum\vec{M} = \sum_{\text{out}} \vec{r}\times\dot{m}\vec{V} - \sum_{\text{in}} \vec{r}\times\dot{m}\vec{V} \qquad \text{(13–51)}$$
+
+- **Scalar form about a single axis (planar problems):** Taking counterclockwise (CCW) moments as positive and clockwise (CW) moments as negative, with $r$ equal to the perpendicular moment arm from the axis to the line of action of each force or velocity vector:
+
+$$\sum M = \sum_{\text{out}} r\dot{m}V - \sum_{\text{in}} r\dot{m}V \qquad \text{(13–52)}$$
+
+- **No external moments ($\sum\vec{M} = 0$):**
+
+$$0 = \frac{d\vec{H}_{\text{CV}}}{dt} + \sum_{\text{out}} \vec{r}\times\dot{m}\vec{V} - \sum_{\text{in}} \vec{r}\times\dot{m}\vec{V} \qquad \text{(13–53)}$$
+
+- **Radial-flow turbomachines (Euler's turbine formula):** For an annular CV enclosing an impeller of inner radius $r_1$ (width $b_1$) and outer radius $r_2$ (width $b_2$) rotating at $\omega = 2\pi\dot{n}$, the normal velocities are $V_{1,n} = \dfrac{\dot{V}}{2\pi r_1 b_1}$ and $V_{2,n} = \dfrac{\dot{V}}{2\pi r_2 b_2}$ (Eq. 13–55), and only tangential velocity components $V_{1,t} = V_1\sin\alpha_1$ and $V_{2,t} = V_2\sin\alpha_2$ contribute to shaft torque:
+
+$$T_{\text{shaft}} = \dot{m}(r_2 V_{2,t} - r_1 V_{1,t}) = \dot{m}(r_2 V_2\sin\alpha_2 - r_1 V_1\sin\alpha_1) \qquad \text{(13–56, 13–57)}$$
+
+  In the idealized case where fluid tangential speed equals blade speed ($V_{1,t} = \omega r_1$, $V_{2,t} = \omega r_2$), $T_{\text{shaft,ideal}} = \dot{m}\omega(r_2^2 - r_1^2)$ (Eq. 13–58). Shaft power is:
+
+$$\dot{W}_{\text{shaft}} = \omega T_{\text{shaft}} = 2\pi\dot{n} T_{\text{shaft}}$$
+</RuleBox>
+
+<DiagramFigure
+  src="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-37-radial-flow.png"
+  caption="Çengel Fig. 13–37 — Annular control volume enclosing the impeller of a radial-flow centrifugal pump, showing normal and tangential velocity components."
+/>
+
+#### Worked Examples (§13-6)
+
+<StepRevealExample
+  title="Example 13-8 — The Moment Acting at the Base of a Water Pipe"
+  source="Çengel, Turner & Cimbala, Ch. 13, Example 13-8"
+  figure="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-38-water-pipe.png"
+  problem="Underground water ($\rho = 1000\,\text{kg/m}^3$) is pumped through a $10\,\text{cm}$-diameter pipe consisting of a $2\,\text{m}$-long vertical stem and a $1\,\text{m}$-long horizontal section discharging to atmospheric air at $V = 3\,\text{m/s}$. The filled horizontal pipe section has a mass of $12\,\text{kg}$ per meter length, and the pipe is anchored at its base (point $A$). Determine (a) the reaction moment $M_A$ acting at the base $A$ and (b) the horizontal pipe length $L$ that would make $M_A = 0$."
+  steps={[
+    "Compute the mass flow rate and weight of the $1\\,\\text{m}$ horizontal section: $\\dot{m} = \\rho A_c V = (1000)\\left[\\frac{\\pi(0.10)^2}{4}\\right](3) = 23.56\\,\\text{kg/s}$, and $W = (12\\,\\text{kg/m})(1\\,\\text{m})(9.81\\,\\text{m/s}^2) = 117.7\\,\\text{N} \\approx 118\\,\\text{N}$.",
+    "Take the entire L-shaped pipe as the fixed CV and sum moments about point $A$ using Eq. (13-52) (CCW positive). Forces and momentum flux passing through $A$ (inlet stream, vertical pipe weight, reaction forces at $A$) have zero moment arm. Only the assumed CCW reaction moment $M_A$, the weight $W$ at horizontal arm $r_W = 0.5\\,\\text{m}$ (CW, negative), and the exit jet $\\dot{m}V_2$ at vertical arm $r_{\\text{jet}} = 2\\,\\text{m}$ (CW, negative) contribute: $M_A - r_W W = -r_{\\text{jet}}\\dot{m}V_2$.",
+    "Part (a): Solve for $M_A$: $M_A = r_W W - r_{\\text{jet}}\\dot{m}V_2 = (0.5\\,\\text{m})(117.7\\,\\text{N}) - (2\\,\\text{m})(23.56\\,\\text{kg/s})(3\\,\\text{m/s}) = 58.9 - 141.4 = -82.5\\,\\text{N}\\cdot\\text{m}$. The negative sign shows the base exerts $82.5\\,\\text{N}\\cdot\\text{m}$ clockwise.",
+    "Part (b): For a horizontal section of length $L$, its weight is $wL$ (with $w = 117.7\\,\\text{N/m}$) acting at moment arm $L/2$. Setting $M_A = 0$ gives $(L/2)(wL) = r_{\\text{jet}}\\dot{m}V_2 \\implies L = \\sqrt{\\frac{2 r_{\\text{jet}}\\dot{m}V_2}{w}} = \\sqrt{\\frac{2(141.4\\,\\text{N}\\cdot\\text{m})}{117.7\\,\\text{N/m}}} = \\sqrt{2.40\\,\\text{m}^2} = 1.55\\,\\text{m}$. (Note: the 2nd-edition textbook prints $2.40\\,\\text{m}$ after omitting the final square root.)"
+  ]}
+  answer="(a) $M_A = -82.5\,\text{N}\cdot\text{m}$ ($82.5\,\text{N}\cdot\text{m}$ clockwise); (b) $L = 1.55\,\text{m}$"
+/>
+
+<StepRevealExample
+  title="Example 13-9 — Power Generation from a Sprinkler System"
+  source="Çengel, Turner & Cimbala, Ch. 13, Example 13-9"
+  figure="/diagrams/get-205/momentum-analysis-of-flow-systems-fig-13-39-sprinkler.png"
+  problem="A four-armed lawn sprinkler is connected to a generator to produce electric power. Water ($\rho = 1000\,\text{kg/m}^3 = 1\,\text{kg/L}$) enters axially at the base at $\dot{V} = 20\,\text{L/s}$ and leaves the four identical tangential nozzles (each of diameter $D_{\text{jet}} = 1\,\text{cm}$) located at a normal distance $r = 0.6\,\text{m}$ from the rotation axis. If the sprinkler rotates at $\dot{n} = 300\,\text{rpm}$ in a horizontal plane, estimate (a) the shaft torque and electric power produced, neglecting losses and drag, and (b) the locked-rotor torque and free-spinning rotational speed."
+  steps={[
+    "Each of the four identical nozzles carries $\\dot{V}_{\\text{nozzle}} = \\dot{V}/4 = 5\\,\\text{L/s} = 0.005\\,\\text{m}^3\\text{/s}$. The jet exit speed relative to the nozzle is $V_{\\text{jet}} = \\frac{\\dot{V}_{\\text{nozzle}}}{\\pi D_{\\text{jet}}^2/4} = \\frac{0.005}{\\pi(0.01)^2/4} = 63.66\\,\\text{m/s}$.",
+    "Calculate the angular velocity and tangential nozzle speed: $\\omega = 2\\pi\\dot{n} = 2\\pi\\left(\\frac{300}{60}\\right) = 31.42\\,\\text{rad/s}$ and $V_{\\text{nozzle}} = r\\omega = (0.6)(31.42) = 18.85\\,\\text{m/s}$.",
+    "Because the jet exits opposite to the nozzle rotation, the absolute jet velocity leaving the fixed disk-shaped control volume is $V_r = V_{\\text{jet}} - V_{\\text{nozzle}} = 63.66 - 18.85 = 44.81\\,\\text{m/s}$.",
+    "Apply Eq. (13-52) about the vertical axis (inlet enters along the axis, so $r_{\\text{in}} = 0$). Both the generator resisting torque $T_{\\text{shaft}}$ on the CV and the four exiting jets produce CW (negative) moments: $-T_{\\text{shaft}} = -4r\\dot{m}_{\\text{nozzle}}V_r = -r\\dot{m}_{\\text{total}}V_r$. With $\\dot{m}_{\\text{total}} = (1\\,\\text{kg/L})(20\\,\\text{L/s}) = 20\\,\\text{kg/s}$, we obtain $T_{\\text{shaft}} = (0.6)(20)(44.81) = 537.7\\,\\text{N}\\cdot\\text{m}$.",
+    "Part (a) power: $\\dot{W} = \\omega T_{\\text{shaft}} = (31.42\\,\\text{rad/s})(537.7\\,\\text{N}\\cdot\\text{m}) = 16\\,895\\,\\text{W} \\approx 16.9\\,\\text{kW}$.",
+    "Part (b) limiting cases: When locked ($\\omega = 0$), $V_r = V_{\\text{jet}} = 63.66\\,\\text{m/s}$, giving $T_{\\text{shaft,max}} = (0.6)(20)(63.66) = 764\\,\\text{N}\\cdot\\text{m}$ (zero power). When unloaded ($T_{\\text{shaft}} = 0$), $V_r = 0 \\implies r\\omega = V_{\\text{jet}}$, giving $\\dot{n} = \\frac{V_{\\text{jet}}}{2\\pi r}\\left(\\frac{60\\,\\text{s}}{1\\,\\text{min}}\\right) = \\frac{63.66}{2\\pi(0.6)}(60) = 1013\\,\\text{rpm}$."
+  ]}
+  answer="(a) $T_{\text{shaft}} = 537.7\,\text{N}\cdot\text{m}$, $\dot{W} = 16.9\,\text{kW}$; (b) $T_{\text{max}} = 764\,\text{N}\cdot\text{m}$, $\dot{n}_{\text{free}} = 1013\,\text{rpm}$"
+/>
+
+---
+
+<ExerciseSet
+  title="End-of-Chapter Practice Problems (SI)"
+  source="Çengel, Turner & Cimbala, Ch. 13 Problems"
+  items={[
+    {
+      q: "Prob. 13-24 (from 13-23): Two identical $90^\\circ$ elbows of constant diameter $D = 10\\,\\text{cm}$ and centerline radius $35\\,\\text{cm}$ are joined to form a $180^\\circ$ U-turn elbow (total elevation rise $70\\,\\text{cm}$ between inlet and exit centers). Water flows horizontally into the inlet at $25\\,\\text{kg/s}$ and discharges horizontally back to the atmosphere. Neglecting friction and the weight of the elbow and water, determine (a) the gage pressure at the center of the inlet and (b) the horizontal anchoring force needed to hold the elbow in place.",
+      a: "(a) $6.87\\,\\text{kPa}$; (b) $213\\,\\text{N}$ (acting in the $-x$ direction)",
+      figure: "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-23-elbow.png"
+    },
+    {
+      q: "Prob. 13-28: Water accelerated by a nozzle to $15\\,\\text{m/s}$ strikes the vertical back surface of a cart moving horizontally at a constant velocity of $5\\,\\text{m/s}$ in the flow direction, with a water mass flow rate of $25\\,\\text{kg/s}$ striking the cart. After impact, the water splatters in all directions in the plane of the back surface. (a) Determine the braking force needed to prevent the cart from accelerating. (b) If this force were used to generate power instead of wasting it on the brakes, determine the maximum power that can be generated.",
+      a: "(a) $250\\,\\text{N}$; (b) $1.25\\,\\text{kW}$",
+      figure: "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-28-cart.png"
+    },
+    {
+      q: "Prob. 13-37: Firemen are holding a nozzle at the end of a hose while extinguishing a fire. If the nozzle exit diameter is $6\\,\\text{cm}$ and the water flow rate is $5\\,\\text{m}^3\\text{/min}$, determine (a) the average water exit velocity and (b) the horizontal resistance force required of the firemen to hold the nozzle.",
+      a: "(a) $29.5\\,\\text{m/s}$; (b) $2457\\,\\text{N}$",
+      figure: "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-37-firemen.png"
+    },
+    {
+      q: "Prob. 13-43: A sluice gate of width $w$ controls flow in a horizontal open channel with upstream water depth $y_1$ and velocity $V_1$, and downstream depth $y_2$ and velocity $V_2$. Disregarding wall shear forces at the channel surfaces, develop a relation for the horizontal force $F_R$ acting on the sluice gate during steady, uniform flow.",
+      a: "$F_R = \\dot{m}(V_1 - V_2) + \\dfrac{w}{2}\\rho g(y_1^2 - y_2^2)$",
+      figure: "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-43-sluice-gate.png"
+    },
+    {
+      q: "Prob. 13-60: A tripod rated to provide $1800\\,\\text{N}$ of horizontal holding force supports a hose nozzle (mass $10\\,\\text{kg}$ when filled with water) directing a $5\\,\\text{cm}$-diameter horizontal water jet. A fireman stands $60\\,\\text{cm}$ behind the nozzle when the tripod suddenly collapses at $1800\\,\\text{N}$ and releases the nozzle. Determine the water jet velocity and volumetric flow rate at failure, and the nozzle velocity when it hits the fireman.",
+      a: "$30.2\\,\\text{m/s}$ ($30.3\\,\\text{m/s}$ unrounded), $0.0593\\,\\text{m}^3\\text{/s}$ ($0.0595\\,\\text{m}^3\\text{/s}$ unrounded), and $14.7\\,\\text{m/s}$",
+      figure: "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-60-tripod.png"
+    },
+    {
+      q: "Prob. 13-66: A $60\\,\\text{kg}$ ice skater stands initially at rest on frictionless ice holding a nearly weightless flexible hose that directs a $2\\,\\text{cm}$-diameter water jet horizontally at $10\\,\\text{m/s}$ parallel to her skates. Determine (a) her velocity and distance traveled in $5\\,\\text{s}$, and (b) how long it takes her to travel $5\\,\\text{m}$ and her velocity at that instant.",
+      a: "(a) $2.62\\,\\text{m/s}$, $6.54\\,\\text{m}$; (b) $4.4\\,\\text{s}$, $2.3\\,\\text{m/s}$",
+      figure: "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-66-skater.png"
+    },
+    {
+      q: "Prob. 13-67: A $150\\,\\text{kg}$ square platform with a rider and four downward-pointing $5\\,\\text{cm}$-diameter water nozzles (one at each corner) must ascend a $10\\,\\text{m}$-high building. Determine (a) the minimum water jet velocity needed to lift the system, (b) the time to rise $10\\,\\text{m}$ (and velocity at $10\\,\\text{m}$) when each nozzle discharges at $15\\,\\text{m/s}$, and (c) how much higher momentum carries the platform if the water is shut off at $10\\,\\text{m}$ and the total time available above roof level to jump onto the roof.",
+      a: "(a) $13.7\\,\\text{m/s}$; (b) $3.2\\,\\text{s}$ (velocity $6.3\\,\\text{m/s}$); (c) $2.1\\,\\text{m}$, $1.3\\,\\text{s}$",
+      figure: "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-67-platform.png"
+    },
+    {
+      q: "Prob. 13-69: A soldier (total mass $m$ with parachute and gear) opens his parachute at $t = 0$ when falling at terminal velocity $V_T$, slowing down to a steady landing velocity $V_F$ under quadratic air drag $F = kV^2$. Show that $k = mg/V_F^2$ and develop a relation for the soldier's downward velocity $V(t)$ after $t = 0$.",
+      a: "$V = V_F\\dfrac{V_T + V_F + (V_T - V_F)e^{-2gt/V_F}}{V_T + V_F - (V_T - V_F)e^{-2gt/V_F}}$",
+      figure: "/diagrams/get-205/momentum-analysis-of-flow-systems-prob-13-69-parachute.png"
+    }
+  ]}
+/>
+
+---
+
+## Common Exam Pitfalls
+
+<Callout variant="warning" title="Avoid these frequent momentum-analysis errors">
+- **Reversing outlet and inlet momentum flux:** The steady momentum equation is $\sum\vec{F} = \sum_{\text{out}}\beta\dot{m}\vec{V} - \sum_{\text{in}}\beta\dot{m}\vec{V}$ (**out minus in**, never in minus out), and every velocity component carries its algebraic coordinate sign. In a $180^\circ$ U-turn elbow, $V_{2,x} = -V_2$, so $\dot{m}(V_{2,x} - V_{1,x}) = -\dot{m}(V_2 + V_1)$—the velocities *add* in magnitude!
+- **Forgetting the inlet gage-pressure force $P_{1,\text{gage}}A_1$:** Even though atmospheric pressure cancels out on the outside of a bend and at a free discharge into air ($P_{2,\text{gage}} = 0$), the internal pressurized pipe inlet still exerts a compressive force $P_{1,\text{gage}}A_1$ *into* the control volume (which often dominates the anchoring force, as in Examples 13-2 and 13-3).
+- **Confusing force on the CV with force on the support:** $\vec{F}_R$ in $\sum\vec{F}$ is the external force exerted *by the support/bolts on the control volume*. By Newton's third law, the force exerted *by the fluid/pipe on the support* is $-\vec{F}_R$.
+- **Using absolute velocity instead of relative velocity on moving control volumes:** For a moving cart, vane, or airplane, the fluid crosses the control surface at $\vec{V}_r = \vec{V} - \vec{V}_{\text{CS}}$. For a rotating sprinkler, the absolute tangential jet exit velocity seen from a fixed CV is $V_{\text{abs}} = V_{\text{jet}} - r\omega$.
+- **Neglecting $\beta$ in laminar pipe flow:** Setting $\beta = 1$ introduces at most a $1\text{–}4\%$ error in turbulent flow, but a full $25\%$ underestimate of momentum flux in fully developed laminar pipe flow where $\beta = 4/3$.
+- **Mixing up moment arms or sign conventions in angular momentum:** Always draw the perpendicular distance $r$ from the chosen pivot axis to each force and jet line of action, and strictly enforce CCW ($+$) vs. CW ($-$) on *both* sides of $\sum M = \sum_{\text{out}} r\dot{m}V - \sum_{\text{in}} r\dot{m}V$.
+</Callout>
+
+---
+
+## Summary of Formulas
+
+<RuleBox kind="formula" title="Chapter 13 Quick Reference">
+| Relation | Equation | Eq. No. |
+|---|---|---|
+| Reynolds transport theorem (general nonfixed CV) | $\dfrac{dB_{\text{sys}}}{dt} = \dfrac{d}{dt}\int_{\text{CV}} \rho b\,dV + \int_{\text{CS}} \rho b(\vec{V}_r\cdot\vec{n})\,dA$ | (13–13) |
+| Relative velocity across moving CS | $\vec{V}_r = \vec{V} - \vec{V}_{\text{CS}}$ | (13–12) |
+| Total force on a control volume | $\sum\vec{F} = \sum\vec{F}_{\text{gravity}} + \sum\vec{F}_{\text{pressure}} + \sum\vec{F}_{\text{viscous}} + \sum\vec{F}_{\text{other}}$ | (13–22) |
+| General linear momentum equation | $\sum\vec{F} = \dfrac{d}{dt}\int_{\text{CV}} \rho\vec{V}\,dV + \int_{\text{CS}} \rho\vec{V}(\vec{V}_r\cdot\vec{n})\,dA$ | (13–26) |
+| Momentum-flux correction factor | $\beta = \dfrac{1}{A_c}\int_{A_c}\left(\dfrac{V}{V_m}\right)^2 dA_c$ ($\beta = 1$ uniform; $\frac{4}{3}$ laminar; $1.01\text{–}1.04$ turbulent) | (13–34) |
+| Steady linear momentum (algebraic) | $\sum\vec{F} = \sum_{\text{out}} \beta\dot{m}\vec{V} - \sum_{\text{in}} \beta\dot{m}\vec{V}$ | (13–35) |
+| Steady single-stream linear momentum | $\sum\vec{F} = \dot{m}(\beta_2\vec{V}_2 - \beta_1\vec{V}_1)$ | (13–36) |
+| No external forces ($m_{\text{CV}} = \text{const}$) | $(m\vec{a})_{\text{CV}} = \sum_{\text{in}}\beta\dot{m}\vec{V} - \sum_{\text{out}}\beta\dot{m}\vec{V}$ | (13–38, 13–39) |
+| General angular momentum equation | $\sum\vec{M} = \dfrac{d}{dt}\int_{\text{CV}} (\vec{r}\times\vec{V})\rho\,dV + \int_{\text{CS}} (\vec{r}\times\vec{V})\rho(\vec{V}_r\cdot\vec{n})\,dA$ | (13–47) |
+| Steady uniform angular momentum (vector & scalar) | $\sum\vec{M} = \sum_{\text{out}}\vec{r}\times\dot{m}\vec{V} - \sum_{\text{in}}\vec{r}\times\dot{m}\vec{V}, \quad \sum M = \sum_{\text{out}} r\dot{m}V - \sum_{\text{in}} r\dot{m}V$ | (13–51, 13–52) |
+| Euler's turbine formula & shaft power | $T_{\text{shaft}} = \dot{m}(r_2 V_{2,t} - r_1 V_{1,t}), \quad \dot{W}_{\text{shaft}} = \omega T_{\text{shaft}} = 2\pi\dot{n} T_{\text{shaft}}$ | (13–56) |
+</RuleBox>

@@ -1,0 +1,289 @@
+{
+  "topicSlug": "buoyancy-and-stability",
+  "questions": [
+    {
+      "key": "ch11-prob-11-10-pool-wall",
+      "type": "mcq",
+      "prompt": "An above-the-ground swimming pool is $4\\,\\text{m}$ long, $4\\,\\text{m}$ wide, and $1.5\\,\\text{m}$ high, and is filled with water ($\\rho = 1000\\,\\text{kg/m}^3$) to the rim. Determine the hydrostatic force on each vertical wall and the vertical distance of its line of action above the ground.",
+      "options": [
+        { "label": "A", "text": "$44.1\\,\\text{kN}$, acting $0.50\\,\\text{m}$ above the ground", "correct": true },
+        { "label": "B", "text": "$44.1\\,\\text{kN}$, acting $0.75\\,\\text{m}$ above the ground", "correct": false },
+        { "label": "C", "text": "$88.3\\,\\text{kN}$, acting $0.50\\,\\text{m}$ above the ground", "correct": false },
+        { "label": "D", "text": "$44.1\\,\\text{kN}$, acting $1.00\\,\\text{m}$ above the ground", "correct": false }
+      ],
+      "solution": "Atmospheric pressure acts on both the free surface and the outside of each wall, so it cancels ($P_0 = 0$). Each wall is a vertical rectangular surface of width $a = 4\\,\\text{m}$ and height $b = 1.5\\,\\text{m}$ with its top edge at the free surface ($s = 0$). From Eq. 11–12:\n$$F_R = \\rho g \\frac{b}{2} (ab) = (1000\\,\\text{kg/m}^3)(9.81\\,\\text{m/s}^2)\\left(\\frac{1.5\\,\\text{m}}{2}\\right)(4\\,\\text{m} \\times 1.5\\,\\text{m}) = 44{,}145\\,\\text{N} \\approx 44.1\\,\\text{kN}$$\nThe center of pressure lies at $y_P = \\frac{2}{3}b = 1.00\\,\\text{m}$ below the free surface, which is $b - y_P = \\frac{1}{3}b = \\frac{1.5}{3} = 0.50\\,\\text{m}$ above the ground.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–10*",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–10",
+      "tags": ["hydrostatic-force", "plane-surface", "center-of-pressure"]
+    },
+    {
+      "key": "ch11-prob-11-12-cruise-window",
+      "type": "mcq",
+      "prompt": "A room in the lower level of a cruise ship has a $30\\text{-cm}$-diameter circular window whose midpoint is $5\\,\\text{m}$ below the seawater surface ($SG = 1.025$). Determine the hydrostatic force acting on the window and the depth of the center of pressure below the free surface.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-prob-11-12.png",
+      "options": [
+        { "label": "A", "text": "$3467\\,\\text{N}$ and $5.001\\,\\text{m}$", "correct": false },
+        { "label": "B", "text": "$3554\\,\\text{N}$ and $5.001\\,\\text{m}$", "correct": true },
+        { "label": "C", "text": "$3554\\,\\text{N}$ and $5.005\\,\\text{m}$", "correct": false },
+        { "label": "D", "text": "$14{,}215\\,\\text{N}$ and $5.005\\,\\text{m}$", "correct": false }
+      ],
+      "solution": "The density of seawater is $\\rho = SG \\cdot \\rho_w = 1.025(1000) = 1025\\,\\text{kg/m}^3$. For a circle of radius $R = D/2 = 0.15\\,\\text{m}$, the area is $A = \\pi R^2 = \\pi(0.15)^2 = 0.07069\\,\\text{m}^2$ and the centroid depth is $h_C = y_C = 5\\,\\text{m}$. Atmospheric pressure cancels on both sides, so from Eq. 11–4:\n$$F_R = \\rho g h_C A = (1025)(9.81)(5)(0.07069) = 3554\\,\\text{N}$$\nUsing $I_{xx,C} = \\pi R^4 / 4$ (Fig. 11–6) in Eq. 11–7b:\n$$y_P = y_C + \\frac{I_{xx,C}}{y_C A} = y_C + \\frac{R^2}{4 y_C} = 5 + \\frac{0.15^2}{4(5)} = 5.0011\\,\\text{m} \\approx 5.001\\,\\text{m}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–12*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–12",
+      "tags": ["hydrostatic-force", "circular-surface", "center-of-pressure"]
+    },
+    {
+      "key": "ch11-prob-11-19-v-trough",
+      "type": "mcq",
+      "prompt": "The two sides of a V-shaped water trough are hinged to each other at the bottom where they meet, each making an angle of $45^\\circ$ with the ground. Each side is $0.75\\,\\text{m}$ wide (along the slope), and the two halves are held together at the top by a horizontal cable and turnbuckle placed every $6\\,\\text{m}$ along the length of the trough. Calculate the tension in each cable when the trough is filled with water ($\\rho = 1000\\,\\text{kg/m}^3$) to the rim.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-prob-11-19.png",
+      "options": [
+        { "label": "A", "text": "$8280\\,\\text{N}$", "correct": false },
+        { "label": "B", "text": "$3900\\,\\text{N}$", "correct": false },
+        { "label": "C", "text": "$5510\\,\\text{N}$", "correct": true },
+        { "label": "D", "text": "$11{,}710\\,\\text{N}$", "correct": false }
+      ],
+      "solution": "Consider one side of the trough of length $L = 6\\,\\text{m}$ and slant height $b = 0.75\\,\\text{m}$ inclined at $\\theta = 45^\\circ$, with its upper edge at the free surface ($s = 0$). The vertical height of the rim above the hinge is $h = b\\sin 45^\\circ = 0.75\\sin 45^\\circ = 0.530\\,\\text{m}$, and the centroid depth is $h_C = h/2 = 0.265\\,\\text{m}$. From Eq. 11–10 (with $P_0 = 0$):\n$$F_R = \\rho g h_C (bL) = (1000)(9.81)(0.265)(0.75 \\times 6) = 11{,}700\\,\\text{N}$$\nBecause $s = 0$, $F_R$ acts perpendicular to the wall at $y_P = \\frac{2}{3}b$ from the rim, i.e., at a distance $b/3 = 0.25\\,\\text{m}$ from the bottom hinge. Taking moments about the hinge:\n$$T(b\\sin 45^\\circ) = F_R\\left(\\frac{b}{3}\\right) \\implies T = \\frac{F_R}{3\\sin 45^\\circ} = \\frac{11{,}700}{3(0.7071)} \\approx 5510\\,\\text{N}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–19*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–19",
+      "tags": ["hydrostatic-force", "inclined-plate", "moment-equilibrium"]
+    },
+    {
+      "key": "ch11-prob-11-59-inclined-gate",
+      "type": "mcq",
+      "prompt": "A $200\\text{-kg}$, $5\\text{-m}$-wide rectangular gate is hinged at $B$ ($0.5\\,\\text{m}$ below the water surface) and leans against the floor at $A$ ($3\\,\\text{m}$ vertically below $B$), making an angle of $45^\\circ$ with the horizontal. The gate is to be opened from its lower edge by applying a normal force $F$ at its center. Determine the minimum force $F$ required to open the water gate.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-prob-11-59.png",
+      "options": [
+        { "label": "A", "text": "$416\\,\\text{kN}$", "correct": false },
+        { "label": "B", "text": "$260\\,\\text{kN}$", "correct": false },
+        { "label": "C", "text": "$624\\,\\text{kN}$", "correct": false },
+        { "label": "D", "text": "$520\\,\\text{kN}$", "correct": true }
+      ],
+      "solution": "The slant length of the gate is $b = 3/\\sin 45^\\circ = 4.243\\,\\text{m}$, and the slant distance from the free surface to hinge $B$ is $s = 0.5/\\sin 45^\\circ = 0.707\\,\\text{m}$. The centroid is at $y_C = s + b/2 = 2.828\\,\\text{m}$ (vertical depth $h_C = 0.5 + 1.5 = 2.0\\,\\text{m}$). The resultant hydrostatic force is:\n$$F_R = \\rho g h_C (a b) = (1000)(9.81)(2.0)(5 \\times 4.243) = 416.2\\,\\text{kN}$$\nFrom Eq. 11–9 (with $P_0 = 0$), the center of pressure is:\n$$y_P = y_C + \\frac{b^2}{12 y_C} = 2.828 + \\frac{4.243^2}{12(2.828)} = 3.359\\,\\text{m}$$\nso its distance from hinge $B$ is $y_P - s = 3.359 - 0.707 = 2.652\\,\\text{m}$. The weight of the gate is $W = mg = 200(9.81) = 1.96\\,\\text{kN}$ acting at horizontal distance $(b/2)\\cos 45^\\circ = 1.5\\,\\text{m}$ to the left of $B$. Taking moments about hinge $B$ at the threshold of opening (zero reaction at $A$):\n$$F\\left(\\frac{b}{2}\\right) = F_R(y_P - s) + W(1.5\\,\\text{m}) \\implies F = \\frac{416.2(2.652) + 1.96(1.5)}{2.121} \\approx 520\\,\\text{kN}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–59*",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–59",
+      "tags": ["hydrostatic-force", "inclined-plate", "hinged-gate"]
+    },
+    {
+      "key": "ch11-ex-11-1-car-door",
+      "type": "mcq",
+      "prompt": "A heavy well-sealed car plunges into a freshwater lake ($\\rho = 1000\\,\\text{kg/m}^3$) and lands on its wheels on the horizontal bottom. The vertical door is $1.2\\,\\text{m}$ high and $1\\,\\text{m}$ wide, and its top edge is $8\\,\\text{m}$ below the free surface. Assuming the air inside remains at atmospheric pressure, determine the resultant hydrostatic force on the door and the depth of the center of pressure.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-fig-11-9.png",
+      "options": [
+        { "label": "A", "text": "$101.3\\,\\text{kN}$ and $8.61\\,\\text{m}$", "correct": true },
+        { "label": "B", "text": "$94.2\\,\\text{kN}$ and $8.61\\,\\text{m}$", "correct": false },
+        { "label": "C", "text": "$101.3\\,\\text{kN}$ and $8.60\\,\\text{m}$", "correct": false },
+        { "label": "D", "text": "$222.8\\,\\text{kN}$ and $8.61\\,\\text{m}$", "correct": false }
+      ],
+      "solution": "Atmospheric pressure acts on both the lake surface and the inside of the door, so it cancels ($P_0 = 0$). The centroid depth is $h_C = s + b/2 = 8 + 1.2/2 = 8.6\\,\\text{m}$, giving average pressure:\n$$P_{\\text{ave}} = P_C = \\rho g h_C = (1000)(9.81)(8.6) = 84.4\\,\\text{kN/m}^2$$\nThe resultant hydrostatic force is:\n$$F_R = P_{\\text{ave}} A = (84.4\\,\\text{kN/m}^2)(1\\,\\text{m} \\times 1.2\\,\\text{m}) = 101.3\\,\\text{kN}$$\nFrom Eq. 11–9 (with $P_0 = 0$), the center of pressure lies at:\n$$y_P = s + \\frac{b}{2} + \\frac{b^2}{12(s + b/2)} = 8 + 0.6 + \\frac{1.2^2}{12(8.6)} = 8.61\\,\\text{m}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–1*",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–1",
+      "tags": ["hydrostatic-force", "vertical-plate", "center-of-pressure"]
+    },
+    {
+      "key": "ch11-prob-11-24-quarter-circular-gate",
+      "type": "mcq",
+      "prompt": "A $4\\text{-m}$-long quarter-circular gate of radius $R = 4\\,\\text{m}$ (same layout as the schematic, but with $R = 4\\,\\text{m}$ instead of $3\\,\\text{m}$) and negligible weight is hinged about its upper edge $A$. The gate controls water ($\\rho = 1000\\,\\text{kg/m}^3$) over the ledge at $B$, where it is pressed by a horizontal spring. Determine the minimum spring force required to keep the gate closed when the water level rises to $A$.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-prob-11-23.png",
+      "options": [
+        { "label": "A", "text": "$209\\,\\text{kN}$", "correct": false },
+        { "label": "B", "text": "$314\\,\\text{kN}$", "correct": true },
+        { "label": "C", "text": "$342\\,\\text{kN}$", "correct": false },
+        { "label": "D", "text": "$177\\,\\text{kN}$", "correct": false }
+      ],
+      "solution": "Because the wetted gate is a circular arc centered at point $O$ (located a distance $R = 4\\,\\text{m}$ directly below hinge $A$), the resultant hydrostatic force $F_R$ passes directly through $O$. Resolving $F_R$ at point $O$ into its horizontal component $F_H$ and vertical component $F_V$: the line of action of $F_V$ passes directly through hinge $A$ (zero moment arm about $A$), whereas $F_H$ has moment arm $R$ about $A$. The horizontal spring at $B$ also has moment arm $R$ about $A$. Taking moments about hinge $A$:\n$$F_{\\text{spring}} R = F_H R \\implies F_{\\text{spring}} = F_H$$\nFrom Eq. 11–14, $F_H$ equals the hydrostatic force on the vertical projection ($R \\times L = 4\\,\\text{m} \\times 4\\,\\text{m}$) with top edge at the free surface:\n$$F_{\\text{spring}} = F_H = \\rho g \\left(\\frac{R}{2}\\right)(R L) = (1000)(9.81)\\left(\\frac{4}{2}\\right)(4 \\times 4) = 313.9\\,\\text{kN} \\approx 314\\,\\text{kN}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–24*",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–24",
+      "tags": ["curved-surface", "circular-arc", "hinged-gate"]
+    },
+    {
+      "key": "ch11-prob-11-64-hemispherical-dome",
+      "type": "mcq",
+      "prompt": "A $50\\text{-ton}$ ($50{,}000\\,\\text{kg}$), $6\\text{-m}$-diameter hemispherical dome resting on a level surface is completely filled with water ($\\rho = 1000\\,\\text{kg/m}^3$). A thin vertical tube is attached to the top of the dome and filled with water to lift the dome. Disregarding the weight of the tube and the water inside the tube, determine the required water height $h$ in the tube above the top of the dome.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-prob-11-64.png",
+      "options": [
+        { "label": "A", "text": "$1.77\\,\\text{m}$", "correct": false },
+        { "label": "B", "text": "$3.77\\,\\text{m}$", "correct": false },
+        { "label": "C", "text": "$0.77\\,\\text{m}$", "correct": true },
+        { "label": "D", "text": "$2.77\\,\\text{m}$", "correct": false }
+      ],
+      "solution": "Consider the free-body diagram of the water inside the hemispherical dome of radius $R = 3\\,\\text{m}$. The horizontal base of area $A = \\pi R^2$ lies at depth $h + R$ below the free surface in the tube, so the upward pressure force on the base is $F_y = \\rho g (h + R)\\pi R^2$. The downward weight of the hemispherical volume of water is $W = \\rho g (\\frac{2}{3}\\pi R^3)$. Because the curved dome lies above the liquid, the net upward vertical hydrostatic force on the dome is (Eq. 11–15):\n$$F_V = F_y - W = \\rho g \\pi R^2 \\left(h + R - \\frac{2}{3}R\\right) = \\rho g \\pi R^2 \\left(h + \\frac{R}{3}\\right)$$\nSetting $F_V = m_{\\text{dome}} g$ to lift the dome:\n$$h = \\frac{m_{\\text{dome}}}{\\rho \\pi R^2} - \\frac{R}{3} = \\frac{50{,}000}{(1000)\\pi (3)^2} - \\frac{3}{3} = 1.768 - 1.000 = 0.768\\,\\text{m} \\approx 0.77\\,\\text{m}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–64*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–64",
+      "tags": ["curved-surface", "vertical-force", "hemispherical-dome"]
+    },
+    {
+      "key": "ch11-ex-11-2-cylindrical-gate",
+      "type": "mcq",
+      "prompt": "A long solid cylinder of radius $0.8\\,\\text{m}$ hinged at point $A$ serves as an automatic gate that opens when the water level reaches $5\\,\\text{m}$ ($s = 4.2\\,\\text{m}$ above $A$). Taking $\\rho = 1000\\,\\text{kg/m}^3$, determine the resultant hydrostatic force $F_R$ acting on the cylinder and the cylinder weight $W_{\\text{cyl}}$, both per $\\text{m}$ length of the cylinder.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-fig-11-14.png",
+      "options": [
+        { "label": "A", "text": "$F_R = 54.2\\,\\text{kN}$ and $W_{\\text{cyl}} = 40.5\\,\\text{kN}$", "correct": false },
+        { "label": "B", "text": "$F_R = 52.3\\,\\text{kN}$ and $W_{\\text{cyl}} = 52.3\\,\\text{kN}$", "correct": false },
+        { "label": "C", "text": "$F_R = 52.3\\,\\text{kN}$ and $W_{\\text{cyl}} = 36.1\\,\\text{kN}$", "correct": false },
+        { "label": "D", "text": "$F_R = 52.3\\,\\text{kN}$ and $W_{\\text{cyl}} = 37.9\\,\\text{kN}$", "correct": true }
+      ],
+      "solution": "For a $1\\,\\text{m}$ length of the cylinder, isolate the liquid block underneath the lower-left quarter-circular arc:\n- Horizontal component: $F_H = \\rho g (4.2 + 0.4)(0.8 \\times 1) = 36.1\\,\\text{kN}$.\n- Upward pressure force on horizontal bottom projection: $F_y = \\rho g (5)(0.8 \\times 1) = 39.2\\,\\text{kN}$.\n- Downward weight of liquid block: $W = \\rho g (0.8^2)(1 - \\pi/4)(1) = 1.3\\,\\text{kN}$.\n- Net upward vertical component: $F_V = F_y - W = 39.2 - 1.3 = 37.9\\,\\text{kN}$.\nThus $F_R = \\sqrt{36.1^2 + 37.9^2} = 52.3\\,\\text{kN}$ passing through the cylinder center at $\\theta = \\tan^{-1}(37.9/36.1) = 46.4^\\circ$. Taking moments about hinge $A$ when the bottom contact reaction becomes zero:\n$$F_R R\\sin\\theta - W_{\\text{cyl}} R = 0 \\implies W_{\\text{cyl}} = F_R\\sin\\theta = F_V = 37.9\\,\\text{kN}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–2*",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–2",
+      "tags": ["curved-surface", "cylindrical-gate", "moment-equilibrium"]
+    },
+    {
+      "key": "ch11-prob-11-33-ice-block",
+      "type": "mcq",
+      "prompt": "A large cubic ice block floats in seawater. The specific gravities of ice and seawater are $0.92$ and $1.025$, respectively. If a $10\\text{-cm}$-high portion of the ice block extends above the water surface, determine the height $h$ of the ice block below the surface.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-prob-11-33.png",
+      "options": [
+        { "label": "A", "text": "$87.6\\,\\text{cm}$", "correct": true },
+        { "label": "B", "text": "$97.6\\,\\text{cm}$", "correct": false },
+        { "label": "C", "text": "$115.0\\,\\text{cm}$", "correct": false },
+        { "label": "D", "text": "$89.8\\,\\text{cm}$", "correct": false }
+      ],
+      "solution": "For a floating prismatic block of constant horizontal cross-sectional area, Eq. 11–18 gives the submerged height fraction as the ratio of specific gravities:\n$$\\frac{V_{\\text{sub}}}{V_{\\text{total}}} = \\frac{h}{h + 10\\,\\text{cm}} = \\frac{SG_{\\text{ice}}}{SG_{\\text{sea}}} = \\frac{0.92}{1.025}$$\nCross-multiplying and solving for $h$:\n$$1.025\\,h = 0.92(h + 10) \\implies 0.105\\,h = 9.2 \\implies h = \\frac{9.2}{0.105} = 87.6\\,\\text{cm}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–33*",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–33",
+      "tags": ["buoyancy", "floating-body", "archimedes-principle"]
+    },
+    {
+      "key": "ch11-prob-11-58-wood-log-density",
+      "type": "mcq",
+      "prompt": "A wood log weighs $1540\\,\\text{N}$ in air. If it takes $34\\,\\text{kg}$ of lead ($\\rho_{\\text{lead}} = 11{,}300\\,\\text{kg/m}^3$) tied to the log to completely sink both the log and the lead in freshwater ($\\rho_w = 1000\\,\\text{kg/m}^3$), determine the average density of the wood log.",
+      "options": [
+        { "label": "A", "text": "$822\\,\\text{kg/m}^3$", "correct": false },
+        { "label": "B", "text": "$835\\,\\text{kg/m}^3$", "correct": true },
+        { "label": "C", "text": "$809\\,\\text{kg/m}^3$", "correct": false },
+        { "label": "D", "text": "$783\\,\\text{kg/m}^3$", "correct": false }
+      ],
+      "solution": "The mass of the log is $m_{\\text{log}} = W_{\\text{log}}/g = 1540/9.81 = 156.98\\,\\text{kg}$, and the volume of the lead is $V_{\\text{lead}} = m_{\\text{lead}}/\\rho_{\\text{lead}} = 34/11{,}300 = 0.003009\\,\\text{m}^3$. At the point where the combined log and lead are completely submerged in equilibrium ($F_B = W_{\\text{total}}$):\n$$\\rho_w g (V_{\\text{log}} + V_{\\text{lead}}) = (m_{\\text{log}} + m_{\\text{lead}}) g \\implies V_{\\text{log}} + V_{\\text{lead}} = \\frac{156.98 + 34}{1000} = 0.19098\\,\\text{m}^3$$\nSubtracting the volume of the lead gives $V_{\\text{log}} = 0.19098 - 0.00301 = 0.18797\\,\\text{m}^3$, so the average density of the wood log is:\n$$\\rho_{\\text{log}} = \\frac{m_{\\text{log}}}{V_{\\text{log}}} = \\frac{156.98}{0.18797} = 835\\,\\text{kg/m}^3$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–58*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–58",
+      "tags": ["buoyancy", "archimedes-principle", "density-measurement"]
+    },
+    {
+      "key": "ch11-prob-11-70-elastic-balloon",
+      "type": "mcq",
+      "prompt": "An elastic air balloon of initial diameter $D_1 = 30\\,\\text{cm}$ is tethered to the base of a tank partially filled with water at $+4^\\circ\\text{C}$. The air pressure above the water is gradually increased from $P_1 = 100\\,\\text{kPa}$ to $P_2 = 1.6\\,\\text{MPa}$, where the free-surface pressure and balloon diameter obey $P = C D^{-2}$. Neglecting the weight of the balloon and air inside it, how does the cable tension change?",
+      "image": "/diagrams/get-205/buoyancy-and-stability-prob-11-70.png",
+      "options": [
+        { "label": "A", "text": "Decreases by $93.8\\%$", "correct": false },
+        { "label": "B", "text": "Decreases by $75.0\\%$", "correct": false },
+        { "label": "C", "text": "Decreases by $98.4\\%$", "correct": true },
+        { "label": "D", "text": "Remains unchanged ($0.0\\%$)", "correct": false }
+      ],
+      "solution": "Because the weight of the balloon and enclosed air is negligible, the cable tension equals the buoyant force, $F_{\\text{cable}} = F_B = \\rho_w g (\\frac{\\pi}{6} D^3) \\propto D^3$. From $P = C D^{-2}$ (i.e., $P D^2 = \\text{constant}$):\n$$\\frac{D_2}{D_1} = \\sqrt{\\frac{P_1}{P_2}} = \\sqrt{\\frac{100\\,\\text{kPa}}{1600\\,\\text{kPa}}} = \\frac{1}{4}$$\nTherefore the cable tension ratio is:\n$$\\frac{F_2}{F_1} = \\left(\\frac{D_2}{D_1}\\right)^3 = \\left(\\frac{1}{4}\\right)^3 = \\frac{1}{64}$$\nThe percent reduction in cable force is $(1 - 1/64) \\times 100\\% = 98.4\\%$.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–70*",
+      "difficulty": "hard",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–70",
+      "tags": ["buoyancy", "archimedes-principle", "scaling"]
+    },
+    {
+      "key": "ch11-ex-11-3-hydrometer-lead",
+      "type": "mcq",
+      "prompt": "A cylindrical glass hydrometer has a diameter of $1\\,\\text{cm}$ and a total length of $20\\,\\text{cm}$. Neglecting the weight of the glass tube relative to the lead ballast poured into its bottom, determine the mass of lead required for the hydrometer to float halfway (at the $10\\text{-cm}$ mark) in pure water ($\\rho_w = 1000\\,\\text{kg/m}^3$).",
+      "image": "/diagrams/get-205/buoyancy-and-stability-fig-11-18.png",
+      "options": [
+        { "label": "A", "text": "$0.0157\\,\\text{kg}$", "correct": false },
+        { "label": "B", "text": "$0.0314\\,\\text{kg}$", "correct": false },
+        { "label": "C", "text": "$0.0770\\,\\text{kg}$", "correct": false },
+        { "label": "D", "text": "$0.00785\\,\\text{kg}$", "correct": true }
+      ],
+      "solution": "Equating the weight of the lead ballast to the buoyant force of the displaced water ($h_{\\text{sub}} = 10\\,\\text{cm} = 0.1\\,\\text{m}$, $R = D/2 = 0.005\\,\\text{m}$):\n$$W = mg = \\rho_w g V_{\\text{sub}} \\implies m = \\rho_w (\\pi R^2 h_{\\text{sub}}) = (1000\\,\\text{kg/m}^3)[\\pi(0.005\\,\\text{m})^2(0.1\\,\\text{m})] = 0.00785\\,\\text{kg}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–3*",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–3",
+      "tags": ["buoyancy", "hydrometer", "floating-body"]
+    },
+    {
+      "key": "ch11-ex-11-4-concrete-block",
+      "type": "mcq",
+      "prompt": "A crane lowers a rectangular $0.4\\text{-m} \\times 0.4\\text{-m} \\times 3\\text{-m}$ concrete block ($\\rho_{\\text{concrete}} = 2300\\,\\text{kg/m}^3$) into seawater ($\\rho_f = 1025\\,\\text{kg/m}^3$). Neglecting air buoyancy and rope weight, determine the rope tension when the block is suspended in air and when it is completely immersed in seawater.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-fig-11-19.png",
+      "options": [
+        { "label": "A", "text": "$10.8\\,\\text{kN}$ in air and $6.0\\,\\text{kN}$ in seawater", "correct": true },
+        { "label": "B", "text": "$10.8\\,\\text{kN}$ in air and $4.8\\,\\text{kN}$ in seawater", "correct": false },
+        { "label": "C", "text": "$10.8\\,\\text{kN}$ in air and $15.6\\,\\text{kN}$ in seawater", "correct": false },
+        { "label": "D", "text": "$10.8\\,\\text{kN}$ in air and $6.1\\,\\text{kN}$ in seawater", "correct": false }
+      ],
+      "solution": "The volume of the concrete block is $V = (0.4)(0.4)(3) = 0.48\\,\\text{m}^3$. In air, the rope tension equals the block's weight:\n$$F_{T,\\text{air}} = W = \\rho_{\\text{concrete}} g V = (2300)(9.81)(0.48) = 10.8\\,\\text{kN}$$\nCompletely immersed in seawater, the upward buoyant force is $F_B = \\rho_f g V = (1025)(9.81)(0.48) = 4.8\\,\\text{kN}$, so the rope tension becomes:\n$$F_{T,\\text{water}} = W - F_B = 10.8 - 4.8 = 6.0\\,\\text{kN}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–4*",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–4",
+      "tags": ["buoyancy", "apparent-weight", "archimedes-principle"]
+    },
+    {
+      "key": "ch11-prob-11-29c-stability-g-above-b",
+      "type": "mcq",
+      "prompt": "Consider a body in static equilibrium whose center of gravity $G$ lies directly above its center of buoyancy $B$. Which statement correctly describes its rotational stability when completely submerged versus when floating at a free surface?",
+      "options": [
+        { "label": "A", "text": "Always unstable in both cases because any small tilt produces an overturning moment whenever $G$ is above $B$.", "correct": false },
+        { "label": "B", "text": "Always unstable when completely submerged, but can still be stable when floating if the metacenter $M$ lies above $G$ ($GM > 0$).", "correct": true },
+        { "label": "C", "text": "Neutrally stable when completely submerged, and always stable when floating because $B$ shifts laterally.", "correct": false },
+        { "label": "D", "text": "Always stable when completely submerged because $F_B$ acts upward, but unstable when floating unless $G$ coincides with $B$.", "correct": false }
+      ],
+      "solution": "For a completely submerged body, the shape of the displaced fluid does not change when the body tilts, so $B$ remains fixed relative to the body; when $G$ is directly above $B$, any small rotational disturbance generates an overturning moment, making it **unstable** (Fig. 11–22c). For a floating body, however, tilting alters the shape of the submerged volume and shifts the center of buoyancy laterally to $B'$; if the resulting intersection point (metacenter $M$) lies above $G$ (positive metacentric height $GM > 0$), $W$ and $F_B$ produce a restoring moment and the floating body is **stable** (Fig. 11–24).\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–29C (§11–4)*",
+      "difficulty": "easy",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–29C",
+      "tags": ["stability", "metacenter", "buoyancy"]
+    },
+    {
+      "key": "ch11-prob-11-46-accelerating-cyl-tank",
+      "type": "mcq",
+      "prompt": "A $60\\text{-cm}$-high, $40\\text{-cm}$-diameter vertical cylindrical water tank is transported on a level road. If the highest horizontal acceleration anticipated is $4\\,\\text{m/s}^2$, determine the maximum allowable initial water height in the tank so that no water spills during acceleration.",
+      "options": [
+        { "label": "A", "text": "$43.7\\,\\text{cm}$", "correct": false },
+        { "label": "B", "text": "$8.2\\,\\text{cm}$", "correct": false },
+        { "label": "C", "text": "$51.8\\,\\text{cm}$", "correct": true },
+        { "label": "D", "text": "$55.9\\,\\text{cm}$", "correct": false }
+      ],
+      "solution": "On a level road ($a_z = 0$), Eq. 11–37 gives the slope of the planar free surface as $\\tan\\theta = a_x / g = 4 / 9.81 = 0.4077$. By symmetry of the cylindrical cross section of diameter $D = 40\\,\\text{cm}$ (radius $R = D/2 = 20\\,\\text{cm}$), the maximum rise at the trailing edge relative to the center is:\n$$\\Delta z_{\\max} = \\frac{D}{2}\\tan\\theta = (20\\,\\text{cm})(0.4077) = 8.15\\,\\text{cm}$$\nTo prevent spilling from the $60\\text{-cm}$-high tank, the maximum allowable initial water height is:\n$$h_{\\text{allow}} = 60 - 8.15 = 51.85\\,\\text{cm} \\approx 51.8\\,\\text{cm}$$\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–46*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–46",
+      "tags": ["rigid-body-motion", "linear-acceleration", "free-surface"]
+    },
+    {
+      "key": "ch11-prob-11-68-vented-accel-tank",
+      "type": "mcq",
+      "prompt": "A $5\\text{-m}$-long, $4\\text{-m}$-high rectangular tank contains $2.5\\text{-m}$-deep water ($\\rho = 1000\\,\\text{kg/m}^3$) when at rest and is open to the atmosphere through a vent in the middle of its top wall. If the tank is accelerated to the right on a level surface at $2\\,\\text{m/s}^2$, determine the maximum gage pressure in the tank.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-prob-11-68.png",
+      "options": [
+        { "label": "A", "text": "$24.5\\,\\text{kPa}$", "correct": false },
+        { "label": "B", "text": "$34.5\\,\\text{kPa}$", "correct": false },
+        { "label": "C", "text": "$19.5\\,\\text{kPa}$", "correct": false },
+        { "label": "D", "text": "$29.5\\,\\text{kPa}$", "correct": true }
+      ],
+      "solution": "With $a_x = 2\\,\\text{m/s}^2$ and $a_z = 0$, the free surface rises at the rear (left) wall by $\\Delta z = (L/2)(a_x/g) = (2.5)(2/9.81) = 0.510\\,\\text{m}$. Because $2.5 + 0.510 = 3.01\\,\\text{m} < 4\\,\\text{m}$, the water does not reach the ceiling and the entire free surface remains open to atmospheric pressure through the vent. The maximum gage pressure occurs at the bottom-left (rear) corner where the vertical water depth is $h_{\\max} = h_0 + \\Delta z = 2.5 + 0.510 = 3.010\\,\\text{m}$:\n$$P_{\\max,\\text{gage}} = \\rho g h_{\\max} = (1000)(9.81)(3.010) = 29{,}525\\,\\text{Pa} \\approx 29.5\\,\\text{kPa}$$\n(Equivalently, from Eq. 11–33 relative to the midpoint of the free surface: $P_{\\max,\\text{gage}} = \\rho g h_0 + \\rho a_x (L/2) = 24.525 + 5.00 = 29.5\\,\\text{kPa}$.)\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–68*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Prob. 11–68",
+      "tags": ["rigid-body-motion", "linear-acceleration", "pressure-distribution"]
+    },
+    {
+      "key": "ch11-ex-11-5-fish-tank-truck",
+      "type": "mcq",
+      "prompt": "An $80\\text{-cm}$-high fish tank of cross section $2\\,\\text{m} \\times 0.6\\,\\text{m}$ is transported on the back of a truck that accelerates uniformly from $0$ to $90\\,\\text{km/h}$ in $10\\,\\text{s}$ on a level road. Determine the maximum vertical rise $\\Delta z$ of the water at the back of the tank when the long side versus the short side is aligned parallel to the motion, and identify the recommended orientation to minimize spilling.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-fig-11-30.png",
+      "options": [
+        { "label": "A", "text": "$25.5\\,\\text{cm}$ (long side) vs. $7.6\\,\\text{cm}$ (short side); align the short side parallel to motion", "correct": true },
+        { "label": "B", "text": "$51.0\\,\\text{cm}$ (long side) vs. $15.3\\,\\text{cm}$ (short side); align the short side parallel to motion", "correct": false },
+        { "label": "C", "text": "$25.5\\,\\text{cm}$ (long side) vs. $7.6\\,\\text{cm}$ (short side); align the long side parallel to motion", "correct": false },
+        { "label": "D", "text": "$91.7\\,\\text{cm}$ (long side) vs. $27.5\\,\\text{cm}$ (short side); align the short side parallel to motion", "correct": false }
+      ],
+      "solution": "Convert speed to $\\text{m/s}$: $90\\,\\text{km/h} / 3.6 = 25\\,\\text{m/s}$, giving $a_x = 25 / 10 = 2.5\\,\\text{m/s}^2$ ($a_z = 0$). From Eq. 11–37, $\\tan\\theta = a_x / g = 2.5 / 9.81 = 0.255$. Measuring from the vertical midplane:\n- Long side parallel ($b_1 = 2\\,\\text{m}$): $\\Delta z_1 = (b_1/2)\\tan\\theta = (1\\,\\text{m})(0.255) = 25.5\\,\\text{cm}$.\n- Short side parallel ($b_2 = 0.6\\,\\text{m}$): $\\Delta z_2 = (b_2/2)\\tan\\theta = (0.3\\,\\text{m})(0.255) = 7.6\\,\\text{cm}$.\nTherefore, align the **short side** parallel to the direction of motion so the water needs to be lowered by only $7.6\\,\\text{cm}$ to prevent spilling.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–5*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–5",
+      "tags": ["rigid-body-motion", "linear-acceleration", "free-surface"]
+    },
+    {
+      "key": "ch11-ex-11-6-rotating-cylinder",
+      "type": "mcq",
+      "prompt": "A $20\\text{-cm}$-diameter, $60\\text{-cm}$-high vertical cylindrical container is partially filled with a $50\\text{-cm}$-high liquid whose density is $850\\,\\text{kg/m}^3$. Determine the constant rotational speed at which the liquid will begin spilling over the rim of the container.",
+      "image": "/diagrams/get-205/buoyancy-and-stability-fig-11-33.png",
+      "options": [
+        { "label": "A", "text": "$134\\,\\text{rpm}$ ($14.0\\,\\text{rad/s}$)", "correct": false },
+        { "label": "B", "text": "$189\\,\\text{rpm}$ ($19.8\\,\\text{rad/s}$)", "correct": true },
+        { "label": "C", "text": "$95\\,\\text{rpm}$ ($9.9\\,\\text{rad/s}$)", "correct": false },
+        { "label": "D", "text": "$174\\,\\text{rpm}$ ($18.3\\,\\text{rad/s}$)", "correct": false }
+      ],
+      "solution": "With radius $R = 0.1\\,\\text{m}$, initial depth $h_0 = 0.5\\,\\text{m}$, and rim height $z_s(R) = 0.6\\,\\text{m}$, Eq. 11–46 evaluated at $r = R$ gives:\n$$z_s(R) = h_0 + \\frac{\\omega^2 R^2}{4g} \\implies \\omega = \\sqrt{\\frac{4g[z_s(R) - h_0]}{R^2}} = \\sqrt{\\frac{4(9.81)(0.6 - 0.5)}{(0.1)^2}} = 19.8\\,\\text{rad/s}$$\nConverting to rpm:\n$$\\dot{n} = \\frac{\\omega}{2\\pi}\\left(\\frac{60\\,\\text{s}}{1\\,\\text{min}}\\right) = \\frac{19.8}{2\\pi}(60) = 189\\,\\text{rpm}$$\nChecking the centerline height confirms no dry spot: $z_s(0) = h_0 - \\omega^2 R^2/(4g) = 0.5 - 0.1 = 0.4\\,\\text{m} > 0$. Note that the result is independent of liquid density.\n\n*Source: Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–6*",
+      "difficulty": "medium",
+      "source": "Çengel, Turner & Cimbala, Fundamentals of Thermal-Fluid Sciences, 2nd ed., Ch. 11, Example 11–6",
+      "tags": ["rigid-body-motion", "rotating-container", "forced-vortex"]
+    }
+  ]
+}

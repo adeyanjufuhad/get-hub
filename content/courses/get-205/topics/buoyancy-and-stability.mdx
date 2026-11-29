@@ -1,88 +1,522 @@
 ---
-title: "Buoyancy, Archimedes' Principle & Stability of Floating Bodies"
+title: "Fluid Statics: Hydrostatic Forces, Buoyancy & Stability"
 order: 2
 topicId: "22222222-2222-4222-8222-222222250002"
 courseCode: "GET 205"
 courseSlug: "get-205"
-ccmasRef: "Buoyancy, Archimedes' principle & stability of floating and submerged bodies"
+ccmasRef: "Hydrostatic forces on submerged plane and curved surfaces; buoyancy and stability; fluids in rigid-body motion"
+textbookRef: "Çengel, Turner & Cimbala · Ch. 11 (§11-1–11-5)"
 outcomes:
-  - "Compute upward buoyant force FB and rope tension loss for submerged concrete/metal structures"
-  - "Determine floating draft depth and specific gravity from displaced fluid volume ratios"
-  - "Assess rotational stability of ships and pontoons using metacenter M and metacentric height GM = BM - BG"
+  - "Calculate the resultant hydrostatic force $F_R$ and center of pressure $y_P$ acting on horizontal, vertical, and inclined submerged plane surfaces."
+  - "Decompose the hydrostatic force on a submerged curved surface into horizontal ($F_H$) and vertical ($F_V$) components and locate its line of action."
+  - "Apply Archimedes' principle to evaluate buoyant forces, apparent weights, and submerged volume fractions of floating and fully immersed bodies."
+  - "Assess the vertical and rotational stability of immersed bodies (using $G$ and $B$) and floating bodies (using the metacenter $M$ and metacentric height $GM$)."
+  - "Determine pressure distributions and free-surface shapes for liquids in rigid-body linear acceleration and solid-body rotation."
 status: "published"
 isFree: true
 ---
 
-## 1. Overview
+## Overview
 
-Objects feel lighter in water because fluid pressure increases with depth, pushing upward harder on the bottom of a submerged body than downward on its top. In hydrostatics, this net upward **buoyant force** governs underwater crane loads, hydrometer calibration, and whether a floating pontoon or ship rights itself or capsizes when tilted by waves.
-
----
-
-## 2. Key Concepts
-
-### Archimedes' Principle
-The buoyant force $F_B$ acting on a body immersed in a fluid of density $\rho_f$ equals the weight of the fluid displaced by the body, acting upward through the **center of buoyancy $B$** (the centroid of the displaced volume $V_{\text{sub}}$):
-
-$$F_B = \rho_f \, g \, V_{\text{sub}}$$
-
-For a **floating body** of average density $\rho_{\text{body}}$ and total volume $V$, static equilibrium ($F_B = W$) dictates that the submerged volume fraction equals the density ratio:
-
-$$\frac{V_{\text{sub}}}{V} = \frac{\rho_{\text{body}}}{\rho_f}$$
-
-<DiagramFigure
-  src="/images/textbook-figures/get-205/cengel-fig-11-19-seawater-block.webp"
-  caption="Free-body comparison of a rectangular concrete block suspended in air versus completely immersed in seawater."
-/>
-
-### Rotational Stability & Metacentric Height $GM$
-
-- **Completely immersed body (submarine, balloon):** Stable only when bottom-heavy so the center of gravity $G$ lies **directly below** the center of buoyancy $B$.
-- **Floating body (ship hull, pontoon):** Even when $G$ sits above $B$, rolling through a small angle shifts the displaced wedge sideways so the center of buoyancy moves to $B'$. Let **metacenter $M$** be the intersection of the new buoyant line of action with the hull's symmetry axis:
-
-$$BM = \frac{I_{\min}}{V_{\text{sub}}}, \qquad GM = BM - BG$$
-
-- **$GM > 0$ ($M$ above $G$):** **Stable** — $W$ and $F_B$ form a **restoring moment** that rights the vessel.
-- **$GM < 0$ ($M$ below $G$):** **Unstable** — $W$ and $F_B$ form an **overturning moment** that capsizes the vessel.
-
-<DiagramFigure
-  src="/images/textbook-figures/get-205/cengel-fig-11-24-floating-stability.webp"
-  caption="A floating vessel remains stable even with G above B provided the shifted buoyant force through B' intersects the centerline at metacenter M above G (GM > 0)."
-/>
+When a fluid is at rest — or moves as a rigid body without relative motion between adjacent fluid layers — shear stresses vanish everywhere and pressure is the sole surface stress acting on any submerged solid boundary. This chapter develops the static equilibrium relations needed to calculate hydrostatic loads on plane and curved submerged structures (such as dams, gates, tanks, and domes), the upward buoyant force and rotational stability of submerged and floating bodies (such as ships, submarines, and hydrometers), and the pressure and free-surface profiles of liquids undergoing constant linear acceleration or steady rotation.
 
 ---
 
-## 3. Worked Examples
+### 11-1 Introduction
+
+**Fluid statics** deals with fluids at rest: it is referred to as *hydrostatics* when the fluid is a liquid and *aerostatics* when the fluid is a gas. Because there is no relative motion between adjacent fluid layers, there are no shear (tangential) stresses trying to deform the fluid. Consequently:
+
+- The only stress acting in fluid statics is the **normal stress**, which is pressure $P$.
+- Pressure variation arises solely from the weight of the fluid in a gravitational field, so hydrostatic relations inherently involve the gravitational acceleration $g$.
+- The force exerted by a fluid at rest on any solid surface is always **normal** to the surface at the point of contact, with zero tangential component.
+
+A complete specification of the resultant hydrostatic force on a submerged surface requires three pieces of information: its **magnitude**, its **direction**, and its **line of action**.
+
+---
+
+### 11-2 Hydrostatic Forces on Submerged Plane Surfaces
+
+On a completely submerged **plane** surface, hydrostatic pressure forces act parallel to one another (all normal to the plate) and can be replaced by a single equivalent resultant force $F_R$ acting at a specific point on the plate called the **center of pressure** ($\text{CP}$).
+
+When atmospheric pressure $P_{\text{atm}}$ acts on both the free surface of the liquid and the dry back side of the plate (for example, a dam gate or tank wall), its contributions on the two sides cancel identically. In such cases it is convenient to subtract $P_{\text{atm}}$ and work purely with **gage pressure**, $P_{\text{gage}} = \rho g h$.
+
+Consider a flat plate of arbitrary shape completely submerged in a homogeneous (constant-density) liquid, inclined at an angle $\theta$ to the horizontal free surface (Fig. 11–3). Take the line of intersection between the plane of the plate and the free surface to be the $x$-axis (point $O$ in side view), and measure $y$ along the plane of the plate downward from $O$. If the absolute pressure at the free surface is $P_0$ (equal to $P_{\text{atm}}$ for an open surface, or another value if pressurized or evacuated), the pressure at any point on the plate is
+
+$$
+P = P_0 + \rho g h = P_0 + \rho g y \sin\theta \tag{11–1}
+$$
+
+where $h = y\sin\theta$ is the vertical depth from the free surface.
+
+<DiagramFigure
+  src="/diagrams/get-205/buoyancy-and-stability-fig-11-3.png"
+  caption="Çengel, Turner & Cimbala Fig. 11–3 — Hydrostatic force on an inclined plane surface completely submerged in a liquid and the equivalent pressure prism."
+/>
+
+Integrating $P\,dA$ over the plate area $A$ and using the definition of the area centroid $y_C = \frac{1}{A}\int_A y\,dA$ yields the resultant force magnitude, while equating moments about the $x$-axis through $O$ and applying the parallel axis theorem $I_{xx,O} = I_{xx,C} + y_C^2 A$ locates the center of pressure $y_P$ (Fig. 11–5).
+
+<RuleBox kind="formula" title="§11-2 Resultant Hydrostatic Force & Center of Pressure on a Submerged Plane Surface">
+For a completely submerged plane surface of area $A$ in a constant-density liquid of density $\rho$ with surface pressure $P_0$:
+
+1. **Resultant force magnitude (Eq. 11–4):**
+$$
+F_R = (P_0 + \rho g y_C \sin\theta) A = (P_0 + \rho g h_C) A = P_C A = P_{\text{ave}} A
+$$
+where $P_C = P_0 + \rho g h_C$ is the pressure at the centroid $C$ of the surface (equal to the average pressure $P_{\text{ave}}$), and $h_C = y_C \sin\theta$ is the vertical depth of the centroid below the free surface.
+
+2. **Parallel axis theorem (Eq. 11–6):**
+$$
+I_{xx,O} = I_{xx,C} + y_C^2 A
+$$
+where $I_{xx,C}$ is the second moment of area about the centroidal $x$-axis parallel to the free surface.
+
+3. **Location of the center of pressure along the plate (Eq. 11–7a):**
+$$
+y_P = y_C + \frac{I_{xx,C}}{[y_C + P_0/(\rho g \sin\theta)] A}
+$$
+
+4. **When $P_0 = 0$ (atmospheric pressure acts on both sides and cancels, Eq. 11–7b):**
+$$
+y_P = y_C + \frac{I_{xx,C}}{y_C A}
+$$
+The vertical depth of the center of pressure is $h_P = y_P \sin\theta$. Because $I_{xx,C} > 0$, the center of pressure always lies **below** the centroid ($y_P > y_C$) on any inclined or vertical plate. For surfaces symmetric about the $y$-axis, $\text{CP}$ lies directly beneath $C$ along the axis of symmetry.
+</RuleBox>
+
+<DiagramFigure
+  src="/diagrams/get-205/buoyancy-and-stability-fig-11-5.png"
+  caption="Çengel, Turner & Cimbala Fig. 11–5 — Line of action of the resultant hydrostatic force passing through the center of pressure $y_P$ below the centroid $y_C$."
+/>
+
+When $P_0$ does not cancel out (for instance, a pressurized closed tank with atmospheric pressure outside), a practical device is to add an equivalent liquid depth $h_{\text{equiv}} = P_0 / (\rho g)$ to $h_C$ — treating $P_0$ as an extra liquid layer of thickness $h_{\text{equiv}}$ above the free surface with vacuum on top.
+
+The centroids and centroidal second moments of area $I_{xx,C}$ for six standard plane shapes are summarized in Fig. 11–6.
+
+<DiagramFigure
+  src="/diagrams/get-205/buoyancy-and-stability-fig-11-6.png"
+  caption="Çengel, Turner & Cimbala Fig. 11–6 — Centroid and centroidal moments of inertia $I_{xx,C}$ for common plane geometries."
+/>
+
+#### Pressure Prism Interpretation
+
+The distributed pressure acting normal to a plane surface defines a virtual three-dimensional solid called the **pressure prism**, whose base is the plate area $A$ and whose height at each point is the local pressure $P$. Its volume equals the magnitude of the resultant hydrostatic force, $V = \int_A P\,dA = F_R$, and the line of action of $F_R$ passes through the **centroid of the pressure prism** (whose projection onto the plate is the center of pressure).
+
+#### Special Case: Submerged Rectangular Plate
+
+For a completely submerged rectangular plate of height $b$ (along the slope) and width $a$ (into the page), with its top horizontal edge at a slant distance $s$ from the free surface (Fig. 11–8), $A = ab$, $y_C = s + b/2$, and $I_{xx,C} = ab^3/12$. Substituting into Eqs. 11–4 and 11–7a yields the compact special-case forms below.
+
+<RuleBox kind="formula" title="§11-2 Special Cases for a Submerged Rectangular Plate (Width a, Height b)">
+- **Tilted rectangular plate (Eqs. 11–8 and 11–9):**
+$$
+F_R = P_C A = \left[P_0 + \rho g \left(s + \frac{b}{2}\right)\sin\theta\right] ab
+$$
+$$
+y_P = s + \frac{b}{2} + \frac{b^2}{12\left[s + b/2 + P_0/(\rho g \sin\theta)\right]}
+$$
+- **Tilted rectangular plate with upper edge at free surface ($s = 0$, Eq. 11–10):**
+$$
+F_R = \left[P_0 + \rho g \frac{b\sin\theta}{2}\right] ab
+$$
+- **Vertical rectangular plate ($\theta = 90^\circ$, $\sin\theta = 1$, Eq. 11–11):**
+$$
+F_R = \left[P_0 + \rho g\left(s + \frac{b}{2}\right)\right] ab
+$$
+- **Vertical rectangular plate with upper edge at free surface ($s = 0$, Eq. 11–12):**
+$$
+F_R = \left(P_0 + \frac{\rho g b}{2}\right) ab
+$$
+When $P_0 = 0$ and $s = 0$, this reduces to $F_R = \frac{1}{2}\rho g a b^2$, acting at $y_P = \frac{2}{3}b$ below the free surface (i.e., $\frac{1}{3}b$ above the bottom edge) directly beneath the centroid.
+- **Horizontal rectangular plate at depth $h$ (Eq. 11–13):**
+$$
+F_R = (P_0 + \rho g h) ab
+$$
+Because pressure is uniform over a horizontal surface, $F_R$ acts through the geometric midpoint (centroid) of the plate.
+</RuleBox>
+
+<DiagramFigure
+  src="/diagrams/get-205/buoyancy-and-stability-fig-11-8.png"
+  caption="Çengel, Turner & Cimbala Fig. 11–8 — Hydrostatic force on the upper surface of a submerged rectangular plate for (a) tilted, (b) vertical, and (c) horizontal orientations."
+/>
 
 <StepRevealExample
-  title="Weight Loss of an Object in Seawater"
-  problem="A crane is used to lower weights into the sea ($\rho_f = 1025\,\text{kg/m}^3$) for an underwater construction project). Determine the tension in the rope of the crane due to a rectangular $0.4\,\text{m} \times 0.4\,\text{m} \times 3\,\text{m}$ concrete block ($\rho_{\text{concrete}} = 2300\,\text{kg/m}^3$) when it is (a) suspended in the air and (b) completely immersed in seawater."
+  title="Example 11–1 — Hydrostatic Force Acting on the Door of a Submerged Car"
+  source="Çengel, Turner & Cimbala, Ch. 11, Example 11–1"
+  figure="/diagrams/get-205/buoyancy-and-stability-fig-11-9.png"
+  problem="A heavy car plunges into a lake during an accident and lands at the bottom of the lake on its wheels (Fig. 11–9). The door is $1.2\,\text{m}$ high and $1\,\text{m}$ wide, and the top edge of the door is $8\,\text{m}$ below the free surface of the water. Determine the hydrostatic force on the door and the location of the pressure center, and discuss if the driver can open the door."
   steps={[
-    "Compute the volume of the rectangular concrete block: $V = (0.4\\,\\text{m})(0.4\\,\\text{m})(3\\,\\text{m}) = 0.48\\,\\text{m}^3$.",
-    "(a) Suspended in air (neglecting air buoyancy), rope tension equals true weight $W$: $F_{T,\\text{air}} = W = \\rho_{\\text{concrete}} g V = (2300)(9.81)(0.48) = 10\\,830\\,\\text{N} \\approx 10.8\\,\\text{kN}$.",
-    "(b) Completely immersed in seawater, upward buoyant force is $F_B = \\rho_f g V = (1025)(9.81)(0.48) = 4827\\,\\text{N} \\approx 4.8\\,\\text{kN}$.",
-    "Vertical force balance gives underwater cable tension: $F_{T,\\text{water}} = W - F_B = 10.8 - 4.8 = 6.0\\,\\text{kN}$ (a $55\\%$ reduction in crane load!)."
+    "Model the door as a vertical rectangular plate ($a = 1\\,\\text{m}$, $b = 1.2\\,\\text{m}$, $s = 8\\,\\text{m}$) with lake water density $\\rho = 1000\\,\\text{kg/m}^3$. Assuming the car is well-sealed with interior air at atmospheric pressure, $P_{\\text{atm}}$ acts on both sides and cancels out ($P_0 = 0$).",
+    "Compute the average (centroidal) gage pressure on the door at $h_C = s + b/2 = 8 + 1.2/2 = 8.6\\,\\text{m}$: $$P_{\\text{ave}} = P_C = \\rho g h_C = (1000\\,\\text{kg/m}^3)(9.81\\,\\text{m/s}^2)(8.6\\,\\text{m})\\left(\\frac{1\\,\\text{kN}}{1000\\,\\text{kg}\\cdot\\text{m/s}^2}\\right) = 84.4\\,\\text{kN/m}^2$$",
+    "Compute the resultant hydrostatic force on the door: $$F_R = P_{\\text{ave}} A = (84.4\\,\\text{kN/m}^2)(1\\,\\text{m} \\times 1.2\\,\\text{m}) = 101.3\\,\\text{kN}$$",
+    "Locate the center of pressure below the lake surface from Eq. 11–9 with $P_0 = 0$: $$y_P = s + \\frac{b}{2} + \\frac{b^2}{12(s + b/2)} = 8 + \\frac{1.2}{2} + \\frac{1.2^2}{12(8 + 1.2/2)} = 8.61\\,\\text{m}$$ directly beneath the midpoint of the door.",
+    "Assess opening the door: $F_R = 101.3\\,\\text{kN}$ acts at $0.5\\,\\text{m}$ from the hinges, creating a closing moment of $(101.3\\,\\text{kN})(0.5\\,\\text{m}) = 50.6\\,\\text{kN}\\cdot\\text{m}$. Even a strong person pushing with $\\sim 1\\,\\text{kN}$ at the far edge ($1\\,\\text{m}$ from the hinges) generates only $\\sim 1\\,\\text{kN}\\cdot\\text{m}$ — about 50 times too small. Thus it is impossible to open the door until water enters (e.g., by cracking a window) to equalize the pressure on both sides."
+  ]}
+  answer="$F_R = 101.3\,\text{kN}$, $y_P = 8.61\,\text{m}$ (impossible to open until pressure equalizes)"
+/>
+
+---
+
+### 11-3 Hydrostatic Forces on Submerged Curved Surfaces
+
+On a submerged **curved** surface, the normal pressure vectors change direction continuously along the surface, making direct integration tedious. The simplest method for a two-dimensional curved surface is to isolate a **free-body diagram of the enclosed liquid block** bounded by the curved surface and the imaginary horizontal and vertical plane projections passing through its two endpoints (Fig. 11–10), and apply static equilibrium in the horizontal and vertical directions.
+
+<DiagramFigure
+  src="/diagrams/get-205/buoyancy-and-stability-fig-11-10.png"
+  caption="Çengel, Turner & Cimbala Fig. 11–10 — Determination of the hydrostatic force on a submerged curved surface via the free-body diagram of the enclosed liquid block."
+/>
+
+By Newton's third law, the resultant force exerted by the liquid on the curved solid surface is equal in magnitude and opposite in direction to the force exerted by the curved surface on the enclosed liquid block.
+
+<RuleBox kind="working-rule" title="§11-3 Hydrostatic Force Components on a Submerged Curved Surface">
+For a two-dimensional submerged curved surface, force balances on the enclosed fluid block of volume $V$ and weight $W = \rho g V$ yield:
+
+- **Horizontal force component (Eq. 11–14):**
+$$
+F_H = F_x
+$$
+The horizontal component $F_H$ equals (in both **magnitude and line of action**) the hydrostatic force acting on the **vertical projection** of the curved surface.
+
+- **Vertical force component (Eq. 11–15):**
+$$
+F_V = F_y + W \quad (\text{vector addition})
+$$
+The vertical component $F_V$ equals the hydrostatic force $F_y$ acting on the **horizontal projection** of the curved surface, **plus** the weight $W = \rho g V$ of the enclosed liquid block when both act in the same direction (curved surface **below** the liquid), or **minus** $W$ when they act in opposite directions (curved surface **above** the liquid).
+
+- **Resultant magnitude and direction:**
+$$
+F_R = \sqrt{F_H^2 + F_V^2}, \qquad \tan\alpha = \frac{F_V}{F_H}
+$$
+The exact line of action is found by taking moments about a convenient reference point.
+</RuleBox>
+
+Two additional properties simplify curved-surface and multilayer problems dramatically:
+
+1. **Circular-arc property (Fig. 11–12):** When the curved surface is a circular arc (full circle or any fraction of one), every differential pressure force is normal to the circle and therefore passes through the **center $O$ of the circle**. Because concurrent forces reduce to a single resultant passing through their point of concurrency, the resultant hydrostatic force $F_R$ on any circular surface **always passes through the center of the circle**.
+2. **Multilayered fluids (Eq. 11–16):** When a plane or curved surface is submerged in multiple immiscible fluid layers of different densities $\rho_i$, treat the portion in each fluid as a separate surface and sum vectorially. For a plane surface:
+
+$$
+F_R = \sum F_{R,i} = \sum P_{C,i} A_i \tag{11–16}
+$$
+
+where $P_{C,i} = P_{0,i} + \rho_i g h_{C,i}$ is the centroidal pressure of the portion of area $A_i$ in fluid $i$, and the line of action is determined by equating the moment of $F_R$ to the sum of the moments of the individual forces $F_{R,i}$.
+
+<DiagramFigure
+  src="/diagrams/get-205/buoyancy-and-stability-fig-11-12.png"
+  caption="Çengel, Turner & Cimbala Fig. 11–12 — On a circular surface, every normal pressure vector passes through the center $O$, so the resultant force $F_R$ also passes through $O$."
+/>
+
+<StepRevealExample
+  title="Example 11–2 — A Gravity-Controlled Cylindrical Gate"
+  source="Çengel, Turner & Cimbala, Ch. 11, Example 11–2"
+  figure="/diagrams/get-205/buoyancy-and-stability-fig-11-14.png"
+  problem="A long solid cylinder of radius $0.8\,\text{m}$ hinged at point $A$ is used as an automatic gate, as shown in Fig. 11–14. When the water level reaches $5\,\text{m}$, the gate opens by turning about the hinge at point $A$. Determine (a) the hydrostatic force acting on the cylinder and its line of action when the gate opens and (b) the weight of the cylinder per $\text{m}$ length of the cylinder."
+  steps={[
+    "Consider a $1\\,\\text{m}$ length of the cylinder into the page ($\\rho = 1000\\,\\text{kg/m}^3$, negligible hinge friction, $P_{\\text{atm}}$ cancels). Isolate the liquid block bounded by the quarter-circular lower-left arc of the cylinder ($R = 0.8\\,\\text{m}$), the vertical plane through $A$ (top at $s = 5 - 0.8 = 4.2\\,\\text{m}$), and the horizontal bottom at $h_{\\text{bottom}} = 5\\,\\text{m}$.",
+    "Horizontal force on the vertical projection ($0.8\\,\\text{m} \\times 1\\,\\text{m}$): $$F_H = F_x = \\rho g (s + R/2) A = (1000)(9.81)(4.2 + 0.8/2)(0.8 \\times 1)\\left(\\frac{1\\,\\text{kN}}{1000\\,\\text{N}}\\right) = 36.1\\,\\text{kN}$$ acting to the right on the cylinder.",
+    "Upward vertical force on the horizontal projection at the bottom ($0.8\\,\\text{m} \\times 1\\,\\text{m}$): $$F_y = \\rho g h_{\\text{bottom}} A = (1000)(9.81)(5)(0.8 \\times 1)\\left(\\frac{1\\,\\text{kN}}{1000\\,\\text{N}}\\right) = 39.2\\,\\text{kN}$$",
+    "Downward weight of the enclosed liquid block per $\\text{m}$ length (square $R^2$ minus quarter-circle $\\pi R^2/4$): $$W = \\rho g (R^2 - \\pi R^2/4)(1\\,\\text{m}) = (1000)(9.81)(0.8)^2(1 - \\pi/4)(1)\\left(\\frac{1\\,\\text{kN}}{1000\\,\\text{N}}\\right) = 1.3\\,\\text{kN}$$ Because the curved surface lies above the liquid block, $F_V = F_y - W = 39.2 - 1.3 = 37.9\\,\\text{kN}$ (upward).",
+    "Part (a) — Resultant force magnitude and direction: $$F_R = \\sqrt{F_H^2 + F_V^2} = \\sqrt{36.1^2 + 37.9^2} = 52.3\\,\\text{kN}$$ $$\\tan\\theta = \\frac{F_V}{F_H} = \\frac{37.9}{36.1} = 1.05 \\implies \\theta = 46.4^\\circ$$ Because the wetted surface is a circular arc, the line of action of $F_R$ passes directly through the center of the cylinder at $46.4^\\circ$ above the horizontal.",
+    "Part (b) — At the instant the gate opens ($h = 5\\,\\text{m}$), the normal reaction at the bottom floor drops to zero. Both $F_R$ and $W_{\\text{cyl}}$ pass through the cylinder center, which is horizontally at distance $R$ from hinge $A$. Taking moments about hinge $A$: $$F_R R \\sin\\theta - W_{\\text{cyl}} R = 0 \\implies W_{\\text{cyl}} = F_R \\sin\\theta = (52.3\\,\\text{kN})\\sin 46.4^\\circ = 37.9\\,\\text{kN}$$ (equivalently $W_{\\text{cyl}} = F_V = 37.9\\,\\text{kN}$ per $\\text{m}$ length, corresponding to $m = 3863\\,\\text{kg/m}$ and $\\rho_{\\text{cyl}} = 1921\\,\\text{kg/m}^3$)."
+  ]}
+  answer="(a) $F_R = 52.3\,\text{kN}$ per $\text{m}$ length through the cylinder center at $\theta = 46.4^\circ$; (b) $W_{\text{cyl}} = 37.9\,\text{kN}$ per $\text{m}$ length"
+/>
+
+<ExerciseSet
+  title="Problems — Hydrostatic Forces on Plane and Curved Surfaces"
+  source="Çengel, Turner & Cimbala, Ch. 11"
+  items={[
+    { q: "Prob. 11–10: Consider a $4\\text{-m}$-long, $4\\text{-m}$-wide, and $1.5\\text{-m}$-high above-the-ground swimming pool that is filled with water to the rim. (a) Determine the hydrostatic force on each wall and the distance of the line of action of this force from the ground. (b) If the height of the walls of the pool is doubled and the pool is filled, will the hydrostatic force on each wall double or quadruple? Why?", a: "(a) $44.1\\,\\text{kN}$, acting $0.50\\,\\text{m}$ above the ground; (b) Quadruples (since $F_R = \\frac{1}{2}\\rho g a b^2 \\propto b^2$)" },
+    { q: "Prob. 11–12: A room in the lower level of a cruise ship has a $30\\text{-cm}$-diameter circular window. If the midpoint of the window is $5\\,\\text{m}$ below the water surface, determine the hydrostatic force acting on the window, and the pressure center. Take the specific gravity of seawater to be $1.025$.", a: "$3554\\,\\text{N}$, $5.001\\,\\text{m}$", figure: "/diagrams/get-205/buoyancy-and-stability-prob-11-12.png" },
+    { q: "Prob. 11–19: The two sides of a V-shaped water trough are hinged to each other at the bottom where they meet, making an angle of $45^\\circ$ with the ground from both sides. Each side is $0.75\\,\\text{m}$ wide, and the two parts are held together by a cable and turnbuckle placed every $6\\,\\text{m}$ along the length of the trough. Calculate the tension in each cable when the trough is filled to the rim.", a: "$5510\\,\\text{N}$", figure: "/diagrams/get-205/buoyancy-and-stability-prob-11-19.png" },
+    { q: "Prob. 11–24 (based on Prob. 11–23 geometry with radius $R = 4\\,\\text{m}$): A $4\\text{-m}$-long quarter-circular gate of radius $4\\,\\text{m}$ and of negligible weight is hinged about its upper edge $A$. The gate controls the flow of water over the ledge at $B$, where the gate is pressed by a spring. Determine the minimum spring force required to keep the gate closed when the water level rises to $A$ at the upper edge of the gate.", a: "$314\\,\\text{kN}$", figure: "/diagrams/get-205/buoyancy-and-stability-prob-11-23.png" },
+    { q: "Prob. 11–59: A $200\\text{-kg}$, $5\\text{-m}$-wide rectangular gate is hinged at $B$ ($0.5\\,\\text{m}$ below the water surface) and leans against the floor at $A$ ($3\\,\\text{m}$ vertically below $B$) making an angle of $45^\\circ$ with the horizontal. The gate is to be opened from its lower edge by applying a normal force $F$ at its center. Determine the minimum force $F$ required to open the water gate.", a: "$520\\,\\text{kN}$", figure: "/diagrams/get-205/buoyancy-and-stability-prob-11-59.png" },
+    { q: "Prob. 11–64: A $50\\text{-ton}$, $6\\text{-m}$-diameter hemispherical dome on a level surface is filled with water. Someone claims that he can lift this dome by making use of Pascal's principle by attaching a long tube to the top and filling it with water. Determine the required height $h$ of water in the tube to lift the dome. Disregard the weight of the tube and the water in it.", a: "$0.77\\,\\text{m}$", figure: "/diagrams/get-205/buoyancy-and-stability-prob-11-64.png" }
   ]}
 />
 
+---
+
+### 11-4 Buoyancy and Stability
+
+Because pressure in a static fluid increases with depth, the upward hydrostatic pressure force on the bottom of an immersed object exceeds the downward pressure force on its top. The net upward force exerted by a fluid on an immersed or floating body is the **buoyant force**, denoted $F_B$.
+
+For a flat plate of uniform thickness $h$ and area $A$ submerged parallel to the free surface at depth $s$ in a fluid of density $\rho_f$, $F_{\text{top}} = \rho_f g s A$ and $F_{\text{bottom}} = \rho_f g (s + h) A$, giving $F_B = F_{\text{bottom}} - F_{\text{top}} = \rho_f g h A = \rho_f g V$. By comparing an arbitrary submerged body to an imaginary fluid body of identical shape and depth in static equilibrium, the same result holds for **any** geometry.
+
+<RuleBox kind="theorem" title="§11-4 Archimedes' Principle & Floating Bodies">
+- **Archimedes' principle:** The buoyant force acting on a body immersed in a fluid is equal to the weight of the fluid displaced by the body, and it acts **upward through the centroid of the displaced volume** (called the **center of buoyancy**, $B$):
+$$
+F_B = \rho_f g V \tag{11–17}
+$$
+For a completely submerged body in a constant-density fluid, $F_B$ is independent of both the depth of submergence and the density of the solid body.
+
+- **Floating body equilibrium (Eq. 11–18):** For a floating body of total volume $V_{\text{total}}$ and average density $\rho_{\text{ave,body}}$ with submerged volume $V_{\text{sub}}$, setting $F_B = W$ yields
+$$
+\rho_f g V_{\text{sub}} = \rho_{\text{ave,body}} g V_{\text{total}} \implies \frac{V_{\text{sub}}}{V_{\text{total}}} = \frac{\rho_{\text{ave,body}}}{\rho_f}
+$$
+Thus the submerged volume fraction equals the ratio of the body's average density to the fluid density.
+
+- **Three equilibrium outcomes for an immersed solid (Fig. 11–17):**
+  1. $\rho < \rho_f$: rises to the surface and **floats**.
+  2. $\rho = \rho_f$: **neutrally buoyant** (remains suspended at rest at any depth).
+  3. $\rho > \rho_f$: **sinks** to the bottom.
+</RuleBox>
+
+<DiagramFigure
+  src="/diagrams/get-205/buoyancy-and-stability-fig-11-17.png"
+  caption="Çengel, Turner & Cimbala Fig. 11–17 — A solid body dropped into a fluid floats ($\rho < \rho_f$), stays suspended ($\rho = \rho_f$), or sinks ($\rho > \rho_f$)."
+/>
+
+Although the buoyant force of gases such as air is small for dense solids (roughly $0.15\%$ of an $80\,\text{kg}$ person's weight), buoyancy in gases drives major phenomena including natural convection currents, hot-air and helium balloons, and atmospheric circulation.
+
 <StepRevealExample
-  title="Lead Ballast Mass in a Floating Hydrometer"
-  problem="A cylindrical glass hydrometer of outer diameter $D = 1\,\text{cm}$ ($R = 0.005\,\text{m}$) and length $20\,\text{cm}$ is weighted with lead at its bottom. Disregarding the mass of the thin glass tube, determine the mass of lead (in grams) needed so the hydrometer floats halfway submerged ($h_{\text{sub}} = 10\,\text{cm} = 0.10\,\text{m}$) in pure water ($\rho_w = 1000\,\text{kg/m}^3$)."
+  title="Example 11–3 — Measuring Specific Gravity by a Hydrometer"
+  source="Çengel, Turner & Cimbala, Ch. 11, Example 11–3"
+  figure="/diagrams/get-205/buoyancy-and-stability-fig-11-18.png"
+  problem="A hydrometer is a small cylindrical glass tube weighted with lead at its bottom that floats vertically to measure the specific gravity of a liquid (Fig. 11–18). The hydrometer is calibrated so that in pure water it reads $1.0$ at the air–water interface. (a) Obtain a relation for the specific gravity of a liquid as a function of distance $\Delta z$ from the pure-water mark, and (b) determine the mass of lead that must be poured into a $1\text{-cm}$-diameter, $20\text{-cm}$-long hydrometer if it is to float halfway (the $10\text{-cm}$ mark) in pure water."
   steps={[
-    "For static floating equilibrium, weight $W = mg$ equals the buoyant force $F_B = \\rho_w g V_{\\text{sub}}$, so $m = \\rho_w V_{\\text{sub}}$.",
-    "Compute submerged cylindrical volume at the $10\\,\\text{cm}$ mark: $V_{\\text{sub}} = \\pi R^2 h_{\\text{sub}} = \\pi (0.005\\,\\text{m})^2 (0.10\\,\\text{m}) = 7.854 \\times 10^{-6}\\,\\text{m}^3$.",
-    "Multiply by $\\rho_w = 1000\\,\\text{kg/m}^3$: $m = 1000 \\times 7.854 \\times 10^{-6} = 0.00785\\,\\text{kg} = 7.85\\,\\text{g}$."
+    "Part (a) — Let $A$ be the constant cross-sectional area of the tube, $\\rho_w = 1000\\,\\text{kg/m}^3$ the density of pure water, and $z_o$ the submerged depth in pure water. Static equilibrium ($F_B = W_{\\text{hydro}}$) in pure water gives: $$W_{\\text{hydro}} = F_{B,w} = \\rho_w g A z_o$$",
+    "In an unknown liquid of density $\\rho_f < \\rho_w$, the hydrometer sinks deeper by $\\Delta z$ so the submerged length becomes $z_o + \\Delta z$ (with $\\Delta z < 0$ for liquids denser than water): $$W_{\\text{hydro}} = F_{B,f} = \\rho_f g A (z_o + \\Delta z)$$",
+    "Equating the two expressions for the constant weight $W_{\\text{hydro}}$ and solving for specific gravity $SG_f = \\rho_f / \\rho_w$: $$\\rho_w g A z_o = \\rho_f g A (z_o + \\Delta z) \\implies SG_f = \\frac{\\rho_f}{\\rho_w} = \\frac{z_o}{z_o + \\Delta z}$$",
+    "Part (b) — Neglecting the mass of the glass tube relative to the lead, equate the lead weight $mg$ to the buoyant force in pure water when $h_{\\text{sub}} = 10\\,\\text{cm} = 0.1\\,\\text{m}$ and $R = D/2 = 0.5\\,\\text{cm} = 0.005\\,\\text{m}$: $$m = \\rho_w V_{\\text{sub}} = \\rho_w (\\pi R^2 h_{\\text{sub}}) = (1000\\,\\text{kg/m}^3)[\\pi (0.005\\,\\text{m})^2 (0.1\\,\\text{m})] = 0.00785\\,\\text{kg}$$ (or $7.85\\,\\text{g}$)."
+  ]}
+  answer="(a) $SG_f = \dfrac{z_o}{z_o + \Delta z}$; (b) $m = 0.00785\,\text{kg}$"
+/>
+
+<StepRevealExample
+  title="Example 11–4 — Weight Loss of an Object in Seawater"
+  source="Çengel, Turner & Cimbala, Ch. 11, Example 11–4"
+  figure="/diagrams/get-205/buoyancy-and-stability-fig-11-19.png"
+  problem="A crane is used to lower weights into the sea (density $= 1025\,\text{kg/m}^3$) for an underwater construction project (Fig. 11–19). Determine the tension in the rope of the crane due to a rectangular $0.4\text{-m} \times 0.4\text{-m} \times 3\text{-m}$ concrete block (density $= 2300\,\text{kg/m}^3$) when it is (a) suspended in the air and (b) completely immersed in water."
+  steps={[
+    "Neglect air buoyancy and the weight of the rope. Compute the volume of the concrete block: $$V = (0.4\\,\\text{m})(0.4\\,\\text{m})(3\\,\\text{m}) = 0.48\\,\\text{m}^3$$",
+    "Part (a) — In air, vertical equilibrium requires the rope tension to equal the weight of the block: $$F_{T,\\text{air}} = W = \\rho_{\\text{concrete}} g V = (2300\\,\\text{kg/m}^3)(9.81\\,\\text{m/s}^2)(0.48\\,\\text{m}^3)\\left(\\frac{1\\,\\text{kN}}{1000\\,\\text{kg}\\cdot\\text{m/s}^2}\\right) = 10.8\\,\\text{kN}$$",
+    "Part (b) — When completely immersed in seawater ($\\rho_f = 1025\\,\\text{kg/m}^3$), an upward buoyant force acts on the block: $$F_B = \\rho_f g V = (1025\\,\\text{kg/m}^3)(9.81\\,\\text{m/s}^2)(0.48\\,\\text{m}^3)\\left(\\frac{1\\,\\text{kN}}{1000\\,\\text{kg}\\cdot\\text{m/s}^2}\\right) = 4.8\\,\\text{kN}$$",
+    "From the vertical force balance in seawater ($F_{T,\\text{water}} + F_B = W$): $$F_{T,\\text{water}} = W - F_B = 10.8 - 4.8 = 6.0\\,\\text{kN}$$"
+  ]}
+  answer="(a) $F_{T,\text{air}} = 10.8\,\text{kN}$; (b) $F_{T,\text{water}} = 6.0\,\text{kN}$"
+/>
+
+#### Stability of Immersed and Floating Bodies
+
+Stability describes how a body in static equilibrium responds to a small disturbance (analogous to a ball in a bowl = **stable**, on a flat floor = **neutrally stable**, or atop a hill = **unstable**):
+
+- **Vertical stability:** A **floating body** is always vertically stable — pushing it slightly downward increases $V_{\text{sub}}$ and $F_B$, creating a restoring upward force, while lifting it decreases $F_B$. An **immersed neutrally buoyant body** is vertically neutrally stable — moving it to another depth leaves it in equilibrium at the new depth.
+- **Rotational stability of an immersed body (Fig. 11–22):** Depends solely on the vertical positions of the **center of gravity** $G$ and the **center of buoyancy** $B$:
+  - $G$ directly **below** $B$ (bottom-heavy, e.g., submarines with engines in the lower hull, hot-air balloons): **stable** (tilt generates a restoring moment).
+  - $G$ and $B$ **coincident** (uniform-density body): **neutrally stable**.
+  - $G$ directly **above** $B$: **unstable** (any small tilt generates an overturning moment).
+  - If $G$ and $B$ are not vertically aligned, the body is not in static equilibrium and will rotate toward alignment without any disturbance.
+
+<DiagramFigure
+  src="/diagrams/get-205/buoyancy-and-stability-fig-11-22.png"
+  caption="Çengel, Turner & Cimbala Fig. 11–22 — Rotational stability of an immersed neutrally buoyant body: (a) stable ($G$ below $B$), (b) neutrally stable ($G$ coincides with $B$), (c) unstable ($G$ above $B$)."
+/>
+
+- **Rotational stability of a floating body (Fig. 11–24):** A bottom-heavy floating body ($G$ below $B$) is always stable. However, **unlike an immersed body, a floating body can still be stable even when $G$ is directly above $B$**. When a floating hull rolls slightly, the shape of the displaced liquid changes and the center of buoyancy shifts laterally from $B$ to $B'$. The intersection point of the line of action of the buoyant force before and after rotation is called the **metacenter** $M$ (which remains essentially fixed for small rolling angles up to about $20^\circ$). The distance between $G$ and $M$ is the **metacentric height** $GM$:
+  - **$M$ above $G$ ($GM > 0$):** **stable** — $W$ and $F_B$ form a restoring moment; a larger positive $GM$ indicates greater stability.
+  - **$M$ below $G$ ($GM < 0$):** **unstable** — $W$ and $F_B$ form an overturning moment, causing the vessel to capsize.
+
+<RuleBox kind="working-rule" title="§11-4 Summary of Rotational Stability Criteria">
+| Body Type | Condition for Stable Equilibrium | Neutrally Stable | Unstable |
+|---|---|---|---|
+| **Completely immersed** | $G$ directly below $B$ | $G$ coincides with $B$ | $G$ directly above $B$ |
+| **Floating** | $G$ below $B$, **or** $G$ above $B$ with metacenter $M$ above $G$ ($GM > 0$) | $M$ coincides with $G$ ($GM = 0$) | $M$ below $G$ ($GM < 0$) |
+</RuleBox>
+
+<DiagramFigure
+  src="/diagrams/get-205/buoyancy-and-stability-fig-11-24.png"
+  caption="Çengel, Turner & Cimbala Fig. 11–24 — A floating body can remain stable even when $G$ lies above $B$ because the shifted center of buoyancy $B'$ places the metacenter $M$ above $G$ ($GM > 0$), generating a restoring moment."
+/>
+
+<ExerciseSet
+  title="Problems — Buoyancy and Stability"
+  source="Çengel, Turner & Cimbala, Ch. 11"
+  items={[
+    { q: "Prob. 11–33: Consider a large cubic ice block floating in seawater. The specific gravities of ice and seawater are $0.92$ and $1.025$, respectively. If a $10\\text{-cm}$-high portion of the ice block extends above the surface of the water, determine the height $h$ of the ice block below the surface.", a: "$87.6\\,\\text{cm}$", figure: "/diagrams/get-205/buoyancy-and-stability-prob-11-33.png" },
+    { q: "Prob. 11–58: The density of a floating body can be determined by tying weights to the body until both the body and the weights are completely submerged, and then weighing them separately in air. Consider a wood log that weighs $1540\\,\\text{N}$ in air. If it takes $34\\,\\text{kg}$ of lead ($\\rho = 11{,}300\\,\\text{kg/m}^3$) to completely sink the log and the lead in water, determine the average density of the log.", a: "$835\\,\\text{kg/m}^3$" },
+    { q: "Prob. 11–70: An elastic air balloon having a diameter of $30\\,\\text{cm}$ is attached to the base of a container partially filled with water at $+4^\\circ\\text{C}$. If the pressure of air above water is gradually increased from $100\\,\\text{kPa}$ to $1.6\\,\\text{MPa}$, will the force on the cable change? If so, what is the percent change in the force? Assume the pressure on the free surface and the diameter of the balloon are related by $P = C D^n$, where $n = -2$. The weight of the balloon and the air in it is negligible.", a: "Yes; $98.4\\%$ decrease", figure: "/diagrams/get-205/buoyancy-and-stability-prob-11-70.png" }
   ]}
 />
 
 ---
 
-## 4. Common Exam Pitfalls
+### 11-5 Fluids in Rigid-Body Motion
 
-<Callout variant="warning" title="Don't trip on these buoyancy checks">
-- **Always use $\rho_{\text{fluid}}$ in $F_B = \rho_f g V_{\text{sub}}$:** The concrete density ($2300\,\text{kg/m}^3$) determines $W$, while seawater density ($1025\,\text{kg/m}^3$) determines $F_B$.
-- **Rolling axis of a rectangular pontoon:** Always cube the **smaller** waterplane width $b$ in $I_{\min} = \frac{L b^3}{12}$, because a barge rolls sideways much more easily than it pitches end-over-end.
+When a liquid in a tanker undergoes constant linear acceleration or a cylindrical container rotates at constant angular velocity $\omega$, after initial transients the entire fluid moves like a **rigid body** — every fluid particle maintains fixed relative position, no deformation occurs, and **no shear stresses** exist.
+
+Applying Newton's second law $\delta\vec{F} = \delta m\,\vec{a}$ (Eq. 11–19) to a differential rectangular fluid element $dx\,dy\,dz$ (with the $z$-axis directed vertically upward) under net pressure force $\delta\vec{F}_S = -\vec{\nabla}P\,dx\,dy\,dz$ (Eq. 11–22) and gravitational body force $\delta\vec{F}_{B,z} = -\rho g\,dx\,dy\,dz\,\vec{k}$ (Eq. 11–24) gives the general equation of motion for a fluid in rigid-body motion.
+
+<RuleBox kind="formula" title="§11-5 General Equation of Motion for Fluids in Rigid-Body Motion">
+- **Vector form (Eq. 11–26):**
+$$
+\vec{\nabla} P + \rho g \vec{k} = -\rho \vec{a}
+$$
+- **Scalar form with $z$ vertically upward (Eq. 11–28):**
+$$
+\frac{\partial P}{\partial x} = -\rho a_x, \qquad \frac{\partial P}{\partial y} = -\rho a_y, \qquad \frac{\partial P}{\partial z} = -\rho (g + a_z)
+$$
+
+**Immediate special cases:**
+1. **Fluids at rest or moving at constant velocity** ($a_x = a_y = a_z = 0$, Eq. 11–29):
+$$
+\frac{\partial P}{\partial x} = 0, \qquad \frac{\partial P}{\partial y} = 0, \qquad \frac{dP}{dz} = -\rho g
+$$
+2. **Free fall** ($a_x = a_y = 0$, $a_z = -g$, Eq. 11–30):
+$$
+\frac{\partial P}{\partial x} = \frac{\partial P}{\partial y} = \frac{\partial P}{\partial z} = 0 \implies P = \text{constant}
+$$
+In upward vertical acceleration with $a_z = +g$, $\partial P/\partial z = -2\rho g$, doubling the hydrostatic pressure difference across a fluid layer relative to the stationary case.
+</RuleBox>
+
+#### Acceleration on a Straight Path
+
+For a container moving along a straight path with constant acceleration components $a_x$ and $a_z$ ($a_y = 0$, Fig. 11–28), pressure depends only on $x$ and $z$, so $dP = -\rho a_x\,dx - \rho(g + a_z)\,dz$ (Eq. 11–32). Integrating for an incompressible fluid ($\rho = \text{constant}$) gives the linear-acceleration relations below.
+
+<RuleBox kind="formula" title="§11-5 Linearly Accelerating Incompressible Fluid (a_y = 0)">
+- **Pressure difference between two points (Eq. 11–33):**
+$$
+P_2 - P_1 = -\rho a_x (x_2 - x_1) - \rho (g + a_z)(z_2 - z_1)
+$$
+- **Pressure distribution relative to origin $(x=0, z=0)$ at $P_0$ (Eq. 11–34):**
+$$
+P = P_0 - \rho a_x x - \rho (g + a_z) z
+$$
+- **Vertical rise of the free surface ($P_1 = P_2$, Eq. 11–35):**
+$$
+\Delta z = z_2 - z_1 = -\frac{a_x}{g + a_z}(x_2 - x_1)
+$$
+- **Slope of isobars (lines of constant pressure, $dP = 0$, Eqs. 11–36 & 11–37):**
+$$
+\text{Slope} = \frac{dz}{dx} = -\frac{a_x}{g + a_z} = -\tan\theta
+$$
+All isobars — including the free surface — are parallel inclined planes. By conservation of liquid volume, the rise of the free surface at the rear wall equals the drop at the front wall (provided the liquid neither spills over the top nor uncovers the bottom).
+</RuleBox>
+
+<DiagramFigure
+  src="/diagrams/get-205/buoyancy-and-stability-fig-11-28.png"
+  caption="Çengel, Turner & Cimbala Fig. 11–28 — Rigid-body motion of a liquid in a linearly accelerating tank showing the tilted planar free surface and maximum rise $\Delta z_{\max}$."
+/>
+
+<StepRevealExample
+  title="Example 11–5 — Overflow from a Water Tank During Acceleration"
+  source="Çengel, Turner & Cimbala, Ch. 11, Example 11–5"
+  figure="/diagrams/get-205/buoyancy-and-stability-fig-11-30.png"
+  problem="An $80\text{-cm}$-high fish tank of cross section $2\text{-m} \times 0.6\text{-m}$ which is initially filled with water is to be transported on the back of a truck (Fig. 11–30). The truck accelerates from $0$ to $90\,\text{km/h}$ in $10\,\text{s}$. If it is desired that no water spills during acceleration, determine the allowable initial water height in the tank. Would you recommend the tank to be aligned with the long or short side parallel to the direction of motion?"
+  steps={[
+    "Take $x$ along the horizontal road ($a_z = 0$) and $z$ vertically upward, neglecting splashing. Compute the constant horizontal acceleration: $$a_x = \\frac{\\Delta V}{\\Delta t} = \\frac{(90 - 0)\\,\\text{km/h}}{10\\,\\text{s}}\\left(\\frac{1\\,\\text{m/s}}{3.6\\,\\text{km/h}}\\right) = 2.5\\,\\text{m/s}^2$$",
+    "Compute the tangent of the free-surface tilt angle $\\theta$: $$\\tan\\theta = \\frac{a_x}{g + a_z} = \\frac{2.5}{9.81 + 0} = 0.255 \\quad (\\theta = 14.3^\\circ)$$",
+    "Because the vertical midplane is a plane of symmetry (zero rise or drop), the maximum vertical rise at the back wall is $\\Delta z = (b/2)\\tan\\theta$, where $b$ is the tank length parallel to motion.",
+    "Case 1 — Long side ($b_1 = 2\\,\\text{m}$) parallel to direction of motion: $$\\Delta z_1 = \\frac{b_1}{2}\\tan\\theta = \\frac{2\\,\\text{m}}{2}(0.255) = 0.255\\,\\text{m} = 25.5\\,\\text{cm}$$ (requiring the initial water height to be at most $80 - 25.5 = 54.5\\,\\text{cm}$).",
+    "Case 2 — Short side ($b_2 = 0.6\\,\\text{m}$) parallel to direction of motion: $$\\Delta z_2 = \\frac{b_2}{2}\\tan\\theta = \\frac{0.6\\,\\text{m}}{2}(0.255) = 0.076\\,\\text{m} = 7.6\\,\\text{cm}$$ (requiring the initial water height to be at most $80 - 7.6 = 72.4\\,\\text{cm}$). Thus, assuming tipping is prevented, align the **short side** parallel to the direction of motion so that lowering the water level by only $7.6\\,\\text{cm}$ prevents spilling."
+  ]}
+  answer="$\Delta z_1 = 25.5\,\text{cm}$ (long side) vs. $\Delta z_2 = 7.6\,\text{cm}$ (short side); align the short side parallel to motion (allowable initial height $72.4\,\text{cm}$)"
+/>
+
+#### Rotation in a Cylindrical Container
+
+When a vertical cylindrical container of radius $R$ partially filled with liquid to initial height $h_0$ rotates steadily about its vertical centerline at angular velocity $\omega$ (**forced vortex motion**, Fig. 11–31), each fluid particle has purely centripetal acceleration $a_r = -r\omega^2$, with $a_\theta = 0$ and $a_z = 0$. In cylindrical coordinates $(r, \theta, z)$ with the origin at the center of the bottom surface, Eqs. 11–28 become
+
+$$
+\frac{\partial P}{\partial r} = \rho r \omega^2, \qquad \frac{\partial P}{\partial \theta} = 0, \qquad \frac{\partial P}{\partial z} = -\rho g \tag{11–38}
+$$
+
+so $dP = \rho r\omega^2\,dr - \rho g\,dz$ (Eq. 11–39). Setting $dP = 0$ yields $dz/dr = r\omega^2/g$ (Eq. 11–40), whose integral is a **paraboloid of revolution**. Equating the paraboloid volume to the original liquid volume $\pi R^2 h_0$ (assuming the bottom stays completely covered) fixes the centerline height $h_c$.
+
+<RuleBox kind="formula" title="§11-5 Rotating Vertical Cylindrical Container (Constant Angular Velocity ω)">
+With origin $(r = 0, z = 0)$ at the center of the bottom surface and $z$ vertically upward (assuming no dry spots on the bottom):
+
+- **Surfaces of constant pressure (paraboloids of revolution, Eq. 11–41):**
+$$
+z = \frac{\omega^2}{2g} r^2 + C_1
+$$
+- **Free surface in terms of centerline height $h_c$ (Eq. 11–42) and initial height $h_0$ (Eqs. 11–45 & 11–46):**
+$$
+z_s = \frac{\omega^2}{2g} r^2 + h_c, \qquad h_c = h_0 - \frac{\omega^2 R^2}{4g}
+$$
+$$
+z_s = h_0 - \frac{\omega^2}{4g}\left(R^2 - 2r^2\right)
+$$
+- **Maximum height difference between wall ($r = R$) and centerline ($r = 0$, Eq. 11–47):**
+$$
+\Delta z_{\max} = z_s(R) - z_s(0) = \frac{\omega^2 R^2}{2g}
+$$
+Note that the liquid drops by $\omega^2 R^2 / (4g)$ at the center ($r = 0$) and rises by the same amount $\omega^2 R^2 / (4g)$ at the rim ($r = R$).
+- **Pressure variation in the rotating liquid (Eqs. 11–48 & 11–49):**
+$$
+P_2 - P_1 = \frac{\rho \omega^2}{2}(r_2^2 - r_1^2) - \rho g (z_2 - z_1)
+$$
+$$
+P = P_0 + \frac{\rho \omega^2}{2} r^2 - \rho g z
+$$
+where $P_0$ is the pressure at $(r = 0, z = 0)$. In any horizontal plane, the pressure difference between the center and the outer wall is $\Delta P = \rho \omega^2 R^2 / 2$.
+</RuleBox>
+
+<DiagramFigure
+  src="/diagrams/get-205/buoyancy-and-stability-fig-11-31.png"
+  caption="Çengel, Turner & Cimbala Fig. 11–31 — Rigid-body rotation of a liquid in a vertical cylindrical container showing the parabolic free surface $z_s$, centerline height $h_c$, and initial height $h_0$."
+/>
+
+<StepRevealExample
+  title="Example 11–6 — Rising of a Liquid During Rotation"
+  source="Çengel, Turner & Cimbala, Ch. 11, Example 11–6"
+  figure="/diagrams/get-205/buoyancy-and-stability-fig-11-33.png"
+  problem="A $20\text{-cm}$-diameter $60\text{-cm}$-high vertical cylindrical container, shown in Fig. 11–33, is partially filled with $50\text{-cm}$-high liquid whose density is $850\,\text{kg/m}^3$. Now the cylinder is rotated at a constant speed. Determine the rotational speed at which the liquid will start spilling from the edges of the container."
+  steps={[
+    "Take the origin $(r = 0, z = 0)$ at the center of the bottom surface, with $R = 0.1\\,\\text{m}$, $h_0 = 0.5\\,\\text{m}$, and container height $0.6\\,\\text{m}$. Assume rigid-body motion and no dry spots on the bottom.",
+    "Evaluate the free-surface height equation (Eq. 11–46) at the outer edge $r = R$: $$z_s(R) = h_0 - \\frac{\\omega^2}{4g}(R^2 - 2R^2) = h_0 + \\frac{\\omega^2 R^2}{4g}$$",
+    "At the onset of spilling, $z_s(R) = 0.6\\,\\text{m}$. Solve for $\\omega$: $$\\omega = \\sqrt{\\frac{4g[z_s(R) - h_0]}{R^2}} = \\sqrt{\\frac{4(9.81\\,\\text{m/s}^2)(0.6 - 0.5)\\,\\text{m}}{(0.1\\,\\text{m})^2}} = 19.8\\,\\text{rad/s}$$",
+    "Convert angular velocity to revolutions per minute (rpm): $$\\dot{n} = \\frac{\\omega}{2\\pi} = \\frac{19.8\\,\\text{rad/s}}{2\\pi\\,\\text{rad/rev}}\\left(\\frac{60\\,\\text{s}}{1\\,\\text{min}}\\right) = 189\\,\\text{rpm}$$",
+    "Validate the no-dry-spot assumption by checking the centerline height: $$z_s(0) = h_0 - \\frac{\\omega^2 R^2}{4g} = 0.5 - 0.1 = 0.4\\,\\text{m} > 0$$ Since $z_s(0) > 0$, the bottom remains completely covered and the result holds for any liquid density."
+  ]}
+  answer="$\omega = 19.8\,\text{rad/s}$ ($\dot{n} = 189\,\text{rpm}$)"
+/>
+
+<ExerciseSet
+  title="Problems — Fluids in Rigid-Body Motion"
+  source="Çengel, Turner & Cimbala, Ch. 11"
+  items={[
+    { q: "Prob. 11–46: A $60\\text{-cm}$-high, $40\\text{-cm}$-diameter cylindrical water tank is being transported on a level road. The highest acceleration anticipated is $4\\,\\text{m/s}^2$. Determine the allowable initial water height in the tank if no water is to spill out during acceleration.", a: "$51.8\\,\\text{cm}$" },
+    { q: "Prob. 11–68: A $5\\text{-m}$-long, $4\\text{-m}$-high tank contains $2.5\\text{-m}$-deep water when not in motion, and is open to the atmosphere through a vent in the middle. The tank is now accelerated to the right on a level surface at $2\\,\\text{m/s}^2$. Determine the maximum pressure in the tank relative to the atmospheric pressure.", a: "$29.5\\,\\text{kPa}$", figure: "/diagrams/get-205/buoyancy-and-stability-prob-11-68.png" }
+  ]}
+/>
+
+---
+
+## Common Exam Pitfalls
+
+<Callout variant="warning" title="Avoid These High-Frequency Fluid Statics Mistakes">
+1. **Confusing the centroid $y_C$ with the center of pressure $y_P$:** For any vertical or inclined submerged plane surface, pressure increases with depth, so $F_R$ always acts **below** the centroid ($y_P > y_C$). Applying $F_R$ at the midpoint $y_C$ underestimates moments about a top hinge and overestimates moments about a bottom hinge.
+2. **Mixing up slant distance $y$ and vertical depth $h$:** In $F_R = \rho g h_C A$, use the **vertical** depth $h_C = y_C \sin\theta$. In $y_P = y_C + I_{xx,C}/(y_C A)$, both $y_C$ and $y_P$ are measured **along the plane of the plate** from the free-surface intersection $O$ (then convert via $h_P = y_P\sin\theta$).
+3. **Forgetting atmospheric cancellation (or non-cancellation):** If $P_{\text{atm}}$ acts on both sides of a gate, set $P_0 = 0$ and use gage pressure directly. If the tank above the liquid is pressurized to $P_0 \neq P_{\text{atm}}$ while the outside is at $P_{\text{atm}}$, keep the net gage surface pressure $P_{0,\text{gage}} = P_0 - P_{\text{atm}}$ in both $F_R$ and Eq. 11–7a.
+4. **Wrong sign for liquid weight $W$ on curved surfaces:** In $F_V = F_y \pm W$, **add** $W$ when the curved surface lies *below* the liquid block ($F_y$ and $W$ both point downward), and **subtract** $W$ when the curved surface lies *above* the liquid block ($F_y$ points upward while $W$ points downward).
+5. **Using total volume instead of submerged volume for floating bodies:** Archimedes' principle always uses the **displaced (submerged)** fluid volume $V_{\text{sub}}$ and the **fluid** density $\rho_f$, never the solid density $\rho_{\text{body}}$.
+6. **Sign errors in rigid-body rotation and acceleration:** For a rotating cylinder, the free-surface rise at the rim above $h_0$ is $\omega^2 R^2 / (4g)$, whereas the total rim-to-center difference $\Delta z_{\max}$ is $\omega^2 R^2 / (2g)$ — a factor of $2$ difference! Always convert rpm to $\text{rad/s}$ via $\omega = 2\pi \dot{n}/60$ and check that $z_s(0) \ge 0$ (no dry spots).
 </Callout>
 
 ---
 
+## Summary of Formulas
+
+<RuleBox kind="formula" title="Chapter 11 Formula Sheet (Çengel, Turner & Cimbala §11-1–11-5)">
+- **Plane surface resultant force (Eq. 11–4):** $F_R = (P_0 + \rho g h_C) A = P_C A = P_{\text{ave}} A$, with $h_C = y_C \sin\theta$.
+- **Center of pressure (Eqs. 11–7a, 11–7b):**
+$$
+y_P = y_C + \frac{I_{xx,C}}{[y_C + P_0/(\rho g \sin\theta)] A} \xrightarrow{P_0 = 0} y_P = y_C + \frac{I_{xx,C}}{y_C A}, \qquad h_P = y_P \sin\theta
+$$
+- **Centroids & $I_{xx,C}$ (Fig. 11–6):** Rectangle $A = ab$, $I_{xx,C} = ab^3/12$; Circle $A = \pi R^2$, $I_{xx,C} = \pi R^4/4$; Triangle $A = ab/2$, $I_{xx,C} = ab^3/36$; Semicircle $A = \pi R^2/2$, $I_{xx,C} = 0.109757 R^4$.
+- **Vertical rectangular plate with $s = 0$, $P_0 = 0$:** $F_R = \frac{1}{2}\rho g a b^2$, $y_P = \frac{2}{3}b$ below free surface.
+- **Curved surface components (Eqs. 11–14, 11–15):** $F_H = F_x$, $F_V = F_y + W$ (vector sum), $F_R = \sqrt{F_H^2 + F_V^2}$, $\tan\alpha = F_V / F_H$. On a circular arc, $F_R$ always passes through the center $O$.
+- **Multilayered fluid on a plane surface (Eq. 11–16):** $F_R = \sum F_{R,i} = \sum P_{C,i} A_i$.
+- **Buoyancy & floating equilibrium (Eqs. 11–17, 11–18):**
+$$
+F_B = \rho_f g V_{\text{sub}}, \qquad \frac{V_{\text{sub}}}{V_{\text{total}}} = \frac{\rho_{\text{ave,body}}}{\rho_f}
+$$
+- **Stability:** Immersed body is stable if $G$ is below $B$; floating body is stable if $M$ is above $G$ ($GM > 0$).
+- **Rigid-body fluid motion (Eqs. 11–26, 11–28):** $\vec{\nabla}P + \rho g \vec{k} = -\rho\vec{a}$; $\frac{\partial P}{\partial x} = -\rho a_x$, $\frac{\partial P}{\partial y} = -\rho a_y$, $\frac{\partial P}{\partial z} = -\rho(g + a_z)$.
+- **Linear acceleration ($a_y = 0$, Eqs. 11–34, 11–37):**
+$$
+P = P_0 - \rho a_x x - \rho(g + a_z)z, \qquad \frac{dz}{dx} = -\frac{a_x}{g + a_z} = -\tan\theta
+$$
+- **Rotating cylinder (Eqs. 11–46, 11–47, 11–49):**
+$$
+z_s = h_0 - \frac{\omega^2}{4g}(R^2 - 2r^2), \qquad \Delta z_{\max} = \frac{\omega^2 R^2}{2g}, \qquad P = P_0 + \frac{\rho\omega^2}{2}r^2 - \rho g z
+$$
+</RuleBox>

@@ -8,8 +8,7 @@ Every topic ("folio") is one MDX file plus one question bank. Both are written
 | GET 209 | H. K. Dass, *Advanced Engineering Mathematics* (S. Chand) | `C:\Users\User\Downloads\NEW PART 2 TEXTS\h.k.dass_.pdf` |
 | GET 207 | Beer, Johnston, Mazurek & Cornwell, *Vector Mechanics for Engineers: Statics & Dynamics*, 10th ed. | `C:\Users\User\Downloads\NEW PART 2 TEXTS\Vector Mechanics for Engineers -  Statics and Dynamics, 10th Edition by Beer, Johnston, Mazurek and Cornwell.pdf` |
 | GET 207 (Statics solutions) | Beer & Johnston 10e Statics Solutions Manual | `C:\Users\User\Downloads\NEW PART 2 TEXTS\Beer Vector Mechanics for Engineers STATICS 10th solutions.pdf` |
-
-GET 205 (fluids) has no textbook in that folder; do not touch it.
+| GET 205 | Çengel, Turner & Cimbala, *Fundamentals of Thermal-Fluid Sciences*, 2nd ed. (McGraw-Hill) | `C:\Users\User\Downloads\Second Year\CHE 201\thermodynamics part_Cengel.pdf` |
 
 ### Reading the PDFs
 

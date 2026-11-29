@@ -94,6 +94,13 @@ export interface MockExam {
   created_at: string;
 }
 
+/** An autosaved, ungraded answer in a running mock exam. */
+export interface SavedExamAnswer {
+  question_id: string;
+  selected_option_id?: string;
+  numeric_input?: number;
+}
+
 export interface MockExamSummary extends MockExam {
   course_code: string;
   course_slug: string;

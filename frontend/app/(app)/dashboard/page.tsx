@@ -14,6 +14,7 @@ import { SpotlightCard } from "@/components/reactbits/spotlight-card";
 import { Badge } from "@/components/ui/badge";
 import { ApiError, api } from "@/lib/api";
 import { cn } from "@/lib/cn";
+import { isExamTimeUp } from "@/lib/exam";
 import {
   COURSE_BANNER_IMAGES,
   COURSE_TOPICS_FALLBACK,
@@ -551,7 +552,7 @@ export default function DashboardPage() {
                         </p>
                       </div>
                       <Badge variant={pct != null && pct >= 70 ? "success" : "neutral"} className="tabular shrink-0 font-mono">
-                        {ex.submitted_at ? `${ex.score}/${ex.total_questions} (${pct}%)` : "In progress"}
+                        {ex.submitted_at ? `${ex.score}/${ex.total_questions} (${pct}%)` : isExamTimeUp(ex) ? "Time up" : "In progress"}
                       </Badge>
                     </Link>
                   </li>

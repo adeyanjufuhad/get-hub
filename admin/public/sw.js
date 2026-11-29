@@ -7,16 +7,15 @@
  *
  * Bump VERSION to drop every old cache on the next visit.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `gethub-admin-pages-${VERSION}`;
 const ASSETS = `gethub-admin-assets-${VERSION}`;
-const OFFLINE_URL = "/offline";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(PAGES)
-      .then((cache) => cache.addAll([OFFLINE_URL, "/icons/icon-192.png"]))
+      .then((cache) => cache.addAll(["/icons/icon-192.png"]))
       .then(() => self.skipWaiting())
   );
 });
@@ -53,11 +52,11 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response.ok && !response.redirected) {
             const copy = response.clone();
-            caches.open(PAGES).then((cache) => cache.put(request, copy));
+            caches.open(PAGES).then((cache) => cache.put(request, copy).catch(() => {}));
           }
           return response;
         })
-        .catch(async () => (await caches.match(request)) || (await caches.match(OFFLINE_URL)) || Response.error())
+        .catch(async () => (await caches.match(request)) || Response.error())
     );
     return;
   }
@@ -68,9 +67,9 @@ self.addEventListener("fetch", (event) => {
         (cached) =>
           cached ||
           fetch(request).then((response) => {
-            if (response.ok) {
+            if (response.status === 200) {
               const copy = response.clone();
-              caches.open(ASSETS).then((cache) => cache.put(request, copy));
+              caches.open(ASSETS).then((cache) => cache.put(request, copy).catch(() => {}));
             }
             return response;
           })
@@ -80,12 +79,18 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (isAsset(url)) {
+    const isRetry = url.searchParams.has("_r");
     event.respondWith(
       caches.open(ASSETS).then(async (cache) => {
-        const cached = await cache.match(request);
+        const cached = isRetry ? undefined : await cache.match(request);
         const network = fetch(request)
           .then((response) => {
-            if (response.ok) cache.put(request, response.clone());
+            const ct = (response.headers.get("content-type") || "").toLowerCase();
+            if (response.status === 200 && (response.type === "basic" || response.type === "cors") && !ct.includes("text/html")) {
+              cache.put(request, response.clone()).catch(() => {});
+            } else if (cached && response.status >= 500) {
+              return cached;
+            }
             return response;
           })
           .catch(() => cached || Response.error());

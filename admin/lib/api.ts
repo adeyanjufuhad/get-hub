@@ -174,7 +174,7 @@ export class ApiError extends Error {
 
 let refreshInFlight: Promise<boolean> | null = null;
 
-function refreshSession(): Promise<boolean> {
+export function refreshSession(): Promise<boolean> {
   refreshInFlight ??= fetch("/api/v1/auth/refresh", { method: "POST", credentials: "include" })
     .then((r) => r.ok)
     .catch(() => false)

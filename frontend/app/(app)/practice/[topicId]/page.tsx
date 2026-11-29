@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MathText } from "@/components/ui/math-text";
 import { ProgressArc } from "@/components/ui/progress-arc";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { ApiError, api } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import type { AttemptFeedback, Course, PublicQuestion, Topic } from "@/lib/types";
@@ -25,6 +26,23 @@ interface QuestionAttemptState {
   selectedOptionId: string;
   numericText: string;
   feedback: AttemptFeedback | null;
+}
+
+/**
+ * A fresh random order on every run, so "Q3 is C" can't be memorised by position.
+ * Diagram-backed questions still come first so visual problems are seen upfront.
+ */
+function practiceOrder(qs: PublicQuestion[]): PublicQuestion[] {
+  const shuffled = [...qs];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = shuffled[i] as PublicQuestion;
+    shuffled[i] = shuffled[j] as PublicQuestion;
+    shuffled[j] = tmp;
+  }
+  return shuffled.sort(
+    (a, b) => Number(Boolean(b.prompt_image_url)) - Number(Boolean(a.prompt_image_url))
+  );
 }
 
 export default function PracticeTopicPage() {
@@ -55,15 +73,9 @@ export default function PracticeTopicPage() {
     api
       .listTopicQuestions(topicId)
       .then((res) => {
-        // Put diagram-backed questions first so students see visual problems upfront.
-        const sorted = [...res.questions].sort((a, b) => {
-          const aHasImg = Number(Boolean(a.prompt_image_url));
-          const bHasImg = Number(Boolean(b.prompt_image_url));
-          return bHasImg - aHasImg;
-        });
         setCourse(res.course);
         setTopic(res.topic);
-        setQuestions(sorted);
+        setQuestions(practiceOrder(res.questions));
         startedAtRef.current = Date.now();
       })
       .catch((err) => {
@@ -152,6 +164,7 @@ export default function PracticeTopicPage() {
   }
 
   function handleRestart() {
+    setQuestions((qs) => practiceOrder(qs));
     setIndex(0);
     setHistory({});
     setFinished(false);
@@ -190,6 +203,9 @@ export default function PracticeTopicPage() {
           You solved <strong className="font-semibold text-[var(--text-primary)]">{correctCount}</strong> of{" "}
           <strong className="font-semibold text-[var(--text-primary)]">{questions.length}</strong> correctly on{" "}
           <strong className="font-semibold text-[var(--text-primary)]">{topic?.title}</strong>.
+        </p>
+        <p className="mt-1.5 text-xs text-[var(--text-muted)] text-pretty">
+          Only your first try at each question counts toward your accuracy, so practising again is for learning, not for your score.
         </p>
 
         <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row sm:flex-wrap">
@@ -312,8 +328,7 @@ export default function PracticeTopicPage() {
             <span className="mb-2 block text-xs font-medium text-[var(--accent)]">
               Diagram
             </span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <ResilientImage
               src={current.prompt_image_url}
               alt="Problem diagram"
               width={560}
@@ -373,8 +388,7 @@ export default function PracticeTopicPage() {
                     )}
                   </div>
                   {opt.image_url && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <ResilientImage
                       src={opt.image_url}
                       alt={`Option ${opt.label} diagram`}
                       width={360}

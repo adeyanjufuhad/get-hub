@@ -95,18 +95,34 @@ async function checkComponentMath(file, content) {
   }
 }
 
+function existsCaseSensitive(baseDir, relPath) {
+  const parts = relPath.replace(/^\/+/, "").split("/");
+  let cur = baseDir;
+  for (const part of parts) {
+    if (!fs.existsSync(cur)) return false;
+    if (!fs.readdirSync(cur).includes(part)) return false;
+    cur = path.join(cur, part);
+  }
+  return fs.statSync(cur).isFile() && fs.statSync(cur).size > 0;
+}
+
 function checkDiagramRefs(file, text, courseSlug) {
-  const refs = text.match(/\/diagrams\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(svg|png|webp)/g) ?? [];
+  const publicDir = path.resolve(process.cwd(), "public");
+  const refs = text.match(/\/diagrams\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(svg|png|webp|jpg|jpeg)/g) ?? [];
   for (const ref of new Set(refs)) {
     const [, , slug, name] = ref.split("/");
     const onDisk = path.join(contentDir, slug, "diagrams", name);
-    if (!fs.existsSync(onDisk)) fail(file, `missing diagram ${ref} (expected ${path.relative(contentDir, onDisk)})`);
-    if (slug !== courseSlug) warn(file, `diagram ${ref} belongs to another course`);
+    if (!existsCaseSensitive(contentDir, `${slug}/diagrams/${name}`)) {
+      fail(file, `missing diagram ${ref} (expected ${path.relative(contentDir, onDisk)})`);
+    }
+    if (!existsCaseSensitive(publicDir, ref)) {
+      fail(file, `diagram ${ref} is not synced into frontend/public (run npm run sync:diagrams)`);
+    }
+    if (courseSlug && slug !== courseSlug) warn(file, `diagram ${ref} belongs to another course`);
   }
-  const pub = text.match(/\/images\/[A-Za-z0-9/._-]+/g) ?? [];
+  const pub = text.match(/\/images\/[A-Za-z0-9/._-]+\.(svg|png|webp|jpg|jpeg)/g) ?? [];
   for (const ref of new Set(pub)) {
-    const onDisk = path.resolve(process.cwd(), "public", "." + ref);
-    if (!fs.existsSync(onDisk)) fail(file, `missing public image ${ref}`);
+    if (!existsCaseSensitive(publicDir, ref)) fail(file, `missing public image ${ref}`);
   }
 }
 
@@ -204,6 +220,27 @@ for (const courseSlug of fs.readdirSync(contentDir)) {
     const nq = fs.existsSync(bankPath) ? checkBank(bankPath, courseSlug, topicSlugs) : 0;
     console.log(`  ${String(topic.order).padStart(2)}. ${topic.slug} — ${words} words, ${nq} bank questions`);
   }
+}
+
+if (!only) {
+  // Also verify static image/diagram references in content/textbooks.json and frontend UI code.
+  const textbooksPath = path.resolve(process.cwd(), "..", "content", "textbooks.json");
+  if (fs.existsSync(textbooksPath)) {
+    checkDiagramRefs(textbooksPath, fs.readFileSync(textbooksPath, "utf-8"), null);
+  }
+  const scanUiDir = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) scanUiDir(full);
+      else if (/\.(ts|tsx|js|jsx)$/.test(entry.name)) {
+        checkDiagramRefs(full, fs.readFileSync(full, "utf-8"), null);
+      }
+    }
+  };
+  scanUiDir(path.resolve(process.cwd(), "app"));
+  scanUiDir(path.resolve(process.cwd(), "components"));
+  scanUiDir(path.resolve(process.cwd(), "lib"));
 }
 
 console.log(`\n${errors} error(s), ${warnings} warning(s)`);

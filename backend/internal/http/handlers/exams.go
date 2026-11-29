@@ -167,21 +167,41 @@ func (h *ExamsHandler) GetByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// If not submitted yet, NEVER leak solutions or correct options.
 	if !exam.SubmittedAt.Valid {
+		drafts, err := h.queries.ListMockExamAnswers(r.Context(), exam.ID)
+		if err != nil {
+			httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not load saved answers.")
+			return
+		}
+
+		// Time ran out while the student was away (phone locked, tab killed, gave up).
+		// Grade whatever was saved before the deadline; with nothing saved, the exam is
+		// simply expired and never counts as a 0 in their history.
+		if examExpired(exam, time.Now()) {
+			inputs := draftInputs(orderedQs, optsByQ, drafts)
+			if len(inputs) == 0 {
+				httpapi.WriteJSON(w, http.StatusOK, map[string]any{
+					"exam":    exam,
+					"course":  course,
+					"expired": true,
+				})
+				return
+			}
+			h.finalize(w, r, exam, id.UserID, orderedQs, optsByQ, inputs, map[string]any{"auto_submitted": true})
+			return
+		}
+
+		// In progress: NEVER leak solutions or correct options.
 		publicQs := make([]questions.PublicQuestion, 0, len(orderedQs))
 		for _, q := range orderedQs {
 			publicQs = append(publicQs, questions.ToPublic(q, optsByQ[q.ID]))
-		}
-		remaining := int(time.Until(exam.StartedAt.Add(time.Duration(exam.DurationSeconds) * time.Second)).Seconds())
-		if remaining < 0 {
-			remaining = 0
 		}
 		httpapi.WriteJSON(w, http.StatusOK, map[string]any{
 			"exam":              exam,
 			"course":            course,
 			"questions":         publicQs,
-			"remaining_seconds": remaining,
+			"remaining_seconds": remainingSeconds(exam, time.Now()),
+			"saved_answers":     savedAnswersForClient(orderedQs, optsByQ, drafts),
 		})
 		return
 	}
@@ -210,6 +230,208 @@ type examAnswerInput struct {
 
 type submitExamRequest struct {
 	Answers []examAnswerInput `json:"answers"`
+}
+
+// examGracePeriod absorbs slow campus mobile data: a save or submit that leaves the
+// phone just before 00:00 may reach the server a little after the deadline.
+const examGracePeriod = 45 * time.Second
+
+func examDeadline(exam sqlc.MockExam) time.Time {
+	return exam.StartedAt.Add(time.Duration(exam.DurationSeconds) * time.Second)
+}
+
+// examExpired reports whether the exam's clock (plus grace) has run out. Only the
+// server clock is trusted: a phone's countdown pauses while the screen is off.
+func examExpired(exam sqlc.MockExam, now time.Time) bool {
+	return now.After(examDeadline(exam).Add(examGracePeriod))
+}
+
+func remainingSeconds(exam sqlc.MockExam, now time.Time) int {
+	remaining := int(examDeadline(exam).Sub(now).Seconds())
+	if remaining < 0 {
+		return 0
+	}
+	return remaining
+}
+
+// isSyntheticNumeric mirrors questions.ToPublic: numeric rows without stored options
+// are shown to students as generated A-D options.
+func isSyntheticNumeric(q sqlc.Question, opts []sqlc.QuestionOption) bool {
+	return q.QuestionType == "numeric" && len(opts) == 0 && q.NumericAnswer.Valid
+}
+
+// gradeExamAnswer grades one answer and returns the values to persist. Answers that
+// do not match the question (unknown option, non-finite number) grade as unanswered.
+func gradeExamAnswer(q sqlc.Question, opts []sqlc.QuestionOption, in examAnswerInput) (bool, pgtype.UUID, pgtype.Float8) {
+	var (
+		isCorrect bool
+		selOpt    pgtype.UUID
+		numIn     pgtype.Float8
+	)
+	switch q.QuestionType {
+	case "mcq":
+		if in.SelectedOptionID != nil {
+			gradingOpts := make([]questions.OptionForGrading, 0, len(opts))
+			for _, o := range opts {
+				gradingOpts = append(gradingOpts, questions.OptionForGrading{ID: o.ID, IsCorrect: o.IsCorrect})
+			}
+			if okChoice, _, err := questions.CheckMCQ(gradingOpts, in.SelectedOptionID); err == nil {
+				isCorrect = okChoice
+				selOpt = pgtype.UUID{Bytes: *in.SelectedOptionID, Valid: true}
+			}
+		}
+	case "numeric":
+		if in.SelectedOptionID != nil && q.NumericAnswer.Valid {
+			synth := questions.SynthesizeMCQ(q)
+			if chosen, _ := questions.MatchSyntheticOption(synth, in.SelectedOptionID); chosen != nil {
+				isCorrect = chosen.IsCorrect
+				// Synthetic option IDs are not rows in question_options, so store the value.
+				numIn = pgtype.Float8{Float64: chosen.Value, Valid: true}
+			}
+		} else if in.NumericInput != nil && q.NumericAnswer.Valid {
+			if okNum, err := questions.CheckNumeric(q.NumericAnswer.Float64, q.NumericTolerancePct, in.NumericInput); err == nil {
+				isCorrect = okNum
+				numIn = pgtype.Float8{Float64: *in.NumericInput, Valid: true}
+			}
+		}
+	}
+	return isCorrect, selOpt, numIn
+}
+
+// draftToInput turns a saved (ungraded) answer back into the shape the student sent.
+func draftToInput(q sqlc.Question, opts []sqlc.QuestionOption, a sqlc.MockExamAnswer) (examAnswerInput, bool) {
+	in := examAnswerInput{QuestionID: q.ID}
+	switch {
+	case a.SelectedOptionID.Valid:
+		u := uuid.UUID(a.SelectedOptionID.Bytes)
+		in.SelectedOptionID = &u
+	case a.NumericInput.Valid && isSyntheticNumeric(q, opts):
+		in.SelectedOptionID = questions.MatchSyntheticByValue(questions.SynthesizeMCQ(q), a.NumericInput.Float64, q.NumericTolerancePct)
+		if in.SelectedOptionID == nil {
+			return in, false
+		}
+	case a.NumericInput.Valid:
+		v := a.NumericInput.Float64
+		in.NumericInput = &v
+	default:
+		return in, false
+	}
+	return in, true
+}
+
+// draftInputs collects every answered draft for the exam's questions.
+func draftInputs(orderedQs []sqlc.Question, optsByQ map[uuid.UUID][]sqlc.QuestionOption, drafts []sqlc.MockExamAnswer) map[uuid.UUID]examAnswerInput {
+	byQ := make(map[uuid.UUID]sqlc.Question, len(orderedQs))
+	for _, q := range orderedQs {
+		byQ[q.ID] = q
+	}
+	inputs := make(map[uuid.UUID]examAnswerInput, len(drafts))
+	for _, a := range drafts {
+		q, ok := byQ[a.QuestionID]
+		if !ok {
+			continue
+		}
+		if in, ok := draftToInput(q, optsByQ[q.ID], a); ok {
+			inputs[q.ID] = in
+		}
+	}
+	return inputs
+}
+
+type savedAnswerDTO struct {
+	QuestionID       uuid.UUID  `json:"question_id"`
+	SelectedOptionID *uuid.UUID `json:"selected_option_id,omitempty"`
+	NumericInput     *float64   `json:"numeric_input,omitempty"`
+}
+
+// savedAnswersForClient returns autosaved answers so a reloaded or killed tab can resume.
+func savedAnswersForClient(orderedQs []sqlc.Question, optsByQ map[uuid.UUID][]sqlc.QuestionOption, drafts []sqlc.MockExamAnswer) []savedAnswerDTO {
+	inputs := draftInputs(orderedQs, optsByQ, drafts)
+	out := make([]savedAnswerDTO, 0, len(inputs))
+	for _, q := range orderedQs {
+		if in, ok := inputs[q.ID]; ok {
+			out = append(out, savedAnswerDTO{QuestionID: q.ID, SelectedOptionID: in.SelectedOptionID, NumericInput: in.NumericInput})
+		}
+	}
+	return out
+}
+
+// SaveAnswers autosaves in-progress answers (ungraded) so they survive Android killing
+// the tab, and so an exam whose time runs out while the student is away is graded on
+// what they had answered before the deadline. Saves after the deadline are refused.
+func (h *ExamsHandler) SaveAnswers(w http.ResponseWriter, r *http.Request) {
+	id, ok := auth.FromContext(r.Context())
+	if !ok {
+		httpapi.WriteError(w, http.StatusUnauthorized, "UNAUTHORIZED", "Authentication required.")
+		return
+	}
+	examID, err := uuid.Parse(chi.URLParam(r, "examId"))
+	if err != nil {
+		httpapi.WriteError(w, http.StatusBadRequest, "INVALID_ID", "Invalid mock exam ID.")
+		return
+	}
+
+	exam, err := h.queries.GetMockExamByIDForUser(r.Context(), examID, id.UserID)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			httpapi.WriteError(w, http.StatusNotFound, "NOT_FOUND", "Mock exam not found.")
+			return
+		}
+		httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not load mock exam.")
+		return
+	}
+	if exam.SubmittedAt.Valid {
+		httpapi.WriteError(w, http.StatusConflict, "ALREADY_SUBMITTED", "This mock exam has already been submitted.")
+		return
+	}
+	now := time.Now()
+	if examExpired(exam, now) {
+		httpapi.WriteError(w, http.StatusGone, "EXAM_EXPIRED", "Time is up for this mock exam.")
+		return
+	}
+
+	var req submitExamRequest
+	if err := httpapi.DecodeJSON(w, r, &req); err != nil {
+		httpapi.WriteError(w, http.StatusBadRequest, "INVALID_JSON", "Invalid request body.")
+		return
+	}
+	if len(req.Answers) > len(exam.QuestionIds) {
+		httpapi.WriteError(w, http.StatusBadRequest, "VALIDATION_ERROR", "Too many answers for this exam.")
+		return
+	}
+
+	orderedQs, optsByQ, err := h.loadOrderedQuestions(r, exam.QuestionIds)
+	if err != nil {
+		httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not load exam questions.")
+		return
+	}
+	byQ := make(map[uuid.UUID]sqlc.Question, len(orderedQs))
+	for _, q := range orderedQs {
+		byQ[q.ID] = q
+	}
+
+	for _, a := range req.Answers {
+		q, ok := byQ[a.QuestionID]
+		if !ok {
+			continue
+		}
+		// Grade only to validate and normalise; correctness is never stored or returned here.
+		_, selOpt, numIn := gradeExamAnswer(q, optsByQ[q.ID], a)
+		if _, err := h.queries.UpsertMockExamAnswer(r.Context(), sqlc.UpsertMockExamAnswerParams{
+			MockExamID:       exam.ID,
+			QuestionID:       q.ID,
+			SelectedOptionID: selOpt,
+			NumericInput:     numIn,
+			IsCorrect:        pgtype.Bool{},
+		}); err != nil {
+			httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not save your answers.")
+			return
+		}
+	}
+
+	httpapi.WriteJSON(w, http.StatusOK, map[string]any{
+		"remaining_seconds": remainingSeconds(exam, now),
+	})
 }
 
 func (h *ExamsHandler) Submit(w http.ResponseWriter, r *http.Request) {
@@ -244,68 +466,85 @@ func (h *ExamsHandler) Submit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	inputByQ := make(map[uuid.UUID]examAnswerInput, len(req.Answers))
-	for _, a := range req.Answers {
-		inputByQ[a.QuestionID] = a
-	}
-
 	orderedQs, optsByQ, err := h.loadOrderedQuestions(r, exam.QuestionIds)
 	if err != nil {
 		httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not grade exam questions.")
 		return
 	}
 
-	var score int32
-	savedAnswers := make([]sqlc.MockExamAnswer, 0, len(orderedQs))
-
-	for _, q := range orderedQs {
-		ansIn, answered := inputByQ[q.ID]
-		var (
-			isCorrect bool
-			selOpt    pgtype.UUID
-			numIn     pgtype.Float8
-		)
-
-		if answered {
-			switch q.QuestionType {
-			case "mcq":
-				if ansIn.SelectedOptionID != nil {
-					opts := optsByQ[q.ID]
-					gradingOpts := make([]questions.OptionForGrading, 0, len(opts))
-					for _, o := range opts {
-						gradingOpts = append(gradingOpts, questions.OptionForGrading{ID: o.ID, IsCorrect: o.IsCorrect})
-					}
-					if okChoice, _, err := questions.CheckMCQ(gradingOpts, ansIn.SelectedOptionID); err == nil {
-						isCorrect = okChoice
-						selOpt = pgtype.UUID{Bytes: *ansIn.SelectedOptionID, Valid: true}
-					}
-				}
-			case "numeric":
-				if ansIn.SelectedOptionID != nil && q.NumericAnswer.Valid {
-					synth := questions.SynthesizeMCQ(q)
-					if chosen, _ := questions.MatchSyntheticOption(synth, ansIn.SelectedOptionID); chosen != nil {
-						isCorrect = chosen.IsCorrect
-						numIn = pgtype.Float8{Float64: chosen.Value, Valid: true}
-					}
-				} else if ansIn.NumericInput != nil && q.NumericAnswer.Valid {
-					if okNum, err := questions.CheckNumeric(q.NumericAnswer.Float64, q.NumericTolerancePct, ansIn.NumericInput); err == nil {
-						isCorrect = okNum
-						numIn = pgtype.Float8{Float64: *ansIn.NumericInput, Valid: true}
-					}
-				}
-			}
+	var inputs map[uuid.UUID]examAnswerInput
+	late := examExpired(exam, time.Now())
+	if late {
+		// Past the deadline: the answers in this request may have been picked after time
+		// ran out (e.g. with the phone's countdown paused), so grade only what was
+		// autosaved while the clock was still running.
+		drafts, err := h.queries.ListMockExamAnswers(r.Context(), exam.ID)
+		if err != nil {
+			httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not load saved answers.")
+			return
 		}
+		inputs = draftInputs(orderedQs, optsByQ, drafts)
+	} else {
+		inputs = make(map[uuid.UUID]examAnswerInput, len(req.Answers))
+		for _, a := range req.Answers {
+			inputs[a.QuestionID] = a
+		}
+	}
 
-		if isCorrect {
+	h.finalize(w, r, exam, id.UserID, orderedQs, optsByQ, inputs, map[string]any{"late": late})
+}
+
+// finalize grades the given answers, marks the exam submitted, stores the graded answers
+// and attempts, and writes the review response. extra fields are merged into the response.
+func (h *ExamsHandler) finalize(
+	w http.ResponseWriter,
+	r *http.Request,
+	exam sqlc.MockExam,
+	userID uuid.UUID,
+	orderedQs []sqlc.Question,
+	optsByQ map[uuid.UUID][]sqlc.QuestionOption,
+	inputs map[uuid.UUID]examAnswerInput,
+	extra map[string]any,
+) {
+	type graded struct {
+		q         sqlc.Question
+		isCorrect bool
+		selOpt    pgtype.UUID
+		numIn     pgtype.Float8
+	}
+	var score int32
+	results := make([]graded, 0, len(orderedQs))
+	for _, q := range orderedQs {
+		g := graded{q: q}
+		if in, answered := inputs[q.ID]; answered {
+			g.isCorrect, g.selOpt, g.numIn = gradeExamAnswer(q, optsByQ[q.ID], in)
+		}
+		if g.isCorrect {
 			score++
 		}
+		results = append(results, g)
+	}
 
+	// Claim the exam first so two racing submits (or a submit racing an auto-finalize
+	// on page load) can't both record attempts.
+	gradedExam, err := h.queries.SubmitMockExam(r.Context(), exam.ID, userID, score)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			httpapi.WriteError(w, http.StatusConflict, "ALREADY_SUBMITTED", "This mock exam has already been submitted.")
+			return
+		}
+		httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not finalize mock exam.")
+		return
+	}
+
+	savedAnswers := make([]sqlc.MockExamAnswer, 0, len(results))
+	for _, g := range results {
 		saved, err := h.queries.UpsertMockExamAnswer(r.Context(), sqlc.UpsertMockExamAnswerParams{
 			MockExamID:       exam.ID,
-			QuestionID:       q.ID,
-			SelectedOptionID: selOpt,
-			NumericInput:     numIn,
-			IsCorrect:        pgtype.Bool{Bool: isCorrect, Valid: true},
+			QuestionID:       g.q.ID,
+			SelectedOptionID: g.selOpt,
+			NumericInput:     g.numIn,
+			IsCorrect:        pgtype.Bool{Bool: g.isCorrect, Valid: true},
 		})
 		if err != nil {
 			httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not store graded answers.")
@@ -314,34 +553,32 @@ func (h *ExamsHandler) Submit(w http.ResponseWriter, r *http.Request) {
 		savedAnswers = append(savedAnswers, saved)
 
 		// Also record in attempts table so topic accuracy & weak topics reflect mock exams.
-		if selOpt.Valid || numIn.Valid {
+		if g.selOpt.Valid || g.numIn.Valid {
 			_, _ = h.queries.CreateAttempt(r.Context(), sqlc.CreateAttemptParams{
-				UserID:           id.UserID,
-				QuestionID:       q.ID,
-				TopicID:          q.TopicID,
-				SelectedOptionID: selOpt,
-				NumericInput:     numIn,
-				IsCorrect:        isCorrect,
+				UserID:           userID,
+				QuestionID:       g.q.ID,
+				TopicID:          g.q.TopicID,
+				SelectedOptionID: g.selOpt,
+				NumericInput:     g.numIn,
+				IsCorrect:        g.isCorrect,
 				TimeTakenMs:      0,
 			})
 		}
 	}
 
-	gradedExam, err := h.queries.SubmitMockExam(r.Context(), exam.ID, id.UserID, score)
-	if err != nil {
-		httpapi.WriteError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not finalize mock exam.")
-		return
-	}
-
 	course, _ := h.queries.GetCourseByID(r.Context(), gradedExam.CourseID)
 	reviews, breakdown := h.buildExamReview(r, orderedQs, optsByQ, savedAnswers)
 
-	httpapi.WriteJSON(w, http.StatusOK, map[string]any{
+	resp := map[string]any{
 		"exam":            gradedExam,
 		"course":          course,
 		"reviews":         reviews,
 		"topic_breakdown": breakdown,
-	})
+	}
+	for k, v := range extra {
+		resp[k] = v
+	}
+	httpapi.WriteJSON(w, http.StatusOK, resp)
 }
 
 func (h *ExamsHandler) loadOptionsMap(r *http.Request, qIDs []uuid.UUID) map[uuid.UUID][]sqlc.QuestionOption {

@@ -1,7 +1,8 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { refreshSession } from "@/lib/api";
 import { cn, initials, num } from "@/lib/format";
 
 export function Card({
@@ -77,16 +78,58 @@ export function Avatar({
   url?: string | null;
   className?: string;
 }) {
-  const [failed, setFailed] = useState(false);
+  const rawUrl = url || "";
+  const [state, setState] = useState<{ url: string; retried: boolean; failed: boolean }>({
+    url: rawUrl,
+    retried: false,
+    failed: false,
+  });
+
+  useEffect(() => {
+    if (state.url !== rawUrl) {
+      setState({ url: rawUrl, retried: false, failed: false });
+    }
+  }, [rawUrl, state.url]);
+
+  const active = state.url === rawUrl ? state : { url: rawUrl, retried: false, failed: false };
+  const imgSrc =
+    rawUrl && !active.failed
+      ? active.retried
+        ? `${rawUrl}${rawUrl.includes("?") ? "&" : "?"}_r=1`
+        : rawUrl
+      : "";
+
+  async function handleError() {
+    if (!rawUrl) return;
+    if (!active.retried && rawUrl.startsWith("/api/v1/")) {
+      const ok = await refreshSession();
+      if (ok) {
+        setState({ url: rawUrl, retried: true, failed: false });
+        return;
+      }
+    }
+    setState({ url: rawUrl, retried: true, failed: true });
+  }
+
   return (
     <span
       translate="no"
       className={cn("flex shrink-0 items-center justify-center overflow-hidden rounded-[10px] text-[11px] font-bold text-white", className)}
       style={{ backgroundColor: color || "#686660" }}
     >
-      {url && !failed ? (
+      {imgSrc ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt="" className="h-full w-full object-cover" onError={() => setFailed(true)} />
+        <img
+          key={imgSrc}
+          src={imgSrc}
+          alt=""
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className="h-full w-full object-cover"
+          onError={() => {
+            void handleError();
+          }}
+        />
       ) : (
         initials(name)
       )}

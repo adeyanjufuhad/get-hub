@@ -7,6 +7,7 @@ import { AnimatedList, type AnimatedListEntry } from "@/components/reactbits/ani
 import { Stepper, type StepItem } from "@/components/reactbits/stepper";
 import { Badge } from "@/components/ui/badge";
 import { MathText } from "@/components/ui/math-text";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { cn } from "@/lib/cn";
 import { CCMAS_OUTLINE, COURSES } from "@/lib/config";
 
@@ -91,8 +92,7 @@ export function HeroProductPreview() {
                 <span className="tabular font-semibold">2.0&nbsp;m</span> from pin A. Find{" "}
                 <MathText text="$R_A$ and $R_B$" />.
               </p>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <ResilientImage
                 src="/diagrams/get-207/beam-fbd.svg"
                 alt="Free-body diagram of simply supported beam AB with 120 N load"
                 width={420}
@@ -178,9 +178,8 @@ export function HeroProductPreview() {
               </ul>
             </div>
             <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-white p-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/textbook-figures/get-205/cengel-fig-2-49-diff-manometer.webp"
+              <ResilientImage
+                src="/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-49-diff-manometer.png"
                 alt="Differential manometer schematic showing fluid column heights"
                 width={520}
                 height={320}
@@ -209,15 +208,14 @@ export function HeroProductPreview() {
               </p>
             </div>
             <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-white p-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/diagrams/get-209/removable-discontinuity.svg"
+              <ResilientImage
+                src="/images/textbook-figures/get-209/stewart-fig-2-3-2-removable-hole.webp"
                 alt="Graph of removable discontinuity at point (3, 6)"
                 width={440}
                 height={250}
                 loading="lazy"
                 decoding="async"
-                className="h-auto w-full"
+                className="max-h-[210px] w-auto max-w-full object-contain"
               />
             </div>
           </div>
@@ -234,7 +232,7 @@ const SAMPLE_TOPIC_SLUG: Record<string, string> = {
 };
 
 const COURSE_PLATE: Record<string, string> = {
-  "get-205": "/images/textbook-figures/get-205/cengel-fig-2-47-manometer.webp",
+  "get-205": "/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-47-ex-2-5.png",
   "get-207": "/images/textbook-figures/get-207/hibbeler-f5-2-beam.webp",
   "get-209": "/images/textbook-figures/get-209/stewart-fig-2-3-2-removable-hole.webp",
 };
@@ -345,8 +343,7 @@ export function CourseCurriculumExplorer() {
             </div>
             {plateImg && (
               <div className="mt-3 flex h-[180px] items-center justify-center overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-white p-2.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <ResilientImage
                   src={plateImg}
                   alt={`${activeCourse.code} engineering diagram`}
                   width={460}
@@ -379,22 +376,21 @@ export function StudyLoopStepper() {
         <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--paper-bg)] p-4">
           <div className="flex items-center justify-between gap-2">
             <Badge variant="accent" className="font-mono">
-              <span translate="no">GET 205</span> · Topic 01/03
+              <span translate="no">GET 205</span> · Topic 01/05
             </Badge>
             <span className="font-mono text-[11px] text-[var(--text-muted)]">Fluid Mechanics</span>
           </div>
           <p className="mt-2.5 text-sm font-bold text-[var(--text-primary)]">
-            Fluid Properties, Hydrostatic Pressure &amp; Manometry
+            Fluid Properties, Pressure &amp; Manometry
           </p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/diagrams/get-205/hydrostatic-pressure-prism.svg"
-            alt="Hydrostatic pressure prism acting on a submerged vertical wall"
+          <ResilientImage
+            src="/diagrams/get-205/buoyancy-and-stability-fig-11-8.png"
+            alt="Hydrostatic pressure distribution on a submerged rectangular plate"
             width={480}
             height={220}
             loading="lazy"
             decoding="async"
-            className="mt-3 h-auto w-full rounded-xl border border-[var(--border-hairline)] bg-white"
+            className="mt-3 max-h-[220px] w-full rounded-xl border border-[var(--border-hairline)] bg-white object-contain p-2"
           />
         </div>
       ),

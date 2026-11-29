@@ -95,6 +95,7 @@ export function CoursePlates() {
             shadow={0.35}
             showTooltip={false}
             gyroscope={false}
+            intro={false}
             flipOnClick
             displayOverlayContent
             overlayDepth={36}
@@ -170,9 +171,9 @@ export function CoursePlates() {
 /* -------------------------------------------------------------------------- */
 
 const DIAGRAM_FAN = [
-  { src: "/images/textbook-figures/get-205/cengel-fig-2-47-manometer.webp", alt: "U-tube manometer diagram" },
+  { src: "/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-47-ex-2-5.png", alt: "U-tube manometer diagram" },
   { src: "/images/textbook-figures/get-207/hibbeler-f5-3-truss.webp", alt: "Truss free-body diagram" },
-  { src: "/images/textbook-figures/get-205/cengel-fig-12-12-bernoulli.webp", alt: "Bernoulli flow diagram" },
+  { src: "/diagrams/get-205/continuity-and-bernoulli-fig-12-14.png", alt: "Bernoulli flow diagram" },
   { src: "/images/textbook-figures/get-209/stewart-fig-14-6-6-gradient-contour.webp", alt: "Gradient and contour plot" },
   { src: "/images/textbook-figures/get-207/hibbeler-f8-2-ladder.webp", alt: "Ladder friction diagram" },
 ];

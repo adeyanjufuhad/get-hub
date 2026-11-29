@@ -99,14 +99,17 @@ func (h *DashboardHandler) Get(w http.ResponseWriter, r *http.Request) {
 	stats, _ := h.queries.ListUserTopicStats(r.Context(), id.UserID, h.cfg.IncludeDraftContent)
 	topicStats := make([]TopicAccuracyDTO, 0, len(stats))
 	weakTopics := make([]TopicAccuracyDTO, 0)
-	var totalAttempts, totalCorrect int32
+	var totalAttempts, totalAnswered, totalCorrect int32
 
 	for _, s := range stats {
+		// CorrectCount is first-try correct answers, so accuracy is measured over
+		// distinct questions: repeating a question after seeing its solution can't inflate it.
 		acc := 0
-		if s.AttemptsCount > 0 {
-			acc = int((s.CorrectCount * 100) / s.AttemptsCount)
+		if s.UniqueQuestionsAttempted > 0 {
+			acc = int((s.CorrectCount * 100) / s.UniqueQuestionsAttempted)
 		}
 		totalAttempts += s.AttemptsCount
+		totalAnswered += s.UniqueQuestionsAttempted
 		totalCorrect += s.CorrectCount
 
 		dto := TopicAccuracyDTO{
@@ -133,8 +136,8 @@ func (h *DashboardHandler) Get(w http.ResponseWriter, r *http.Request) {
 	})
 
 	overallAccuracy := 0
-	if totalAttempts > 0 {
-		overallAccuracy = int((totalCorrect * 100) / totalAttempts)
+	if totalAnswered > 0 {
+		overallAccuracy = int((totalCorrect * 100) / totalAnswered)
 	}
 
 	recentExams, _ := h.queries.ListMockExamsByUser(r.Context(), id.UserID)

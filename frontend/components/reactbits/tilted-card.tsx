@@ -529,10 +529,24 @@ const TiltedCard = ({
     });
     observer.observe(figure);
 
+    // Fallback so cards never stay stuck at opacity: 0 if IntersectionObserver fires late or misses a transition.
+    const introFallback =
+      settingsRef.current.intro && !reduced
+        ? window.setTimeout(() => {
+            if (!entered) {
+              entered = true;
+              visible = true;
+              wake();
+            }
+          }, 900 + settingsRef.current.introDelay)
+        : 0;
+
     wake();
 
     return () => {
+      if (introFallback) window.clearTimeout(introFallback);
       cancelAnimationFrame(raf);
+      body.style.opacity = '';
       wakeRef.current = null;
       flipRef.current = null;
       observer.disconnect();

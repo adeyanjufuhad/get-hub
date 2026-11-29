@@ -12,6 +12,7 @@ import type {
   MockExam,
   MockExamSummary,
   PublicQuestion,
+  SavedExamAnswer,
   QuestionSource,
   QuestionType,
   Topic,
@@ -45,7 +46,7 @@ interface ErrorBody {
 
 let refreshInFlight: Promise<boolean> | null = null;
 
-async function tryRefreshSession(): Promise<boolean> {
+export async function refreshSession(): Promise<boolean> {
   if (!refreshInFlight) {
     refreshInFlight = fetch(`${API_BASE}/api/v1/auth/refresh`, {
       method: "POST",
@@ -79,7 +80,7 @@ async function request<T>(path: string, init: RequestInit = {}, allowRefresh = t
   // Retry once after a silent refresh. /auth/me is included so an expired 15-minute access
   // token doesn't look like a logout; login/register/logout pass allowRefresh=false themselves.
   if (response.status === 401 && allowRefresh && path !== "/api/v1/auth/refresh") {
-    const refreshed = await tryRefreshSession();
+    const refreshed = await refreshSession();
     if (refreshed) {
       return request<T>(path, init, false);
     }
@@ -247,24 +248,32 @@ export const api = {
       course: Course;
       questions?: PublicQuestion[];
       remaining_seconds?: number;
+      saved_answers?: SavedExamAnswer[];
       reviews?: GradedQuestionReview[];
       topic_breakdown?: TopicBreakdownItem[];
+      /** Time ran out with nothing saved: the exam never counts. */
+      expired?: boolean;
+      /** Time ran out while away: graded from the answers saved before the deadline. */
+      auto_submitted?: boolean;
     }>(`/api/v1/mock-exams/${examId}`);
   },
 
-  submitMockExam(
-    examId: string,
-    answers: Array<{
-      question_id: string;
-      selected_option_id?: string;
-      numeric_input?: number;
-    }>
-  ) {
+  /** Autosave in-progress answers. An entry with neither answer field clears that question. */
+  saveMockExamAnswers(examId: string, answers: SavedExamAnswer[]) {
+    return request<{ remaining_seconds: number }>(`/api/v1/mock-exams/${examId}/answers`, {
+      method: "PUT",
+      body: JSON.stringify({ answers }),
+    });
+  },
+
+  submitMockExam(examId: string, answers: SavedExamAnswer[]) {
     return request<{
       exam: MockExam;
       course: Course;
       reviews: GradedQuestionReview[];
       topic_breakdown: TopicBreakdownItem[];
+      /** Arrived after the deadline: only answers saved in time were graded. */
+      late?: boolean;
     }>(`/api/v1/mock-exams/${examId}/submit`, {
       method: "POST",
       body: JSON.stringify({ answers }),

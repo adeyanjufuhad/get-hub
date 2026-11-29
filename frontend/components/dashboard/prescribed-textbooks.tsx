@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { cn } from "@/lib/cn";
 import { COURSES, PRACTICE_HIGHLIGHTS } from "@/lib/config";
 
@@ -85,8 +86,7 @@ export function DiagramPracticeShowcase() {
             <div>
               {drill.figureImage && (
                 <div className="mb-3 flex h-40 items-center justify-center overflow-hidden rounded-[12px] border border-[var(--border-hairline)] bg-white p-2.5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <ResilientImage
                     src={drill.figureImage}
                     alt={drill.title}
                     width={420}

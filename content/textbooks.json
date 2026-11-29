@@ -9,18 +9,18 @@
       "difficulty": "Easy",
       "title": "Tank Absolute Pressure via Manometer (SG = 0.85, h = 55 cm)",
       "preview": "A manometer with fluid SG = 0.85 shows column height h = 55 cm on a gas tank where Patm = 96 kPa. Determine the absolute pressure in the tank.",
-      "figureImage": "/images/textbook-figures/get-205/cengel-fig-2-47-manometer.webp"
+      "figureImage": "/diagrams/get-205/fluid-properties-and-hydrostatics-fig-2-47-ex-2-5.png"
     },
     {
       "id": "drill-205-submerged-door",
       "courseCode": "GET 205",
       "courseSlug": "get-205",
-      "topicId": "22222222-2222-4222-8222-222222220205",
+      "topicId": "22222222-2222-4222-8222-222222250002",
       "topicLabel": "Submerged Plane Surfaces",
       "difficulty": "Medium",
       "title": "Hydrostatic Force & Pressure Center on a Submerged Car Door",
       "preview": "A car lands at the bottom of a lake with the top edge of its 1.2 m × 1.0 m vertical door 8 m below the free surface. Find FR and yP.",
-      "figureImage": "/images/textbook-figures/get-205/cengel-fig-11-9-car-door.webp"
+      "figureImage": "/diagrams/get-205/buoyancy-and-stability-fig-11-9.png"
     },
     {
       "id": "drill-205-pitot-tube",
@@ -31,7 +31,7 @@
       "difficulty": "Medium",
       "title": "Centerline Water Pipe Velocity from Piezometer & Pitot Tube",
       "preview": "A piezometer and Pitot tube tapped into a horizontal water pipe read h₁ = 3 cm, h₂ = 7 cm, and excess stagnation rise h₃ = 12 cm. Find V₁.",
-      "figureImage": "/images/textbook-figures/get-205/cengel-fig-12-27-pitot-tube.webp"
+      "figureImage": "/diagrams/get-205/continuity-and-bernoulli-fig-12-27.png"
     },
     {
       "id": "drill-207-beam-reactions",

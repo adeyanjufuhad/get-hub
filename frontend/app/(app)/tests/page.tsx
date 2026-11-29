@@ -19,8 +19,10 @@ import GradientText from "@/components/reactbits/gradient-text";
 import { SpotlightCard } from "@/components/reactbits/spotlight-card";
 import TiltedCard from "@/components/reactbits/tilted-card";
 import { Badge } from "@/components/ui/badge";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { ApiError, api } from "@/lib/api";
 import { cn } from "@/lib/cn";
+import { isExamTimeUp } from "@/lib/exam";
 import {
   COURSE_TOPICS_FALLBACK,
   COURSES,
@@ -415,12 +417,12 @@ export default function TestsHubPage() {
                       shadow={0.25}
                       showTooltip={false}
                       gyroscope={false}
+                      intro={false}
                       flipOnClick={false}
                       className="mb-3"
                     >
                       <div className="absolute inset-0 flex items-center justify-center border border-[var(--border-hairline)] bg-white p-2 [border-radius:inherit]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <ResilientImage
                           src={drill.figureImage}
                           alt={drill.title}
                           width={400}
@@ -501,7 +503,7 @@ export default function TestsHubPage() {
                         variant={pct != null && pct >= 70 ? "success" : "neutral"}
                         className="tabular font-mono"
                       >
-                        {ex.submitted_at ? `${ex.score}/${ex.total_questions} (${pct}%)` : "Resume"}
+                        {ex.submitted_at ? `${ex.score}/${ex.total_questions} (${pct}%)` : isExamTimeUp(ex) ? "Time up" : "Resume"}
                       </Badge>
                     </Link>
                   </li>

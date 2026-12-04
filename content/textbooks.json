@@ -37,12 +37,12 @@
       "id": "drill-207-beam-reactions",
       "courseCode": "GET 207",
       "courseSlug": "get-207",
-      "topicId": "22222222-2222-4222-8222-222222220207",
+      "topicId": "22222222-2222-4222-8222-222222270005",
       "topicLabel": "Rigid-Body Equilibrium",
       "difficulty": "Medium",
-      "title": "Pin-and-Strut Supported Cantilever Beam Reactions",
-      "preview": "Determine the horizontal and vertical components of reaction at pin A and the force in two-force strut CD under the 4 kN tip load.",
-      "figureImage": "/images/textbook-figures/get-207/hibbeler-f5-2-beam.webp"
+      "title": "Roller-and-Pin Supported Beam Reactions (P = 15 kips)",
+      "preview": "Three vertical loads act on a beam supported by a roller at A and a pin at B (Beer & Johnston 10e, Sample Problem 4.2). Determine the reactions at A and B.",
+      "figureImage": "/diagrams/get-207/equilibrium-of-a-rigid-body-sp-4-2.png"
     },
     {
       "id": "drill-207-leaning-rod",
@@ -51,9 +51,9 @@
       "topicId": "22222222-2222-4222-8222-222222270002",
       "topicLabel": "Dry Friction & Inclines",
       "difficulty": "Medium",
-      "title": "Minimum Horizontal Force P to Prevent Leaning 30-kg Rod Sliding",
-      "preview": "Rod AB (30 kg) leans on a 3–4–5 geometry against a rough vertical wall at A (μs = 0.2) and smooth floor at B. Find minimum P.",
-      "figureImage": "/images/textbook-figures/get-207/hibbeler-f8-2-ladder.webp"
+      "title": "Minimum Floor Friction for a Leaning 6.5-m Ladder",
+      "preview": "A uniform 6.5-m ladder AB leans 6 m high against a frictionless vertical wall with a 2.5-m base (Beer & Johnston 10e, Prob. 8.25). Find the minimum μs at floor A.",
+      "figureImage": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-25.png"
     },
     {
       "id": "drill-207-tbeam-moi",
@@ -62,9 +62,9 @@
       "topicId": "22222222-2222-4222-8222-222222270003",
       "topicLabel": "Centroids & Moments of Inertia",
       "difficulty": "Hard",
-      "title": "Centroidal Moment of Inertia Ix' of an Inverted T-Beam",
-      "preview": "Locate centroid ȳ = 60 mm and compute Ix' about the centroidal horizontal axis for the 150 mm × 30 mm flange and 30 mm × 150 mm web.",
-      "figureImage": "/images/textbook-figures/get-207/hibbeler-f10-8-tbeam-moi.webp"
+      "title": "Centroidal Moment of Inertia of a Cover-Plated W14 × 38 Beam",
+      "preview": "A 9 × 3/4-in. cover plate is attached to the top flange of a W14 × 38 rolled-steel beam (Beer & Johnston 10e, Sample Problem 9.4). Find centroidal Ix and kx.",
+      "figureImage": "/diagrams/get-207/centroids-and-second-moments-sp-9-4.png"
     }
   ]
 }

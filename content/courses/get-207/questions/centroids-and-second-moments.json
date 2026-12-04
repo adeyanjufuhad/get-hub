@@ -2,666 +2,925 @@
   "topicSlug": "centroids-and-second-moments",
   "questions": [
     {
-      "key": "hibbeler-f9-1",
+      "key": "beer-5-3",
       "type": "mcq",
-      "prompt": "Determine the centroid $(\\bar{x}, \\bar{y})$ of the shaded area.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f9-1.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–1",
-      "solution": "Use a horizontal strip of length $x = y^{1/3}$ and thickness $dy$; its centroid is at $\\tilde{x} = x/2$, $\\tilde{y} = y$.\n$$A = \\int_0^1 y^{1/3}\\,dy = 0.75\\,\\text{m}^2$$\n$$\\bar{x} = \\frac{\\int_0^1 \\tfrac{1}{2}y^{2/3}\\,dy}{0.75} = 0.4\\,\\text{m},\\qquad \\bar{y} = \\frac{\\int_0^1 y^{4/3}\\,dy}{0.75} = 0.571\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–1.*",
-      "difficulty": "medium",
+      "prompt": "Locate the centroid $(\\bar{X}, \\bar{Y})$ of the shaded plane area shown.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-3.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.3",
+      "solution": "Divide the area into three simple shapes relative to the given $x, y$ axes:\n1. **Rectangle** ($x \\in [-54,\\,72]$, $y \\in [0,\\,54]$): $A_1 = (126)(54) = 6804\\,\\text{mm}^2$, $\\bar{x}_1 = 9\\,\\text{mm}$, $\\bar{y}_1 = 27\\,\\text{mm}$.\n   $\\bar{x}_1 A_1 = 61\\,236$, $\\bar{y}_1 A_1 = 183\\,708\\,\\text{mm}^3$.\n2. **Upper triangle** (base $126\\,\\text{mm}$, height $30\\,\\text{mm}$, right-angled at $x = 72$): $A_2 = \\frac{1}{2}(126)(30) = 1890\\,\\text{mm}^2$, $\\bar{x}_2 = -54 + \\frac{2}{3}(126) = 30\\,\\text{mm}$, $\\bar{y}_2 = 54 + \\frac{1}{3}(30) = 64\\,\\text{mm}$.\n   $\\bar{x}_2 A_2 = 56\\,700$, $\\bar{y}_2 A_2 = 120\\,960\\,\\text{mm}^3$.\n3. **Lower triangle** (base $72\\,\\text{mm}$ on $+x$ axis, depth $48\\,\\text{mm}$ below $x$ axis, right-angled at $x = 72$): $A_3 = \\frac{1}{2}(72)(48) = 1728\\,\\text{mm}^2$, $\\bar{x}_3 = \\frac{2}{3}(72) = 48\\,\\text{mm}$, $\\bar{y}_3 = -\\frac{1}{3}(48) = -16\\,\\text{mm}$.\n   $\\bar{x}_3 A_3 = 82\\,944$, $\\bar{y}_3 A_3 = -27\\,648\\,\\text{mm}^3$.\n\nTotals: $\\Sigma A = 10\\,422\\,\\text{mm}^2$, $\\Sigma \\bar{x}A = 200\\,880\\,\\text{mm}^3$, $\\Sigma \\bar{y}A = 277\\,020\\,\\text{mm}^3$.\n$$\\bar{X} = \\frac{200\\,880}{10\\,422} = 19.27\\,\\text{mm}, \\qquad \\bar{Y} = \\frac{277\\,020}{10\\,422} = 26.6\\,\\text{mm}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.3.*",
+      "difficulty": "easy",
       "tags": [
         "centroid",
-        "integration"
+        "composite-area"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\bar{x} = 0.8\\,\\text{m}$, $\\bar{y} = 0.286\\,\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$\\bar{x} = 0.4\\,\\text{m}$, $\\bar{y} = 0.571\\,\\text{m}$",
+          "text": "$\\bar{X} = 19.27\\,\\text{mm}$, $\\bar{Y} = 26.6\\,\\text{mm}$",
           "correct": true
         },
         {
+          "label": "B",
+          "text": "$\\bar{X} = 19.27\\,\\text{mm}$, $\\bar{Y} = 31.8\\,\\text{mm}$",
+          "correct": false
+        },
+        {
           "label": "C",
-          "text": "$\\bar{x} = 0.571\\,\\text{m}$, $\\bar{y} = 0.4\\,\\text{m}$",
+          "text": "$\\bar{X} = 12.60\\,\\text{mm}$, $\\bar{Y} = 26.6\\,\\text{mm}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$\\bar{x} = 0.25\\,\\text{m}$, $\\bar{y} = 0.75\\,\\text{m}$",
+          "text": "$\\bar{X} = 24.5\\,\\text{mm}$, $\\bar{Y} = 22.0\\,\\text{mm}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f9-2",
+      "key": "beer-5-10",
       "type": "mcq",
-      "prompt": "Determine the centroid $(\\bar{x}, \\bar{y})$ of the shaded area.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f9-2.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–2",
-      "solution": "Use a vertical strip of height $y = x^3$ and width $dx$; its centroid is at $\\tilde{x} = x$, $\\tilde{y} = y/2$.\n$$A = \\int_0^1 x^3\\,dx = 0.25\\,\\text{m}^2$$\n$$\\bar{x} = \\frac{\\int_0^1 x(x^3)\\,dx}{0.25} = 0.8\\,\\text{m},\\qquad \\bar{y} = \\frac{\\int_0^1 \\tfrac{1}{2}x^3(x^3)\\,dx}{0.25} = 0.286\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–2.*",
-      "difficulty": "medium",
+      "prompt": "Locate the centroid $(\\bar{X}, \\bar{Y})$ of the semicircular ring shown, with outer radius $r_2 = 12\\,\\text{in.}$ and inner radius $r_1 = 8\\,\\text{in.}$",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-10.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.10",
+      "solution": "By symmetry about the $y$ axis, $\\bar{X} = 0$. Treat the ring as an outer semicircle ($r_2 = 12\\,\\text{in.}$) minus an inner semicircle ($r_1 = 8\\,\\text{in.}$).\n\nFor a semicircle of radius $r$, $A = \\frac{1}{2}\\pi r^2$ and $\\bar{y} = \\frac{4r}{3\\pi}$, so $\\bar{y}A = \\frac{2}{3}r^3$:\n$$\\bar{Y} = \\frac{\\frac{2}{3}(r_2^3 - r_1^3)}{\\frac{1}{2}\\pi(r_2^2 - r_1^2)} = \\frac{4}{3\\pi}\\frac{12^3 - 8^3}{12^2 - 8^2} = \\frac{4}{3\\pi}\\frac{1728 - 512}{144 - 64} = \\frac{4}{3\\pi}\\frac{1216}{80} = 6.45\\,\\text{in.}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.10.*",
+      "difficulty": "easy",
       "tags": [
         "centroid",
-        "integration"
+        "composite-area",
+        "cutout"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\bar{x} = 0.4\\,\\text{m}$, $\\bar{y} = 0.571\\,\\text{m}$",
+          "text": "$\\bar{X} = 0$, $\\bar{Y} = 6.37\\,\\text{in.}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$\\bar{x} = 0.75\\,\\text{m}$, $\\bar{y} = 0.25\\,\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$\\bar{x} = 0.8\\,\\text{m}$, $\\bar{y} = 0.143\\,\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$\\bar{x} = 0.8\\,\\text{m}$, $\\bar{y} = 0.286\\,\\text{m}$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f9-3",
-      "type": "mcq",
-      "prompt": "Determine the centroid $\\bar{y}$ of the shaded area.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f9-3.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–3",
-      "solution": "Use a horizontal strip of length $2x = 2\\left(\\tfrac{y}{2}\\right)^{1/2}$ at height $y$:\n$$\\bar{y} = \\frac{\\int_0^2 y\\,2\\left(\\tfrac{y}{2}\\right)^{1/2}dy}{\\int_0^2 2\\left(\\tfrac{y}{2}\\right)^{1/2}dy} = \\frac{\\int_0^2 y^{3/2}\\,dy}{\\int_0^2 y^{1/2}\\,dy} = \\frac{\\tfrac{2}{5}(2)^{5/2}}{\\tfrac{2}{3}(2)^{3/2}} = 1.2\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–3.*",
-      "difficulty": "medium",
-      "tags": [
-        "centroid",
-        "integration"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$\\bar{y} = 0.8\\,\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$\\bar{y} = 1.2\\,\\text{m}$",
+          "text": "$\\bar{X} = 0$, $\\bar{Y} = 6.45\\,\\text{in.}$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$\\bar{y} = 1.0\\,\\text{m}$",
+          "text": "$\\bar{X} = 0$, $\\bar{Y} = 5.09\\,\\text{in.}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$\\bar{y} = 1.5\\,\\text{m}$",
+          "text": "$\\bar{X} = 0$, $\\bar{Y} = 8.49\\,\\text{in.}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f9-4",
+      "key": "beer-5-68",
       "type": "mcq",
-      "prompt": "Locate the center of mass $\\bar{x}$ of the straight rod if its mass per unit length is given by $m = m_0\\left(1 + \\dfrac{x^2}{L^2}\\right)$.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f9-4.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–4",
-      "solution": "$$\\bar{x} = \\frac{\\int_0^L x\\,m_0\\left(1 + \\tfrac{x^2}{L^2}\\right)dx}{\\int_0^L m_0\\left(1 + \\tfrac{x^2}{L^2}\\right)dx} = \\frac{\\tfrac{L^2}{2} + \\tfrac{L^2}{4}}{L + \\tfrac{L}{3}} = \\frac{\\tfrac{3}{4}L^2}{\\tfrac{4}{3}L} = \\frac{9}{16}L$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–4.*",
-      "difficulty": "medium",
+      "prompt": "A simply supported $2.5\\text{-m}$ beam carries a linearly varying distributed load over its $1.5\\text{-m}$ middle segment, ranging from $400\\,\\text{N/m}$ upward to $900\\,\\text{N/m}$ downward as shown. Determine the support reactions at $A$ and $B$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-68.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.68",
+      "solution": "Decompose the linearly varying load over $x \\in [0.4,\\,1.9]\\,\\text{m}$ (length $1.5\\,\\text{m}$) into two simple shapes:\n1. **Upward uniform load** of $400\\,\\text{N/m}$: $W_1 = (400)(1.5) = 600\\,\\text{N}\\uparrow$, acting at midpoint $x_1 = 0.4 + 0.75 = 1.15\\,\\text{m}$.\n2. **Downward triangular load** from $0$ at $x = 0.4\\,\\text{m}$ to $400 + 900 = 1300\\,\\text{N/m}$ at $x = 1.9\\,\\text{m}$: $W_2 = \\frac{1}{2}(1300)(1.5) = 975\\,\\text{N}\\downarrow$, acting at $x_2 = 0.4 + \\frac{2}{3}(1.5) = 1.40\\,\\text{m}$.\n\nApply rigid-body equilibrium to the beam ($L = 2.5\\,\\text{m}$):\n$$+\\circlearrowleft\\sum M_A = 0: \\quad 600(1.15) - 975(1.40) + B(2.5) = 0$$\n$$690 - 1365 + 2.5B = 0 \\implies B = \\frac{675}{2.5} = 270\\,\\text{N}\\uparrow$$\n$$+\\!\\uparrow\\sum F_y = 0: \\quad A + 270 + 600 - 975 = 0 \\implies A = 105.0\\,\\text{N}\\uparrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.68.*",
+      "difficulty": "easy",
       "tags": [
-        "center-of-mass",
-        "integration"
+        "distributed-load",
+        "beam-reactions"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\bar{x} = \\tfrac{1}{2}L$",
+          "text": "$A = 270\\,\\text{N}\\uparrow$, $B = 105.0\\,\\text{N}\\uparrow$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$\\bar{x} = \\tfrac{9}{16}L$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$\\bar{x} = \\tfrac{2}{3}L$",
+          "text": "$A = 187.5\\,\\text{N}\\uparrow$, $B = 187.5\\,\\text{N}\\uparrow$",
           "correct": false
         },
         {
+          "label": "C",
+          "text": "$A = 105.0\\,\\text{N}\\uparrow$, $B = 270\\,\\text{N}\\uparrow$",
+          "correct": true
+        },
+        {
           "label": "D",
-          "text": "$\\bar{x} = \\tfrac{3}{4}L$",
+          "text": "$A = 135.0\\,\\text{N}\\uparrow$, $B = 240\\,\\text{N}\\uparrow$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f9-5",
+      "key": "beer-9-2",
       "type": "mcq",
-      "prompt": "Locate the centroid $\\bar{y}$ of the homogeneous solid formed by revolving the shaded area about the $y$ axis.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f9-5.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–5",
-      "solution": "A thin disk at $y$ has radius $z$ with $z^2 = \\tfrac{1}{4}y$, so $dV = \\pi z^2\\,dy = \\tfrac{\\pi}{4}y\\,dy$.\n$$\\bar{y} = \\frac{\\int_0^1 y\\left(\\tfrac{\\pi}{4}y\\right)dy}{\\int_0^1 \\tfrac{\\pi}{4}y\\,dy} = \\frac{1/3}{1/2} = 0.667\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–5.*",
+      "prompt": "Determine by direct integration the moment of inertia $I_y$ with respect to the $y$ axis of the shaded area bounded by $y = kx^{1/3}$, the $x$ axis, and the line $x = a$ (where $y = b$ at $x = a$).",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-2.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.2",
+      "solution": "At $x = a$, $y = b \\implies k = b/a^{1/3}$, so $y = b(x/a)^{1/3}$.\n\nChoose a vertical differential strip of width $dx$ and height $y$, parallel to the $y$ axis, so every point in the strip is at distance $x$ from the $y$ axis:\n$$dI_y = x^2\\,dA = x^2 y\\,dx = \\frac{b}{a^{1/3}} x^{7/3}\\,dx$$\n\nIntegrate from $x = 0$ to $x = a$:\n$$I_y = \\frac{b}{a^{1/3}}\\int_0^a x^{7/3}\\,dx = \\frac{b}{a^{1/3}}\\left[\\frac{x^{10/3}}{10/3}\\right]_0^a = \\frac{3 a^3 b}{10}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.2.*",
+      "difficulty": "easy",
+      "tags": [
+        "moment-of-inertia",
+        "direct-integration"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$I_y = \\dfrac{a^3 b}{4}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$I_y = \\dfrac{a^3 b}{5}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$I_y = \\dfrac{3 a^3 b}{13}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$I_y = \\dfrac{3 a^3 b}{10}$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-9-37",
+      "type": "mcq",
+      "prompt": "The shaded plane area shown has $A = 50\\,\\text{in}^2$ and centroid $C$. Knowing that $\\bar{I}_y = 2\\bar{I}_x$ and that the polar moment of inertia about point $A$ ($6\\,\\text{in.}$ directly below $C$) is $J_A = 2250\\,\\text{in}^4$, determine $\\bar{I}_x$ and $\\bar{I}_y$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-37.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.37",
+      "solution": "Apply the parallel-axis theorem for polar moments of inertia (Beer Eq. 9.11) between centroid $C$ and point $A$ ($d = 6\\,\\text{in.}$):\n$$J_A = \\bar{J}_C + A d^2 \\implies \\bar{J}_C = 2250 - (50)(6)^2 = 2250 - 1800 = 450\\,\\text{in}^4$$\n\nSince $\\bar{J}_C = \\bar{I}_x + \\bar{I}_y$ and $\\bar{I}_y = 2\\bar{I}_x$:\n$$\\bar{I}_x + 2\\bar{I}_x = 450 \\implies 3\\bar{I}_x = 450 \\implies \\bar{I}_x = 150.0\\,\\text{in}^4, \\qquad \\bar{I}_y = 300\\,\\text{in}^4$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.37.*",
+      "difficulty": "easy",
+      "tags": [
+        "parallel-axis-theorem",
+        "polar-moment-of-inertia"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\bar{I}_x = 150.0\\,\\text{in}^4$, $\\bar{I}_y = 300\\,\\text{in}^4$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$\\bar{I}_x = 750\\,\\text{in}^4$, $\\bar{I}_y = 1500\\,\\text{in}^4$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\bar{I}_x = 300\\,\\text{in}^4$, $\\bar{I}_y = 150.0\\,\\text{in}^4$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\bar{I}_x = 650\\,\\text{in}^4$, $\\bar{I}_y = 1300\\,\\text{in}^4$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-5-9",
+      "type": "mcq",
+      "prompt": "Locate the centroid $(\\bar{X}, \\bar{Y})$ of the shaded plane area shown (a right triangle of base $120\\,\\text{mm}$ and height $75\\,\\text{mm}$ joined to a $75\\text{-mm}$-radius circular spandrel).",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-9.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.9",
+      "solution": "Represent the area as Triangle (1) + Square (2) $-$ Quarter-Circle (3) (centered at $(195,\\,75)\\,\\text{mm}$):\n1. **Triangle** ($x \\in [0,120]$, $y \\in [0,75]$): $A_1 = \\frac{1}{2}(120)(75) = 4500\\,\\text{mm}^2$, $\\bar{x}_1 = 80\\,\\text{mm}$, $\\bar{y}_1 = 25\\,\\text{mm}$.\n2. **Square** ($x \\in [120,195]$, $y \\in [0,75]$): $A_2 = 75^2 = 5625\\,\\text{mm}^2$, $\\bar{x}_2 = 157.5\\,\\text{mm}$, $\\bar{y}_2 = 37.5\\,\\text{mm}$.\n3. **Removed quarter circle** ($r = 75\\,\\text{mm}$): $A_3 = -\\frac{1}{4}\\pi(75)^2 = -4417.9\\,\\text{mm}^2$. Its centroid is $\\frac{4r}{3\\pi} = 31.83\\,\\text{mm}$ from the top and right edges of the square, so $\\bar{x}_3 = 195 - 31.83 = 163.17\\,\\text{mm}$ and $\\bar{y}_3 = 75 - 31.83 = 43.17\\,\\text{mm}$.\n\nSum the columns:\n- $\\Sigma A = 4500 + 5625 - 4417.9 = 5707.1\\,\\text{mm}^2$\n- $\\Sigma \\bar{x}A = 360\\,000 + 885\\,938 - 720\\,858 = 525\\,080\\,\\text{mm}^3$\n- $\\Sigma \\bar{y}A = 112\\,500 + 210\\,938 - 190\\,716 = 132\\,722\\,\\text{mm}^3$\n\n$$\\bar{X} = \\frac{525\\,080}{5707.1} = 92.0\\,\\text{mm}, \\qquad \\bar{Y} = \\frac{132\\,722}{5707.1} = 23.3\\,\\text{mm}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.9.*",
       "difficulty": "medium",
       "tags": [
         "centroid",
+        "composite-area",
+        "cutout"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\bar{X} = 96.4\\,\\text{mm}$, $\\bar{Y} = 21.8\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$\\bar{X} = 92.0\\,\\text{mm}$, $\\bar{Y} = 23.3\\,\\text{mm}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$\\bar{X} = 88.5\\,\\text{mm}$, $\\bar{Y} = 25.0\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\bar{X} = 104.2\\,\\text{mm}$, $\\bar{Y} = 23.3\\,\\text{mm}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-5-13",
+      "type": "mcq",
+      "prompt": "Locate the centroid $(\\bar{X}, \\bar{Y})$ of the shaded area shown, bounded above by a parabola with vertex at $(0,\\,15\\,\\text{mm})$ and height $50\\,\\text{mm}$ above the vertex at $x = 80\\,\\text{mm}$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-13.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.13",
+      "solution": "Split the area into a bottom rectangle and an upper parabolic spandrel ($a = 80\\,\\text{mm}$, $h = 50\\,\\text{mm}$):\n1. **Rectangle** ($80 \\times 15\\,\\text{mm}$): $A_1 = 1200\\,\\text{mm}^2$, $\\bar{x}_1 = 40\\,\\text{mm}$, $\\bar{y}_1 = 7.5\\,\\text{mm}$.\n2. **Parabolic spandrel** (Beer Fig. 5.8A: $A = \\frac{1}{3}ah$, $\\bar{x} = \\frac{3}{4}a$, $\\bar{y}_{\\text{rel}} = \\frac{3}{10}h$):\n   $A_2 = \\frac{1}{3}(80)(50) = 1333.3\\,\\text{mm}^2$, $\\bar{x}_2 = \\frac{3}{4}(80) = 60\\,\\text{mm}$, $\\bar{y}_2 = 15 + \\frac{3}{10}(50) = 30\\,\\text{mm}$.\n\nSum the columns:\n- $\\Sigma A = 1200 + 1333.3 = 2533.3\\,\\text{mm}^2$\n- $\\Sigma \\bar{x}A = (40)(1200) + (60)(1333.3) = 48\\,000 + 80\\,000 = 128\\,000\\,\\text{mm}^3$\n- $\\Sigma \\bar{y}A = (7.5)(1200) + (30)(1333.3) = 9000 + 40\\,000 = 49\\,000\\,\\text{mm}^3$\n\n$$\\bar{X} = \\frac{128\\,000}{2533.3} = 50.5\\,\\text{mm}, \\qquad \\bar{Y} = \\frac{49\\,000}{2533.3} = 19.34\\,\\text{mm}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.13.*",
+      "difficulty": "medium",
+      "tags": [
+        "centroid",
+        "composite-area",
+        "parabolic-spandrel"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\bar{X} = 46.7\\,\\text{mm}$, $\\bar{Y} = 19.34\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$\\bar{X} = 50.5\\,\\text{mm}$, $\\bar{Y} = 22.8\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\bar{X} = 50.5\\,\\text{mm}$, $\\bar{Y} = 19.34\\,\\text{mm}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$\\bar{X} = 53.3\\,\\text{mm}$, $\\bar{Y} = 15.00\\,\\text{mm}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-5-24",
+      "type": "mcq",
+      "prompt": "A thin, homogeneous wire is bent to form the **perimeter** of the triangular figure shown (vertices at $(0,\\,72)$, $(30,\\,0)$, and $(78,\\,72)\\,\\text{mm}$). Locate the center of gravity $(\\bar{X}, \\bar{Y})$ of the wire.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-24.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.24",
+      "solution": "A bent wire's center of gravity is the centroid of its **line perimeter** (weighted by segment lengths $L_i$, NOT area — note the area centroid would be $(36.0,\\,48.0)\\,\\text{mm}$):\n1. **Left leg** from $(0,72)$ to $(30,0)$: $L_1 = \\sqrt{30^2 + 72^2} = 78.00\\,\\text{mm}$, midpoint $(15,\\,36)\\,\\text{mm}$.\n2. **Right leg** from $(30,0)$ to $(78,72)$: $L_2 = \\sqrt{48^2 + 72^2} = 86.53\\,\\text{mm}$, midpoint $(54,\\,36)\\,\\text{mm}$.\n3. **Top bar** from $(0,72)$ to $(78,72)$: $L_3 = 78.00\\,\\text{mm}$, midpoint $(39,\\,72)\\,\\text{mm}$.\n\nTotals: $\\Sigma L = 242.53\\,\\text{mm}$,\n$$\\Sigma \\bar{x}L = (78)(15) + (86.53)(54) + (78)(39) = 8884.8\\,\\text{mm}^2$$\n$$\\Sigma \\bar{y}L = (78)(36) + (86.53)(36) + (78)(72) = 11\\,539.2\\,\\text{mm}^2$$\n$$\\bar{X} = \\frac{8884.8}{242.53} = 36.6\\,\\text{mm}, \\qquad \\bar{Y} = \\frac{11\\,539.2}{242.53} = 47.6\\,\\text{mm}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.24.*",
+      "difficulty": "medium",
+      "tags": [
+        "centroid",
+        "composite-wire"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\bar{X} = 36.0\\,\\text{mm}$, $\\bar{Y} = 48.0\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$\\bar{X} = 39.0\\,\\text{mm}$, $\\bar{Y} = 48.0\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\bar{X} = 36.6\\,\\text{mm}$, $\\bar{Y} = 36.0\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\bar{X} = 36.6\\,\\text{mm}$, $\\bar{Y} = 47.6\\,\\text{mm}$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-5-36",
+      "type": "mcq",
+      "prompt": "Determine by direct integration the centroid $(\\bar{x}, \\bar{y})$ of the shaded area bounded by the straight line $y = mx$ and the parabola $y = kx^2$ shown (intersecting at $(a, h)$).",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-36.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.36",
+      "solution": "From $(a, h)$ on both curves: $y_2 = \\frac{h}{a}x$ and $y_1 = \\frac{h}{a^2}x^2$.\n\nUse a vertical differential strip of height $(y_2 - y_1)$, width $dx$, and centroid $\\bar{x}_{el} = x$, $\\bar{y}_{el} = \\frac{1}{2}(y_2 + y_1)$:\n$$A = \\int_0^a (y_2 - y_1)\\,dx = h\\int_0^a \\left(\\frac{x}{a} - \\frac{x^2}{a^2}\\right)dx = ah\\left(\\frac{1}{2} - \\frac{1}{3}\\right) = \\frac{ah}{6}$$\n$$Q_y = \\int_0^a x(y_2 - y_1)\\,dx = a^2 h\\left(\\frac{1}{3} - \\frac{1}{4}\\right) = \\frac{a^2 h}{12} \\implies \\bar{x} = \\frac{Q_y}{A} = \\frac{a}{2}$$\n$$Q_x = \\int_0^a \\frac{1}{2}(y_2^2 - y_1^2)\\,dx = \\frac{1}{2}a h^2\\left(\\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{a h^2}{15} \\implies \\bar{y} = \\frac{Q_x}{A} = \\frac{2h}{5}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.36.*",
+      "difficulty": "medium",
+      "tags": [
+        "centroid",
+        "direct-integration"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\bar{x} = \\dfrac{a}{2}$, $\\bar{y} = \\dfrac{2h}{5}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$\\bar{x} = \\dfrac{3a}{5}$, $\\bar{y} = \\dfrac{2h}{5}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\bar{x} = \\dfrac{a}{2}$, $\\bar{y} = \\dfrac{h}{2}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\bar{x} = \\dfrac{a}{2}$, $\\bar{y} = \\dfrac{3h}{10}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-5-56",
+      "type": "mcq",
+      "prompt": "A steel chain link is fabricated from a $6\\text{-mm}$-diameter circular bar with bend centerline radius $R = 10\\,\\text{mm}$ and straight-section length $L = 30\\,\\text{mm}$ as shown. Using the theorems of Pappus–Guldinus, determine its volume $V$ and surface area $A$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-56.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.56",
+      "solution": "The bar has cross-sectional radius $r = 3\\,\\text{mm}$, area $A_{\\text{cs}} = \\pi r^2 = 9\\pi\\,\\text{mm}^2$, and circumference $C = 2\\pi r = 6\\pi\\,\\text{mm}$.\n\nThe link consists of **two straight cylinders** of length $L = 30\\,\\text{mm}$ plus **two semicircular bends** (which together form one full torus of centroidal radius $R = 10\\,\\text{mm}$). By Pappus–Guldinus (Theorems I and II), the total centerline path length is:\n$$L_{\\text{tot}} = 2L + 2\\pi R = 2(30) + 2\\pi(10) = 122.83\\,\\text{mm}$$\n\nTherefore:\n$$V = A_{\\text{cs}}\\,L_{\\text{tot}} = (9\\pi)(122.83) = 3473\\,\\text{mm}^3 \\approx 3470\\,\\text{mm}^3$$\n$$A = C\\,L_{\\text{tot}} = (6\\pi)(122.83) = 2315\\,\\text{mm}^2 \\approx 2320\\,\\text{mm}^2$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.56.*",
+      "difficulty": "medium",
+      "tags": [
+        "pappus-guldinus",
         "volume",
-        "integration"
+        "surface-area"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\bar{y} = 0.5\\,\\text{m}$",
+          "text": "$V = 1737\\,\\text{mm}^3$, $A = 1158\\,\\text{mm}^2$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$\\bar{y} = 0.667\\,\\text{m}$",
+          "text": "$V = 3470\\,\\text{mm}^3$, $A = 2320\\,\\text{mm}^2$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$\\bar{y} = 0.75\\,\\text{m}$",
+          "text": "$V = 4630\\,\\text{mm}^3$, $A = 2320\\,\\text{mm}^2$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$\\bar{y} = 0.333\\,\\text{m}$",
+          "text": "$V = 3470\\,\\text{mm}^3$, $A = 1158\\,\\text{mm}^2$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f9-7",
+      "key": "beer-5-66",
       "type": "mcq",
-      "prompt": "Locate the centroid $(\\bar{x}, \\bar{y}, \\bar{z})$ of the wire bent in the shape shown.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f9-7.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–7",
-      "solution": "Segments: 300 mm (centroid $x = 150$, $y = 0$, $z = 0$), 600 mm ($x = 300$, $y = 300$, $z = 0$), 400 mm ($x = 300$, $y = 600$, $z = -200$). Total length $= 1300\\,\\text{mm}$.\n$$\\bar{x} = \\frac{150(300) + 300(600) + 300(400)}{1300} = 265\\,\\text{mm}$$\n$$\\bar{y} = \\frac{0(300) + 300(600) + 600(400)}{1300} = 323\\,\\text{mm},\\qquad \\bar{z} = \\frac{(-200)(400)}{1300} = -61.5\\,\\text{mm}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–7.*",
+      "prompt": "A $6\\text{-m}$ simply supported beam carries a parabolic distributed load varying from $2000\\,\\text{N/m}$ at $A$ to $900\\,\\text{N/m}$ at $B$ (vertex at $B$) as shown. Determine (a) the resultant $R$ and its distance $\\bar{x}$ from $A$, and (b) the support reactions at $A$ and $B$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-66.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.66",
+      "solution": "Split the distributed load into a uniform rectangle ($900\\,\\text{N/m}$) plus a parabolic spandrel of height $2000 - 900 = 1100\\,\\text{N/m}$ with vertex at $B$:\n1. **Rectangle:** $W_1 = (900)(6) = 5400\\,\\text{N} = 5.40\\,\\text{kN}$, acting at $x_1 = 3.00\\,\\text{m}$ from $A$.\n2. **Parabolic spandrel:** $W_2 = \\frac{1}{3}(1100)(6) = 2200\\,\\text{N} = 2.20\\,\\text{kN}$, acting at $\\frac{3}{4}(6) = 4.50\\,\\text{m}$ from vertex $B$, i.e. $x_2 = 6 - 4.50 = 1.50\\,\\text{m}$ from $A$.\n\n**(a) Resultant:**\n$$R = W_1 + W_2 = 5.40 + 2.20 = 7.60\\,\\text{kN}\\downarrow$$\n$$\\bar{x} = \\frac{5.40(3.00) + 2.20(1.50)}{7.60} = \\frac{19.50}{7.60} = 2.57\\,\\text{m} \\text{ from } A$$\n\n**(b) Support reactions:**\n$$+\\circlearrowleft\\sum M_A = 0: \\quad B(6) - 7.60(2.566) = 0 \\implies B = 3.25\\,\\text{kN}\\uparrow$$\n$$+\\!\\uparrow\\sum F_y = 0: \\quad A = 7.60 - 3.25 = 4.35\\,\\text{kN}\\uparrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.66.*",
       "difficulty": "medium",
+      "tags": [
+        "distributed-load",
+        "parabolic-load",
+        "beam-reactions"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $R = 8.70\\,\\text{kN}\\downarrow$, $\\bar{x} = 2.62\\,\\text{m}$; (b) $A = 4.90\\,\\text{kN}\\uparrow$, $B = 3.80\\,\\text{kN}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $R = 7.60\\,\\text{kN}\\downarrow$, $\\bar{x} = 3.43\\,\\text{m}$; (b) $A = 3.25\\,\\text{kN}\\uparrow$, $B = 4.35\\,\\text{kN}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $R = 7.60\\,\\text{kN}\\downarrow$, $\\bar{x} = 2.57\\,\\text{m}$; (b) $A = 4.35\\,\\text{kN}\\uparrow$, $B = 3.25\\,\\text{kN}\\uparrow$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $R = 7.60\\,\\text{kN}\\downarrow$, $\\bar{x} = 2.25\\,\\text{m}$; (b) $A = 4.75\\,\\text{kN}\\uparrow$, $B = 2.85\\,\\text{kN}\\uparrow$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-9-9",
+      "type": "mcq",
+      "prompt": "Determine by direct integration the moment of inertia $I_x$ with respect to the $x$ axis of the shaded area bounded by $y_2 = mx$ and $y_1 = kx^2$ shown (intersecting at $(a, b)$).",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-9.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.9",
+      "solution": "Here $y_2 = \\frac{b}{a}x$ and $y_1 = \\frac{b}{a^2}x^2$.\n\nTake a vertical strip from $y_1$ to $y_2$ of width $dx$. Subtracting the moment of inertia of the lower rectangle $(0 \\to y_1)$ from the upper rectangle $(0 \\to y_2)$ using Beer Eq. (9.2) gives:\n$$dI_x = \\frac{1}{3}(y_2^3 - y_1^3)\\,dx = \\frac{b^3}{3}\\left(\\frac{x^3}{a^3} - \\frac{x^6}{a^6}\\right)dx$$\n\nIntegrate from $x = 0$ to $x = a$:\n$$I_x = \\frac{b^3}{3}\\left[\\frac{x^4}{4a^3} - \\frac{x^7}{7a^6}\\right]_0^a = \\frac{a b^3}{3}\\left(\\frac{1}{4} - \\frac{1}{7}\\right) = \\frac{a b^3}{3}\\cdot\\frac{3}{28} = \\frac{a b^3}{28}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.9.*",
+      "difficulty": "medium",
+      "tags": [
+        "moment-of-inertia",
+        "direct-integration"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$I_x = \\dfrac{a b^3}{12}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$I_x = \\dfrac{a b^3}{21}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$I_x = \\dfrac{3 a b^3}{28}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$I_x = \\dfrac{a b^3}{28}$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-9-15",
+      "type": "mcq",
+      "prompt": "Determine by direct integration the moment of inertia $I_x$ and radius of gyration $k_x$ with respect to the $x$ axis of the shaded area between $y_2 = k_2 x^{1/2}$ and $y_1 = k_1 x^2$ shown (intersecting at $(a, b)$).",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-15.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.15",
+      "solution": "From $(a, b)$ on both curves: $y_2 = b(x/a)^{1/2}$ and $y_1 = b(x/a)^2$.\n\nFirst find the area using a vertical strip:\n$$A = \\int_0^a (y_2 - y_1)\\,dx = ab\\left(\\frac{2}{3} - \\frac{1}{3}\\right) = \\frac{ab}{3}$$\n\nFor $I_x$, use $dI_x = \\frac{1}{3}(y_2^3 - y_1^3)\\,dx$:\n$$I_x = \\frac{b^3}{3}\\int_0^a \\left(\\frac{x^{3/2}}{a^{3/2}} - \\frac{x^6}{a^6}\\right)dx = \\frac{a b^3}{3}\\left(\\frac{2}{5} - \\frac{1}{7}\\right) = \\frac{a b^3}{3}\\cdot\\frac{9}{35} = \\frac{3 a b^3}{35}$$\n\nRadius of gyration:\n$$k_x = \\sqrt{\\frac{I_x}{A}} = \\sqrt{\\frac{3 a b^3 / 35}{ab / 3}} = b\\sqrt{\\frac{9}{35}}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.15.*",
+      "difficulty": "medium",
+      "tags": [
+        "moment-of-inertia",
+        "radius-of-gyration",
+        "direct-integration"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$I_x = \\dfrac{3 a b^3}{35}$, $k_x = b\\sqrt{\\dfrac{9}{35}}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$I_x = \\dfrac{9 a b^3}{35}$, $k_x = b\\sqrt{\\dfrac{9}{35}}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$I_x = \\dfrac{3 a b^3}{35}$, $k_x = b\\sqrt{\\dfrac{3}{35}}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$I_x = \\dfrac{a b^3}{15}$, $k_x = b\\sqrt{\\dfrac{1}{5}}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-9-21",
+      "type": "mcq",
+      "prompt": "Determine the polar moment of inertia $J_P$ and polar radius of gyration $k_P$ of the symmetric trapezoidal area shown (top width $2a$, bottom width $a$, height $a$) with respect to midpoint $P$ of the bottom edge.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-21.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.21",
+      "solution": "Place the origin at $P$ with $x$ along the bottom edge and $y$ along the axis of symmetry. Split the trapezoid ($A = \\frac{1}{2}(a + 2a)a = \\frac{3}{2}a^2$) into a central $a \\times a$ square plus two symmetric side right triangles (each with horizontal top base $a/2$ and vertical height $a$, apex on the $x$ axis):\n\n- **Central square:** $I_{x,1} = \\frac{1}{3}a^4$, $I_{y,1} = \\frac{1}{12}a^4$.\n- **Two triangles about $x$ axis** (axis passes through vertex: $I_x = \\frac{1}{4}bh^3$ for each):\n  $$I_{x,2} = 2\\left[\\frac{1}{4}\\left(\\frac{a}{2}\\right)a^3\\right] = \\frac{a^4}{4}$$\n- **Two triangles about $y$ axis** (each has centroidal $\\bar{I}_y = \\frac{1}{36}a(a/2)^3 = \\frac{a^4}{288}$, area $a^2/4$, and centroid at $\\bar{x} = \\frac{a}{2} + \\frac{1}{3}\\frac{a}{2} = \\frac{2a}{3}$):\n  $$I_{y,2} = 2\\left[\\frac{a^4}{288} + \\frac{a^2}{4}\\left(\\frac{2a}{3}\\right)^2\\right] = 2\\left(\\frac{33 a^4}{288}\\right) = \\frac{11 a^4}{48}$$\n\nSumming $J_P = I_x + I_y$:\n$$J_P = \\left(\\frac{1}{3} + \\frac{1}{4}\\right)a^4 + \\left(\\frac{1}{12} + \\frac{11}{48}\\right)a^4 = \\frac{7}{12}a^4 + \\frac{15}{48}a^4 = \\frac{43 a^4}{48}$$\n$$k_P = \\sqrt{\\frac{J_P}{A}} = \\sqrt{\\frac{43 a^4 / 48}{3a^2 / 2}} = \\sqrt{\\frac{43}{72}}\\,a = 0.773a$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.21.*",
+      "difficulty": "medium",
+      "tags": [
+        "polar-moment-of-inertia",
+        "radius-of-gyration"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$J_P = \\dfrac{31 a^4}{48}$, $k_P = 0.656a$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$J_P = \\dfrac{43 a^4}{48}$, $k_P = 0.773a$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$J_P = \\dfrac{43 a^4}{48}$, $k_P = 0.946a$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$J_P = \\dfrac{13 a^4}{12}$, $k_P = 0.850a$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-9-31",
+      "type": "mcq",
+      "prompt": "Determine the moment of inertia $I_x$ and radius of gyration $k_x$ of the asymmetric I-section shown with respect to the horizontal $x$ axis through point $O$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-31.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.31",
+      "solution": "Split the section into three rectangles (all distances measured from the $x$ axis through $O$):\n1. **Top flange** ($24 \\times 6\\,\\text{mm}$, $d_1 = 24 + 3 = 27\\,\\text{mm}$): $A_1 = 144\\,\\text{mm}^2$,\n   $I_{x,1} = \\frac{1}{12}(24)(6)^3 + 144(27)^2 = 432 + 104\\,976 = 105\\,408\\,\\text{mm}^4$.\n2. **Web** ($8 \\times 48\\,\\text{mm}$, centered on $x$ axis): $A_2 = 384\\,\\text{mm}^2$,\n   $I_{x,2} = \\frac{1}{12}(8)(48)^3 = 73\\,728\\,\\text{mm}^4$.\n3. **Bottom flange** ($48 \\times 6\\,\\text{mm}$, $d_3 = -27\\,\\text{mm}$): $A_3 = 288\\,\\text{mm}^2$,\n   $I_{x,3} = \\frac{1}{12}(48)(6)^3 + 288(27)^2 = 864 + 209\\,952 = 210\\,816\\,\\text{mm}^4$.\n\nTotals: $A = 144 + 384 + 288 = 816\\,\\text{mm}^2$, $I_x = 389\\,952 \\approx 390 \\times 10^3\\,\\text{mm}^4$.\n$$k_x = \\sqrt{\\frac{I_x}{A}} = \\sqrt{\\frac{389\\,952}{816}} = 21.9\\,\\text{mm}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.31.*",
+      "difficulty": "medium",
+      "tags": [
+        "moment-of-inertia",
+        "composite-area",
+        "parallel-axis-theorem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$I_x = 76.2 \\times 10^3\\,\\text{mm}^4$, $k_x = 9.66\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$I_x = 390 \\times 10^3\\,\\text{mm}^4$, $k_x = 24.4\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$I_x = 390 \\times 10^3\\,\\text{mm}^4$, $k_x = 21.9\\,\\text{mm}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$I_x = 316 \\times 10^3\\,\\text{mm}^4$, $k_x = 19.7\\,\\text{mm}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-9-33",
+      "type": "mcq",
+      "prompt": "For the same asymmetric I-section shown, determine the moment of inertia $I_y$ and radius of gyration $k_y$ with respect to the vertical symmetry axis $y$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-31.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.33",
+      "solution": "Because the vertical $y$ axis passes through the centroid of every rectangle ($d = 0$ for all three parts), simply sum $\\frac{1}{12}hb^3$:\n- **Top flange:** $I_{y,1} = \\frac{1}{12}(6)(24)^3 = 6912\\,\\text{mm}^4$\n- **Web:** $I_{y,2} = \\frac{1}{12}(48)(8)^3 = 2048\\,\\text{mm}^4$\n- **Bottom flange:** $I_{y,3} = \\frac{1}{12}(6)(48)^3 = 55\\,296\\,\\text{mm}^4$\n\nTotal: $I_y = 6912 + 2048 + 55\\,296 = 64\\,256 \\approx 64.3 \\times 10^3\\,\\text{mm}^4$, with total area $A = 816\\,\\text{mm}^2$:\n$$k_y = \\sqrt{\\frac{I_y}{A}} = \\sqrt{\\frac{64\\,256}{816}} = 8.87\\,\\text{mm}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.33.*",
+      "difficulty": "medium",
+      "tags": [
+        "moment-of-inertia",
+        "composite-area",
+        "radius-of-gyration"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$I_y = 64.3 \\times 10^3\\,\\text{mm}^4$, $k_y = 11.40\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$I_y = 128.5 \\times 10^3\\,\\text{mm}^4$, $k_y = 12.55\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$I_y = 55.3 \\times 10^3\\,\\text{mm}^4$, $k_y = 8.23\\,\\text{mm}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$I_y = 64.3 \\times 10^3\\,\\text{mm}^4$, $k_y = 8.87\\,\\text{mm}$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-9-39",
+      "type": "mcq",
+      "prompt": "For the plane area shown, parallel axes $AA'$ and $BB'$ lie at distances $d_1 = 30\\,\\text{mm}$ and $d_1 + d_2 = 40\\,\\text{mm}$ from the centroid $C$. Knowing that $I_{AA'} = 4.1 \\times 10^6\\,\\text{mm}^4$ and $I_{BB'} = 6.9 \\times 10^6\\,\\text{mm}^4$, determine the area $A$ and centroidal moment of inertia $\\bar{I}$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-39.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.39",
+      "solution": "Apply the parallel-axis theorem from the centroidal axis through $C$ to both $AA'$ ($d_A = 30\\,\\text{mm}$) and $BB'$ ($d_B = 30 + 10 = 40\\,\\text{mm}$):\n$$I_{AA'} = \\bar{I} + A(30)^2 = 4.1 \\times 10^6 \\qquad (1)$$\n$$I_{BB'} = \\bar{I} + A(40)^2 = 6.9 \\times 10^6 \\qquad (2)$$\n\nSubtracting (1) from (2) eliminates $\\bar{I}$:\n$$A(1600 - 900) = 2.8 \\times 10^6 \\implies 700A = 2.8 \\times 10^6 \\implies A = 4000\\,\\text{mm}^2$$\n\nSubstitute back into (1):\n$$\\bar{I} = 4.1 \\times 10^6 - (4000)(900) = 4.1 \\times 10^6 - 3.6 \\times 10^6 = 500 \\times 10^3\\,\\text{mm}^4$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.39.*",
+      "difficulty": "medium",
+      "tags": [
+        "parallel-axis-theorem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$A = 4000\\,\\text{mm}^2$, $\\bar{I} = 500 \\times 10^3\\,\\text{mm}^4$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$A = 28\\,000\\,\\text{mm}^2$, $\\bar{I} = 1.30 \\times 10^6\\,\\text{mm}^4$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$A = 4000\\,\\text{mm}^2$, $\\bar{I} = 2.90 \\times 10^6\\,\\text{mm}^4$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$A = 3500\\,\\text{mm}^2$, $\\bar{I} = 950 \\times 10^3\\,\\text{mm}^4$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-9-40",
+      "type": "mcq",
+      "prompt": "For the same plane area shown, knowing that $A = 7500\\,\\text{mm}^2$, $I_{AA'} = 31 \\times 10^6\\,\\text{mm}^4$, $d_1 = 60\\,\\text{mm}$, and $d_2 = 15\\,\\text{mm}$, determine the moment of inertia $I_{BB'}$ with respect to axis $BB'$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-39.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.40",
+      "solution": "**Common pitfall:** you *cannot* jump directly from $AA'$ to $BB'$ by adding $A d_2^2$, because neither axis is centroidal! Instead, transfer $AA' \\to C$ (subtract $A d_1^2$), then $C \\to BB'$ (add $A(d_1 + d_2)^2$):\n$$\\bar{I} = I_{AA'} - A d_1^2 = 31 \\times 10^6 - 7500(60)^2 = 31 \\times 10^6 - 27 \\times 10^6 = 4.0 \\times 10^6\\,\\text{mm}^4$$\n$$I_{BB'} = \\bar{I} + A(d_1 + d_2)^2 = 4.0 \\times 10^6 + 7500(75)^2 = 4.0 \\times 10^6 + 42.19 \\times 10^6 = 46.2 \\times 10^6\\,\\text{mm}^4$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.40.*",
+      "difficulty": "medium",
+      "tags": [
+        "parallel-axis-theorem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$32.7 \\times 10^6\\,\\text{mm}^4$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$46.2 \\times 10^6\\,\\text{mm}^4$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$15.81 \\times 10^6\\,\\text{mm}^4$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$73.2 \\times 10^6\\,\\text{mm}^4$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-5-38",
+      "type": "mcq",
+      "prompt": "Determine by direct integration the centroid $(\\bar{x}, \\bar{y})$ of the shaded spandrel area shown, bounded by the quarter ellipse $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$ and the lines $x = a$ and $y = b$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-38.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.38",
+      "solution": "Use a vertical strip from the ellipse $y = b\\sqrt{1 - x^2/a^2}$ up to $y = b$, of width $dx$:\n$$dA = (b - y)\\,dx, \\qquad \\bar{x}_{el} = x, \\qquad \\bar{y}_{el} = \\frac{b + y}{2}$$\n\nSubstitute $x = a\\sin\\theta$ ($dx = a\\cos\\theta\\,d\\theta$, $y = b\\cos\\theta$, $\\theta \\in [0, \\pi/2]$):\n$$A = \\int_0^a b\\,dx - \\int_0^{\\pi/2} ab\\cos^2\\theta\\,d\\theta = ab - \\frac{\\pi}{4}ab = \\frac{4 - \\pi}{4}ab$$\n$$Q_y = \\int_0^a x(b - y)\\,dx = \\frac{1}{2}a^2 b - a^2 b\\int_0^{\\pi/2} \\sin\\theta\\cos^2\\theta\\,d\\theta = \\frac{1}{2}a^2 b - \\frac{1}{3}a^2 b = \\frac{1}{6}a^2 b$$\n\nTherefore:\n$$\\bar{x} = \\frac{Q_y}{A} = \\frac{a^2 b / 6}{(4 - \\pi)ab / 4} = \\frac{2a}{3(4 - \\pi)}$$\nBy symmetry between $(x, a)$ and $(y, b)$ in the ellipse equation, $\\bar{y} = \\dfrac{2b}{3(4 - \\pi)}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.38.*",
+      "difficulty": "hard",
       "tags": [
         "centroid",
-        "composite-lines"
+        "direct-integration",
+        "ellipse"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\bar{x} = 300\\,\\text{mm}$, $\\bar{y} = 300\\,\\text{mm}$, $\\bar{z} = -200\\,\\text{mm}$",
+          "text": "$\\bar{x} = \\dfrac{4a}{3\\pi}$, $\\bar{y} = \\dfrac{4b}{3\\pi}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$\\bar{x} = 265\\,\\text{mm}$, $\\bar{y} = 323\\,\\text{mm}$, $\\bar{z} = 61.5\\,\\text{mm}$",
+          "text": "$\\bar{x} = \\dfrac{a}{3(4 - \\pi)}$, $\\bar{y} = \\dfrac{b}{3(4 - \\pi)}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$\\bar{x} = 323\\,\\text{mm}$, $\\bar{y} = 265\\,\\text{mm}$, $\\bar{z} = -61.5\\,\\text{mm}$",
-          "correct": false
+          "text": "$\\bar{x} = \\dfrac{2a}{3(4 - \\pi)}$, $\\bar{y} = \\dfrac{2b}{3(4 - \\pi)}$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$\\bar{x} = 265\\,\\text{mm}$, $\\bar{y} = 323\\,\\text{mm}$, $\\bar{z} = -61.5\\,\\text{mm}$",
-          "correct": true
+          "text": "$\\bar{x} = \\dfrac{3a}{4}$, $\\bar{y} = \\dfrac{3b}{10}$",
+          "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f9-8",
+      "key": "beer-5-60",
       "type": "mcq",
-      "prompt": "Locate the centroid $\\bar{y}$ of the beam's cross-sectional area.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f9-8.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–8",
-      "solution": "Web: $50 \\times 300$ with centroid at 150 mm. Flange: $300 \\times 50$ with centroid at 325 mm.\n$$\\bar{y} = \\frac{\\Sigma\\tilde{y}A}{\\Sigma A} = \\frac{150[300(50)] + 325[50(300)]}{300(50) + 50(300)} = 237.5\\,\\text{mm}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–8.*",
-      "difficulty": "easy",
+      "prompt": "The thin aluminum lamp shade shown (closed at its $26\\text{-mm}$-diameter back end, open at its $66\\text{-mm}$-diameter front end) has uniform thickness $t = 1\\,\\text{mm}$ and density $\\rho = 2800\\,\\text{kg/m}^3$. Using Pappus–Guldinus Theorem I, determine the mass of the shade.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-60.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.60",
+      "solution": "Apply Pappus–Guldinus Theorem I ($A = 2\\pi\\Sigma\\bar{r}_i L_i$) to the four straight generating line segments revolved about the axis of symmetry (radii are half the given diameters):\n1. **Back circular end cap** (from $r = 0$ to $13\\,\\text{mm}$): $L_1 = 13\\,\\text{mm}$, $\\bar{r}_1 = 6.5\\,\\text{mm}$, $\\bar{r}_1 L_1 = 84.5\\,\\text{mm}^2$.\n2. **Rear frustum** ($\\Delta x = 32\\,\\text{mm}$, $r: 13 \\to 16\\,\\text{mm}$): $L_2 = \\sqrt{32^2 + 3^2} = 32.14\\,\\text{mm}$, $\\bar{r}_2 = 14.5\\,\\text{mm}$, $\\bar{r}_2 L_2 = 466.0\\,\\text{mm}^2$.\n3. **Middle flare** ($\\Delta x = 8\\,\\text{mm}$, $r: 16 \\to 28\\,\\text{mm}$): $L_3 = \\sqrt{8^2 + 12^2} = 14.42\\,\\text{mm}$, $\\bar{r}_3 = 22.0\\,\\text{mm}$, $\\bar{r}_3 L_3 = 317.3\\,\\text{mm}^2$.\n4. **Front frustum** ($\\Delta x = 28\\,\\text{mm}$, $r: 28 \\to 33\\,\\text{mm}$): $L_4 = \\sqrt{28^2 + 5^2} = 28.44\\,\\text{mm}$, $\\bar{r}_4 = 30.5\\,\\text{mm}$, $\\bar{r}_4 L_4 = 867.5\\,\\text{mm}^2$.\n\nTotal surface area:\n$$A = 2\\pi(84.5 + 466.0 + 317.3 + 867.5) = 2\\pi(1735.3) = 10\\,903\\,\\text{mm}^2 = 1.0903 \\times 10^{-2}\\,\\text{m}^2$$\nMass ($t = 10^{-3}\\,\\text{m}$):\n$$m = \\rho A t = (2800\\,\\text{kg/m}^3)(1.0903 \\times 10^{-2}\\,\\text{m}^2)(10^{-3}\\,\\text{m}) = 0.0305\\,\\text{kg}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.60.*",
+      "difficulty": "hard",
       "tags": [
-        "centroid",
-        "composite-areas"
+        "pappus-guldinus",
+        "surface-area",
+        "mass"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\bar{y} = 175\\,\\text{mm}$",
+          "text": "$0.0290\\,\\text{kg}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$\\bar{y} = 200\\,\\text{mm}$",
+          "text": "$0.0611\\,\\text{kg}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$\\bar{y} = 237.5\\,\\text{mm}$",
-          "correct": true
+          "text": "$0.0153\\,\\text{kg}$",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$\\bar{y} = 262.5\\,\\text{mm}$",
-          "correct": false
+          "text": "$0.0305\\,\\text{kg}$",
+          "correct": true
         }
       ]
     },
     {
-      "key": "hibbeler-f9-9",
+      "key": "beer-5-71",
       "type": "mcq",
-      "prompt": "Locate the centroid $\\bar{y}$ of the beam's cross-sectional area.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f9-9.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–9",
-      "solution": "Two legs, each $50 \\times 200$ with centroid at 100 mm; top plate $400 \\times 50$ with centroid at 225 mm.\n$$\\bar{y} = \\frac{100[2(200)(50)] + 225[50(400)]}{2(200)(50) + 50(400)} = 162.5\\,\\text{mm}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–9.*",
-      "difficulty": "easy",
+      "prompt": "A $10\\text{-m}$ cantilever beam fixed at $A$ carries a distributed load that decreases linearly from $6\\,\\text{kN/m}$ at $A$ to $2\\,\\text{kN/m}$ at $6\\,\\text{m}$, and then stays uniform at $2\\,\\text{kN/m}$ over the last $4\\,\\text{m}$. Determine the force and couple reaction at fixed support $A$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-71.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.71",
+      "solution": "Split the distributed load area into a full-length rectangle plus a $6\\text{-m}$ triangle:\n1. **Uniform load** ($2\\,\\text{kN/m}$ over $10\\,\\text{m}$): $W_1 = (2)(10) = 20.0\\,\\text{kN}\\downarrow$ at $x_1 = 5.0\\,\\text{m}$ from $A$.\n2. **Triangular load** (peak $6 - 2 = 4\\,\\text{kN/m}$ at $A$ over $6\\,\\text{m}$): $W_2 = \\frac{1}{2}(4)(6) = 12.0\\,\\text{kN}\\downarrow$ at $x_2 = \\frac{1}{3}(6) = 2.0\\,\\text{m}$ from $A$.\n\nEquilibrium of the cantilever beam:\n$$+\\!\\uparrow\\sum F_y = 0: \\quad A - 20.0 - 12.0 = 0 \\implies A = 32.0\\,\\text{kN}\\uparrow$$\n$$+\\circlearrowleft\\sum M_A = 0: \\quad M_A - 20.0(5.0) - 12.0(2.0) = 0 \\implies M_A = 124.0\\,\\text{kN}\\cdot\\text{m} \\;\\circlearrowleft$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.71.*",
+      "difficulty": "hard",
       "tags": [
-        "centroid",
-        "composite-areas"
+        "distributed-load",
+        "cantilever-beam"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\bar{y} = 125\\,\\text{mm}$",
-          "correct": false
+          "text": "$A = 32.0\\,\\text{kN}\\uparrow$, $M_A = 124.0\\,\\text{kN}\\cdot\\text{m}$ counterclockwise",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$\\bar{y} = 137.5\\,\\text{mm}$",
+          "text": "$A = 32.0\\,\\text{kN}\\uparrow$, $M_A = 148.0\\,\\text{kN}\\cdot\\text{m}$ counterclockwise",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$\\bar{y} = 187.5\\,\\text{mm}$",
+          "text": "$A = 44.0\\,\\text{kN}\\uparrow$, $M_A = 124.0\\,\\text{kN}\\cdot\\text{m}$ counterclockwise",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$\\bar{y} = 162.5\\,\\text{mm}$",
-          "correct": true
+          "text": "$A = 32.0\\,\\text{kN}\\uparrow$, $M_A = 160.0\\,\\text{kN}\\cdot\\text{m}$ clockwise",
+          "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f9-10",
+      "key": "beer-5-144",
       "type": "mcq",
-      "prompt": "Locate the centroid $(\\bar{x}, \\bar{y})$ of the cross-sectional area.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f9-10.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–10",
-      "solution": "Vertical leg: $0.5 \\times 4$, centroid $(0.25, 2)$. Horizontal leg: $2.5 \\times 0.5$, centroid $(1.75, 0.25)$.\n$$\\bar{x} = \\frac{0.25[4(0.5)] + 1.75[0.5(2.5)]}{4(0.5) + 0.5(2.5)} = 0.827\\,\\text{in.}$$\n$$\\bar{y} = \\frac{2[4(0.5)] + 0.25[0.5(2.5)]}{4(0.5) + 0.5(2.5)} = 1.33\\,\\text{in.}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–10.*",
-      "difficulty": "medium",
+      "prompt": "The $1.8\\text{-m}$ beam $AB$ carries two downward concentrated loads ($24\\,\\text{kN}$ at $0.6\\,\\text{m}$ from $A$ and $30\\,\\text{kN}$ at $0.3\\,\\text{m}$ from $B$) and rests on soil that exerts a linearly varying upward distributed pressure from $w_A$ at $A$ to $w_B$ at $B$. Determine $w_A$ and $w_B$ for equilibrium.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p5-144.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.144",
+      "solution": "Split the upward trapezoidal soil pressure over $L = 1.8\\,\\text{m}$ into two triangles:\n1. Triangle with peak $w_A$ at $A$: resultant $R_1 = \\frac{1}{2}(1.8)w_A = 0.9 w_A\\uparrow$ at $x_1 = 0.6\\,\\text{m}$ from $A$.\n2. Triangle with peak $w_B$ at $B$: resultant $R_2 = \\frac{1}{2}(1.8)w_B = 0.9 w_B\\uparrow$ at $x_2 = 1.2\\,\\text{m}$ from $A$.\n\nApply vertical and moment equilibrium about $A$:\n$$+\\!\\uparrow\\sum F_y = 0: \\quad 0.9 w_A + 0.9 w_B = 24 + 30 = 54 \\implies w_A + w_B = 60 \\qquad (1)$$\n$$+\\circlearrowleft\\sum M_A = 0: \\quad (0.9 w_A)(0.6) + (0.9 w_B)(1.2) - 24(0.6) - 30(1.5) = 0$$\n$$0.54 w_A + 1.08 w_B = 59.4 \\implies w_A + 2 w_B = 110 \\qquad (2)$$\n\nSubtracting (1) from (2): $w_B = 50.0\\,\\text{kN/m}$ and $w_A = 10.00\\,\\text{kN/m}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 5.144.*",
+      "difficulty": "hard",
       "tags": [
-        "centroid",
-        "composite-areas"
+        "review-problem",
+        "distributed-load",
+        "beam-equilibrium"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\bar{x} = 1.33\\,\\text{in.}$, $\\bar{y} = 0.827\\,\\text{in.}$",
+          "text": "$w_A = 20.0\\,\\text{kN/m}$, $w_B = 40.0\\,\\text{kN/m}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$\\bar{x} = 0.827\\,\\text{in.}$, $\\bar{y} = 1.33\\,\\text{in.}$",
+          "text": "$w_A = 10.00\\,\\text{kN/m}$, $w_B = 50.0\\,\\text{kN/m}$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$\\bar{x} = 0.75\\,\\text{in.}$, $\\bar{y} = 1.50\\,\\text{in.}$",
+          "text": "$w_A = 15.00\\,\\text{kN/m}$, $w_B = 45.0\\,\\text{kN/m}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$\\bar{x} = 0.827\\,\\text{in.}$, $\\bar{y} = 2.00\\,\\text{in.}$",
+          "text": "$w_A = 50.0\\,\\text{kN/m}$, $w_B = 10.00\\,\\text{kN/m}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f9-11",
+      "key": "beer-9-41",
       "type": "mcq",
-      "prompt": "Locate the center of mass $(\\bar{x}, \\bar{y}, \\bar{z})$ of the homogeneous solid block.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f9-11.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–11",
-      "solution": "Large block: $2 \\times 7 \\times 6 = 84\\,\\text{ft}^3$ at $(1, 3.5, 3)$. Small block: $4 \\times 2 \\times 3 = 24\\,\\text{ft}^3$ at $(4, 1, 1.5)$. Total $108\\,\\text{ft}^3$.\n$$\\bar{x} = \\frac{1(84) + 4(24)}{108} = 1.67\\,\\text{ft},\\quad \\bar{y} = \\frac{3.5(84) + 1(24)}{108} = 2.94\\,\\text{ft},\\quad \\bar{z} = \\frac{3(84) + 1.5(24)}{108} = 2.67\\,\\text{ft}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–11.*",
-      "difficulty": "medium",
-      "tags": [
-        "center-of-mass",
-        "composite-volumes"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$\\bar{x} = 2.94\\,\\text{ft}$, $\\bar{y} = 1.67\\,\\text{ft}$, $\\bar{z} = 2.67\\,\\text{ft}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$\\bar{x} = 1.67\\,\\text{ft}$, $\\bar{y} = 2.94\\,\\text{ft}$, $\\bar{z} = 2.67\\,\\text{ft}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$\\bar{x} = 1.67\\,\\text{ft}$, $\\bar{y} = 2.94\\,\\text{ft}$, $\\bar{z} = 3.00\\,\\text{ft}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$\\bar{x} = 2.50\\,\\text{ft}$, $\\bar{y} = 2.25\\,\\text{ft}$, $\\bar{z} = 2.25\\,\\text{ft}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f9-13",
-      "type": "mcq",
-      "prompt": "Determine the surface area and volume of the solid formed by revolving the shaded area $360^\\circ$ about the $z$ axis.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f9-13.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–13",
-      "solution": "Theorems of Pappus and Guldinus, $A = 2\\pi\\Sigma\\tilde{r}L$ and $V = 2\\pi\\Sigma\\tilde{r}A$. The generating lines are the top (1.5 m, $\\tilde{r} = 0.75$), the side (2 m, $\\tilde{r} = 1.5$) and the cone's slant edge ($\\sqrt{1.5^2 + 2^2} = 2.5\\,\\text{m}$, $\\tilde{r} = 0.75$):\n$$A = 2\\pi\\left[0.75(1.5) + 1.5(2) + 0.75(2.5)\\right] = 37.7\\,\\text{m}^2$$\n$$V = 2\\pi\\left[0.75(1.5)(2) + 0.5\\left(\\tfrac{1}{2}(1.5)(2)\\right)\\right] = 18.8\\,\\text{m}^3$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F9–13.*",
-      "difficulty": "medium",
-      "tags": [
-        "pappus-guldinus"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$A = 33.0\\,\\text{m}^2$, $V = 18.8\\,\\text{m}^3$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$A = 37.7\\,\\text{m}^2$, $V = 23.6\\,\\text{m}^3$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$A = 18.8\\,\\text{m}^2$, $V = 37.7\\,\\text{m}^3$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$A = 37.7\\,\\text{m}^2$, $V = 18.8\\,\\text{m}^3$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f10-1",
-      "type": "mcq",
-      "prompt": "Determine the moment of inertia of the shaded area about the $x$ axis.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f10-1.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–1",
-      "solution": "Use a horizontal strip at height $y$ of length $1 - x = 1 - y^{3/2}$:\n$$I_x = \\int_A y^2\\,dA = \\int_0^1 y^2\\left(1 - y^{3/2}\\right)dy = \\frac{1}{3} - \\frac{2}{9} = 0.111\\,\\text{m}^4$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–1.*",
-      "difficulty": "medium",
-      "tags": [
-        "moment-of-inertia",
-        "integration"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$I_x = 0.222\\,\\text{m}^4$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$I_x = 0.333\\,\\text{m}^4$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$I_x = 0.0606\\,\\text{m}^4$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$I_x = 0.111\\,\\text{m}^4$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f10-2",
-      "type": "mcq",
-      "prompt": "Determine the moment of inertia of the shaded area about the $x$ axis.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f10-2.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–2",
-      "solution": "Use a horizontal strip at height $y$ of length $x = y^{3/2}$:\n$$I_x = \\int_0^1 y^2\\left(y^{3/2}\\right)dy = \\frac{1}{4.5} = 0.222\\,\\text{m}^4$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–2.*",
-      "difficulty": "medium",
-      "tags": [
-        "moment-of-inertia",
-        "integration"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$I_x = 0.222\\,\\text{m}^4$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$I_x = 0.111\\,\\text{m}^4$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$I_x = 0.273\\,\\text{m}^4$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$I_x = 0.400\\,\\text{m}^4$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f10-3",
-      "type": "mcq",
-      "prompt": "Determine the moment of inertia of the shaded area about the $y$ axis.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f10-3.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–3",
-      "solution": "Use a vertical strip at $x$ of height $y = x^{2/3}$:\n$$I_y = \\int_A x^2\\,dA = \\int_0^1 x^2\\left(x^{2/3}\\right)dx = \\frac{3}{11} = 0.273\\,\\text{m}^4$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–3.*",
-      "difficulty": "medium",
-      "tags": [
-        "moment-of-inertia",
-        "integration"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$I_y = 0.0606\\,\\text{m}^4$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$I_y = 0.333\\,\\text{m}^4$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$I_y = 0.273\\,\\text{m}^4$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$I_y = 0.200\\,\\text{m}^4$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f10-4",
-      "type": "mcq",
-      "prompt": "Determine the moment of inertia of the shaded area about the $y$ axis.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f10-4.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–4",
-      "solution": "Use a vertical strip at $x$ of height $1 - y = 1 - x^{2/3}$:\n$$I_y = \\int_0^1 x^2\\left(1 - x^{2/3}\\right)dx = \\frac{1}{3} - \\frac{3}{11} = 0.0606\\,\\text{m}^4$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–4.*",
-      "difficulty": "medium",
-      "tags": [
-        "moment-of-inertia",
-        "integration"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$I_y = 0.273\\,\\text{m}^4$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$I_y = 0.111\\,\\text{m}^4$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$I_y = 0.0833\\,\\text{m}^4$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$I_y = 0.0606\\,\\text{m}^4$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f10-5",
-      "type": "mcq",
-      "prompt": "Determine the moment of inertia of the beam's cross-sectional area about the centroidal $x$ and $y$ axes.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f10-5.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–5",
-      "solution": "Split the cross into the vertical $50 \\times 450$ rectangle and two $150 \\times 50$ arms whose centroids are 100 mm from the $y$ axis.\n$$I_x = \\tfrac{1}{12}(50)(450^3) + \\tfrac{1}{12}(300)(50^3) = 383(10^6)\\,\\text{mm}^4$$\n$$I_y = \\tfrac{1}{12}(450)(50^3) + 2\\left[\\tfrac{1}{12}(50)(150^3) + 150(50)(100)^2\\right] = 183(10^6)\\,\\text{mm}^4$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–5.*",
-      "difficulty": "medium",
-      "tags": [
-        "moment-of-inertia",
-        "parallel-axis"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$I_x = 183(10^6)\\,\\text{mm}^4$, $I_y = 383(10^6)\\,\\text{mm}^4$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$I_x = 383(10^6)\\,\\text{mm}^4$, $I_y = 183(10^6)\\,\\text{mm}^4$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$I_x = 383(10^6)\\,\\text{mm}^4$, $I_y = 32.8(10^6)\\,\\text{mm}^4$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$I_x = 380(10^6)\\,\\text{mm}^4$, $I_y = 4.69(10^6)\\,\\text{mm}^4$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f10-6",
-      "type": "mcq",
-      "prompt": "Determine the moment of inertia of the beam's cross-sectional area about the centroidal $x$ and $y$ axes.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f10-6.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–6",
-      "solution": "Treat the section as a $360 \\times 200$ rectangle minus a $300 \\times 140$ hole:\n$$I_x = \\tfrac{1}{12}(360)(200^3) - \\tfrac{1}{12}(300)(140^3) = 171(10^6)\\,\\text{mm}^4$$\n$$I_y = \\tfrac{1}{12}(200)(360^3) - \\tfrac{1}{12}(140)(300^3) = 463(10^6)\\,\\text{mm}^4$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–6.*",
-      "difficulty": "medium",
-      "tags": [
-        "moment-of-inertia",
-        "composite-areas"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$I_x = 171(10^6)\\,\\text{mm}^4$, $I_y = 463(10^6)\\,\\text{mm}^4$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$I_x = 463(10^6)\\,\\text{mm}^4$, $I_y = 171(10^6)\\,\\text{mm}^4$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$I_x = 240(10^6)\\,\\text{mm}^4$, $I_y = 778(10^6)\\,\\text{mm}^4$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$I_x = 171(10^6)\\,\\text{mm}^4$, $I_y = 315(10^6)\\,\\text{mm}^4$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f10-7",
-      "type": "mcq",
-      "prompt": "Determine the moment of inertia of the cross-sectional area of the channel with respect to the $y$ axis.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f10-7.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–7",
-      "solution": "Two flanges $50 \\times 200$ and a web $300 \\times 50$, all centred on the $y$ axis:\n$$I_y = 2\\left[\\tfrac{1}{12}(50)(200^3)\\right] + \\tfrac{1}{12}(300)(50^3) = 69.8(10^6)\\,\\text{mm}^4$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–7.*",
-      "difficulty": "easy",
-      "tags": [
-        "moment-of-inertia",
-        "composite-areas"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$I_y = 66.7(10^6)\\,\\text{mm}^4$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$I_y = 36.5(10^6)\\,\\text{mm}^4$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$I_y = 113(10^6)\\,\\text{mm}^4$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$I_y = 69.8(10^6)\\,\\text{mm}^4$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f10-8",
-      "type": "mcq",
-      "prompt": "Determine the moment of inertia of the cross-sectional area of the T-beam with respect to the $x'$ axis passing through the centroid of the cross section.",
-      "image": "/diagrams/get-207/centroids-and-second-moments-hibbeler-f10-8.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–8",
-      "solution": "Flange $150 \\times 30$ (centroid at 15 mm) and web $30 \\times 150$ (centroid at 105 mm):\n$$\\bar{y} = \\frac{15(150)(30) + 105(30)(150)}{150(30) + 30(150)} = 60\\,\\text{mm}$$\nParallel-axis theorem:\n$$I_{x'} = \\left[\\tfrac{1}{12}(150)(30^3) + 150(30)(60 - 15)^2\\right] + \\left[\\tfrac{1}{12}(30)(150^3) + 30(150)(105 - 60)^2\\right] = 27.0(10^6)\\,\\text{mm}^4$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F10–8.*",
+      "prompt": "For the rectangular plate with a symmetric triangular cutout shown (overall $108\\,\\text{mm} \\times 60\\,\\text{mm}$; cutout base $36\\,\\text{mm}$ vertical and altitude $72\\,\\text{mm}$ horizontal), determine the centroidal moments of inertia $\\bar{I}_x$ and $\\bar{I}_y$ parallel and perpendicular to side $AB$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-41.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.41",
+      "solution": "Place $x = 0$ at the left vertical edge. Both the rectangle ($108 \\times 60\\,\\text{mm}$) and the removed isosceles triangle (vertical base $36\\,\\text{mm}$ at $x = 22\\,\\text{mm}$, horizontal altitude $72\\,\\text{mm}$) share the horizontal axis of symmetry ($y = 30\\,\\text{mm}$).\n\n**Locate composite centroid $\\bar{X}$:**\n- Rectangle: $A_1 = 6480\\,\\text{mm}^2$, $\\bar{x}_1 = 54.0\\,\\text{mm}$.\n- Removed triangle: $A_2 = -\\frac{1}{2}(36)(72) = -1296\\,\\text{mm}^2$, $\\bar{x}_2 = 22 + \\frac{1}{3}(72) = 46.0\\,\\text{mm}$.\n- $\\Sigma A = 5184\\,\\text{mm}^2$, $\\bar{X} = \\frac{6480(54) - 1296(46)}{5184} = 56.00\\,\\text{mm}$.\n\n**Horizontal centroidal $\\bar{I}_x$** (axis of symmetry, $d = 0$ for both; the cutout consists of two right triangles of base $72$ and height $18$ about their shared base):\n$$\\bar{I}_x = \\frac{1}{12}(108)(60)^3 - 2\\left[\\frac{1}{12}(72)(18)^3\\right] = 1.944 \\times 10^6 - 0.0700 \\times 10^6 = 1.874 \\times 10^6\\,\\text{mm}^4$$\n\n**Vertical centroidal $\\bar{I}_y$** (about $x = \\bar{X} = 56.00\\,\\text{mm}$, with $d_1 = 2.0\\,\\text{mm}$ and $d_2 = 10.0\\,\\text{mm}$):\n$$\\bar{I}_{y,1} = \\frac{1}{12}(60)(108)^3 + 6480(2.0)^2 = 6.2986 \\times 10^6 + 0.0259 \\times 10^6 = 6.3245 \\times 10^6\\,\\text{mm}^4$$\n$$\\bar{I}_{y,2} = \\frac{1}{36}(36)(72)^3 + 1296(10.0)^2 = 0.3732 \\times 10^6 + 0.1296 \\times 10^6 = 0.5028 \\times 10^6\\,\\text{mm}^4$$\n$$\\bar{I}_y = (6.3245 - 0.5028) \\times 10^6 = 5.82 \\times 10^6\\,\\text{mm}^4$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.41.*",
       "difficulty": "hard",
       "tags": [
         "moment-of-inertia",
-        "parallel-axis"
+        "composite-area",
+        "cutout",
+        "parallel-axis-theorem"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\bar{y} = 90\\,\\text{mm}$, $I_{x'} = 27.0(10^6)\\,\\text{mm}^4$",
+          "text": "$\\bar{I}_x = 1.874 \\times 10^6\\,\\text{mm}^4$, $\\bar{I}_y = 6.29 \\times 10^6\\,\\text{mm}^4$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$\\bar{y} = 60\\,\\text{mm}$, $I_{x'} = 8.78(10^6)\\,\\text{mm}^4$",
+          "text": "$\\bar{I}_x = 2.01 \\times 10^6\\,\\text{mm}^4$, $\\bar{I}_y = 5.82 \\times 10^6\\,\\text{mm}^4$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$\\bar{y} = 60\\,\\text{mm}$, $I_{x'} = 27.0(10^6)\\,\\text{mm}^4$",
+          "text": "$\\bar{I}_x = 1.874 \\times 10^6\\,\\text{mm}^4$, $\\bar{I}_y = 5.82 \\times 10^6\\,\\text{mm}^4$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$\\bar{y} = 60\\,\\text{mm}$, $I_{x'} = 45.2(10^6)\\,\\text{mm}^4$",
+          "text": "$\\bar{I}_x = 1.790 \\times 10^6\\,\\text{mm}^4$, $\\bar{I}_y = 5.95 \\times 10^6\\,\\text{mm}^4$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-9-42",
+      "type": "mcq",
+      "prompt": "For the symmetric pentagonal area shown (a $36\\text{-mm} \\times 28\\text{-mm}$ rectangle topped by an isosceles triangle of base $36\\,\\text{mm}$ and height $42\\,\\text{mm}$), determine the centroidal moments of inertia $\\bar{I}_x$ and $\\bar{I}_y$ parallel and perpendicular to base $AB$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-42.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.42",
+      "solution": "**Locate composite centroid $\\bar{Y}$ above base $AB$:**\n1. Rectangle ($36 \\times 28\\,\\text{mm}$): $A_1 = 1008\\,\\text{mm}^2$, $\\bar{y}_1 = 14.0\\,\\text{mm}$.\n2. Triangle (base $36$, height $42\\,\\text{mm}$): $A_2 = 756\\,\\text{mm}^2$, $\\bar{y}_2 = 28 + \\frac{42}{3} = 42.0\\,\\text{mm}$.\n$$\\bar{Y} = \\frac{1008(14) + 756(42)}{1008 + 756} = \\frac{45\\,864}{1764} = 26.00\\,\\text{mm}$$\n\n**Horizontal centroidal $\\bar{I}_x$** ($d_1 = 26 - 14 = 12\\,\\text{mm}$, $d_2 = 42 - 26 = 16\\,\\text{mm}$):\n$$\\bar{I}_{x,1} = \\frac{1}{12}(36)(28)^3 + 1008(12)^2 = 65\\,856 + 145\\,152 = 211\\,008\\,\\text{mm}^4$$\n$$\\bar{I}_{x,2} = \\frac{1}{36}(36)(42)^3 + 756(16)^2 = 74\\,088 + 193\\,536 = 267\\,624\\,\\text{mm}^4$$\n$$\\bar{I}_x = 211\\,008 + 267\\,624 = 478\\,632 \\approx 479 \\times 10^3\\,\\text{mm}^4$$\n\n**Vertical centroidal $\\bar{I}_y$** (about the vertical axis of symmetry; the triangle consists of two right triangles of base $42$ and height $18$ about their shared base):\n$$\\bar{I}_y = \\frac{1}{12}(28)(36)^3 + 2\\left[\\frac{1}{12}(42)(18)^3\\right] = 108\\,864 + 40\\,824 = 149\\,688 \\approx 149.7 \\times 10^3\\,\\text{mm}^4$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.42.*",
+      "difficulty": "hard",
+      "tags": [
+        "moment-of-inertia",
+        "composite-area",
+        "parallel-axis-theorem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\bar{I}_x = 140.0 \\times 10^3\\,\\text{mm}^4$, $\\bar{I}_y = 149.7 \\times 10^3\\,\\text{mm}^4$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$\\bar{I}_x = 479 \\times 10^3\\,\\text{mm}^4$, $\\bar{I}_y = 190.5 \\times 10^3\\,\\text{mm}^4$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\bar{I}_x = 1.672 \\times 10^6\\,\\text{mm}^4$, $\\bar{I}_y = 149.7 \\times 10^3\\,\\text{mm}^4$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\bar{I}_x = 479 \\times 10^3\\,\\text{mm}^4$, $\\bar{I}_y = 149.7 \\times 10^3\\,\\text{mm}^4$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-9-185",
+      "type": "mcq",
+      "prompt": "Determine by direct integration the moments of inertia $I_x$ and $I_y$ with respect to the $x$ and $y$ axes of the shaded area bounded by the hyperbola $y = k/x$ (passing through $(a, a)$), the $x$ axis, and the lines $x = a$ and $x = 2a$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-185.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.185",
+      "solution": "Passing through $(a, a)$ gives $k = a^2$, so $y = a^2 / x$ on $[a,\\,2a]$.\n\nUsing a vertical differential strip of width $dx$ and height $y = a^2 / x$:\n- **$I_x$** (via $dI_x = \\frac{1}{3}y^3\\,dx$):\n  $$I_x = \\frac{1}{3}\\int_a^{2a} \\frac{a^6}{x^3}\\,dx = \\frac{a^6}{3}\\left[-\\frac{1}{2x^2}\\right]_a^{2a} = \\frac{a^6}{3}\\left(\\frac{1}{2a^2} - \\frac{1}{8a^2}\\right) = \\frac{a^4}{3}\\cdot\\frac{3}{8} = \\frac{a^4}{8}$$\n- **$I_y$** (via $dI_y = x^2 y\\,dx$):\n  $$I_y = \\int_a^{2a} x^2\\left(\\frac{a^2}{x}\\right)dx = a^2\\int_a^{2a} x\\,dx = a^2\\left[\\frac{x^2}{2}\\right]_a^{2a} = a^2\\left(2a^2 - \\frac{a^2}{2}\\right) = \\frac{3a^4}{2}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.185.*",
+      "difficulty": "hard",
+      "tags": [
+        "review-problem",
+        "moment-of-inertia",
+        "direct-integration"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$I_x = \\dfrac{a^4}{8}$, $I_y = \\dfrac{3a^4}{2}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$I_x = \\dfrac{3a^4}{8}$, $I_y = \\dfrac{3a^4}{2}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$I_x = \\dfrac{a^4}{8}$, $I_y = 2a^4$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$I_x = \\dfrac{7a^4}{24}$, $I_y = \\dfrac{3a^4}{2}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-9-188",
+      "type": "mcq",
+      "prompt": "For the symmetric arrow-shaped area shown (rectangular stem $12\\,\\text{mm} \\times 22\\,\\text{mm}$ topped by an isosceles triangle of base $24\\,\\text{mm}$ and height $18\\,\\text{mm}$), determine the centroidal moments of inertia $\\bar{I}_x$ and $\\bar{I}_y$ parallel and perpendicular to base $AB$.",
+      "image": "/diagrams/get-207/centroids-and-second-moments-beer-p9-188.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.188",
+      "solution": "**Locate composite centroid $\\bar{Y}$ above base $AB$:**\n1. Rectangular stem ($12 \\times 22\\,\\text{mm}$): $A_1 = 264\\,\\text{mm}^2$, $\\bar{y}_1 = 11.0\\,\\text{mm}$.\n2. Triangular head (base $24\\,\\text{mm}$, height $18\\,\\text{mm}$): $A_2 = 216\\,\\text{mm}^2$, $\\bar{y}_2 = 22 + 6 = 28.0\\,\\text{mm}$.\n$$\\bar{Y} = \\frac{264(11) + 216(28)}{264 + 216} = \\frac{8952}{480} = 18.65\\,\\text{mm}$$\n\n**Horizontal centroidal $\\bar{I}_x$** ($d_1 = 18.65 - 11 = 7.65\\,\\text{mm}$, $d_2 = 28 - 18.65 = 9.35\\,\\text{mm}$):\n$$\\bar{I}_{x,1} = \\frac{1}{12}(12)(22)^3 + 264(7.65)^2 = 10\\,648 + 15\\,450 = 26\\,098\\,\\text{mm}^4$$\n$$\\bar{I}_{x,2} = \\frac{1}{36}(24)(18)^3 + 216(9.35)^2 = 3888 + 18\\,883 = 22\\,771\\,\\text{mm}^4$$\n$$\\bar{I}_x = 26\\,098 + 22\\,771 = 48\\,869 \\approx 48.9 \\times 10^3\\,\\text{mm}^4$$\n\n**Vertical centroidal $\\bar{I}_y$** (about the vertical axis of symmetry):\n$$\\bar{I}_y = \\frac{1}{12}(22)(12)^3 + 2\\left[\\frac{1}{12}(18)(12)^3\\right] = 3168 + 5184 = 8352 \\approx 8.35 \\times 10^3\\,\\text{mm}^4$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 9.188.*",
+      "difficulty": "hard",
+      "tags": [
+        "review-problem",
+        "moment-of-inertia",
+        "composite-area"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\bar{I}_x = 14.52 \\times 10^3\\,\\text{mm}^4$, $\\bar{I}_y = 8.35 \\times 10^3\\,\\text{mm}^4$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$\\bar{I}_x = 48.9 \\times 10^3\\,\\text{mm}^4$, $\\bar{I}_y = 8.35 \\times 10^3\\,\\text{mm}^4$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$\\bar{I}_x = 48.9 \\times 10^3\\,\\text{mm}^4$, $\\bar{I}_y = 10.08 \\times 10^3\\,\\text{mm}^4$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\bar{I}_x = 63.5 \\times 10^3\\,\\text{mm}^4$, $\\bar{I}_y = 8.35 \\times 10^3\\,\\text{mm}^4$",
           "correct": false
         }
       ]

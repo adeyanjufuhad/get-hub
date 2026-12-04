@@ -15,8 +15,8 @@ Every topic ("folio") is one MDX file plus one question bank. Both are written
 
 Text dumps with `<<<PAGE n>>>` markers (0-based PDF index) are in
 `C:\Users\User\AppData\Local\Temp\gettexts\` (`hkdass_full.txt`,
-`hibbeler14_full.txt`, `hibbeler14_solutions_full.txt`). Text extraction
-mangles maths and drops figures, so render each page you use and look at it:
+`beer10_full.txt`). Text extraction mangles maths and drops figures, so render
+each page you use and look at it:
 
 ```
 python -I -c "import pymupdf as f; d=f.open(r'<pdf>'); d[153].get_pixmap(dpi=110).save(r'<your scratch>/p153.png')"
@@ -24,8 +24,7 @@ python -I -c "import pymupdf as f; d=f.open(r'<pdf>'); d[153].get_pixmap(dpi=110
 
 Page offsets (printed page → PDF index):
 - HK Dass: index = printed + 15 (Ch. 1 p.1, Ch. 3 p.138, Ch. 4 p.223, Ch. 5 p.372).
-- Hibbeler Statics: index = printed + 25 (Ch. 2 p.17, Ch. 4 p.121, Ch. 5 p.207, Ch. 6 p.273, Ch. 8 p.401, Ch. 9 p.465, Ch. 10 p.529).
-- Hibbeler Dynamics: index = printed + 705 (Ch. 12 p.3, Ch. 13 p.113, Ch. 14 p.179, Ch. 15 p.237).
+- Beer & Johnston 10e (Statics & Dynamics): index = printed + 34 (Ch. 2 idx 50, Ch. 3 idx 110, Ch. 4 idx 194, Ch. 5 idx 254, Ch. 6 idx 318, Ch. 8 idx 446, Ch. 9 idx 504, Ch. 11 idx 636, Ch. 12 idx 730, Ch. 13 idx 798; Answers to Problems from idx 1366).
 
 Write the MDX early and extend it as you go, so progress survives interruptions.
 If files for your topic already exist from an earlier attempt, check them against
@@ -65,8 +64,9 @@ It must report 0 errors for your topics.
   examples in the range (at least 10 per topic, more if the book has them).
 - **Exercises:** reproduce the book's end-of-section exercise questions
   (problem data and the book's printed answers) in `<ExerciseSet>`. Check each
-  answer before including it. Hibbeler answers come from the back of the book
-  or the solutions manual. If an answer can't be confirmed, leave the question out.
+  answer before including it. Beer & Johnston 10e answers come from Answers to
+  Problems (PDF idx 1366+) or the Statics Solutions Manual (Ch. 2–10). If an
+  answer can't be confirmed, leave the question out.
 - **Illustrations:** crop every figure the notes or questions need directly from the textbook PDF using PyMuPDF (`clip=fitz.Rect(...)` at ~150 DPI) and save as clean `.png` or `.webp` in `diagrams/` (`content/courses/<course>/diagrams/<slug>-<name>.png`). **Do not hand-draw SVGs.**
 - **Prose:** write the explanations yourself, clearly and precisely, in the
   book's order and with its emphasis. Do not copy whole paragraphs word for
@@ -108,7 +108,7 @@ isFree: true
 Markdown + $math$ inside. kind = definition | theorem | working-rule | formula | note
 </RuleBox>
 
-<DiagramFigure src="/diagrams/get-207/force-vectors-fig-2-10.svg" caption="Hibbeler Fig. 2–10 (redrawn) — …" />
+<DiagramFigure src="/diagrams/get-207/force-vectors-beer-fig-2-10.png" caption="Beer & Johnston 10e, Fig. 2.10 — …" />
 
 <StepRevealExample
   title="Example 5 (§1.7)"

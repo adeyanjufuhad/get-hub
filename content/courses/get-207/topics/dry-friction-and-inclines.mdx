@@ -4,6 +4,7 @@ order: 5
 topicId: "22222222-2222-4222-8222-222222270002"
 courseCode: "GET 207"
 courseSlug: "get-207"
+textbookRef: "Beer & Johnston 10e · Ch. 8, §8.1–8.10"
 ccmasRef: "Friction on inclined planes, ladders, wedges, screws and belts"
 outcomes:
   - "Apply the laws of dry (Coulomb) friction and angles of friction to test whether a rigid body remains in equilibrium, slips, or tips"
@@ -33,7 +34,7 @@ Friction is classified into two broad categories:
 
 ### 8.2 The Laws of Dry Friction. Coefficients of Friction
 
-Consider a block of weight $W$ resting on a horizontal plane surface under a horizontal force $P$). As $P$ increases from zero, the static-friction force $\mathbf{F}$ increases equally to maintain equilibrium until it reaches a **maximum static-friction force** $F_m$. Once $P$ exceeds $F_m$, the block breaks away and slides, and the friction force drops abruptly to a lower, nearly constant **kinetic-friction force** $F_k$ because surface irregularities have less interpenetration during motion.
+Consider a block of weight $W$ resting on a horizontal plane surface under a horizontal force $P$. As $P$ increases from zero, the static-friction force $\mathbf{F}$ increases equally to maintain equilibrium until it reaches a **maximum static-friction force** $F_m$. Once $P$ exceeds $F_m$, the block breaks away and slides, and the friction force drops abruptly to a lower, nearly constant **kinetic-friction force** $F_k$ because surface irregularities have less interpenetration during motion.
 
 <DiagramFigure
   src="/diagrams/get-207/dry-friction-and-inclines-fig-8-1.png"
@@ -56,7 +57,7 @@ where $\mu_s$ is the dimensionless **coefficient of static friction** and $\mu_k
 
 </RuleBox>
 
-Because $\mu_s$ and $\mu_k$ depend strongly on surface material and condition (seldom known to better than $5\%$), standard mechanics tabulate representative static values in **Table 8.1**:
+Because $\mu_s$ and $\mu_k$ depend strongly on surface material and condition (seldom known to better than $5\%$), Beer & Johnston tabulate representative static values in **Table 8.1**:
 
 | Contacting Surfaces | $\mu_s$ (Approximate) |
 |---|---|
@@ -70,7 +71,7 @@ Because $\mu_s$ and $\mu_k$ depend strongly on surface material and condition (s
 | Earth on earth | $0.20\text{–}1.00$ |
 | Rubber on concrete | $0.60\text{–}0.90$ |
 
-Four distinct physical regimes can occur for a rigid body in contact with a surface):
+Four distinct physical regimes can occur for a rigid body in contact with a surface:
 
 1. **No friction ($P_x = 0$):** No tendency to slide; $F = 0$.
 2. **No motion ($P_x < F_m$):** Equilibrium holds; $F$ is determined strictly from $\sum F_x = 0$. **Do not use $F_m = \mu_s N$**, because $F$ has not reached its ceiling.
@@ -92,7 +93,7 @@ As $F$ increases from $0$ to $F_m$, the point of application $A$ of the resultan
 
 ### 8.3 Angles of Friction
 
-It is often advantageous—especially in three-force problems—to combine the normal force $\mathbf{N}$ and friction force $\mathbf{F}$ into a single **surface reaction** $\mathbf{R}$, inclined at an angle $\phi$ to the normal).
+It is often advantageous—especially in three-force problems—to combine the normal force $\mathbf{N}$ and friction force $\mathbf{F}$ into a single **surface reaction** $\mathbf{R}$, inclined at an angle $\phi$ to the normal.
 
 <DiagramFigure
   src="/diagrams/get-207/dry-friction-and-inclines-fig-8-3.png"
@@ -111,7 +112,7 @@ $$
 \tan \phi_k = \frac{F_k}{N} = \frac{\mu_k N}{N} \implies \tan \phi_k = \mu_k \qquad (8.4)
 $$
 
-For a block resting solely under its weight $\mathbf{W}$ and surface reaction $\mathbf{R}$ on a board inclined at angle $\theta$), motion becomes impending when $\theta = \phi_s$. This limiting inclination is called the **angle of repose**, and is equal to $\phi_s$.
+For a block resting solely under its weight $\mathbf{W}$ and surface reaction $\mathbf{R}$ on a board inclined at angle $\theta$, motion becomes impending when $\theta = \phi_s$. This limiting inclination is called the **angle of repose**, and is equal to $\phi_s$.
 
 </RuleBox>
 
@@ -126,7 +127,7 @@ For a block resting solely under its weight $\mathbf{W}$ and surface reaction $\
 
 Depending on the geometry and number of forces, dry-friction equilibrium problems use either component equations ($\sum F_x = 0, \sum F_y = 0, \sum M = 0$) with $N$ and $F$ shown separately, or a **force triangle** with the single resultant $\mathbf{R}$ when only three forces act on the body.
 
-<RuleBox kind="working-rule" title="standard mechanics Three Problem Categories & Relative-Motion Rule">
+<RuleBox kind="working-rule" title="Solving Problems on Your Own — Three Problem Categories & Relative-Motion Rule">
 
 1. **All applied forces and $\mu_s, \mu_k$ known (equilibrium check):** Do *not* assume $F = \mu_s N$. Solve equilibrium equations for the required $F$ and $N$, then compare $|F|$ with $F_m = \mu_s N$. If $|F| \le F_m$, the body remains at rest; if $|F| > F_m$, motion occurs and $F_{\text{actual}} = F_k = \mu_k N$.
 2. **All applied forces known, motion impending (find $\mu_s$):** Solve equilibrium equations for $F$ and $N$, set $F = F_m = \mu_s N$, and compute $\mu_s = F/N$.
@@ -138,6 +139,7 @@ Depending on the geometry and number of forces, dry-friction equilibrium problem
 
 <StepRevealExample
   title="Block on an Inclined Plane (Category 1: Equilibrium Check)"
+  source="Beer & Johnston 10e, Sample Problem 8.1"
   figure="/diagrams/get-207/dry-friction-and-inclines-sp-8-1.png"
   problem="A $100\text{-lb}$ force acts as shown on a $300\text{-lb}$ block placed on an inclined plane of slope $3:4:5$. The coefficients of friction between the block and the plane are $\mu_s = 0.25$ and $\mu_k = 0.20$. Determine whether the block is in equilibrium, and find the value of the friction force."
   steps={[
@@ -153,6 +155,7 @@ Depending on the geometry and number of forces, dry-friction equilibrium problem
 
 <StepRevealExample
   title="Force-Triangle Method on an Incline"
+  source="Beer & Johnston 10e, Sample Problem 8.2"
   figure="/diagrams/get-207/dry-friction-and-inclines-sp-8-2.png"
   problem="A support block is acted upon by two forces as shown ($800\,\text{N}$ vertical load and horizontal force $P$ on a $25^\circ$ incline). Knowing that $\mu_s = 0.35$ and $\mu_k = 0.25$, determine the force $P$ required (a) to start the block moving up the incline, (b) to keep it moving up, and (c) to prevent it from sliding down."
   steps={[
@@ -167,6 +170,7 @@ Depending on the geometry and number of forces, dry-friction equilibrium problem
 
 <StepRevealExample
   title="Movable Pipe Bracket (Minimum Eccentricity)"
+  source="Beer & Johnston 10e, Sample Problem 8.3"
   figure="/diagrams/get-207/dry-friction-and-inclines-sp-8-3.png"
   problem="The movable bracket shown may be placed at any height on the $3\text{-in.}$-diameter pipe. If $\mu_s = 0.25$ between the pipe and bracket, determine the minimum distance $x$ at which the load $W$ can be supported. Neglect the weight of the bracket."
   steps={[
@@ -182,6 +186,7 @@ Depending on the geometry and number of forces, dry-friction equilibrium problem
 
 <StepRevealExample
   title="Sliding vs. Tipping of a Cabinet on Casters"
+  source="Beer & Johnston 10e, Prob. 8.18"
   figure="/diagrams/get-207/dry-friction-and-inclines-p8-17-18.png"
   problem="A $120\text{-lb}$ cabinet is mounted on casters that can be locked to prevent rotation ($24\,\text{in.}$ between casters $A$ and $B$). The coefficient of static friction between the floor and each caster is $0.30$. Assuming that the casters at both $A$ and $B$ are locked, determine (a) the force $P$ required to move the cabinet to the right, and (b) the largest allowable height $h$ if the cabinet is not to tip over."
   steps={[
@@ -196,6 +201,7 @@ Depending on the geometry and number of forces, dry-friction equilibrium problem
 
 <StepRevealExample
   title="Leaning Ladder Against a Smooth Wall"
+  source="Beer & Johnston 10e, Prob. 8.25"
   figure="/diagrams/get-207/dry-friction-and-inclines-p8-25.png"
   problem="A $6.5\text{-m}$ ladder $AB$ leans against a wall ($6\,\text{m}$ high at $B$, $2.5\,\text{m}$ horizontal base to $A$). Assuming that the coefficient of static friction $\mu_s$ is zero at $B$, determine the smallest value of $\mu_s$ at $A$ for which equilibrium is maintained."
   steps={[
@@ -211,6 +217,7 @@ Depending on the geometry and number of forces, dry-friction equilibrium problem
 
 <ExerciseSet
   title="Practice Problems — Laws of Dry Friction, Inclines & Ladders"
+  source="Beer & Johnston 10e, Ch. 8"
   items={[
     {
       q: "Determine whether the $1.2\\text{-kN}$ block shown is in equilibrium and find the magnitude and direction of the friction force when $\\theta = 25^\\circ$ and $P = 750\\,\\text{N}$ ($\\mu_s = 0.35, \\mu_k = 0.25$).",
@@ -246,7 +253,7 @@ Depending on the geometry and number of forces, dry-friction equilibrium problem
 
 **Wedges** are simple machines used to lift or position heavy loads using a relatively small driving force $P$. Because of dry friction along its faces, a properly angled wedge remains self-locked in position after insertion.
 
-Consider raising block $A$ (weight $W$) against vertical wall $B$ by driving wedge $C$ to the right). Separate free-body diagrams are drawn for block $A$ and wedge $C$, taking care to obey Newton's third law ($-\mathbf{N}_2$ and $-\mathbf{F}_2$ on wedge $C$) and to orient every friction force opposite to the relative impending motion. Because each free body is typically acted on by only three resultant forces ($\mathbf{W}$ or $\mathbf{P}$ plus two surface reactions $\mathbf{R}_i$ tilted by $\phi_s$), the **force-triangle method (law of sines)** is faster and less error-prone than solving four simultaneous component equations.
+Consider raising block $A$ (weight $W$) against vertical wall $B$ by driving wedge $C$ to the right. Separate free-body diagrams are drawn for block $A$ and wedge $C$, taking care to obey Newton's third law ($-\mathbf{N}_2$ and $-\mathbf{F}_2$ on wedge $C$) and to orient every friction force opposite to the relative impending motion. Because each free body is typically acted on by only three resultant forces ($\mathbf{W}$ or $\mathbf{P}$ plus two surface reactions $\mathbf{R}_i$ tilted by $\phi_s$), the **force-triangle method (law of sines)** is faster and less error-prone than solving four simultaneous component equations.
 
 <DiagramFigure
   src="/diagrams/get-207/dry-friction-and-inclines-fig-8-7.png"
@@ -255,6 +262,7 @@ Consider raising block $A$ (weight $W$) against vertical wall $B$ by driving wed
 
 <StepRevealExample
   title="Wedge Analysis by Force Triangles"
+  source="Beer & Johnston 10e, Sample Problem 8.4"
   figure="/diagrams/get-207/dry-friction-and-inclines-sp-8-4.png"
   problem="The position of the $400\text{-lb}$ machine block $B$ is adjusted by moving the $8^\circ$ wedge $A$. Knowing that $\mu_s = 0.35$ between all surfaces of contact, determine the force $P$ required (a) to raise block $B$, and (b) to lower block $B$."
   steps={[
@@ -272,7 +280,7 @@ Consider raising block $A$ (weight $W$) against vertical wall $B$ by driving wed
 
 ### 8.6 Square-Threaded Screws
 
-Square-threaded screws are widely used in jacks, vises, clamps, and presses). Unwrapping one full turn of the base thread yields an inclined plane of horizontal base $2\pi r$ (where $r$ is the **mean radius** of the thread) and vertical rise equal to the **lead** $L$—the axial distance the screw advances in one revolution).
+Square-threaded screws are widely used in jacks, vises, clamps, and presses. Unwrapping one full turn of the base thread yields an inclined plane of horizontal base $2\pi r$ (where $r$ is the **mean radius** of the thread) and vertical rise equal to the **lead** $L$—the axial distance the screw advances in one revolution.
 
 <DiagramFigure
   src="/diagrams/get-207/dry-friction-and-inclines-fig-8-8.png"
@@ -311,14 +319,15 @@ $$
 
 <StepRevealExample
   title="Double Square-Threaded Wood Clamp"
+  source="Beer & Johnston 10e, Sample Problem 8.5"
   figure="/diagrams/get-207/dry-friction-and-inclines-sp-8-5.png"
   problem="A clamp has a double square thread of mean diameter $10\,\text{mm}$ with a pitch of $2\,\text{mm}$, and $\mu_s = 0.30$ between threads. If a maximum couple of $40\,\text{N}\cdot\text{m}$ is applied in tightening the clamp, determine (a) the clamping force $W$ exerted on the wood, and (b) the couple required to loosen the clamp."
   steps={[
     "Identify thread parameters: mean radius $r = \\frac{10\\,\\text{mm}}{2} = 5\\,\\text{mm} = 5 \\times 10^{-3}\\,\\text{m}$. Because the screw is **double-threaded**, the lead is $L = 2p = 2(2\\,\\text{mm}) = 4\\,\\text{mm}$.",
     "Compute the lead angle $\\theta$ and static friction angle $\\phi_s$: $\\tan\\theta = \\frac{L}{2\\pi r} = \\frac{4\\,\\text{mm}}{10\\pi\\,\\text{mm}} = 0.1273 \\implies \\theta = 7.3^\\circ$, and $\\tan\\phi_s = 0.30 \\implies \\phi_s = 16.7^\\circ$.",
     "(a) Compute the equivalent horizontal force $Q$ from the applied couple $M = Qr$: $Q = \\frac{40\\,\\text{N}\\cdot\\text{m}}{5 \\times 10^{-3}\\,\\text{m}} = 8000\\,\\text{N} = 8\\,\\text{kN}$.",
-    "From the force triangle for impending tightening, angle $\\theta + \\phi_s = 7.3^\\circ + 16.7^\\circ = 24.0^\\circ$): $W = \\frac{Q}{\\tan(\\theta + \\phi_s)} = \\frac{8\\,\\text{kN}}{\\tan 24.0^\\circ} = 17.97\\,\\text{kN}$.",
-    "(b) Since $\\phi_s = 16.7^\\circ > \\theta = 7.3^\\circ$, the clamp is self-locking. For loosening), $\\phi_s - \\theta = 16.7^\\circ - 7.3^\\circ = 9.4^\\circ$: $Q_{\\text{loosen}} = W\\tan(\\phi_s - \\theta) = (17.97\\,\\text{kN})\\tan 9.4^\\circ = 2.975\\,\\text{kN}$.",
+    "From the force triangle for impending tightening (angle $\\theta + \\phi_s = 7.3^\\circ + 16.7^\\circ = 24.0^\\circ$): $W = \\frac{Q}{\\tan(\\theta + \\phi_s)} = \\frac{8\\,\\text{kN}}{\\tan 24.0^\\circ} = 17.97\\,\\text{kN}$.",
+    "(b) Since $\\phi_s = 16.7^\\circ > \\theta = 7.3^\\circ$, the clamp is self-locking. For loosening ($\\phi_s - \\theta = 16.7^\\circ - 7.3^\\circ = 9.4^\\circ$): $Q_{\\text{loosen}} = W\\tan(\\phi_s - \\theta) = (17.97\\,\\text{kN})\\tan 9.4^\\circ = 2.975\\,\\text{kN}$.",
     "Multiply by $r = 5\\,\\text{mm}$: $\\text{Couple} = Q_{\\text{loosen}} r = (2.975 \\times 10^3\\,\\text{N})(5 \\times 10^{-3}\\,\\text{m}) = 14.87\\,\\text{N}\\cdot\\text{m}$."
   ]}
   answer="(a) $W = 17.97\,\text{kN}$; (b) $\text{Couple} = 14.87\,\text{N}\cdot\text{m}$"
@@ -326,6 +335,7 @@ $$
 
 <ExerciseSet
   title="Practice Problems — Wedges & Square-Threaded Screws"
+  source="Beer & Johnston 10e, Ch. 8"
   items={[
     {
       q: "The machine part $ABC$ is supported by a frictionless hinge at $B$ and a $10^\\circ$ wedge at $C$. Knowing that $\\mu_s = 0.20$ at both surfaces of the wedge, determine (a) the force $P$ required to move the wedge to the left, and (b) the components of the corresponding reaction at $B$.",
@@ -359,7 +369,7 @@ $$
 
 ### 8.7 Journal Bearings. Axle Friction
 
-**Journal bearings** provide lateral support to rotating shafts and axles. When unlubricated or partially lubricated, the axle "climbs" inside the bearing until contact occurs along a line $B$) where the bearing reaction $\mathbf{R}$ makes the friction angle $\phi_k$ (or $\phi_s$ if impending) with the normal. Thus $\mathbf{R}$ does not pass through the axle center $O$, but is tangent to a **circle of friction** of radius $r_f$ centered at $O$.
+**Journal bearings** provide lateral support to rotating shafts and axles. When unlubricated or partially lubricated, the axle "climbs" inside the bearing until contact occurs along a line $B$ where the bearing reaction $\mathbf{R}$ makes the friction angle $\phi_k$ (or $\phi_s$ if impending) with the normal. Thus $\mathbf{R}$ does not pass through the axle center $O$, but is tangent to a **circle of friction** of radius $r_f$ centered at $O$.
 
 <DiagramFigure
   src="/diagrams/get-207/dry-friction-and-inclines-fig-8-10.png"
@@ -384,6 +394,7 @@ For **impending** rotation, replace $\phi_k, \mu_k$ with $\phi_s, \mu_s$ so $r_f
 
 <StepRevealExample
   title="Pulley on a Fixed Shaft (Circle of Friction)"
+  source="Beer & Johnston 10e, Sample Problem 8.6"
   figure="/diagrams/get-207/dry-friction-and-inclines-sp-8-6.png"
   problem="A pulley of diameter $4\,\text{in.}$ rotates about a fixed shaft of diameter $2\,\text{in.}$ with $\mu_s = 0.20$. Determine (a) the smallest vertical force $P$ required to start raising a $500\text{-lb}$ load, (b) the smallest vertical force $P$ required to hold the load, and (c) the smallest horizontal force $P$ required to start raising the load."
   steps={[
@@ -401,7 +412,7 @@ For **impending** rotation, replace $\phi_k, \mu_k$ with $\phi_s, \mu_s$ so $r_f
 
 ### 8.8 Thrust Bearings. Disk Friction
 
-**Thrust bearings** provide *axial* support to rotating shafts via either an **end bearing** (full circular or hollow end face) or a **collar bearing** (annular ring area)). The same analysis applies to **disk clutches**.
+**Thrust bearings** provide *axial* support to rotating shafts via either an **end bearing** (full circular or hollow end face) or a **collar bearing** (annular ring area). The same analysis applies to **disk clutches**.
 
 <DiagramFigure
   src="/diagrams/get-207/dry-friction-and-inclines-fig-8-11.png"
@@ -433,6 +444,7 @@ For impending slip (e.g., maximum torque transmitted by a disk clutch or startin
 
 <StepRevealExample
   title="Collar Thrust Bearing Static Friction Coefficient"
+  source="Beer & Johnston 10e, Prob. 8.92"
   figure="/diagrams/get-207/dry-friction-and-inclines-p8-92.png"
   problem="A vertical shaft carrying a $4\text{-kN}$ axial load rests on an annular collar bearing with inner diameter $50\,\text{mm}$ and outer diameter $120\,\text{mm}$. Knowing that a couple of magnitude $M = 30\,\text{N}\cdot\text{m}$ is required to start the vertical shaft rotating, determine the coefficient of static friction between the annular surfaces of contact."
   steps={[
@@ -449,7 +461,7 @@ For impending slip (e.g., maximum torque transmitted by a disk clutch or startin
 
 ### 8.9 Wheel Friction. Rolling Resistance
 
-A wheel rolling at constant speed experiences two distinct sources of resistance: (1) axle/bearing friction paired with rim traction), and (2) **rolling resistance**, caused by slight deformation of the wheel and ground so contact occurs over a finite patch whose resultant reaction $\mathbf{R}$ acts at a point $B$ slightly ahead of the wheel center $O$ by horizontal distance $b$).
+A wheel rolling at constant speed experiences two distinct sources of resistance: (1) axle/bearing friction paired with rim traction, and (2) **rolling resistance**, caused by slight deformation of the wheel and ground so contact occurs over a finite patch whose resultant reaction $\mathbf{R}$ acts at a point $B$ slightly ahead of the wheel center $O$ by horizontal distance $b$.
 
 <DiagramFigure
   src="/diagrams/get-207/dry-friction-and-inclines-fig-8-13.png"
@@ -470,19 +482,21 @@ Unlike $\mu_s$ and $\mu_k$, the **coefficient of rolling resistance $b$** is *no
 
 <StepRevealExample
   title="Rolling Resistance on Pipe Rollers"
+  source="Beer & Johnston 10e, Prob. 8.100"
   figure="/diagrams/get-207/dry-friction-and-inclines-p8-100.png"
   problem="A $900\text{-kg}$ machine base is rolled along a concrete floor using a series of steel pipes with outside diameters of $100\,\text{mm}$. Knowing that the coefficient of rolling resistance is $0.5\,\text{mm}$ between the pipes and the base and $1.25\,\text{mm}$ between the pipes and the concrete floor, determine the magnitude of the horizontal force $P$ required to slowly move the base along the floor."
   steps={[
     "Compute the total weight of the machine base: $W = mg = (900\\,\\text{kg})(9.81\\,\\text{m/s}^2) = 8829\\,\\text{N}$.",
     "Consider the FBD of all rollers combined (total vertical load $W$ from the base and $W$ from the floor). On each pipe of diameter $2r = 100\\,\\text{mm}$ ($r = 50\\,\\text{mm}$), the top reaction from the base is shifted *back* by $b_1 = 0.5\\,\\text{mm}$ relative to the moving base, while the bottom floor reaction is shifted *ahead* by $b_2 = 1.25\\,\\text{mm}$.",
     "Because the base exerts the horizontal driving force $P$ at the top of the rollers (vertical distance $2r = 100\\,\\text{mm}$ above the floor) and the horizontal separation between the lines of action of the top and bottom vertical reactions $W$ is $b_1 + b_2 = 0.5 + 1.25 = 1.75\\,\\text{mm}$, take moments about the bottom contact line of the rollers: $P(2r) = W(b_1 + b_2)$.",
-    "Solve for $P$: $P = \\frac{W(b_1 + b_2)}{2r} = \\frac{(8829\\,\\text{N})(1.75\\,\\text{mm})}{100\\,\\text{mm}} = 154.5\\,\\text{N}$ (printed answer in standard mechanics: $154.4\\,\\text{N}$)."
+    "Solve for $P$: $P = \\frac{W(b_1 + b_2)}{2r} = \\frac{(8829\\,\\text{N})(1.75\\,\\text{mm})}{100\\,\\text{mm}} = 154.5\\,\\text{N}$ (Beer 10e printed answer: $154.4\\,\\text{N}$)."
   ]}
   answer="$P = 154.4\,\text{N}$"
 />
 
 <ExerciseSet
   title="Practice Problems — Bearings, Disk Friction & Rolling Resistance"
+  source="Beer & Johnston 10e, Ch. 8"
   items={[
     {
       q: "A lever of negligible weight is loosely fitted onto a $30\\text{-mm}$-radius fixed shaft ($40\\text{-kg}$ load at $100\\,\\text{mm}$ left, $P$ at $160\\,\\text{mm}$ right). Knowing that $P = 275\\,\\text{N}$ will just start the lever rotating clockwise, find (a) $\\mu_s$ between shaft and lever, and (b) the smallest $P$ to prevent counterclockwise rotation.",
@@ -515,7 +529,7 @@ Unlike $\mu_s$ and $\mu_k$, the **coefficient of rolling resistance $b$** is *no
 
 ### 8.10 Belt Friction
 
-For a flat belt, rope, or band brake wrapped over a cylindrical drum through contact angle $\beta$), let the belt be on the verge of slipping toward the $T_2$ side. Writing equilibrium for an infinitesimal element $PP'$ subtending $\Delta\theta$) gives Eqs. (8.11)–(8.12):
+For a flat belt, rope, or band brake wrapped over a cylindrical drum through contact angle $\beta$, let the belt be on the verge of slipping toward the $T_2$ side. Writing equilibrium for an infinitesimal element $PP'$ subtending $\Delta\theta$ gives Eqs. (8.11)–(8.12):
 
 $$
 \Delta T \cos\frac{\Delta\theta}{2} - \mu_s(2T + \Delta T)\sin\frac{\Delta\theta}{2} = 0 \implies \frac{dT}{d\theta} = \mu_s T
@@ -545,7 +559,7 @@ $$
 \frac{T_2}{T_1} = e^{\mu_s \beta} \qquad (8.14)
 $$
 
-For a **V-belt** running in a sheave of groove angle $\alpha$), friction acts on both flanks ($2\Delta F$) while the $y$-normal sum is $2\Delta N\sin(\alpha/2)$, yielding:
+For a **V-belt** running in a sheave of groove angle $\alpha$, friction acts on both flanks ($2\Delta F$) while the $y$-normal sum is $2\Delta N\sin(\alpha/2)$, yielding:
 
 $$
 \ln \frac{T_2}{T_1} = \frac{\mu_s \beta}{\sin(\alpha/2)} \qquad (8.15)
@@ -561,6 +575,7 @@ $$
 
 <StepRevealExample
   title="Ship Hawser Wrapped Around a Bollard"
+  source="Beer & Johnston 10e, Sample Problem 8.7"
   figure="/diagrams/get-207/dry-friction-and-inclines-sp-8-7.png"
   problem="A hawser thrown from a ship to a pier is wrapped two full turns around a bollard. The tension in the hawser is $7500\,\text{N}$; by exerting a force of $150\,\text{N}$ on its free end, a dockworker can just keep the hawser from slipping. Determine (a) the coefficient of static friction $\mu_s$, and (b) the hawser tension that could be resisted by the $150\text{-N}$ force with three full turns."
   steps={[
@@ -575,6 +590,7 @@ $$
 
 <StepRevealExample
   title="Flat Belt Drive Between Two Pulleys"
+  source="Beer & Johnston 10e, Sample Problem 8.8"
   figure="/diagrams/get-207/dry-friction-and-inclines-sp-8-8.png"
   problem="A flat belt connects $8\text{-in.}$-radius pulley $A$ to motor pulley $B$ ($\beta_A = 240^\circ, \beta_B = 120^\circ$). The coefficients of friction are $\mu_s = 0.25$ and $\mu_k = 0.20$ on both pulleys, and the maximum allowable belt tension is $600\,\text{lb}$. Determine the largest torque $M_A$ that can be exerted by the belt on pulley $A$."
   steps={[
@@ -588,6 +604,7 @@ $$
 
 <ExerciseSet
   title="Practice Problems — Belt Friction & Band Brakes"
+  source="Beer & Johnston 10e, Ch. 8"
   items={[
     {
       q: "A $300\\text{-lb}$ block is supported by a rope wrapped $1\\frac{1}{2}$ turns around a horizontal rod ($\\mu_s = 0.15$). Determine the range of values of $P$ for which equilibrium is maintained.",

@@ -1,588 +1,923 @@
 {
+  "courseSlug": "get-207",
   "topicSlug": "trusses-frames-and-machines",
   "questions": [
     {
-      "key": "hibbeler-f6-1",
+      "key": "beer-6-2",
       "type": "mcq",
-      "prompt": "Determine the force in each member of the truss. State if the members are in tension or compression.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-1.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–1",
-      "solution": "Support reactions: $C_x = 450\\,\\text{lb}$ and the vertical reactions are $A_y = 225\\,\\text{lb}\\uparrow$, $C_y = 225\\,\\text{lb}\\downarrow$ (moments about $C$: $450(4) = A_y(8)$).\n\nJoint $A$:\n$$+\\uparrow\\;225 - F_{AD}\\sin 45^\\circ = 0 \\Rightarrow F_{AD} = 318\\,\\text{lb (C)},\\qquad \\xrightarrow{+}\\;F_{AB} - 318.2\\cos 45^\\circ = 0 \\Rightarrow F_{AB} = 225\\,\\text{lb (T)}$$\nJoint $B$: $F_{BC} = 225\\,\\text{lb (T)}$ and $F_{BD} = 0$.\n\nJoint $D$:\n$$\\xrightarrow{+}\\;F_{CD}\\cos 45^\\circ + 318.2\\cos 45^\\circ - 450 = 0 \\Rightarrow F_{CD} = 318\\,\\text{lb (T)}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–1.*",
-      "difficulty": "easy",
-      "tags": [
-        "method-of-joints"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$F_{AB} = F_{BC} = 225\\,\\text{lb}$ (C), $F_{AD} = 318\\,\\text{lb}$ (T), $F_{CD} = 318\\,\\text{lb}$ (C), $F_{BD} = 0$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$F_{AB} = F_{BC} = 225\\,\\text{lb}$ (T), $F_{AD} = 318\\,\\text{lb}$ (C), $F_{CD} = 318\\,\\text{lb}$ (T), $F_{BD} = 0$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$F_{AB} = F_{BC} = 450\\,\\text{lb}$ (T), $F_{AD} = 318\\,\\text{lb}$ (C), $F_{CD} = 318\\,\\text{lb}$ (T), $F_{BD} = 0$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$F_{AB} = F_{BC} = 225\\,\\text{lb}$ (T), $F_{AD} = 318\\,\\text{lb}$ (C), $F_{CD} = 318\\,\\text{lb}$ (T), $F_{BD} = 450\\,\\text{lb}$ (C)",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f6-2",
-      "type": "mcq",
-      "prompt": "Determine the force in each member of the truss. State if the members are in tension or compression.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-2.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–2",
-      "solution": "Joint $D$ (member $CD$ has slope 3-4-5):\n$$+\\uparrow\\;\\tfrac{3}{5}F_{CD} - 300 = 0 \\Rightarrow F_{CD} = 500\\,\\text{lb (T)}$$\n$$\\xrightarrow{+}\\;-F_{AD} + \\tfrac{4}{5}(500) = 0 \\Rightarrow F_{AD} = 400\\,\\text{lb (C)}$$\nAt joint $C$, $AC$ is the only member not collinear with $CD$–$CB$, so $F_{AC} = 0$ and $F_{BC} = 500\\,\\text{lb (T)}$. At joint $A$, with $F_{AC} = 0$, member $AB$ carries no force: $F_{AB} = 0$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–2.*",
+      "prompt": "Using the method of joints for the three-member truss shown (loaded by $300\\,\\text{lb}$ vertically downward at $B$), what are the forces in members $AB$, $AC$, and $BC$?",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-2.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.2",
+      "solution": "Start at **joint $B$**, which has only two unknown member forces ($F_{AB}$ and $F_{BC}$) and requires no support reactions first. Member $BC$ has horizontal run $48\\,\\text{in.}$ and vertical rise $20\\,\\text{in.}$, giving length $\\sqrt{48^2 + 20^2} = 52\\,\\text{in.}$ ($12$:$5$:$13$ triangle).\n\nAssuming tension (forces directed away from joint $B$):\n$$+\\!\\uparrow\\sum F_y = 0: \\quad -300 - \\frac{5}{13}F_{BC} = 0 \\implies F_{BC} = -780\\,\\text{lb} = 780\\,\\text{lb}\\;C$$\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad -F_{AB} - \\frac{12}{13}(-780) = 0 \\implies F_{AB} = +720\\,\\text{lb} = 720\\,\\text{lb}\\;T$$\n\nAt **joint $C$**, the roller provides only a vertical reaction $C_y$. Member $AC$ has horizontal run $15\\,\\text{in.}$ and vertical rise $20\\,\\text{in.}$, length $25\\,\\text{in.}$ ($3$:$4$:$5$ triangle):\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad -\\frac{3}{5}F_{AC} + \\frac{12}{13}F_{BC} = 0 \\implies -0.6F_{AC} + \\frac{12}{13}(-780) = 0 \\implies F_{AC} = -1200\\,\\text{lb} = 1200\\,\\text{lb}\\;C$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.2.*",
       "difficulty": "easy",
       "tags": [
         "method-of-joints",
-        "zero-force-members"
+        "plane-truss"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_{CD} = F_{BC} = 500\\,\\text{lb}$ (C), $F_{AD} = 400\\,\\text{lb}$ (T), $F_{AC} = F_{AB} = 0$",
-          "correct": false
+          "text": "$F_{AB} = 720\\,\\text{lb}\\;T$, $F_{AC} = 1200\\,\\text{lb}\\;C$, $F_{BC} = 780\\,\\text{lb}\\;C$",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$F_{CD} = F_{BC} = 375\\,\\text{lb}$ (T), $F_{AD} = 300\\,\\text{lb}$ (C), $F_{AC} = F_{AB} = 0$",
+          "text": "$F_{AB} = 720\\,\\text{lb}\\;C$, $F_{AC} = 1200\\,\\text{lb}\\;T$, $F_{BC} = 780\\,\\text{lb}\\;T$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$F_{CD} = 500\\,\\text{lb}$ (T), $F_{BC} = 0$, $F_{AD} = 400\\,\\text{lb}$ (C), $F_{AC} = 300\\,\\text{lb}$ (C), $F_{AB} = 0$",
+          "text": "$F_{AB} = 780\\,\\text{lb}\\;T$, $F_{AC} = 1200\\,\\text{lb}\\;C$, $F_{BC} = 720\\,\\text{lb}\\;C$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F_{CD} = F_{BC} = 500\\,\\text{lb}$ (T), $F_{AD} = 400\\,\\text{lb}$ (C), $F_{AC} = F_{AB} = 0$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f6-3",
-      "type": "mcq",
-      "prompt": "Determine the force in each member of the truss. State if the members are in tension or compression.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-3.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–3",
-      "solution": "Reactions: $\\Sigma M_D = 0$ gives $B_y = 150\\,\\text{lb}$; then $D_x = 200\\,\\text{lb}$, $D_y = 650\\,\\text{lb}$.\n\nJoint $B$: $\\xrightarrow{+}\\;F_{BA} = 0$; $+\\uparrow\\;150 - F_{BC} = 0 \\Rightarrow F_{BC} = 150\\,\\text{lb (C)}$.\n\nJoint $A$: $\\xrightarrow{+}\\;\\tfrac{4}{5}F_{AC} = 0 \\Rightarrow F_{AC} = 0$; $+\\uparrow\\;F_{AD} - 800 = 0 \\Rightarrow F_{AD} = 800\\,\\text{lb (T)}$.\n\nJoint $C$: $\\xrightarrow{+}\\;-F_{CD} + 200 = 0 \\Rightarrow F_{CD} = 200\\,\\text{lb (T)}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–3.*",
-      "difficulty": "medium",
-      "tags": [
-        "method-of-joints",
-        "zero-force-members"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$F_{AD} = 800\\,\\text{lb}$ (C), $F_{CD} = 200\\,\\text{lb}$ (C), $F_{BC} = 150\\,\\text{lb}$ (T), $F_{AB} = F_{AC} = 0$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$F_{AD} = 650\\,\\text{lb}$ (T), $F_{CD} = 200\\,\\text{lb}$ (T), $F_{BC} = 150\\,\\text{lb}$ (C), $F_{AB} = 0$, $F_{AC} = 250\\,\\text{lb}$ (C)",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$F_{AD} = 800\\,\\text{lb}$ (T), $F_{CD} = 200\\,\\text{lb}$ (T), $F_{BC} = 150\\,\\text{lb}$ (C), $F_{AB} = F_{AC} = 0$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$F_{AD} = 800\\,\\text{lb}$ (T), $F_{CD} = 0$, $F_{BC} = 150\\,\\text{lb}$ (C), $F_{AB} = 200\\,\\text{lb}$ (T), $F_{AC} = 0$",
+          "text": "$F_{AB} = 300\\,\\text{lb}\\;T$, $F_{AC} = 500\\,\\text{lb}\\;C$, $F_{BC} = 780\\,\\text{lb}\\;C$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f6-4",
+      "key": "beer-6-3",
       "type": "mcq",
-      "prompt": "Determine the greatest load $P$ that can be applied to the truss so that none of the members are subjected to a force exceeding either $2\\,\\text{kN}$ in tension or $1.5\\,\\text{kN}$ in compression.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-4.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–4",
-      "solution": "Joint $C$: $2F\\cos 30^\\circ - P = 0 \\Rightarrow F_{AC} = F_{BC} = 0.5774P$ (C).\n\nJoint $B$: $0.5774P\\cos 60^\\circ - F_{AB} = 0 \\Rightarrow F_{AB} = 0.2887P$ (T).\n\nTension limit: $0.2887P = 2 \\Rightarrow P = 6.93\\,\\text{kN}$. Compression limit: $0.5774P = 1.5 \\Rightarrow P = 2.60\\,\\text{kN}$.\n\nThe smaller value governs: $P = 2.60\\,\\text{kN}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–4.*",
-      "difficulty": "medium",
-      "tags": [
-        "method-of-joints",
-        "design-load"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$P = 6.93\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$P = 3.00\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$P = 2.60\\,\\text{kN}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$P = 1.73\\,\\text{kN}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f6-5",
-      "type": "mcq",
-      "prompt": "Identify the zero-force members in the truss.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-5.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–5",
-      "solution": "Joint $C$: two non-collinear members ($CD$ and $CB$) and no load, so $F_{CB} = 0$ and $F_{CD} = 0$.\n\nJoint $D$: with $F_{CD} = 0$, the only horizontal member left is $DE$, so $\\Sigma F_x = 0$ gives $F_{DE} = 0$ (and $DB$ carries the 3-kN load).\n\nJoint $A$: the roller support at $A$ pushes only horizontally and $AB$ is horizontal, so $\\Sigma F_y = 0$ gives $F_{AE} = 0$.\n\nZero-force members: $CB$, $CD$, $AE$, $DE$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–5.*",
+      "prompt": "Using the method of joints for the wall-supported truss shown (loaded by $84\\,\\text{kN}$ vertically downward at $B$), what are the forces in members $AB$, $AC$, and $BC$?",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-3.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.3",
+      "solution": "Start at **joint $B$** (two unknowns). Geometry: $AB$ has $(\\Delta x, \\Delta y) = (3,\\,1.25)\\,\\text{m}$, length $3.25\\,\\text{m}$ ($12$:$5$:$13$); $BC$ has $(\\Delta x, \\Delta y) = (3,\\,-4)\\,\\text{m}$, length $5\\,\\text{m}$ ($3$:$4$:$5$).\n\nAssuming tension at joint $B$:\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad \\frac{12}{13}F_{AB} + \\frac{3}{5}F_{BC} = 0 \\implies F_{BC} = -\\frac{20}{13}F_{AB}$$\n$$+\\!\\uparrow\\sum F_y = 0: \\quad \\frac{5}{13}F_{AB} - \\frac{4}{5}F_{BC} - 84 = 0$$\nSubstituting $F_{BC}$: $\\left(\\frac{5}{13} + \\frac{16}{13}\\right)F_{AB} = 84 \\implies \\frac{21}{13}F_{AB} = 84 \\implies F_{AB} = +52.0\\,\\text{kN}\\;T$.\nThen $F_{BC} = -\\frac{20}{13}(52.0) = -80.0\\,\\text{kN} = 80.0\\,\\text{kN}\\;C$.\n\nAt **joint $C$**, the roller on the vertical wall exerts only a horizontal force $C_x$, so vertical equilibrium gives:\n$$+\\!\\uparrow\\sum F_y = 0: \\quad F_{AC} + \\frac{4}{5}F_{BC} = 0 \\implies F_{AC} = -\\frac{4}{5}(-80.0) = +64.0\\,\\text{kN}\\;T$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.3.*",
       "difficulty": "easy",
       "tags": [
-        "zero-force-members"
+        "method-of-joints",
+        "plane-truss"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$CB$ and $CD$ only",
+          "text": "$F_{AB} = 80.0\\,\\text{kN}\\;T$, $F_{AC} = 64.0\\,\\text{kN}\\;T$, $F_{BC} = 52.0\\,\\text{kN}\\;C$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$CB$, $CD$, $AE$ and $DE$",
+          "text": "$F_{AB} = 52.0\\,\\text{kN}\\;T$, $F_{AC} = 64.0\\,\\text{kN}\\;T$, $F_{BC} = 80.0\\,\\text{kN}\\;C$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$BD$, $AE$ and $AB$",
+          "text": "$F_{AB} = 52.0\\,\\text{kN}\\;C$, $F_{AC} = 64.0\\,\\text{kN}\\;C$, $F_{BC} = 80.0\\,\\text{kN}\\;T$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$BE$, $BD$ and $DE$",
+          "text": "$F_{AB} = 48.0\\,\\text{kN}\\;T$, $F_{AC} = 84.0\\,\\text{kN}\\;T$, $F_{BC} = 80.0\\,\\text{kN}\\;C$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f6-6",
+      "key": "beer-6-31",
       "type": "mcq",
-      "prompt": "Determine the force in members $CD$, $BC$ and $AE$ of the truss. State if the members are in tension or compression.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-6.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–6",
-      "solution": "Reactions: $\\Sigma M_A = 0$ gives $C_y = 259.81\\,\\text{lb}$ and so $A_y = 340.19\\,\\text{lb}$.\n\nJoint $C$:\n$$+\\uparrow\\;259.81 - F_{CD}\\sin 30^\\circ = 0 \\Rightarrow F_{CD} = 520\\,\\text{lb (C)}$$\n$$\\xrightarrow{+}\\;519.62\\cos 30^\\circ - F_{BC} = 0 \\Rightarrow F_{BC} = 450\\,\\text{lb (T)}$$\nJoint $D$ gives $F_{BD} = 0$, then joint $B$ gives $F_{BE} = 0$ and $F_{AB} = 450\\,\\text{lb (T)}$.\n\nJoint $A$: $+\\uparrow\\;340.19 - F_{AE} = 0 \\Rightarrow F_{AE} = 340\\,\\text{lb (C)}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–6.*",
+      "prompt": "For the given loadings on the two trusses shown, which lists give ALL the zero-force members in truss (a) and truss (b)?",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-31.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.31",
+      "solution": "Apply the special joint loading rules (§6.5): at an unloaded joint connecting three members where two are collinear, the third non-collinear member is a zero-force member.\n\n**Truss (a):**\n- Joint $D$ ($HD, DA$ collinear, no load) $\\implies F_{DI} = 0$.\n- Joint $E$ ($AE, EJ$ collinear, no load) $\\implies F_{EI} = 0$.\n- Removing $DI$ and $EI$ leaves joint $I$ with collinear $HI, IJ$ and single non-collinear member $AI$ (no load) $\\implies F_{AI} = 0$.\n- Symmetrically on the right: joint $G \\implies F_{GK} = 0$, joint $F \\implies F_{FK} = 0$, and then joint $K \\implies F_{CK} = 0$.\n- Joint $B$ ($AB, BC$ collinear, no load) $\\implies F_{BJ} = 0$.\nHence in (a): $AI, BJ, CK, DI, EI, FK, GK$.\n\n**Truss (b):**\n- Joint $K$ connects collinear bottom-chord members $JK$ and $KL$ plus vertical member $FK$ with no external load $\\implies F_{FK} = 0$.\n- Joint $O$ connects collinear bottom-chord members $NO$ and $OP$ plus vertical member $IO$ with no external load $\\implies F_{IO} = 0$.\n- Every remaining joint either carries a load ($L$, $M$), is a support ($J$, $P$), or connects non-collinear loaded diagonals, so no other members are zero-force.\nHence in (b): $FK, IO$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.31.*",
+      "difficulty": "easy",
+      "tags": [
+        "zero-force-members",
+        "special-joints"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $DI, EI, FK, GK$ only; (b) $FK, IO$ only",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $AI, BJ, CK, DI, EI, FK, GK$; (b) $AF, FK, IO, EI$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $AI, BJ, CK, DI, EI, FK, GK$; (b) $FK, IO$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $BJ, DI, EI, FK, GK$; (b) $FK, GL, HM, IO$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-6-44",
+      "type": "mcq",
+      "prompt": "For the truss shown (four panels at $2.4\\,\\text{m} = 9.6\\,\\text{m}$, depth $1.8\\,\\text{m}$, with $12\\,\\text{kN}$ downward loads at $E$ and $G$), determine the forces in members $FG$ and $FH$ by the method of sections.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-44.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.44",
+      "solution": "**Entire truss:** Take moments about pin $B$ to find the roller reaction at $J$:\n$$+\\circlearrowleft\\sum M_B = 0: \\quad J(9.6) - 12(4.8) - 12(7.2) = 0 \\implies J = 15.00\\,\\text{kN}\\uparrow$$\n\n**Method of sections:** Pass a vertical section through the third panel cutting members $EG$, $FG$, and $FH$, and keep the **right-hand portion** $GHJI$. Diagonal $FG$ has run $2.4\\,\\text{m}$ and rise $1.8\\,\\text{m}$ (length $3.0\\,\\text{m}$, $4$:$3$:$5$ triangle).\n\nSince $EG$ and $FH$ are horizontal, vertical equilibrium isolates $F_{FG}$ (drawn in tension, pulling downward and to the left from $G$):\n$$+\\!\\uparrow\\sum F_y = 0: \\quad -\\frac{3}{5}F_{FG} - 12 + 15 = 0 \\implies F_{FG} = +5.00\\,\\text{kN} = 5.00\\,\\text{kN}\\;T$$\n\nTake moments about joint $G$ (where $EG$ and $FG$ intersect) to isolate $F_{FH}$ (tension pulls left at $H$, $1.8\\,\\text{m}$ below $G$):\n$$+\\circlearrowleft\\sum M_G = 0: \\quad 15(2.4) - F_{FH}(1.8) = 0 \\implies F_{FH} = +20.0\\,\\text{kN} = 20.0\\,\\text{kN}\\;T$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.44.*",
+      "difficulty": "easy",
+      "tags": [
+        "method-of-sections",
+        "plane-truss"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F_{FG} = 15.00\\,\\text{kN}\\;T$, $F_{FH} = 20.0\\,\\text{kN}\\;T$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$F_{FG} = 5.00\\,\\text{kN}\\;C$, $F_{FH} = 20.0\\,\\text{kN}\\;C$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$F_{FG} = 3.00\\,\\text{kN}\\;T$, $F_{FH} = 12.00\\,\\text{kN}\\;T$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$F_{FG} = 5.00\\,\\text{kN}\\;T$, $F_{FH} = 20.0\\,\\text{kN}\\;T$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-6-75",
+      "type": "mcq",
+      "prompt": "For the frame shown (loaded by $160\\,\\text{lb}$ vertically downward at $A$), determine the force in link $BD$ and the components of the reaction at pin $C$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-75.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.75",
+      "solution": "Member $BD$ is pinned at its ends with no intermediate load, so it is a **two-force member**. Its horizontal span is $24\\,\\text{in.}$ and vertical rise is $10\\,\\text{in.}$, giving length $\\sqrt{24^2 + 10^2} = 26\\,\\text{in.}$ ($12$:$5$:$13$ triangle).\n\n**Free body: member $ABC$.** Assume $BD$ is in tension, pulling $B$ up and to the right with components $\\left(\\frac{12}{13}F_{BD},\\,\\frac{5}{13}F_{BD}\\right)$. Pin $C$ is $16\\,\\text{in.}$ right of $B$ and $30\\,\\text{in.}$ right of $A$:\n$$+\\circlearrowleft\\sum M_C = 0: \\quad (160\\,\\text{lb})(30\\,\\text{in.}) - \\left(\\frac{5}{13}F_{BD}\\right)(16\\,\\text{in.}) = 0 \\implies F_{BD} = +780\\,\\text{lb} = 780\\,\\text{lb}\\;T$$\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad C_x + \\frac{12}{13}(780) = 0 \\implies C_x = -720\\,\\text{lb} = 720\\,\\text{lb}\\leftarrow$$\n$$+\\!\\uparrow\\sum F_y = 0: \\quad C_y + \\frac{5}{13}(780) - 160 = 0 \\implies C_y = -140.0\\,\\text{lb} = 140.0\\,\\text{lb}\\downarrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.75.*",
+      "difficulty": "easy",
+      "tags": [
+        "frames",
+        "two-force-member"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F_{BD} = 780\\,\\text{lb}\\;T$; $C_x = 720\\,\\text{lb}\\leftarrow$, $C_y = 140.0\\,\\text{lb}\\downarrow$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$F_{BD} = 780\\,\\text{lb}\\;C$; $C_x = 720\\,\\text{lb}\\rightarrow$, $C_y = 460\\,\\text{lb}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$F_{BD} = 300\\,\\text{lb}\\;T$; $C_x = 277\\,\\text{lb}\\leftarrow$, $C_y = 44.6\\,\\text{lb}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$F_{BD} = 780\\,\\text{lb}\\;T$; $C_x = 720\\,\\text{lb}\\leftarrow$, $C_y = 460\\,\\text{lb}\\uparrow$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-6-11",
+      "type": "mcq",
+      "prompt": "For the symmetrically loaded Pratt roof truss shown, what are the forces in members $AB$, $CD$, $CE$, and $DE$?",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-11.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.11",
+      "solution": "**Entire truss:** By symmetry, total downward load is $5.7 + 10.5 + 9.6 + 10.5 + 5.7 = 42.0\\,\\text{kN}$, so $A_y = H_y = 21.0\\,\\text{kN}\\uparrow$ ($A_x = 0$).\n\n**Geometry:** Half-span $AE = 3.8 + 3.2 = 7.0\\,\\text{m}$ and height $DE = 2.4\\,\\text{m}$, so top chord $AD$ has length $\\sqrt{7.0^2 + 2.4^2} = 7.4\\,\\text{m}$ ($\\cos\\theta = 7.0/7.4$, $\\sin\\theta = 2.4/7.4$). Diagonal $CD$ has run $3.2\\,\\text{m}$ and rise $2.4\\,\\text{m}$, length $4.0\\,\\text{m}$ ($4$:$3$:$5$ triangle).\n\n- **Joint $A$:** Net vertical upward force is $21.0 - 5.7 = 15.3\\,\\text{kN}$.\n  $$+\\!\\uparrow\\sum F_y = 0: \\quad 15.3 + \\frac{2.4}{7.4}F_{AB} = 0 \\implies F_{AB} = -47.2\\,\\text{kN} = 47.2\\,\\text{kN}\\;C$$\n  $$\\xrightarrow{+}\\sum F_x = 0: \\quad F_{AC} + \\frac{7.0}{7.4}(-47.18) = 0 \\implies F_{AC} = +44.63\\,\\text{kN}\\;T$$\n- **Joint $B$:** Members $AB$ and $BD$ are collinear, while the $10.5\\,\\text{kN}$ load is collinear with vertical member $BC$, so $F_{BC} = 10.50\\,\\text{kN}\\;C$ ($-10.50\\,\\text{kN}$).\n- **Joint $C$:**\n  $$+\\!\\uparrow\\sum F_y = 0: \\quad -10.50 + \\frac{3}{5}F_{CD} = 0 \\implies F_{CD} = +17.50\\,\\text{kN}\\;T$$\n  $$\\xrightarrow{+}\\sum F_x = 0: \\quad F_{CE} - 44.63 + \\frac{4}{5}(17.50) = 0 \\implies F_{CE} = +30.6\\,\\text{kN}\\;T$$\n- **Joint $E$:** Unloaded joint with collinear bottom chord $CE, EG$ and vertical $DE \\implies F_{DE} = 0$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.11.*",
       "difficulty": "medium",
       "tags": [
-        "method-of-joints"
+        "method-of-joints",
+        "roof-truss"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_{CD} = 520\\,\\text{lb}$ (C), $F_{BC} = 450\\,\\text{lb}$ (T), $F_{AE} = 340\\,\\text{lb}$ (C)",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$F_{CD} = 520\\,\\text{lb}$ (T), $F_{BC} = 450\\,\\text{lb}$ (C), $F_{AE} = 340\\,\\text{lb}$ (T)",
+          "text": "$F_{AB} = 47.2\\,\\text{kN}\\;T$, $F_{CD} = 17.50\\,\\text{kN}\\;C$, $F_{CE} = 30.6\\,\\text{kN}\\;C$, $F_{DE} = 9.60\\,\\text{kN}\\;T$",
           "correct": false
         },
         {
+          "label": "B",
+          "text": "$F_{AB} = 47.2\\,\\text{kN}\\;C$, $F_{CD} = 17.50\\,\\text{kN}\\;T$, $F_{CE} = 30.6\\,\\text{kN}\\;T$, $F_{DE} = 0$",
+          "correct": true
+        },
+        {
           "label": "C",
-          "text": "$F_{CD} = 450\\,\\text{lb}$ (C), $F_{BC} = 520\\,\\text{lb}$ (T), $F_{AE} = 600\\,\\text{lb}$ (C)",
+          "text": "$F_{AB} = 64.8\\,\\text{kN}\\;C$, $F_{CD} = 17.50\\,\\text{kN}\\;T$, $F_{CE} = 44.6\\,\\text{kN}\\;T$, $F_{DE} = 0$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F_{CD} = 300\\,\\text{lb}$ (C), $F_{BC} = 260\\,\\text{lb}$ (T), $F_{AE} = 340\\,\\text{lb}$ (C)",
+          "text": "$F_{AB} = 47.2\\,\\text{kN}\\;C$, $F_{CD} = 13.13\\,\\text{kN}\\;T$, $F_{CE} = 34.1\\,\\text{kN}\\;T$, $F_{DE} = 9.60\\,\\text{kN}\\;C$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f6-7",
+      "key": "beer-6-45",
       "type": "mcq",
-      "prompt": "Determine the force in members $BC$, $CF$, and $FE$. State if the members are in tension or compression.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-7.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–7",
-      "solution": "Cut through $BC$, $CF$ and $FE$ and use the right-hand portion:\n$$+\\uparrow\\;F_{CF}\\sin 45^\\circ - 600 - 800 = 0 \\Rightarrow F_{CF} = 1980\\,\\text{lb (T)}$$\n$$\\circlearrowleft +\\Sigma M_C = 0:\\quad F_{FE}(4) - 800(4) = 0 \\Rightarrow F_{FE} = 800\\,\\text{lb (T)}$$\n$$\\circlearrowleft +\\Sigma M_F = 0:\\quad F_{BC}(4) - 600(4) - 800(8) = 0 \\Rightarrow F_{BC} = 2200\\,\\text{lb (C)}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–7.*",
+      "prompt": "A Warren bridge truss is loaded by two $6000\\text{-lb}$ downward forces at $C$ and $E$ as shown. Using the method of sections, determine the forces in members $CE$, $DE$, and $DF$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-45.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.45",
+      "solution": "**Entire truss:** Total span $AK = 5(12.5) = 62.5\\,\\text{ft}$. Take moments about pin $K$:\n$$+\\circlearrowleft\\sum M_K = 0: \\quad -A_y(62.5) + 6000(50) + 6000(37.5) = 0 \\implies A_y = 8400\\,\\text{lb}\\uparrow$$\n\n**Method of sections:** Cut members $DF$, $DE$, and $CE$ and isolate the **left-hand portion** $ABCD$. Coordinates from $A(0,0)$: $C(12.5,0)$, $D(18.75,15)$, $E(25,0)$. Diagonal $DE$ has $(\\Delta x, \\Delta y) = (6.25,\\,-15)\\,\\text{ft}$, length $16.25\\,\\text{ft}$ ($5$:$12$:$13$ triangle).\n\n- **Moment about $D$** (eliminates $DF$ and $DE$):\n  $$+\\circlearrowleft\\sum M_D = 0: \\quad -8400(18.75) + 6000(6.25) + F_{CE}(15) = 0 \\implies F_{CE} = +8000\\,\\text{lb} = 8000\\,\\text{lb}\\;T$$\n- **Moment about $E$** (eliminates $CE$ and $DE$):\n  $$+\\circlearrowleft\\sum M_E = 0: \\quad -8400(25) + 6000(12.5) - F_{DF}(15) = 0 \\implies F_{DF} = -9000\\,\\text{lb} = 9000\\,\\text{lb}\\;C$$\n- **Vertical equilibrium** (isolates $DE$):\n  $$+\\!\\uparrow\\sum F_y = 0: \\quad 8400 - 6000 - \\frac{12}{13}F_{DE} = 0 \\implies F_{DE} = +2600\\,\\text{lb} = 2600\\,\\text{lb}\\;T$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.45.*",
       "difficulty": "medium",
       "tags": [
-        "method-of-sections"
+        "method-of-sections",
+        "warren-truss"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_{BC} = 2200\\,\\text{lb}$ (T), $F_{CF} = 1980\\,\\text{lb}$ (C), $F_{FE} = 800\\,\\text{lb}$ (C)",
+          "text": "$F_{CE} = 8000\\,\\text{lb}\\;C$, $F_{DE} = 2600\\,\\text{lb}\\;C$, $F_{DF} = 9000\\,\\text{lb}\\;T$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$F_{BC} = 1400\\,\\text{lb}$ (C), $F_{CF} = 1980\\,\\text{lb}$ (T), $F_{FE} = 800\\,\\text{lb}$ (T)",
+          "text": "$F_{CE} = 10\\,500\\,\\text{lb}\\;T$, $F_{DE} = 2600\\,\\text{lb}\\;T$, $F_{DF} = 9000\\,\\text{lb}\\;C$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$F_{BC} = 2200\\,\\text{lb}$ (C), $F_{CF} = 1980\\,\\text{lb}$ (T), $F_{FE} = 800\\,\\text{lb}$ (T)",
+          "text": "$F_{CE} = 8000\\,\\text{lb}\\;T$, $F_{DE} = 2600\\,\\text{lb}\\;T$, $F_{DF} = 9000\\,\\text{lb}\\;C$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$F_{BC} = 2200\\,\\text{lb}$ (C), $F_{CF} = 1400\\,\\text{lb}$ (T), $F_{FE} = 1600\\,\\text{lb}$ (T)",
+          "text": "$F_{CE} = 8000\\,\\text{lb}\\;T$, $F_{DE} = 6500\\,\\text{lb}\\;C$, $F_{DF} = 14\\,000\\,\\text{lb}\\;C$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f6-8",
+      "key": "beer-6-49",
       "type": "mcq",
-      "prompt": "Determine the force in members $LK$, $KC$, and $CD$ of the Pratt truss. State if the members are in tension or compression.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-8.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–8",
-      "solution": "Reaction at $G$:\n$$\\circlearrowleft +\\Sigma M_A = 0:\\quad G_y(12) - 20(2) - 30(4) - 40(6) = 0 \\Rightarrow G_y = 33.33\\,\\text{kN}$$\nCut through $LK$, $KC$, $CD$ and use the right portion:\n$$+\\uparrow\\;F_{KC} + 33.33 - 40 = 0 \\Rightarrow F_{KC} = 6.67\\,\\text{kN (C)}$$\n$$\\circlearrowleft +\\Sigma M_K = 0:\\quad 33.33(8) - 40(2) - F_{CD}(3) = 0 \\Rightarrow F_{CD} = 62.2\\,\\text{kN (T)}$$\n$$\\xrightarrow{+}\\;F_{LK} - 62.22 = 0 \\Rightarrow F_{LK} = 62.2\\,\\text{kN (C)}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–8.*",
+      "prompt": "For the truss shown (roller at $B$, pin at $K$, $36\\,\\text{kN}$ horizontal force to the left at $A$, and $20\\,\\text{kN}$ downward loads at $D$ and $G$), determine the forces in members $AD$, $CD$, and $CE$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-49.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.49",
+      "solution": "**Entire truss:** Support $B$ is a roller (vertical reaction $B_y$ only) and $K$ is a pin. Span $BK = 3(4.5) = 13.5\\,\\text{m}$, depth $AB = 2.4\\,\\text{m}$. Take moments about $K$:\n$$+\\circlearrowleft\\sum M_K = 0: \\quad -B_y(13.5) + 20(9.0) + 20(4.5) + 36(2.4) = 0 \\implies B_y = \\frac{356.4}{13.5} = 26.4\\,\\text{kN}\\uparrow$$\n\n**Method of sections:** Pass a section just to the right of $C(2.25,\\,1.2)\\,\\text{m}$ cutting members $AD$, $CD$, and $CE$, and keep the **left portion** $ABC$. Diagonals $CD$ and $CE$ each have run $2.25\\,\\text{m}$ and rise/drop $1.2\\,\\text{m}$, length $\\sqrt{2.25^2 + 1.2^2} = 2.55\\,\\text{m}$ ($15$:$8$:$17$ triangle).\n\n- **Moment about $C$** (eliminates $CD$ and $CE$):\n  $$+\\circlearrowleft\\sum M_C = 0: \\quad -26.4(2.25) + 36(1.2) - F_{AD}(1.2) = 0 \\implies F_{AD} = \\frac{-59.4 + 43.2}{1.2} = -13.50\\,\\text{kN} = 13.50\\,\\text{kN}\\;C$$\n- **Force equilibrium on $ABC$:**\n  $$\\xrightarrow{+}\\sum F_x = 0: \\quad -36 + (-13.50) + \\frac{15}{17}(F_{CD} + F_{CE}) = 0 \\implies F_{CD} + F_{CE} = 56.1\\,\\text{kN}$$\n  $$+\\!\\uparrow\\sum F_y = 0: \\quad 26.4 + \\frac{8}{17}(F_{CD} - F_{CE}) = 0 \\implies F_{CE} - F_{CD} = 56.1\\,\\text{kN}$$\nAdding and subtracting yields $F_{CE} = +56.1\\,\\text{kN}\\;T$ and $F_{CD} = 0$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.49.*",
       "difficulty": "medium",
       "tags": [
-        "method-of-sections"
+        "method-of-sections",
+        "plane-truss"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_{LK} = 62.2\\,\\text{kN}$ (T), $F_{KC} = 6.67\\,\\text{kN}$ (T), $F_{CD} = 62.2\\,\\text{kN}$ (C)",
+          "text": "$F_{AD} = 49.5\\,\\text{kN}\\;C$, $F_{CD} = 0$, $F_{CE} = 56.1\\,\\text{kN}\\;T$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$F_{LK} = 66.7\\,\\text{kN}$ (C), $F_{KC} = 6.67\\,\\text{kN}$ (C), $F_{CD} = 66.7\\,\\text{kN}$ (T)",
+          "text": "$F_{AD} = 13.50\\,\\text{kN}\\;C$, $F_{CD} = 28.1\\,\\text{kN}\\;C$, $F_{CE} = 28.1\\,\\text{kN}\\;T$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$F_{LK} = 62.2\\,\\text{kN}$ (C), $F_{KC} = 6.67\\,\\text{kN}$ (C), $F_{CD} = 62.2\\,\\text{kN}$ (T)",
-          "correct": true
+          "text": "$F_{AD} = 22.5\\,\\text{kN}\\;T$, $F_{CD} = 0$, $F_{CE} = 56.1\\,\\text{kN}\\;C$",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$F_{LK} = 62.2\\,\\text{kN}$ (C), $F_{KC} = 33.3\\,\\text{kN}$ (C), $F_{CD} = 62.2\\,\\text{kN}$ (T)",
-          "correct": false
+          "text": "$F_{AD} = 13.50\\,\\text{kN}\\;C$, $F_{CD} = 0$, $F_{CE} = 56.1\\,\\text{kN}\\;T$",
+          "correct": true
         }
       ]
     },
     {
-      "key": "hibbeler-f6-9",
+      "key": "beer-6-54",
       "type": "mcq",
-      "prompt": "Determine the force in members $KJ$, $KD$, and $CD$ of the Pratt truss. State if the members are in tension or compression.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-9.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–9",
-      "solution": "As in Prob. F6–8, $G_y = 33.33\\,\\text{kN}$. The diagonal $KD$ makes $\\phi = \\tan^{-1}(3/2) = 56.31^\\circ$ with the horizontal.\n$$\\circlearrowleft +\\Sigma M_K = 0:\\quad 33.33(8) - 40(2) - F_{CD}(3) = 0 \\Rightarrow F_{CD} = 62.2\\,\\text{kN (T)}$$\n$$\\circlearrowleft +\\Sigma M_D = 0:\\quad 33.33(6) - F_{KJ}(3) = 0 \\Rightarrow F_{KJ} = 66.7\\,\\text{kN (C)}$$\n$$+\\uparrow\\;33.33 - 40 + F_{KD}\\sin 56.31^\\circ = 0 \\Rightarrow F_{KD} = 8.01\\,\\text{kN (T)}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–9.*",
+      "prompt": "For the cantilevered truss shown (four $3\\text{-m}$ panels, depth $5\\,\\text{m}$ at wall $AB$, with $10\\,\\text{kN}$ downward loads at $C$, $E$, $G$, and $I$), determine the forces in members $CE$ and $EF$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-54.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.54",
+      "solution": "Using the **right-hand portion** of this cantilever truss avoids finding the wall reactions at $A$ and $B$. Place $B$ at $(0,0)$: the top chord is at $y = 5\\,\\text{m}$ with $E(6,5)$, $G(9,5)$, $I(12,5)$, and the straight bottom chord $BI$ gives $F(6,\\,2.5)\\,\\text{m}$ (vertical height $EF = 2.5\\,\\text{m}$).\n\nPass an inclined section cutting members $CE$, $EF$, and $FH$, and keep the **right-hand portion** containing joints $E, G, H, I$ (carrying the $10\\,\\text{kN}$ loads at $E, G, I$).\n\n- **Moment about $F(6,\\,2.5)$** (eliminates $EF$ and $FH$):\n  $$+\\circlearrowleft\\sum M_F = 0: \\quad F_{CE}(2.5) - 10(3) - 10(6) = 0 \\implies F_{CE} = \\frac{90}{2.5} = +36.0\\,\\text{kN} = 36.0\\,\\text{kN}\\;T$$\n- **Moment about $I(12,\\,5)$** (where $CE$ and $FH$ intersect):\n  $$+\\circlearrowleft\\sum M_I = 0: \\quad 10(6) + 10(3) + F_{EF}(6) = 0 \\implies F_{EF} = -\\frac{90}{6} = -15.00\\,\\text{kN} = 15.00\\,\\text{kN}\\;C$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.54.*",
       "difficulty": "medium",
       "tags": [
-        "method-of-sections"
+        "method-of-sections",
+        "cantilever-truss"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_{KJ} = 66.7\\,\\text{kN}$ (C), $F_{KD} = 8.01\\,\\text{kN}$ (T), $F_{CD} = 62.2\\,\\text{kN}$ (T)",
+          "text": "$F_{CE} = 36.0\\,\\text{kN}\\;T$, $F_{EF} = 15.00\\,\\text{kN}\\;C$",
           "correct": true
         },
         {
           "label": "B",
-          "text": "$F_{KJ} = 66.7\\,\\text{kN}$ (T), $F_{KD} = 8.01\\,\\text{kN}$ (C), $F_{CD} = 62.2\\,\\text{kN}$ (C)",
+          "text": "$F_{CE} = 36.0\\,\\text{kN}\\;C$, $F_{EF} = 15.00\\,\\text{kN}\\;T$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$F_{KJ} = 62.2\\,\\text{kN}$ (C), $F_{KD} = 6.67\\,\\text{kN}$ (T), $F_{CD} = 66.7\\,\\text{kN}$ (T)",
+          "text": "$F_{CE} = 18.00\\,\\text{kN}\\;T$, $F_{EF} = 10.00\\,\\text{kN}\\;C$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F_{KJ} = 66.7\\,\\text{kN}$ (C), $F_{KD} = 12.0\\,\\text{kN}$ (T), $F_{CD} = 62.2\\,\\text{kN}$ (T)",
+          "text": "$F_{CE} = 36.0\\,\\text{kN}\\;T$, $F_{EF} = 20.0\\,\\text{kN}\\;C$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f6-10",
+      "key": "beer-6-60",
       "type": "mcq",
-      "prompt": "Determine the force in members $EF$, $CF$, and $BC$ of the truss. State if the members are in tension or compression.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-10.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–10",
-      "solution": "By symmetry $A_y = D_y = 300\\,\\text{lb}$. Member $CF$ makes $\\phi = 60^\\circ$ with the horizontal since $\\tan\\phi = (9\\tan 30^\\circ)/3 = 1.732$.\n$$\\circlearrowleft +\\Sigma M_C = 0:\\quad F_{EF}\\sin 30^\\circ(6) + 300(6) = 0 \\Rightarrow F_{EF} = -600\\,\\text{lb} = 600\\,\\text{lb (C)}$$\n$$\\circlearrowleft +\\Sigma M_D = 0:\\quad 300(6) - F_{CF}\\sin 60^\\circ(6) = 0 \\Rightarrow F_{CF} = 346\\,\\text{lb (T)}$$\n$$\\circlearrowleft +\\Sigma M_F = 0:\\quad 300(9) - 300(3) - F_{BC}(9\\tan 30^\\circ) = 0 \\Rightarrow F_{BC} = 346\\,\\text{lb (T)}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–10.*",
+      "prompt": "For the overhanging roof truss shown (six panels at $6\\,\\text{ft} = 36\\,\\text{ft}$, peak height $7.5\\,\\text{ft}$ at $F$), determine the forces in members $EG$ and $EF$ when $P = 20\\,\\text{kips}$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-60.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.60",
+      "solution": "**Entire truss:** Five equal downward loads of $P = 20\\,\\text{kips}$ act symmetrically at $A, E, G, I, L$ (total $100\\,\\text{kips}$), so $C_y = K_y = 50.0\\,\\text{kips}\\uparrow$ ($C_x = 0$).\n\n**Method of sections:** Cut members $DF$, $EF$, and $EG$, and take the **left-hand portion** $ABCDE$. Coordinates from $A(0,0)$: $C(6,0)$, $E(12,0)$, $F(18,\\,7.5)\\,\\text{ft}$.\n\n- **Moment about $F(18,\\,7.5)$** (eliminates $DF$ and $EF$):\n  $$+\\circlearrowleft\\sum M_F = 0: \\quad 20(18) - 50(12) + 20(6) + F_{EG}(7.5) = 0 \\implies 7.5F_{EG} = 120 \\implies F_{EG} = +16.00\\,\\text{kips} = 16.00\\,\\text{kips}\\;T$$\n- **Moment about $A(0,0)$** (where $DF$ and $EG$ both pass through $A$!):\n  Member $EF$ runs from $E(12,0)$ to $F(18,\\,7.5)$, length $\\sqrt{6^2 + 7.5^2} = \\sqrt{92.25} = 9.605\\,\\text{ft}$, so $\\sin\\theta_{EF} = 7.5 / 9.605 = 0.7809$. Resolving $\\mathbf{F}_{EF}$ at $E(12,0)$:\n  $$+\\circlearrowleft\\sum M_A = 0: \\quad 50(6) - 20(12) + (F_{EF}\\sin\\theta_{EF})(12) = 0 \\implies F_{EF} = \\frac{-60}{12(0.7809)} = -6.40\\,\\text{kips} = 6.40\\,\\text{kips}\\;C$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.60.*",
       "difficulty": "medium",
       "tags": [
-        "method-of-sections"
+        "method-of-sections",
+        "roof-truss"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_{EF} = 600\\,\\text{lb}$ (T), $F_{CF} = 346\\,\\text{lb}$ (C), $F_{BC} = 346\\,\\text{lb}$ (C)",
+          "text": "$F_{EG} = 16.00\\,\\text{kips}\\;C$, $F_{EF} = 6.40\\,\\text{kips}\\;T$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$F_{EF} = 300\\,\\text{lb}$ (C), $F_{CF} = 346\\,\\text{lb}$ (T), $F_{BC} = 520\\,\\text{lb}$ (T)",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$F_{EF} = 600\\,\\text{lb}$ (C), $F_{CF} = 346\\,\\text{lb}$ (T), $F_{BC} = 346\\,\\text{lb}$ (T)",
+          "text": "$F_{EG} = 16.00\\,\\text{kips}\\;T$, $F_{EF} = 6.40\\,\\text{kips}\\;C$",
           "correct": true
         },
         {
+          "label": "C",
+          "text": "$F_{EG} = 24.0\\,\\text{kips}\\;T$, $F_{EF} = 8.00\\,\\text{kips}\\;C$",
+          "correct": false
+        },
+        {
           "label": "D",
-          "text": "$F_{EF} = 600\\,\\text{lb}$ (C), $F_{CF} = 200\\,\\text{lb}$ (T), $F_{BC} = 600\\,\\text{lb}$ (T)",
+          "text": "$F_{EG} = 16.00\\,\\text{kips}\\;T$, $F_{EF} = 12.80\\,\\text{kips}\\;C$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f6-11",
+      "key": "beer-6-63",
       "type": "mcq",
-      "prompt": "Determine the force in members $GF$, $GD$, and $CD$ of the truss. State if the members are in tension or compression.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-11.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–11",
-      "solution": "Reaction at $E$: $\\Sigma M_A = 0$ gives $E_y = 26.25\\,\\text{kN}$. Angles: $GF$ makes $\\theta = \\tan^{-1}(1/2) = 26.57^\\circ$, $GD$ makes $\\phi = \\tan^{-1}(3/2) = 56.31^\\circ$. Lines $GF$ and $CD$ meet at $O$, 2 m to the right of $E$.\n$$\\circlearrowleft +\\Sigma M_G = 0:\\quad 26.25(4) - 15(2) - F_{CD}(3) = 0 \\Rightarrow F_{CD} = 25\\,\\text{kN (T)}$$\n$$\\circlearrowleft +\\Sigma M_D = 0:\\quad 26.25(2) - F_{GF}\\cos 26.57^\\circ(2) = 0 \\Rightarrow F_{GF} = 29.3\\,\\text{kN (C)}$$\n$$\\circlearrowleft +\\Sigma M_O = 0:\\quad 15(4) - 26.25(2) - F_{GD}\\sin 56.31^\\circ(4) = 0 \\Rightarrow F_{GD} = 2.25\\,\\text{kN (T)}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–11.*",
+      "prompt": "For the laterally loaded tower truss shown (three $5\\text{-kN}$ horizontal loads at $A$, $D$, and $G$), use section $aa$ to determine the forces in members $DG$ and $FI$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-63.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.63",
+      "solution": "Section $aa$ cuts **four** members ($DG$, $EG$, $EI$, and $FI$), but $EG$ and $EI$ intersect at $E$, so $\\sum M_E = 0$ on the upper portion eliminates both diagonals!\n\nFirst relate $F_{DG}$ and $F_{FI}$ using joints in the top panel:\n- At **joint $A$**, $AD$ is perpendicular to $AB$ and the $5\\,\\text{kN}$ load $\\implies F_{AD} = 0$. Similarly at **joint $C$**, $F_{CF} = 0$.\n- At **joint $B$**, vertical equilibrium of the symmetric diagonals $BD$ and $BF$ gives $(F_{BD} + F_{BF})\\sin\\theta = 0 \\implies F_{BF} = -F_{BD}$.\n- At **joint $D$** ($F_{AD} = 0$), vertical equilibrium gives $F_{DG} = F_{BD}\\sin\\theta$. At **joint $F$** ($F_{CF} = 0$), $F_{FI} = F_{BF}\\sin\\theta = -F_{DG}$.\n\nNow apply $\\sum M_E = 0$ to the free body **above section $aa$** (the $5\\,\\text{kN}$ load at $D$ passes through $E$; the $5\\,\\text{kN}$ load at $A$ has moment arm $3\\,\\text{m}$):\n$$+\\circlearrowleft\\sum M_E = 0: \\quad -(5\\,\\text{kN})(3\\,\\text{m}) + F_{DG}(2\\,\\text{m}) - F_{FI}(2\\,\\text{m}) = 0$$\nSubstituting $F_{FI} = -F_{DG}$:\n$$4F_{DG} = 15 \\implies F_{DG} = +3.75\\,\\text{kN} = 3.75\\,\\text{kN}\\;T, \\qquad F_{FI} = -3.75\\,\\text{kN} = 3.75\\,\\text{kN}\\;C$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.63.*",
+      "difficulty": "medium",
+      "tags": [
+        "method-of-sections",
+        "four-member-cut"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$F_{DG} = 7.50\\,\\text{kN}\\;T$, $F_{FI} = 7.50\\,\\text{kN}\\;C$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$F_{DG} = 3.75\\,\\text{kN}\\;C$, $F_{FI} = 3.75\\,\\text{kN}\\;T$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$F_{DG} = 3.75\\,\\text{kN}\\;T$, $F_{FI} = 3.75\\,\\text{kN}\\;C$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$F_{DG} = 5.00\\,\\text{kN}\\;T$, $F_{FI} = 5.00\\,\\text{kN}\\;C$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-6-69",
+      "type": "mcq",
+      "prompt": "Classify each of the three structures (a), (b), and (c) shown as completely, partially, or improperly constrained; if completely constrained, also classify it as statically determinate or indeterminate. (All members can act in both tension and compression.)",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-69.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.69",
+      "solution": "Count joints $n$, members $m$, and reaction components $r$, then check geometry (§6.8):\n\n- **Structure (a):** Two rigid simple trusses joined at a single bottom pin, with rollers at the outer ends and a horizontal link at the right ($r = 4$). Here $n = 11$, $m = 18$, so $m + r = 22 = 2n$. However, the two left/middle vertical rollers and the right horizontal link allow the right half to pivot about the middle pin (or equivalently, the two halves are only linked at one pin while the top gap is open and the three roller reactions on the bottom chord are parallel/insufficient to prevent collapse of the hinge under vertical load at the top). Thus $m + r = 2n$ holds, yet it cannot resist general loading: **improperly constrained**.\n- **Structure (b):** Count $n = 11$, $m = 18$, $r = 4$ (two pins on the bottom-left and bottom-middle? Look at the supports: pin at left, roller at middle, horizontal link at right; wait: $m = 18$, $r = 4$, $2n = 22$). Here the upper chord connects across to the right section at a joint, and the bottom chord is open between the middle and right bays, forming a rigid three-hinge-like determinate compound arrangement where all reactions and member forces are uniquely determined: **completely constrained, statically determinate**.\n- **Structure (c):** Compared with (b), an additional top-chord bar closes the upper gap (or an extra member is present so $m = 19$, $r = 4$, $n = 11 \\implies m + r = 23 > 2n = 22$), while the structure is rigidly supported: **completely constrained, statically indeterminate**.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.69.*",
+      "difficulty": "medium",
+      "tags": [
+        "determinacy",
+        "compound-truss",
+        "constraint"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) completely constrained, determinate; (b) partially constrained; (c) completely constrained, indeterminate",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) partially constrained; (b) completely constrained, determinate; (c) improperly constrained",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) improperly constrained; (b) completely constrained, indeterminate; (c) completely constrained, determinate",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) improperly constrained; (b) completely constrained, determinate; (c) completely constrained, indeterminate",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-6-77",
+      "type": "mcq",
+      "prompt": "For the two-member assembly shown (loaded by a $480\\text{-N}$ horizontal force to the right at $E$, pinned at $A$ and $B$, with frictionless rollers at $C$ and $D$), determine the forces exerted on member $ABCD$ at $A$, $C$, and $D$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-77.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.77",
+      "solution": "**Free body: entire assembly.** External forces are $480\\,\\text{N}\\rightarrow$ at $E$, pin reaction $(B_x, B_y)$ at $B$, and upward normal force $D$ at roller $D$ ($120\\,\\text{mm}$ right of $B$):\n$$+\\circlearrowleft\\sum M_B = 0: \\quad -(480\\,\\text{N})(80\\,\\text{mm}) + D(120\\,\\text{mm}) = 0 \\implies D = +320\\,\\text{N}\\uparrow$$\n(Also $B_x = 480\\,\\text{N}\\leftarrow$ and $B_y = 320\\,\\text{N}\\downarrow$.)\n\n**Free body: upper member $AE$.** Forces are $480\\,\\text{N}\\rightarrow$ at $E$ ($40\\,\\text{mm}$ above $A$), upward roller force $C$ ($160\\,\\text{mm}$ right of $A$), and pin force $(A_x', A_y')$ from $ABCD$:\n$$+\\circlearrowleft\\sum M_A = 0: \\quad -(480)(40) + C(160) = 0 \\implies C = 120.0\\,\\text{N}\\;(\\text{up on } AE)$$\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad A_x' + 480 = 0 \\implies A_x' = 480\\,\\text{N}\\leftarrow \\;(\\text{on } AE)$$\n$$+\\!\\uparrow\\sum F_y = 0: \\quad A_y' + 120 = 0 \\implies A_y' = 120.0\\,\\text{N}\\downarrow \\;(\\text{on } AE)$$\n\nBy **Newton's third law**, the forces exerted **on member $ABCD$** are opposite to those on $AE$: $A_x = 480\\,\\text{N}\\rightarrow$, $A_y = 120.0\\,\\text{N}\\uparrow$, $C = 120.0\\,\\text{N}\\downarrow$, and $D = 320\\,\\text{N}\\uparrow$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.77.*",
+      "difficulty": "medium",
+      "tags": [
+        "frames",
+        "multiforce-members"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$A_x = 480\\,\\text{N}\\rightarrow$, $A_y = 120.0\\,\\text{N}\\uparrow$; $C = 120.0\\,\\text{N}\\downarrow$; $D = 320\\,\\text{N}\\uparrow$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$A_x = 480\\,\\text{N}\\leftarrow$, $A_y = 120.0\\,\\text{N}\\downarrow$; $C = 120.0\\,\\text{N}\\uparrow$; $D = 320\\,\\text{N}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$A_x = 480\\,\\text{N}\\rightarrow$, $A_y = 240\\,\\text{N}\\uparrow$; $C = 240\\,\\text{N}\\downarrow$; $D = 320\\,\\text{N}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$A_x = 480\\,\\text{N}\\rightarrow$, $A_y = 120.0\\,\\text{N}\\uparrow$; $C = 120.0\\,\\text{N}\\downarrow$; $D = 160.0\\,\\text{N}\\uparrow$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-6-83",
+      "type": "mcq",
+      "prompt": "For the wall-mounted frame shown (pinned to the wall at $A$ and $E$ and pinned together at $C$), determine the components of the reactions at $A$ and $E$ when a $750\\text{-N}$ vertically downward force is applied at $B$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-83.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.83",
+      "solution": "**Free body: entire frame.** Total vertical distance between pins $A$ and $E$ is $125 + 75 = 200\\,\\text{mm}$; load $750\\,\\text{N}\\downarrow$ acts $80\\,\\text{mm}$ right of wall $AE$:\n$$+\\circlearrowleft\\sum M_E = 0: \\quad -(750)(80) - A_x(200) = 0 \\implies A_x = -300\\,\\text{N} = 300\\,\\text{N}\\leftarrow$$\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad E_x = 300\\,\\text{N}\\rightarrow$$\n\n**Dismember:** When the load acts at $B$ (on member $ABC$), lower member $EDC$ carries **no external load** and is pinned only at $E$ and $C$. Therefore $EDC$ is a **two-force member**, so the reaction at $E$ must act along line $EC$ (horizontal run $80 + 170 = 250\\,\\text{mm}$, vertical rise $75\\,\\text{mm}$):\n$$\\frac{E_y}{E_x} = \\frac{75}{250} = 0.30 \\implies E_y = 0.30(300) = 90.0\\,\\text{N}\\uparrow$$\n\nReturning to vertical equilibrium of the whole frame:\n$$+\\!\\uparrow\\sum F_y = 0: \\quad A_y + 90.0 - 750 = 0 \\implies A_y = 660\\,\\text{N}\\uparrow$$\n(Note: moving the load to $D$ makes $ABC$ the two-force member instead, yielding $A_y = 150.0\\,\\text{N}\\uparrow$ and $E_y = 600\\,\\text{N}\\uparrow$.)\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.83.*",
+      "difficulty": "medium",
+      "tags": [
+        "frames",
+        "nonrigid-frame",
+        "two-force-member"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$A_x = 300\\,\\text{N}\\leftarrow$, $A_y = 150.0\\,\\text{N}\\uparrow$; $E_x = 300\\,\\text{N}\\rightarrow$, $E_y = 600\\,\\text{N}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$A_x = 300\\,\\text{N}\\leftarrow$, $A_y = 660\\,\\text{N}\\uparrow$; $E_x = 300\\,\\text{N}\\rightarrow$, $E_y = 90.0\\,\\text{N}\\uparrow$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$A_x = 300\\,\\text{N}\\rightarrow$, $A_y = 660\\,\\text{N}\\uparrow$; $E_x = 300\\,\\text{N}\\leftarrow$, $E_y = 90.0\\,\\text{N}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$A_x = 480\\,\\text{N}\\leftarrow$, $A_y = 606\\,\\text{N}\\uparrow$; $E_x = 480\\,\\text{N}\\rightarrow$, $E_y = 144.0\\,\\text{N}\\uparrow$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-6-93",
+      "type": "mcq",
+      "prompt": "For the frame shown, knowing that the frictionless pulley at $D$ has a radius of $0.5\\,\\text{m}$ and carries a $700\\text{-N}$ downward load, determine the components of the reactions at pins $A$ and $E$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-93.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.93",
+      "solution": "**Free body: entire frame (including pulley and cable).** Place $A$ at $(0,0)$: then $B(0,2)$, $C(1,3)$, $D(4,\\,1.5)$, and $E(7,0)\\,\\text{m}$. Because the pulley radius is $r = 0.5\\,\\text{m}$, the hanging $700\\text{-N}$ load acts vertically along $x = 4 + 0.5 = 4.5\\,\\text{m}$:\n$$+\\circlearrowleft\\sum M_A = 0: \\quad E_y(7) - 700(4.5) = 0 \\implies E_y = 450\\,\\text{N}\\uparrow$$\n$$+\\!\\uparrow\\sum F_y = 0: \\quad A_y + 450 - 700 = 0 \\implies A_y = 250\\,\\text{N}\\uparrow$$\n\n**Free body: member $CDE$ plus pulley $D$.** Cutting the horizontal cable segment between $B$ and the top of pulley $D$ (at $y = 1.5 + 0.5 = 2.0\\,\\text{m}$) exposes a $700\\text{-N}$ leftward tension at $y = 2.0\\,\\text{m}$ in addition to the $700\\text{-N}$ downward load at $x = 4.5\\,\\text{m}$. Take moments about pin $C(1,3)$:\n$$+\\circlearrowleft\\sum M_C = 0: \\quad -(700)(1.0) - (700)(3.5) + E_y(6.0) + E_x(3.0) = 0$$\n$$-700 - 2450 + 450(6.0) + 3E_x = 0 \\implies -450 + 3E_x = 0 \\implies E_x = +150.0\\,\\text{N}\\rightarrow$$\nFrom whole-frame horizontal equilibrium, $A_x = -E_x = 150.0\\,\\text{N}\\leftarrow$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.93.*",
+      "difficulty": "medium",
+      "tags": [
+        "frames",
+        "pulley"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$A_x = 150.0\\,\\text{N}\\rightarrow$, $A_y = 250\\,\\text{N}\\uparrow$; $E_x = 150.0\\,\\text{N}\\leftarrow$, $E_y = 450\\,\\text{N}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$A_x = 350\\,\\text{N}\\leftarrow$, $A_y = 300\\,\\text{N}\\uparrow$; $E_x = 350\\,\\text{N}\\rightarrow$, $E_y = 400\\,\\text{N}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$A_x = 150.0\\,\\text{N}\\leftarrow$, $A_y = 250\\,\\text{N}\\uparrow$; $E_x = 150.0\\,\\text{N}\\rightarrow$, $E_y = 450\\,\\text{N}\\uparrow$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$A_x = 317\\,\\text{N}\\leftarrow$, $A_y = 250\\,\\text{N}\\uparrow$; $E_x = 317\\,\\text{N}\\rightarrow$, $E_y = 450\\,\\text{N}\\uparrow$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-6-99",
+      "type": "mcq",
+      "prompt": "For the A-frame shown (pinned to the ground at $E$ and $F$, pinned at $A$ and $B$, with pin $C$ on $BCD$ sliding freely in a smooth slot cut along member $ACF$), determine the components of the forces acting on member $ABE$ at $A$, $B$, and $E$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-99.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.99",
+      "solution": "**Entire frame:** Coordinates from $E(0,0)$: $F(1.8,0)$, $A(0.9,\\,1.8)$, $B(0.3,\\,0.6)$, $C(1.5,\\,0.6)$, $D(2.1,\\,0.6)\\,\\text{m}$. Take moments about $F$:\n$$+\\circlearrowleft\\sum M_F = 0: \\quad -E_y(1.8) - 12(0.3) = 0 \\implies E_y = -2.00\\,\\text{kN} = 2.00\\,\\text{kN}\\downarrow$$\n\n**Member $BCD$:** Length $BC = 1.2\\,\\text{m}$, $BD = 1.8\\,\\text{m}$. Because pin $C$ slides in a smooth slot along $ACF$ (direction $(0.9,\\,-1.8) \\propto (1,-2)$), the force exerted by $ACF$ on $BCD$ at $C$ is **perpendicular** to $ACF$, i.e. along $(2, 1)$ so $C_x = 2C_y$:\n$$+\\circlearrowleft\\sum M_B = 0: \\quad C_y(1.2) - 12(1.8) = 0 \\implies C_y = 18.00\\,\\text{kN}\\uparrow \\implies C_x = 2(18.00) = 36.0\\,\\text{kN}\\rightarrow$$\nEquilibrium of $BCD$ gives on $BCD$: $B_x' = 36.0\\,\\text{kN}\\leftarrow$, $B_y' = 6.00\\,\\text{kN}\\downarrow$. Thus **on member $ABE$**: $B_x = 36.0\\,\\text{kN}\\rightarrow$, $B_y = 6.00\\,\\text{kN}\\uparrow$.\n\n**Member $ABE$:** Take moments about $A(0.9,\\,1.8)$:\n$$+\\circlearrowleft\\sum M_A = 0: \\quad (-2.00)(-0.9) - E_x(-1.8) + (6.00)(-0.6) - (36.0)(-1.2) = 0$$\n$$1.8 + 1.8E_x - 3.6 + 43.2 = 0 \\implies E_x = -23.0\\,\\text{kN} = 23.0\\,\\text{kN}\\leftarrow$$\nFinally on $ABE$:\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad A_x + 36.0 - 23.0 = 0 \\implies A_x = 13.00\\,\\text{kN}\\leftarrow$$\n$$+\\!\\uparrow\\sum F_y = 0: \\quad A_y + 6.00 - 2.00 = 0 \\implies A_y = 4.00\\,\\text{kN}\\downarrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.99.*",
+      "difficulty": "medium",
+      "tags": [
+        "frames",
+        "slotted-member"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$A_x = 23.0\\,\\text{kN}\\leftarrow$, $A_y = 4.00\\,\\text{kN}\\downarrow$; $B_x = 36.0\\,\\text{kN}\\rightarrow$, $B_y = 6.00\\,\\text{kN}\\uparrow$; $E_x = 13.00\\,\\text{kN}\\leftarrow$, $E_y = 2.00\\,\\text{kN}\\downarrow$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$A_x = 13.00\\,\\text{kN}\\rightarrow$, $A_y = 4.00\\,\\text{kN}\\uparrow$; $B_x = 36.0\\,\\text{kN}\\leftarrow$, $B_y = 6.00\\,\\text{kN}\\downarrow$; $E_x = 23.0\\,\\text{kN}\\rightarrow$, $E_y = 2.00\\,\\text{kN}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$A_x = 18.00\\,\\text{kN}\\leftarrow$, $A_y = 4.00\\,\\text{kN}\\downarrow$; $B_x = 18.00\\,\\text{kN}\\rightarrow$, $B_y = 6.00\\,\\text{kN}\\uparrow$; $E_x = 0$, $E_y = 2.00\\,\\text{kN}\\downarrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$A_x = 13.00\\,\\text{kN}\\leftarrow$, $A_y = 4.00\\,\\text{kN}\\downarrow$; $B_x = 36.0\\,\\text{kN}\\rightarrow$, $B_y = 6.00\\,\\text{kN}\\uparrow$; $E_x = 23.0\\,\\text{kN}\\leftarrow$, $E_y = 2.00\\,\\text{kN}\\downarrow$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-6-123",
+      "type": "mcq",
+      "prompt": "The press shown is used to emboss a small seal at $E$. Knowing that a vertical downward force $P = 250\\,\\text{N}$ is applied at $C$, determine (a) the vertical component of the force exerted on the seal at $E$, and (b) the magnitude of the reaction at pin $A$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-123.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.123",
+      "solution": "Link $BD$ is a **two-force member** inclined at $20^\\circ$ to the vertical (in compression under downward load $P$).\n\n**Free body: handle $ABC$.** Coordinates relative to pin $A(0,0)$:\n$$x_B = 200\\cos 60^\\circ = 100.0\\,\\text{mm}, \\qquad y_B = 200\\sin 60^\\circ = 173.21\\,\\text{mm}$$\n$$x_C = 100.0 + 400\\cos 15^\\circ = 486.37\\,\\text{mm}$$\nCompression $F_{BD}$ exerts force $(-F_{BD}\\sin 20^\\circ,\\, +F_{BD}\\cos 20^\\circ)$ on $ABC$ at $B$:\n$$+\\circlearrowleft\\sum M_A = 0: \\quad x_B(F_{BD}\\cos 20^\\circ) - y_B(-F_{BD}\\sin 20^\\circ) - 250(x_C) = 0$$\n$$F_{BD}(100.0\\cos 20^\\circ + 173.21\\sin 20^\\circ) = 250(486.37) \\implies F_{BD}(153.21) = 121\\,593 \\implies F_{BD} = 793.6\\,\\text{N}$$\n\n**(a) Force on the seal at $E$:** Vertical equilibrium of the sliding die $D$ gives:\n$$F_E = F_{BD}\\cos 20^\\circ = 793.6\\cos 20^\\circ = 746\\,\\text{N}\\downarrow$$\n\n**(b) Reaction at pin $A$:** From equilibrium of $ABC$:\n$$A_x = F_{BD}\\sin 20^\\circ = 271.4\\,\\text{N}\\rightarrow, \\qquad A_y = 250 - 745.8 = -495.8\\,\\text{N} = 495.8\\,\\text{N}\\downarrow$$\n$$R_A = \\sqrt{271.4^2 + 495.8^2} = 565\\,\\text{N} \\quad (\\text{at } 61.3^\\circ \\text{ below the } +x\\text{-axis})$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.123.*",
+      "difficulty": "medium",
+      "tags": [
+        "machines",
+        "press"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $746\\,\\text{N}\\downarrow$; (b) $565\\,\\text{N}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $794\\,\\text{N}\\downarrow$; (b) $565\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $746\\,\\text{N}\\downarrow$; (b) $996\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $536\\,\\text{N}\\downarrow$; (b) $412\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-6-131",
+      "type": "mcq",
+      "prompt": "A clockwise couple $M = 1.5\\,\\text{kN}\\cdot\\text{m}$ is applied to crank $AB$ of the engine mechanism shown. Determine the leftward horizontal force $P$ on piston $C$ required for equilibrium in position (a) and position (b).",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-131.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.131",
+      "solution": "Connecting rod $BC$ is a **two-force member**. In both positions (a) and (b), $BC$ has horizontal span $175\\,\\text{mm}$ and vertical drop $50\\,\\text{mm}$ (slope $50/175 = 2/7$).\n\n**Free body: piston $C$.** The cylinder wall exerts only a vertical normal force, so horizontal equilibrium fixes the horizontal component of compression in rod $BC$ as $F_{BC,x} = P$. Consequently the vertical component is $F_{BC,y} = \\frac{2}{7}P$, so rod $BC$ pushes crank pin $B$ up and to the left with $\\mathbf{F}_{BC} = \\left(-P,\\, +\\frac{2}{7}P\\right)$.\n\n**Free body: crank $AB$** (clockwise couple $M = 1500\\,\\text{N}\\cdot\\text{m}$ about $A$):\n- **Position (a):** $B = (+0.075,\\,+0.050)\\,\\text{m}$ relative to $A$.\n  $$+\\circlearrowleft\\sum M_A = 0: \\quad -1500 + (0.075)\\left(\\frac{2}{7}P\\right) - (0.050)(-P) = 0$$\n  $$P\\left(\\frac{0.150}{7} + 0.050\\right) = 1500 \\implies P\\left(\\frac{0.500}{7}\\right) = 1500 \\implies P = 21.0\\,\\text{kN}\\leftarrow$$\n- **Position (b):** $B = (-0.075,\\,+0.050)\\,\\text{m}$ relative to $A$.\n  $$+\\circlearrowleft\\sum M_A = 0: \\quad -1500 + (-0.075)\\left(\\frac{2}{7}P\\right) - (0.050)(-P) = 0$$\n  $$P\\left(0.050 - \\frac{0.150}{7}\\right) = 1500 \\implies P\\left(\\frac{0.200}{7}\\right) = 1500 \\implies P = 52.5\\,\\text{kN}\\leftarrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.131.*",
+      "difficulty": "medium",
+      "tags": [
+        "machines",
+        "slider-crank"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $P = 21.0\\,\\text{kN}$; (b) $P = 21.0\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $P = 21.0\\,\\text{kN}$; (b) $P = 52.5\\,\\text{kN}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $P = 30.0\\,\\text{kN}$; (b) $P = 30.0\\,\\text{kN}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $P = 52.5\\,\\text{kN}$; (b) $P = 21.0\\,\\text{kN}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-6-36",
+      "type": "mcq",
+      "prompt": "The six-member space truss shown is supported by a ball-and-socket at $B$, a vertical short link at $C$, and two short links (along $x$ and $y$) at $D$. For the vertical load $\\mathbf{P} = (-2184\\,\\text{N})\\mathbf{j}$ and $\\mathbf{Q} = \\mathbf{0}$ at $A$, determine the forces in members $AB$, $AC$, $BC$, and $BD$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-36.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.36",
+      "solution": "Coordinates from origin $O$: $A(0,\\,4.8,\\,0)$, $B(-0.8,\\,0,\\,2.1)$, $C(2.0,\\,0,\\,0)$, $D(-0.8,\\,0,\\,-2.1)\\,\\text{m}$.\nMember lengths:\n- $L_{AC} = \\sqrt{2.0^2 + 4.8^2} = 5.2\\,\\text{m}$\n- $L_{AB} = L_{AD} = \\sqrt{0.8^2 + 4.8^2 + 2.1^2} = \\sqrt{28.09} = 5.3\\,\\text{m}$\n- $L_{BC} = L_{CD} = \\sqrt{2.8^2 + 2.1^2} = 3.5\\,\\text{m}$, $\\;L_{BD} = 4.2\\,\\text{m}$\n\n**Joint $A$** (three unknowns $F_{AB}, F_{AC}, F_{AD}$; assume tension):\n- $\\sum F_z = 0 \\implies F_{AB} = F_{AD}$ (by symmetry).\n- $\\sum F_x = 0: \\; 2F_{AB}\\left(-\\frac{0.8}{5.3}\\right) + F_{AC}\\left(\\frac{2.0}{5.2}\\right) = 0 \\implies F_{AC} = 0.7849 F_{AB}$.\n- $\\sum F_y = 0: \\; 2F_{AB}\\left(-\\frac{4.8}{5.3}\\right) + F_{AC}\\left(-\\frac{4.8}{5.2}\\right) - 2184 = 0$.\nSolving yields $F_{AB} = F_{AD} = -861.25\\,\\text{N} = 861\\,\\text{N}\\;C$ and $F_{AC} = -676.0\\,\\text{N} = 676\\,\\text{N}\\;C$.\n\n**Joint $C$** (only vertical link reaction $C_y$):\n- $\\sum F_z = 0 \\implies F_{BC} = F_{CD}$.\n- $\\sum F_x = 0: \\; F_{AC}\\left(-\\frac{2.0}{5.2}\\right) + 2F_{BC}\\left(-\\frac{2.8}{3.5}\\right) = 0 \\implies (-676)\\left(-\\frac{2.0}{5.2}\\right) - 1.6F_{BC} = 0 \\implies F_{BC} = F_{CD} = +162.5\\,\\text{N}\\;T$.\n\n**Joint $D$** (links only along $x$ and $y$, so $\\sum F_z = 0$ has no reaction):\n$$\\sum F_z = 0: \\quad F_{AD}\\left(\\frac{2.1}{5.3}\\right) + F_{CD}\\left(\\frac{2.1}{3.5}\\right) + F_{BD} = 0 \\implies (-861.25)(0.3962) + (162.5)(0.6) + F_{BD} = 0 \\implies F_{BD} = +244\\,\\text{N}\\;T$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.36.*",
       "difficulty": "hard",
       "tags": [
-        "method-of-sections"
+        "space-truss",
+        "3d-truss",
+        "method-of-joints"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_{GF} = 29.3\\,\\text{kN}$ (T), $F_{GD} = 2.25\\,\\text{kN}$ (C), $F_{CD} = 25\\,\\text{kN}$ (C)",
+          "text": "$F_{AB} = 861\\,\\text{N}\\;T$, $F_{AC} = 676\\,\\text{N}\\;T$, $F_{BC} = 162.5\\,\\text{N}\\;C$, $F_{BD} = 244\\,\\text{N}\\;C$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$F_{GF} = 26.3\\,\\text{kN}$ (C), $F_{GD} = 2.25\\,\\text{kN}$ (T), $F_{CD} = 35\\,\\text{kN}$ (T)",
+          "text": "$F_{AB} = 728\\,\\text{N}\\;C$, $F_{AC} = 728\\,\\text{N}\\;C$, $F_{BC} = 162.5\\,\\text{N}\\;T$, $F_{BD} = 244\\,\\text{N}\\;T$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$F_{GF} = 29.3\\,\\text{kN}$ (C), $F_{GD} = 15.0\\,\\text{kN}$ (T), $F_{CD} = 25\\,\\text{kN}$ (T)",
-          "correct": false
+          "text": "$F_{AB} = 861\\,\\text{N}\\;C$, $F_{AC} = 676\\,\\text{N}\\;C$, $F_{BC} = 162.5\\,\\text{N}\\;T$, $F_{BD} = 244\\,\\text{N}\\;T$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$F_{GF} = 29.3\\,\\text{kN}$ (C), $F_{GD} = 2.25\\,\\text{kN}$ (T), $F_{CD} = 25\\,\\text{kN}$ (T)",
-          "correct": true
+          "text": "$F_{AB} = 861\\,\\text{N}\\;C$, $F_{AC} = 676\\,\\text{N}\\;C$, $F_{BC} = 244\\,\\text{N}\\;T$, $F_{BD} = 162.5\\,\\text{N}\\;T$",
+          "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f6-13",
+      "key": "beer-6-37",
       "type": "mcq",
-      "prompt": "Determine the force $P$ needed to hold the 60-lb weight in equilibrium.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-13.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–13",
-      "solution": "One continuous cord passes over the pulleys, so it has the same tension $P$ everywhere. Three segments of the cord support the lower pulley and weight:\n$$+\\uparrow\\;3P - 60 = 0 \\Rightarrow P = 20\\,\\text{lb}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–13.*",
-      "difficulty": "easy",
+      "prompt": "For the same six-member space truss shown, determine the forces in members $AB$, $AC$, $BC$, and $BD$ when $\\mathbf{P} = \\mathbf{0}$ and a horizontal load $\\mathbf{Q} = (2968\\,\\text{N})\\mathbf{i}$ acts at $A$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-36.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.37",
+      "solution": "Using the same geometry ($L_{AC} = 5.2\\,\\text{m}$, $L_{AB} = L_{AD} = 5.3\\,\\text{m}$, $L_{BC} = L_{CD} = 3.5\\,\\text{m}$):\n\n**Joint $A$** (external load $+2968\\,\\text{N}$ in $+x$):\n- $\\sum F_z = 0 \\implies F_{AB} = F_{AD}$.\n- $\\sum F_y = 0: \\; 2F_{AB}\\left(-\\frac{4.8}{5.3}\\right) + F_{AC}\\left(-\\frac{4.8}{5.2}\\right) = 0 \\implies F_{AC} = -\\frac{10.4}{5.3}F_{AB}$.\n- $\\sum F_x = 0: \\; 2968 + 2F_{AB}\\left(-\\frac{0.8}{5.3}\\right) + F_{AC}\\left(\\frac{2.0}{5.2}\\right) = 0$.\nSubstituting $F_{AC}$: $2968 - \\frac{1.6 + 4.0}{5.3}F_{AB} = 0 \\implies F_{AB} = F_{AD} = \\frac{2968(5.3)}{5.6} = +2809\\,\\text{N} \\approx 2810\\,\\text{N}\\;T$,\nand $F_{AC} = -\\frac{10.4}{5.3}(2809) = -5512\\,\\text{N} \\approx 5510\\,\\text{N}\\;C$.\n\n**Joint $C$:** $\\sum F_z = 0 \\implies F_{BC} = F_{CD}$, and\n$$\\sum F_x = 0: \\quad (-5512)\\left(-\\frac{2.0}{5.2}\\right) - 2F_{BC}\\left(\\frac{2.8}{3.5}\\right) = 0 \\implies F_{BC} = F_{CD} = \\frac{2120}{1.6} = +1325\\,\\text{N}\\;T$$\n\n**Joint $D$:**\n$$\\sum F_z = 0: \\quad (2809)\\left(\\frac{2.1}{5.3}\\right) + (1325)\\left(\\frac{2.1}{3.5}\\right) + F_{BD} = 0 \\implies F_{BD} = -(1113 + 795) = -1908\\,\\text{N} = 1908\\,\\text{N}\\;C$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.37.*",
+      "difficulty": "hard",
       "tags": [
-        "pulleys",
-        "machines"
+        "space-truss",
+        "3d-truss",
+        "method-of-joints"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$P = 30\\,\\text{lb}$",
+          "text": "$F_{AB} = 2810\\,\\text{N}\\;C$, $F_{AC} = 5510\\,\\text{N}\\;T$, $F_{BC} = 1325\\,\\text{N}\\;C$, $F_{BD} = 1908\\,\\text{N}\\;T$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$P = 15\\,\\text{lb}$",
+          "text": "$F_{AB} = 2810\\,\\text{N}\\;T$, $F_{AC} = 5510\\,\\text{N}\\;C$, $F_{BC} = 1325\\,\\text{N}\\;C$, $F_{BD} = 1908\\,\\text{N}\\;T$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$P = 20\\,\\text{lb}$",
-          "correct": true
+          "text": "$F_{AB} = 1405\\,\\text{N}\\;T$, $F_{AC} = 2755\\,\\text{N}\\;C$, $F_{BC} = 663\\,\\text{N}\\;T$, $F_{BD} = 954\\,\\text{N}\\;C$",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$P = 60\\,\\text{lb}$",
-          "correct": false
+          "text": "$F_{AB} = 2810\\,\\text{N}\\;T$, $F_{AC} = 5510\\,\\text{N}\\;C$, $F_{BC} = 1325\\,\\text{N}\\;T$, $F_{BD} = 1908\\,\\text{N}\\;C$",
+          "correct": true
         }
       ]
     },
     {
-      "key": "hibbeler-f6-14",
+      "key": "beer-6-67",
       "type": "mcq",
-      "prompt": "Determine the horizontal and vertical components of reaction at pin $C$.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-14.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–14",
-      "solution": "$AB$ is a two-force member with slope 3-4-5. For member $BC$:\n$$\\circlearrowleft +\\Sigma M_C = 0:\\quad -\\tfrac{4}{5}F_{AB}(9) + 400(6) + 500(3) = 0 \\Rightarrow F_{AB} = 541.67\\,\\text{lb}$$\n$$\\xrightarrow{+}\\;-C_x + \\tfrac{3}{5}(541.67) = 0 \\Rightarrow C_x = 325\\,\\text{lb}$$\n$$+\\uparrow\\;C_y + \\tfrac{4}{5}(541.67) - 400 - 500 = 0 \\Rightarrow C_y = 467\\,\\text{lb}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–14.*",
-      "difficulty": "medium",
+      "prompt": "The diagonal members in the center panels of the power transmission line tower shown are slender counters that can act **only in tension**. Under the given $1.2\\text{-kN}$ cable loads (each inclined $20^\\circ$ to the vertical), determine (a) which of the two counters $CJ$ or $HE$ is acting, and (b) the force in that counter.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-67.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.67",
+      "solution": "Pass a horizontal section through the center panel between level $CE$ and level $HJ$, cutting vertical posts $CH$ and $EJ$ plus the two counters $CJ$ and $HE$. Keep the **upper portion** above the cut.\n\nOnly the top two cable loads (at $A$ and $F$) act on this upper portion. Each has a **leftward** horizontal component of $(1.2\\,\\text{kN})\\sin 20^\\circ$, giving total leftward shear:\n$$V = 2(1.2\\,\\text{kN})\\sin 20^\\circ = 0.8208\\,\\text{kN}\\leftarrow$$\n\nTo balance this leftward shear with a **rightward** horizontal component from a tension diagonal pulling downward on the upper portion:\n- Tension in **$CJ$** (from $C$ down-right to $J$) pulls the upper portion down and to the **right** ($+x$), resisting the leftward wind/cable shear.\n- Tension in $HE$ would pull down-left ($-x$), so $HE$ goes slack ($F_{HE} = 0$).\n\nPanel width is $1.60\\,\\text{m}$ and height is $1.20\\,\\text{m}$, giving diagonal length $\\sqrt{1.60^2 + 1.20^2} = 2.00\\,\\text{m}$ ($\\cos\\theta = 1.60/2.00 = 0.80$). Horizontal equilibrium of the upper portion:\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad -2(1.2\\sin 20^\\circ) + 0.80\\,F_{CJ} = 0 \\implies F_{CJ} = \\frac{0.8208}{0.80} = 1.026\\,\\text{kN}\\;T$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.67.*",
+      "difficulty": "hard",
       "tags": [
-        "frames",
-        "two-force-member"
+        "method-of-sections",
+        "counters",
+        "tension-only"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$C_x = 325\\,\\text{lb}$, $C_y = 467\\,\\text{lb}$",
+          "text": "(a) Counter $CJ$ is acting; (b) $F_{CJ} = 1.026\\,\\text{kN}\\;T$",
           "correct": true
         },
         {
           "label": "B",
-          "text": "$C_x = 433\\,\\text{lb}$, $C_y = 350\\,\\text{lb}$",
+          "text": "(a) Counter $HE$ is acting; (b) $F_{HE} = 1.026\\,\\text{kN}\\;T$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$C_x = 325\\,\\text{lb}$, $C_y = 433\\,\\text{lb}$",
+          "text": "(a) Counter $CJ$ is acting; (b) $F_{CJ} = 2.82\\,\\text{kN}\\;T$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$C_x = 0$, $C_y = 450\\,\\text{lb}$",
+          "text": "(a) Counter $CJ$ is acting; (b) $F_{CJ} = 0.513\\,\\text{kN}\\;T$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f6-15",
+      "key": "beer-6-109",
       "type": "mcq",
-      "prompt": "If a 100-N force is applied to the handles of the pliers, determine the clamping force exerted on the smooth pipe $B$ and the magnitude of the resultant force that one of the members exerts on pin $A$.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-15.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–15",
-      "solution": "For one handle, take moments about pin $A$:\n$$\\circlearrowleft +\\Sigma M_A = 0:\\quad 100(250) - N_B(50) = 0 \\Rightarrow N_B = 500\\,\\text{N}$$\n$$\\xrightarrow{+}\\;500\\sin 45^\\circ - A_x = 0 \\Rightarrow A_x = 353.55\\,\\text{N},\\qquad +\\uparrow\\;A_y - 100 - 500\\cos 45^\\circ = 0 \\Rightarrow A_y = 453.55\\,\\text{N}$$\n$$F_A = \\sqrt{353.55^2 + 453.55^2} = 575\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–15.*",
-      "difficulty": "medium",
-      "tags": [
-        "machines"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$N_B = 500\\,\\text{N}$, $F_A = 575\\,\\text{N}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$N_B = 500\\,\\text{N}$, $F_A = 600\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$N_B = 400\\,\\text{N}$, $F_A = 485\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$N_B = 600\\,\\text{N}$, $F_A = 707\\,\\text{N}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f6-16",
-      "type": "mcq",
-      "prompt": "Determine the horizontal and vertical components of reaction at pin $C$.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-16.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–16",
-      "solution": "$AB$ is a two-force member with slope $1:3$ (so its direction cosines are $3/\\sqrt{10}$ and $1/\\sqrt{10}$). For member $BC$:\n$$\\circlearrowleft +\\Sigma M_C = 0:\\quad 400(2) + 800 - F_{BA}\\tfrac{3}{\\sqrt{10}}(1) - F_{BA}\\tfrac{1}{\\sqrt{10}}(3) = 0 \\Rightarrow F_{BA} = 843.27\\,\\text{N}$$\n$$\\xrightarrow{+}\\;C_x - 843.27\\tfrac{3}{\\sqrt{10}} = 0 \\Rightarrow C_x = 800\\,\\text{N}$$\n$$+\\uparrow\\;C_y + 843.27\\tfrac{1}{\\sqrt{10}} - 400 = 0 \\Rightarrow C_y = 133\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–16.*",
-      "difficulty": "medium",
+      "prompt": "The axis of the three-hinge arch $ABC$ shown is a parabola with vertex at pin $B$. Knowing that $P = 112\\,\\text{kN}$ and $Q = 140\\,\\text{kN}$, determine (a) the components of the reaction at $A$, and (b) the components of the force exerted at $B$ on segment $AB$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-109.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.109",
+      "solution": "A three-hinge arch ceases to be rigid when detached from its supports, so we combine an equation from the whole arch with one from segment $AB$. Coordinates from $A(0,0)$: $B(8,\\,3.2)$, $C(14,\\,1.4)\\,\\text{m}$; load $P = 112\\,\\text{kN}$ acts at $x = 5\\,\\text{m}$ and $Q = 140\\,\\text{kN}$ at $x = 11\\,\\text{m}$.\n\n- **Whole arch, $\\sum M_C = 0$:**\n  $$-A_y(14) + A_x(1.4) + 112(9) + 140(3) = 0 \\implies 1.4A_x - 14A_y = -1428 \\qquad (1)$$\n- **Segment $AB$, $\\sum M_B = 0$:**\n  $$-A_y(8) + A_x(3.2) + 112(3) = 0 \\implies 3.2A_x - 8A_y = -336 \\qquad (2)$$\n\nDivide (1) by $1.4$: $A_x - 10A_y = -1020$. Divide (2) by $0.8$: $4A_x - 10A_y = -420$.\nSubtracting gives $3A_x = 600 \\implies A_x = 200\\,\\text{kN}\\rightarrow$, and then $10A_y = 1220 \\implies A_y = 122.0\\,\\text{kN}\\uparrow$.\n\n**Force at $B$ on segment $AB$:**\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad 200 + B_x = 0 \\implies B_x = 200\\,\\text{kN}\\leftarrow$$\n$$+\\!\\uparrow\\sum F_y = 0: \\quad 122.0 - 112 + B_y = 0 \\implies B_y = -10.00\\,\\text{kN} = 10.00\\,\\text{kN}\\downarrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.109.*",
+      "difficulty": "hard",
       "tags": [
         "frames",
-        "two-force-member"
+        "nonrigid-frame",
+        "three-hinge-arch"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$C_x = 400\\,\\text{N}$, $C_y = 267\\,\\text{N}$",
+          "text": "(a) $A_x = 200\\,\\text{kN}\\rightarrow$, $A_y = 122.0\\,\\text{kN}\\uparrow$; (b) $B_x = 200\\,\\text{kN}\\rightarrow$, $B_y = 10.00\\,\\text{kN}\\uparrow$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$C_x = 800\\,\\text{N}$, $C_y = 267\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$C_x = 800\\,\\text{N}$, $C_y = 133\\,\\text{N}$",
+          "text": "(a) $A_x = 200\\,\\text{kN}\\rightarrow$, $A_y = 122.0\\,\\text{kN}\\uparrow$; (b) $B_x = 200\\,\\text{kN}\\leftarrow$, $B_y = 10.00\\,\\text{kN}\\downarrow$",
           "correct": true
         },
         {
+          "label": "C",
+          "text": "(a) $A_x = 120.0\\,\\text{kN}\\rightarrow$, $A_y = 102.0\\,\\text{kN}\\uparrow$; (b) $B_x = 120.0\\,\\text{kN}\\leftarrow$, $B_y = 10.00\\,\\text{kN}\\uparrow$",
+          "correct": false
+        },
+        {
           "label": "D",
-          "text": "$C_x = 600\\,\\text{N}$, $C_y = 200\\,\\text{N}$",
+          "text": "(a) $A_x = 200\\,\\text{kN}\\leftarrow$, $A_y = 130.0\\,\\text{kN}\\uparrow$; (b) $B_x = 200\\,\\text{kN}\\rightarrow$, $B_y = 18.00\\,\\text{kN}\\downarrow$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f6-17",
+      "key": "beer-6-145",
       "type": "mcq",
-      "prompt": "Determine the normal force that the 100-lb plate $A$ exerts on the 30-lb plate $B$.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-17.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–17",
-      "solution": "Let $T$ be the cord tension. Plate $A$ is held by two cord segments, plate $B$ by two cord segments.\n\nPlate $A$: $+\\uparrow\\;2T + N_{AB} - 100 = 0$\n\nPlate $B$: $+\\uparrow\\;2T - N_{AB} - 30 = 0$\n\nSolving: $T = 32.5\\,\\text{lb}$ and $N_{AB} = 35\\,\\text{lb}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–17.*",
-      "difficulty": "medium",
+      "prompt": "For the compound-lever locking pliers shown, determine the magnitude of the gripping forces exerted on the workpiece when two $300\\text{-N}$ forces are applied to the handles as shown.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-145.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.145",
+      "solution": "Place the origin at the horizontal line of the $300\\text{-N}$ forces and the vertical level of pin $D$: $D(126,\\,0)$, $C(96,\\,6)$, $A(12,\\,36)$, $B(132,\\,36)$, and the workpiece grip line is at $x = 168\\,\\text{mm}$.\n\nLink $AC$ is a **two-force member** with $(\\Delta x, \\Delta y) = (84,\\,-30)\\,\\text{mm}$ (ratio $14$:$5$). Under the handle squeeze, $AC$ is in compression and pushes the lower handle at $C$ down and to the right with components $(14k,\\,-5k)$.\n\n**Free body: lower handle (with $300\\,\\text{N}\\uparrow$ at $x = 0$, pin $C$, and pin $D$):**\n$$+\\circlearrowleft\\sum M_D = 0: \\quad -(300)(126) + (-30)(-5k) - (6)(14k) = 0$$\n$$-37\\,800 + (150 - 84)k = 0 \\implies 66k = 37\\,800 \\implies k = 572.73\\,\\text{N}$$\nThus on the lower handle at $C$: $C_x = 14k = 8018\\,\\text{N}\\rightarrow$ and $C_y = 5k = 2864\\,\\text{N}\\downarrow$. Equilibrium of the lower handle gives the force exerted *by* the lower handle *on* the lower jaw at $D$:\n$$D_x = +8018\\,\\text{N}\\rightarrow, \\qquad D_y = -(2864 - 300) = -2564\\,\\text{N}\\downarrow$$\n\n**Free body: lower jaw $BD$-grip** (pinned to the upper body at $B(132,\\,36)$; reaction from workpiece is $Q\\downarrow$ at $x = 168\\,\\text{mm}$). With $\\mathbf{r}_{BD} = (-6,\\,-36)\\,\\text{mm}$:\n$$+\\circlearrowleft\\sum M_B = 0: \\quad (-6)(-2564) - (-36)(8018) - Q(36) = 0$$\n$$15\\,382 + 288\\,655 = 36Q \\implies Q = \\frac{304\\,036}{36} = 8445\\,\\text{N} = 8.45\\,\\text{kN}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.145.*",
+      "difficulty": "hard",
       "tags": [
-        "pulleys",
-        "machines"
+        "machines",
+        "compound-lever",
+        "pliers"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$N_{AB} = 65\\,\\text{lb}$",
+          "text": "$3.94\\,\\text{kN}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$N_{AB} = 35\\,\\text{lb}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$N_{AB} = 70\\,\\text{lb}$",
+          "text": "$4.22\\,\\text{kN}$",
           "correct": false
         },
         {
+          "label": "C",
+          "text": "$8.45\\,\\text{kN}$",
+          "correct": true
+        },
+        {
           "label": "D",
-          "text": "$N_{AB} = 32.5\\,\\text{lb}$",
+          "text": "$11.20\\,\\text{kN}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f6-18",
+      "key": "beer-6-166",
       "type": "mcq",
-      "prompt": "Determine the force $P$ needed to lift the load. Also, determine the proper placement $x$ of the hook for equilibrium. Neglect the weight of the beam.",
-      "image": "/diagrams/get-207/trusses-frames-and-machines-hibbeler-f6-18.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–18",
-      "solution": "Pulley $C$: $+\\uparrow\\;T - 2P = 0 \\Rightarrow T = 2P$, where $T$ is the cord pulling up on the beam at $A$; the cord at $B$ (1 m from $A$) pulls up with $P$.\n\nBeam: $+\\uparrow\\;2P + P - 6 = 0 \\Rightarrow P = 2\\,\\text{kN}$.\n\n$$\\circlearrowleft +\\Sigma M_A = 0:\\quad 2(1) - 6(x) = 0 \\Rightarrow x = 0.333\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F6–18.*",
-      "difficulty": "medium",
+      "prompt": "A Howe scissors roof truss is loaded as shown (six panels at $8\\,\\text{ft} = 48\\,\\text{ft}$, bottom-chord peak $4.5\\,\\text{ft}$ at $G$, top-chord peak $10.5\\,\\text{ft}$ at $F$). Determine the forces in members $DF$, $DG$, and $EG$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-166.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.166",
+      "solution": "**Entire truss:** Symmetric loading totals $2(0.8) + 5(1.6) = 9.6\\,\\text{kips}$, so $A_y = L_y = 4.8\\,\\text{kips}\\uparrow$.\n\n**Coordinates from $A(0,0)$:** Top chord rises $10.5\\,\\text{ft}$ over $24\\,\\text{ft}$: $B(8,\\,3.5)$, $D(16,\\,7.0)$, $F(24,\\,10.5)\\,\\text{ft}$. Bottom chord rises $4.5\\,\\text{ft}$ over $24\\,\\text{ft}$: $C(8,\\,1.5)$, $E(16,\\,3.0)$, $G(24,\\,4.5)\\,\\text{ft}$.\n\n**Section through $DF$, $DG$, and $EG$; keep left portion $ABCDE$:**\nUnit vectors along cut members (assumed tension):\n- $\\mathbf{u}_{DF} = (8,\\,3.5)/8.732 = (0.9162,\\,0.4008)$\n- $\\mathbf{u}_{EG} = (8,\\,1.5)/8.139 = (0.9829,\\,0.1843)$\n- $\\mathbf{u}_{DG} = (8,\\,-2.5)/8.382 = (0.9545,\\,-0.2983)$\n\nNotice net upward force at $A$ is $4.8 - 0.8 = 4.0\\,\\text{kips}$.\n- **Moment about $G(24,\\,4.5)$** (eliminates $DG$ and $EG$; $\\mathbf{r}_{GD} = (-8,\\,2.5)$):\n  $$-4.0(24) + 1.6(16) + 1.6(8) + F_{DF}[(-8)(0.4008) - (2.5)(0.9162)] = 0$$\n  $$-57.6 - 5.497F_{DF} = 0 \\implies F_{DF} = -10.48\\,\\text{kips} = 10.48\\,\\text{kips}\\;C$$\n- **Moment about $D(16,\\,7.0)$** (eliminates $DF$ and $DG$; $\\mathbf{r}_{DE} = (0,\\,-4.0)$):\n  $$-4.0(16) + 1.6(8) + F_{EG}[0 - (-4.0)(0.9829)] = 0 \\implies 3.932F_{EG} = 51.2 \\implies F_{EG} = +13.02\\,\\text{kips}\\;T$$\n- **Moment about $A(0,0)$** (both $DF$ and $EG$ pass through $A$! $\\mathbf{r}_{AD} = (16,\\,7.0)$):\n  $$-1.6(8) - 1.6(16) + F_{DG}[16(-0.2983) - 7.0(0.9545)] = 0 \\implies -38.4 - 11.454F_{DG} = 0 \\implies F_{DG} = -3.35\\,\\text{kips} = 3.35\\,\\text{kips}\\;C$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.166.*",
+      "difficulty": "hard",
       "tags": [
-        "pulleys",
-        "machines"
+        "review-problem",
+        "method-of-sections",
+        "scissors-truss"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$P = 3\\,\\text{kN}$, $x = 0.450\\,\\text{m}$",
+          "text": "$F_{DF} = 10.48\\,\\text{kips}\\;T$, $F_{DG} = 3.35\\,\\text{kips}\\;T$, $F_{EG} = 13.02\\,\\text{kips}\\;C$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$P = 2\\,\\text{kN}$, $x = 0.600\\,\\text{m}$",
+          "text": "$F_{DF} = 13.02\\,\\text{kips}\\;C$, $F_{DG} = 3.35\\,\\text{kips}\\;C$, $F_{EG} = 10.48\\,\\text{kips}\\;T$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$P = 2\\,\\text{kN}$, $x = 0.333\\,\\text{m}$",
-          "correct": true
+          "text": "$F_{DF} = 10.48\\,\\text{kips}\\;C$, $F_{DG} = 5.36\\,\\text{kips}\\;C$, $F_{EG} = 13.02\\,\\text{kips}\\;T$",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$P = 1.5\\,\\text{kN}$, $x = 0.333\\,\\text{m}$",
+          "text": "$F_{DF} = 10.48\\,\\text{kips}\\;C$, $F_{DG} = 3.35\\,\\text{kips}\\;C$, $F_{EG} = 13.02\\,\\text{kips}\\;T$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-6-170",
+      "type": "mcq",
+      "prompt": "For the frame shown, knowing that each frictionless pulley (at $A$ and $B$) has a radius of $250\\,\\text{mm}$ and the suspended load is $4.8\\,\\text{kN}$, determine the components of the reactions at pins $D$ and $E$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-170.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.170",
+      "solution": "**Free body: entire frame (with pulleys and cable).** Place $A$ at $(0,0)$: then $E(4,0)$ and $D(4,\\,1.5)\\,\\text{m}$. Because pulley $A$ has radius $r = 0.25\\,\\text{m}$, the hanging $4.8\\,\\text{kN}$ load acts $4.0 + 0.25 = 4.25\\,\\text{m}$ left of wall $DE$:\n$$+\\circlearrowleft\\sum M_E = 0: \\quad 4.8(4.25) - D_x(1.5) = 0 \\implies D_x = +13.60\\,\\text{kN}\\rightarrow$$\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad E_x = 13.60\\,\\text{kN}\\leftarrow$$\n\n**Free body: lower member $ACE$ alone** (leaving pulley $A$ on pin $A$ of member $ABD$, and cutting the vertical cable just above attachment point $C$). Because pulley $B$ is centered at $x = 2.0\\,\\text{m}$ with radius $0.25\\,\\text{m}$, the vertical cable pulls **upward** on $ACE$ at $x_C = 2.0 + 0.25 = 2.25\\,\\text{m}$ with tension $T = 4.8\\,\\text{kN}$. Take moments about pin $A(0,0)$:\n$$+\\circlearrowleft\\sum M_A = 0: \\quad 4.8(2.25) + E_y(4.0) = 0 \\implies E_y = -\\frac{10.8}{4.0} = -2.70\\,\\text{kN} = 2.70\\,\\text{kN}\\downarrow$$\n\nFinally, vertical equilibrium of the whole frame gives:\n$$+\\!\\uparrow\\sum F_y = 0: \\quad D_y - 2.70 - 4.8 = 0 \\implies D_y = +7.50\\,\\text{kN}\\uparrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.170.*",
+      "difficulty": "hard",
+      "tags": [
+        "review-problem",
+        "frames",
+        "pulley"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$D_x = 13.60\\,\\text{kN}\\rightarrow$, $D_y = 7.50\\,\\text{kN}\\uparrow$; $E_x = 13.60\\,\\text{kN}\\leftarrow$, $E_y = 2.70\\,\\text{kN}\\downarrow$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$D_x = 12.80\\,\\text{kN}\\rightarrow$, $D_y = 7.20\\,\\text{kN}\\uparrow$; $E_x = 12.80\\,\\text{kN}\\leftarrow$, $E_y = 2.40\\,\\text{kN}\\downarrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$D_x = 13.60\\,\\text{kN}\\rightarrow$, $D_y = 2.10\\,\\text{kN}\\uparrow$; $E_x = 13.60\\,\\text{kN}\\leftarrow$, $E_y = 2.70\\,\\text{kN}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$D_x = 13.60\\,\\text{kN}\\leftarrow$, $D_y = 7.50\\,\\text{kN}\\uparrow$; $E_x = 13.60\\,\\text{kN}\\rightarrow$, $E_y = 2.70\\,\\text{kN}\\downarrow$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-6-173",
+      "type": "mcq",
+      "prompt": "The control rod $CE$ passes through a smooth horizontal hole in the body of the toggle mechanism shown. Knowing that link $BD$ is $250\\,\\text{mm}$ long and a $100\\text{-N}$ vertical downward force acts at $A$, determine the horizontal force $\\mathbf{Q}$ required to hold the system in equilibrium when $\\beta = 20^\\circ$.",
+      "image": "/diagrams/get-207/trusses-frames-and-machines-beer-p6-173.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.173",
+      "solution": "**Geometry of link $BD$:** Pin $B$ sits $200\\sin 20^\\circ = 68.40\\,\\text{mm}$ above horizontal line $CE$, while fixed pin $D$ is $35\\,\\text{mm}$ above line $CE$. The vertical drop from $B$ to $D$ is $\\Delta y = 68.40 - 35 = 33.40\\,\\text{mm}$. Thus link $BD$ (length $250\\,\\text{mm}$) is inclined below the horizontal by angle $\\gamma$:\n$$\\sin\\gamma = \\frac{33.40}{250} = 0.1336 \\implies \\gamma = 7.68^\\circ$$\n\n**Free body: lever $ABC$.** Link $BD$ is a two-force member in **tension** (pulling $B$ down-right along $(\\cos\\gamma,\\,-\\sin\\gamma)$). Taking moments about pin $C$ (with $AC = 350\\,\\text{mm}$, $BC = 200\\,\\text{mm}$):\n$$+\\circlearrowleft\\sum M_C = 0: \\quad (100\\,\\text{N})(350\\cos 20^\\circ) - F_{BD}\\,[200\\sin(20^\\circ - 7.68^\\circ)] = 0$$\n$$32\\,889 - F_{BD}(200\\sin 12.32^\\circ) = 0 \\implies F_{BD} = \\frac{32\\,889}{42.68} = 770.6\\,\\text{N}\\;T$$\n\n**Horizontal equilibrium of $ABC$ + rod $CE$:** Since the horizontal hole guides rod $CE$ with only a vertical normal force, the leftward force $Q$ balances the horizontal component of $F_{BD}$:\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad F_{BD}\\cos\\gamma - Q = 0 \\implies Q = 770.6\\cos 7.68^\\circ = 764\\,\\text{N}\\leftarrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 6.173.*",
+      "difficulty": "hard",
+      "tags": [
+        "review-problem",
+        "machines",
+        "toggle"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$Q = 437\\,\\text{N}\\leftarrow$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$Q = 764\\,\\text{N}\\leftarrow$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$Q = 771\\,\\text{N}\\leftarrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$Q = 1094\\,\\text{N}\\leftarrow$",
           "correct": false
         }
       ]

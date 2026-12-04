@@ -2,615 +2,922 @@
   "topicSlug": "force-system-resultants",
   "questions": [
     {
-      "key": "hibbeler-f4-1",
+      "key": "beer-3-4",
       "type": "mcq",
-      "prompt": "Determine the moment of the force about point $O$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-1.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–1",
-      "solution": "Resolve the 100-N force into components at its point of application ($x = 5\\,\\text{m}$, $y = 2\\,\\text{m}$ from $O$): $\\tfrac{4}{5}(100) = 80\\,\\text{N}$ to the right and $\\tfrac{3}{5}(100) = 60\\,\\text{N}$ downward.\n$$\\circlearrowleft +M_O = -80(2) - 60(5) = -460\\,\\text{N}\\cdot\\text{m}$$\nSo $M_O = 460\\,\\text{N}\\cdot\\text{m}$ clockwise.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–1.*",
+      "prompt": "A crate of mass $80\\,\\text{kg}$ ($1.2\\,\\text{m}$ long by $0.5\\,\\text{m}$ high, overhanging a ledge by $0.85\\,\\text{m}$) is held in the horizontal position shown. Determine (a) the moment produced by the weight $\\mathbf{W}$ of the crate about ledge edge $E$, and (b) the smallest force applied at corner $B$ that creates a moment of equal magnitude and opposite sense about $E$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-4.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.4",
+      "solution": "(a) Weight $W = mg = (80\\,\\text{kg})(9.81\\,\\text{m/s}^2) = 784.8\\,\\text{N}$ acts downward at the crate midpoint ($0.6\\,\\text{m}$ from the right edge $BD$). Since $E$ is $0.85\\,\\text{m}$ left of $BD$, the horizontal moment arm from $E$ to $\\mathbf{W}$ is $d = 0.85 - 0.60 = 0.25\\,\\text{m}$:\n$$M_E = (784.8\\,\\text{N})(0.25\\,\\text{m}) = 196.2\\,\\text{N}\\cdot\\text{m} \\text{ clockwise}$$\n(b) For the smallest force at $B$ producing $196.2\\,\\text{N}\\cdot\\text{m}$ counterclockwise about $E$, apply $\\mathbf{F}_B$ perpendicular to line $EB$. Distance $EB = \\sqrt{0.85^2 + 0.50^2} = 0.9862\\,\\text{m}$, and line $EB$ makes $\\phi = \\tan^{-1}(0.50/0.85) = 30.47^\\circ$ above $+x$.\n$$F_{B,\\min} = \\frac{196.2}{0.9862} = 199.0\\,\\text{N}$$\nPerpendicular to $EB$ for counterclockwise rotation is directed upward-left at $90^\\circ - 30.47^\\circ = 59.5^\\circ$ above the $-x$ axis.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.4.*",
       "difficulty": "easy",
       "tags": [
-        "moment-scalar"
+        "moment-about-point",
+        "smallest-force",
+        "2d-moment"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$460\\,\\text{N}\\cdot\\text{m}$ (counterclockwise)",
-          "correct": false
+          "text": "(a) $196.2\\,\\text{N}\\cdot\\text{m}$ cw; (b) $199.0\\,\\text{N}$ at $59.5^\\circ$ above the $-x$ axis",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$140\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
+          "text": "(a) $196.2\\,\\text{N}\\cdot\\text{m}$ cw; (b) $231\\,\\text{N}$ vertically upward",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$460\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
-          "correct": true
+          "text": "(a) $471\\,\\text{N}\\cdot\\text{m}$ cw; (b) $477\\,\\text{N}$ at $59.5^\\circ$ above the $-x$ axis",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$500\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
+          "text": "(a) $196.2\\,\\text{N}\\cdot\\text{m}$ ccw; (b) $199.0\\,\\text{N}$ at $30.5^\\circ$ above the $-x$ axis",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-2",
+      "key": "beer-3-6",
       "type": "mcq",
-      "prompt": "Determine the moment of the force about point $O$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-2.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–2",
-      "solution": "The force acts at $x = 0.4 + 0.3\\cos 45^\\circ$, $y = 0.3\\sin 45^\\circ$ from $O$. Using components $300\\sin 30^\\circ$ (vertical) and $300\\cos 30^\\circ$ (horizontal):\n$$\\circlearrowleft +M_O = (300\\sin 30^\\circ)(0.4 + 0.3\\cos 45^\\circ) - (300\\cos 30^\\circ)(0.3\\sin 45^\\circ) = 36.7\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–2.*",
+      "prompt": "A $300\\text{-N}$ force $\\mathbf{P}$ is applied at point $A$ of the bell crank shown ($OA = 200\\,\\text{mm}$ at $40^\\circ$ above $+x$, $\\mathbf{P}$ at $30^\\circ$ right of $+y$). Determine (a) the moment of $\\mathbf{P}$ about $O$ by resolving it into horizontal and vertical components, and (b) the perpendicular distance from $O$ to the line of action of $\\mathbf{P}$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-6.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.6",
+      "solution": "(a) Coordinates of $A$ relative to $O$: $x_A = 0.200\\cos 40^\\circ = 0.1532\\,\\text{m}$, $y_A = 0.200\\sin 40^\\circ = 0.1286\\,\\text{m}$.\nComponents of $\\mathbf{P}$: $P_x = 300\\sin 30^\\circ = +150.0\\,\\text{N}$, $P_y = 300\\cos 30^\\circ = +259.8\\,\\text{N}$.\nBy Varignon's theorem ($M_O = x_A P_y - y_A P_x$):\n$$M_O = (0.1532)(259.8) - (0.1286)(150.0) = 39.80 - 19.28 = +20.52\\,\\text{N}\\cdot\\text{m} \\approx 20.5\\,\\text{N}\\cdot\\text{m} \\text{ ccw}$$\n(b) Perpendicular distance $d = |M_O|/P = 20.52 / 300 = 0.0684\\,\\text{m} = 68.4\\,\\text{mm}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.6.*",
       "difficulty": "easy",
       "tags": [
-        "moment-scalar"
+        "moment-about-point",
+        "varignon-theorem",
+        "moment-arm"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$36.7\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
+          "text": "(a) $59.1\\,\\text{N}\\cdot\\text{m}$ ccw; (b) $197.0\\,\\text{mm}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$36.7\\,\\text{N}\\cdot\\text{m}$ (counterclockwise)",
+          "text": "(a) $20.5\\,\\text{N}\\cdot\\text{m}$ ccw; (b) $68.4\\,\\text{mm}$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$147\\,\\text{N}\\cdot\\text{m}$ (counterclockwise)",
+          "text": "(a) $20.5\\,\\text{N}\\cdot\\text{m}$ cw; (b) $68.4\\,\\text{mm}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$91.8\\,\\text{N}\\cdot\\text{m}$ (counterclockwise)",
+          "text": "(a) $10.42\\,\\text{N}\\cdot\\text{m}$ ccw; (b) $34.7\\,\\text{mm}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-4",
+      "key": "beer-3-11",
       "type": "mcq",
-      "prompt": "Determine the moment of the force about point $O$. Neglect the thickness of the member.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-4.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–4",
-      "solution": "The force acts at $x = 0.1 + 0.2\\cos 45^\\circ + 0.1 = 0.3414\\,\\text{m}$, $y = 0.2\\sin 45^\\circ = 0.1414\\,\\text{m}$:\n$$\\circlearrowright +M_O = (50\\sin 60^\\circ)(0.3414) - (50\\cos 60^\\circ)(0.1414) = 11.2\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–4.*",
-      "difficulty": "medium",
+      "prompt": "A winch puller $AB$ is used to straighten a fence post $CD$ as shown. Knowing that the tension in cable $BC$ is $1040\\,\\text{N}$ and distance $d = 1.90\\,\\text{m}$, determine the moment about base point $D$ of the force exerted by the cable at $C$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-11.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.11",
+      "solution": "Relative to $D(0, 0)$, the cable runs from $C(0.20,\\,0.875)\\,\\text{m}$ to anchor $E(-1.90,\\,0)\\,\\text{m}$, so $\\overrightarrow{CE} = -2.10\\mathbf{i} - 0.875\\mathbf{j}\\,\\text{m}$ with length $L = \\sqrt{2.10^2 + 0.875^2} = 2.275\\,\\text{m}$.\nForce exerted on post at $C$: $F_x = -1040(2.10/2.275) = -960\\,\\text{N}$, $F_y = -1040(0.875/2.275) = -400\\,\\text{N}$.\nBy transmissibility, sliding $\\mathbf{F}$ to $E(-1.90,\\,0)$ makes $F_x$ pass through $D$ (zero moment), leaving:\n$$M_D = (-1.90)(-400) = +760\\,\\text{N}\\cdot\\text{m} \\text{ counterclockwise}$$\n(Check at $C$: $M_D = (0.20)(-400) - (0.875)(-960) = -80 + 840 = +760\\,\\text{N}\\cdot\\text{m}$ ccw.)\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.11.*",
+      "difficulty": "easy",
       "tags": [
-        "moment-scalar"
+        "moment-about-point",
+        "transmissibility",
+        "varignon-theorem"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$11.2\\,\\text{N}\\cdot\\text{m}$ (counterclockwise)",
+          "text": "$920\\,\\text{N}\\cdot\\text{m}$ counterclockwise",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$18.3\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
+          "text": "$760\\,\\text{N}\\cdot\\text{m}$ clockwise",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$11.2\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
+          "text": "$760\\,\\text{N}\\cdot\\text{m}$ counterclockwise",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$14.8\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
+          "text": "$840\\,\\text{N}\\cdot\\text{m}$ counterclockwise",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-5",
+      "key": "beer-3-37",
       "type": "mcq",
-      "prompt": "Determine the moment of the force about point $O$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-5.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–5",
-      "solution": "Resolve the 600-lb force into components perpendicular and parallel to the member (the force makes $50^\\circ$ with the member axis):\n$$\\circlearrowleft +M_O = 600\\sin 50^\\circ(5) + 600\\cos 50^\\circ(0.5) = 2298 + 192.8 = 2491\\,\\text{lb}\\cdot\\text{ft} = 2.49\\,\\text{kip}\\cdot\\text{ft}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–5.*",
-      "difficulty": "medium",
+      "prompt": "Consider the volleyball net post supported by guy wires $AB$, $AC$, and $AD$ anchored to the ground as shown ($A$ is $8\\,\\text{ft}$ above the origin). Determine the angle formed by guy wires $AB$ and $AC$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-37.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.37",
+      "solution": "From the coordinate axes at the base of post $A$: $A(0,\\,8,\\,0)\\,\\text{ft}$, $B(-6.5,\\,0,\\,2)\\,\\text{ft}$, and $C(0,\\,0,\\,6)\\,\\text{ft}$.\nForm vectors from $A$ along both wires:\n$$\\overrightarrow{AB} = -6.5\\mathbf{i} - 8\\mathbf{j} + 2\\mathbf{k}\\,\\text{ft}, \\qquad |\\overrightarrow{AB}| = \\sqrt{6.5^2 + 8^2 + 2^2} = 10.50\\,\\text{ft}$$\n$$\\overrightarrow{AC} = -8\\mathbf{j} + 6\\mathbf{k}\\,\\text{ft}, \\qquad |\\overrightarrow{AC}| = \\sqrt{8^2 + 6^2} = 10.00\\,\\text{ft}$$\nApply the dot product:\n$$\\cos\\theta = \\frac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{|\\overrightarrow{AB}|\\,|\\overrightarrow{AC}|} = \\frac{0 + (-8)(-8) + (2)(6)}{(10.50)(10.00)} = \\frac{76}{105.0} = 0.7238 \\implies \\theta = 43.6^\\circ$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.37.*",
+      "difficulty": "easy",
       "tags": [
-        "moment-scalar"
+        "dot-product",
+        "3d-angle"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$2.49\\,\\text{kip}\\cdot\\text{ft}$ (clockwise)",
+          "text": "$38.9^\\circ$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$2.30\\,\\text{kip}\\cdot\\text{ft}$ (counterclockwise)",
+          "text": "$52.4^\\circ$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$3.00\\,\\text{kip}\\cdot\\text{ft}$ (counterclockwise)",
+          "text": "$60.3^\\circ$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$2.49\\,\\text{kip}\\cdot\\text{ft}$ (counterclockwise)",
+          "text": "$43.6^\\circ$",
           "correct": true
         }
       ]
     },
     {
-      "key": "hibbeler-f4-7",
+      "key": "beer-3-74",
       "type": "mcq",
-      "prompt": "Determine the resultant moment produced by the forces about point $O$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-7.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–7",
-      "solution": "$$\\circlearrowleft +(M_R)_O = -600(1) + 500\\left[3 + 2.5\\cos 45^\\circ\\right] - 300\\left[2.5\\sin 45^\\circ\\right]$$\n$$= -600 + 2383.9 - 530.3 = 1254\\,\\text{N}\\cdot\\text{m} = 1.25\\,\\text{kN}\\cdot\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–7.*",
-      "difficulty": "medium",
+      "prompt": "Two parallel, opposite $40\\text{-N}$ forces act at $B$ and $C$ on a lever inclined at $55^\\circ$ to the horizontal as shown ($AB = 390\\,\\text{mm}$, $BC = 270\\,\\text{mm}$, and the forces make a $20^\\circ$ angle with the horizontal). Determine the moment of the couple formed by the two forces.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-74.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.74",
+      "solution": "The lever lies at $55^\\circ$ above the horizontal while the two parallel $40\\text{-N}$ forces lie at $20^\\circ$ to the horizontal. Hence the acute angle between segment $BC$ and the lines of action of the forces is $\\theta = 55^\\circ - 20^\\circ = 35^\\circ$.\nThe perpendicular distance between the two lines of action is:\n$$d = (0.270\\,\\text{m})\\sin 35^\\circ = 0.1549\\,\\text{m}$$\nCouple moment magnitude and sense (the upper force pushes right-up and lower pushes left-down, rotating clockwise):\n$$M = Fd = (40\\,\\text{N})(0.1549\\,\\text{m}) = 6.19\\,\\text{N}\\cdot\\text{m} \\text{ clockwise}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.74.*",
+      "difficulty": "easy",
       "tags": [
-        "resultant-moment"
+        "couple-moment",
+        "2d-couple"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$1.25\\,\\text{kN}\\cdot\\text{m}$ (clockwise)",
-          "correct": false
+          "text": "$6.19\\,\\text{N}\\cdot\\text{m}$ clockwise",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$2.31\\,\\text{kN}\\cdot\\text{m}$ (counterclockwise)",
+          "text": "$6.19\\,\\text{N}\\cdot\\text{m}$ counterclockwise",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$1.25\\,\\text{kN}\\cdot\\text{m}$ (counterclockwise)",
-          "correct": true
+          "text": "$8.85\\,\\text{N}\\cdot\\text{m}$ clockwise",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$0.654\\,\\text{kN}\\cdot\\text{m}$ (counterclockwise)",
+          "text": "$10.80\\,\\text{N}\\cdot\\text{m}$ clockwise",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-10",
+      "key": "beer-3-7",
       "type": "mcq",
-      "prompt": "Determine the moment of force $\\mathbf{F}$ about point $O$. Express the result as a Cartesian vector.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-10.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–10",
-      "solution": "$$\\mathbf{F} = F\\mathbf{u}_{AB} = 500\\left(\\tfrac{4}{5}\\mathbf{i} - \\tfrac{3}{5}\\mathbf{j}\\right) = \\{400\\mathbf{i} - 300\\mathbf{j}\\}\\,\\text{N}$$\nWith $\\mathbf{r}_{OA} = \\{3\\mathbf{j}\\}\\,\\text{m}$:\n$$\\mathbf{M}_O = \\mathbf{r}_{OA}\\times\\mathbf{F} = (3\\mathbf{j})\\times(400\\mathbf{i} - 300\\mathbf{j}) = \\{-1200\\mathbf{k}\\}\\,\\text{N}\\cdot\\text{m}$$\n(The same result follows from $\\mathbf{r}_{OB} = \\{4\\mathbf{i}\\}\\,\\text{m}$: $(4\\mathbf{i})\\times(400\\mathbf{i} - 300\\mathbf{j}) = \\{-1200\\mathbf{k}\\}\\,\\text{N}\\cdot\\text{m}$.)\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–10.*",
+      "prompt": "A $400\\text{-N}$ force $\\mathbf{P}$ is applied at point $A$ of the bell crank shown ($OA = 200\\,\\text{mm}$ at $40^\\circ$ above $+x$, $OB = 120\\,\\text{mm}$ at $48^\\circ$ above $-x$, $\\mathbf{P}$ at $30^\\circ$ right of $+y$). Determine (a) the moment of $\\mathbf{P}$ about $O$, and (b) the magnitude and direction of the smallest force $\\mathbf{Q}$ applied at $B$ that has the same moment about $O$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-6.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.7",
+      "solution": "(a) Force $\\mathbf{P}$ is $60^\\circ$ above $+x$, while arm $OA$ is $40^\\circ$ above $+x$, so the angle between $OA$ and $\\mathbf{P}$ is $60^\\circ - 40^\\circ = 20^\\circ$.\nResolving $\\mathbf{P}$ along and perpendicular to $OA$: $P_{\\perp} = 400\\sin 20^\\circ = 136.81\\,\\text{N}$ (producing ccw rotation):\n$$M_O = (136.81\\,\\text{N})(0.200\\,\\text{m}) = 27.36\\,\\text{N}\\cdot\\text{m} \\approx 27.4\\,\\text{N}\\cdot\\text{m} \\text{ ccw}$$\n(b) For the smallest force $\\mathbf{Q}$ at $B$ creating the same counterclockwise moment about $O$, direct $\\mathbf{Q}$ perpendicular to arm $OB$ (downward-left at $90^\\circ - 48^\\circ = 42^\\circ$ below the $-x$ axis):\n$$Q_{\\min} = \\frac{M_O}{OB} = \\frac{27.36}{0.120} = 228\\,\\text{N} \\text{ at } 42^\\circ \\text{ below the } -x \\text{ axis}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.7.*",
       "difficulty": "medium",
       "tags": [
-        "moment-vector",
+        "moment-about-point",
+        "smallest-force",
+        "non-rectangular-resolution"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $27.4\\,\\text{N}\\cdot\\text{m}$ ccw; (b) $228\\,\\text{N}$ at $48^\\circ$ below the $-x$ axis",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $27.4\\,\\text{N}\\cdot\\text{m}$ ccw; (b) $228\\,\\text{N}$ at $42^\\circ$ below the $-x$ axis",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $75.2\\,\\text{N}\\cdot\\text{m}$ ccw; (b) $626\\,\\text{N}$ at $42^\\circ$ below the $-x$ axis",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $27.4\\,\\text{N}\\cdot\\text{m}$ cw; (b) $228\\,\\text{N}$ at $42^\\circ$ above the $+x$ axis",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-3-12",
+      "type": "mcq",
+      "prompt": "A moment of $960\\,\\text{N}\\cdot\\text{m}$ counterclockwise about base $D$ is required to straighten fence post $CD$ using winch puller $AB$ as shown. If distance $d = 2.80\\,\\text{m}$, determine the tension that must be developed in cable $BC$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-11.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.12",
+      "solution": "With $d = 2.80\\,\\text{m}$, the horizontal span from $C$ to anchor $E$ is $2.80 + 0.20 = 3.00\\,\\text{m}$ and the vertical drop is $0.875\\,\\text{m}$, so cable length is:\n$$L = \\sqrt{3.00^2 + 0.875^2} = \\sqrt{9.765625} = 3.125\\,\\text{m}$$\nBy transmissibility, move the cable tension $T$ to anchor $E(-2.80,\\,0)$ relative to $D$. Its horizontal component passes through $D$, while its downward vertical component $T_y = -T(0.875/3.125)$ has moment arm $2.80\\,\\text{m}$:\n$$M_D = (2.80)\\left(\\frac{0.875}{3.125}\\,T\\right) = 0.784\\,T = 960\\,\\text{N}\\cdot\\text{m} \\implies T = \\frac{960}{0.784} = 1224\\,\\text{N}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.12.*",
+      "difficulty": "medium",
+      "tags": [
+        "moment-about-point",
+        "transmissibility"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$1097\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$1143\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$1224\\,\\text{N}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$1314\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-3-24",
+      "type": "mcq",
+      "prompt": "A precast concrete wall section is temporarily held by two cables as shown ($B$ is at $(2.5,\\,2,\\,0)\\,\\text{m}$ and anchor $D$ is $1\\,\\text{m}$ to the left of $C$ along $-x$ and $2\\,\\text{m}$ forward along $+z$). Knowing that the tension in cable $BD$ is $900\\,\\text{N}$, determine the moment vector $\\mathbf{M}_O$ about origin $O$ of the force exerted by the cable at $B$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-24.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.24",
+      "solution": "Coordinates: $B(2.5,\\,2,\\,0)\\,\\text{m}$ and $D(1.5,\\,0,\\,2)\\,\\text{m}$. Form $\\overrightarrow{BD} = -1.0\\mathbf{i} - 2.0\\mathbf{j} + 2.0\\mathbf{k}\\,\\text{m}$, whose length is $d_{BD} = \\sqrt{(-1)^2 + (-2)^2 + 2^2} = 3.0\\,\\text{m}$.\nExpress the cable force at $B$:\n$$\\mathbf{F} = \\frac{900}{3.0}(-1\\mathbf{i} - 2\\mathbf{j} + 2\\mathbf{k}) = -300\\mathbf{i} - 600\\mathbf{j} + 600\\mathbf{k}\\,\\text{N}$$\nCompute $\\mathbf{M}_O = \\mathbf{r}_B \\times \\mathbf{F}$:\n$$\\mathbf{M}_O = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 2.5 & 2.0 & 0 \\\\ -300 & -600 & 600 \\end{vmatrix} = (1200\\,\\text{N}\\cdot\\text{m})\\mathbf{i} - (1500\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (900\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.24.*",
+      "difficulty": "medium",
+      "tags": [
+        "3d-moment",
         "cross-product"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\mathbf{M}_O = \\{1200\\mathbf{k}\\}\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$-(1200\\,\\text{N}\\cdot\\text{m})\\mathbf{i} + (1500\\,\\text{N}\\cdot\\text{m})\\mathbf{j} + (900\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$\\mathbf{M}_O = \\{-1200\\mathbf{k}\\}\\,\\text{N}\\cdot\\text{m}$",
-          "correct": true
+          "text": "$(1200\\,\\text{N}\\cdot\\text{m})\\mathbf{i} + (1500\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (900\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
+          "correct": false
         },
         {
           "label": "C",
-          "text": "$\\mathbf{M}_O = \\{-1500\\mathbf{k}\\}\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$(1200\\,\\text{N}\\cdot\\text{m})\\mathbf{i} - (1500\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (2100\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$\\mathbf{M}_O = \\{-900\\mathbf{i} + 1200\\mathbf{j}\\}\\,\\text{N}\\cdot\\text{m}$",
-          "correct": false
+          "text": "$(1200\\,\\text{N}\\cdot\\text{m})\\mathbf{i} - (1500\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (900\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
+          "correct": true
         }
       ]
     },
     {
-      "key": "hibbeler-f4-13",
+      "key": "beer-3-25",
       "type": "mcq",
-      "prompt": "Determine the magnitude of the moment of the force $\\mathbf{F} = \\{300\\mathbf{i} - 200\\mathbf{j} + 150\\mathbf{k}\\}\\,\\text{N}$ about the $x$ axis.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-13.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–13",
-      "solution": "With $\\mathbf{r}_{OB} = \\{0.3\\mathbf{i} + 0.4\\mathbf{j} - 0.2\\mathbf{k}\\}\\,\\text{m}$:\n$$M_x = \\mathbf{i}\\cdot(\\mathbf{r}_{OB}\\times\\mathbf{F}) = \\begin{vmatrix} 1 & 0 & 0 \\\\ 0.3 & 0.4 & -0.2 \\\\ 300 & -200 & 150 \\end{vmatrix} = 0.4(150) - (-0.2)(-200) = 20\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–13.*",
+      "prompt": "A $200\\text{-N}$ force lying in a plane parallel to the $yz$ plane is applied at $C$ to bracket $ABC$ as shown. Determine the moment vector $\\mathbf{M}_A$ of the force about bolt $A$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-25.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.25",
+      "solution": "From the bracket dimensions, point $C$ relative to $A$ is $\\mathbf{r}_{C/A} = (0.060\\,\\text{m})\\mathbf{i} + (0.075\\,\\text{m})\\mathbf{j}$ (since $y_{C/A} = 50 + 25 = 75\\,\\text{mm}$).\nThe $200\\text{-N}$ force lies parallel to the $yz$ plane, directed downward and toward $+z$ at $30^\\circ$ from the vertical:\n$$\\mathbf{F} = -(200\\cos 30^\\circ)\\mathbf{j} + (200\\sin 30^\\circ)\\mathbf{k} = -(173.2\\,\\text{N})\\mathbf{j} + (100.0\\,\\text{N})\\mathbf{k}$$\nEvaluate $\\mathbf{M}_A = \\mathbf{r}_{C/A} \\times \\mathbf{F}$:\n$$\\mathbf{M}_A = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 0.060 & 0.075 & 0 \\\\ 0 & -173.2 & 100.0 \\end{vmatrix} = (7.50\\,\\text{N}\\cdot\\text{m})\\mathbf{i} - (6.00\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (10.39\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.25.*",
       "difficulty": "medium",
       "tags": [
-        "moment-about-axis",
-        "triple-product"
+        "3d-moment",
+        "cross-product"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$80\\,\\text{N}\\cdot\\text{m}$",
-          "correct": false
+          "text": "$(7.50\\,\\text{N}\\cdot\\text{m})\\mathbf{i} - (6.00\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (10.39\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$140\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$-(7.50\\,\\text{N}\\cdot\\text{m})\\mathbf{i} + (6.00\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (10.39\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$60\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$(5.00\\,\\text{N}\\cdot\\text{m})\\mathbf{i} - (6.00\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (10.39\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$20\\,\\text{N}\\cdot\\text{m}$",
-          "correct": true
+          "text": "$(12.99\\,\\text{N}\\cdot\\text{m})\\mathbf{i} - (10.39\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (6.00\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
+          "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-19",
+      "key": "beer-3-32",
       "type": "mcq",
-      "prompt": "Determine the resultant couple moment acting on the beam.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-19.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–19",
-      "solution": "Sum the moments of all forces about $A$ (the result is the same about any point because the forces form couples):\n$$\\circlearrowright +(M_C)_R = 400(3) - 400(5) + 300(5) + 200(0.2) = 740\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–19.*",
+      "prompt": "For the precast concrete wall section shown (with $B$ at $(2.5,\\,2,\\,0)\\,\\text{m}$ and $D$ at $(1.5,\\,0,\\,2)\\,\\text{m}$), determine the perpendicular distance from origin $O$ to cable $BD$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-24.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.32",
+      "solution": "Assign a unit force (or $F = 900\\,\\text{N}$ from Prob. 3.24) along $\\overrightarrow{BD} = -1\\mathbf{i} - 2\\mathbf{j} + 2\\mathbf{k}\\,\\text{m}$ ($d_{BD} = 3\\,\\text{m}$). The unit vector along $BD$ is $\\boldsymbol{\\lambda}_{BD} = (-\\mathbf{i} - 2\\mathbf{j} + 2\\mathbf{k})/3$.\nSince $M_O = F d = |\\mathbf{r}_B \\times \\mathbf{F}|$, the perpendicular distance is $d = |\\mathbf{r}_B \\times \\boldsymbol{\\lambda}_{BD}|$:\n$$\\mathbf{r}_B \\times \\boldsymbol{\\lambda}_{BD} = \\frac{1}{3}\\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 2.5 & 2.0 & 0 \\\\ -1 & -2 & 2 \\end{vmatrix} = \\frac{4\\mathbf{i} - 5\\mathbf{j} - 3\\mathbf{k}}{3}\\,\\text{m}$$\n$$d = \\frac{\\sqrt{4^2 + (-5)^2 + (-3)^2}}{3} = \\frac{\\sqrt{50}}{3} = 2.36\\,\\text{m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.32.*",
       "difficulty": "medium",
       "tags": [
-        "couple-moment"
+        "3d-moment",
+        "perpendicular-distance",
+        "cross-product"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$740\\,\\text{N}\\cdot\\text{m}$ (counterclockwise)",
+          "text": "$1.491\\,\\text{m}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$1540\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$740\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
+          "text": "$2.36\\,\\text{m}$",
           "correct": true
         },
         {
+          "label": "C",
+          "text": "$2.83\\,\\text{m}$",
+          "correct": false
+        },
+        {
           "label": "D",
-          "text": "$660\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
+          "text": "$2.12\\,\\text{m}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-20",
+      "key": "beer-3-43",
       "type": "mcq",
-      "prompt": "Determine the resultant couple moment acting on the triangular plate.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-20.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–20",
-      "solution": "Each pair of equal, opposite forces is a couple whose arm is the 4-ft height between their lines of action:\n$$\\circlearrowleft +(M_C)_R = 300(4) + 200(4) + 150(4) = 2600\\,\\text{lb}\\cdot\\text{ft}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–20.*",
-      "difficulty": "easy",
-      "tags": [
-        "couple-moment"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$2600\\,\\text{lb}\\cdot\\text{ft}$ (clockwise)",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$1400\\,\\text{lb}\\cdot\\text{ft}$ (counterclockwise)",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$2600\\,\\text{lb}\\cdot\\text{ft}$ (counterclockwise)",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$3200\\,\\text{lb}\\cdot\\text{ft}$ (counterclockwise)",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f4-22",
-      "type": "mcq",
-      "prompt": "Determine the couple moment acting on the beam.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-22.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–22",
-      "solution": "Resolve each 10-kN force into $\\tfrac{3}{5}(10) = 6\\,\\text{kN}$ horizontal and $\\tfrac{4}{5}(10) = 8\\,\\text{kN}$ vertical. The horizontal components are 2 m apart and the vertical ones 4 m apart:\n$$\\circlearrowleft +M_C = 6(2) - 8(4) = -20\\,\\text{kN}\\cdot\\text{m} = 20\\,\\text{kN}\\cdot\\text{m}\\ \\text{clockwise}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–22.*",
+      "prompt": "Ropes $AB$ and $BC$ support a tent and are attached to an inclined stake $BD$ at $B$ as shown. If the tension in rope $AB$ is $540\\,\\text{N}$, determine (a) the angle between rope $AB$ and the stake $BD$, and (b) the scalar projection on the stake of the force exerted by rope $AB$ at $B$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-43.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.43",
+      "solution": "From the tent dimensions: $B(0,\\,0,\\,3)\\,\\text{m}$ and $A(-1.5,\\,3,\\,0)\\,\\text{m}$, giving $\\overrightarrow{BA} = -1.5\\mathbf{i} + 3.0\\mathbf{j} - 3.0\\mathbf{k}\\,\\text{m}$ with length $d_{BA} = \\sqrt{1.5^2 + 3^2 + 3^2} = 4.50\\,\\text{m}$.\nFrom the detail of the stake at $B$: $\\overrightarrow{BD} = -0.16\\mathbf{i} + 0.38\\mathbf{j} + 0.08\\mathbf{k}\\,\\text{m}$ with length $d_{BD} = \\sqrt{0.16^2 + 0.38^2 + 0.08^2} = 0.420\\,\\text{m}$.\n(a) Angle $\\theta$ between $\\overrightarrow{BA}$ and $\\overrightarrow{BD}$:\n$$\\cos\\theta = \\frac{(-1.5)(-0.16) + (3.0)(0.38) + (-3.0)(0.08)}{(4.50)(0.420)} = \\frac{0.24 + 1.14 - 0.24}{1.890} = 0.6032 \\implies \\theta = 52.9^\\circ$$\n(b) Projection of the $540\\text{-N}$ force onto the stake:\n$$F_{BD} = (540\\,\\text{N})\\cos 52.9^\\circ = 540(0.6032) = 326\\,\\text{N}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.43.*",
       "difficulty": "medium",
       "tags": [
-        "couple-moment"
+        "dot-product",
+        "force-projection",
+        "3d-angle"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$20\\,\\text{kN}\\cdot\\text{m}$ (clockwise)",
-          "correct": true
+          "text": "(a) $37.1^\\circ$; (b) $431\\,\\text{N}$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$20\\,\\text{kN}\\cdot\\text{m}$ (counterclockwise)",
+          "text": "(a) $65.4^\\circ$; (b) $225\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$52\\,\\text{kN}\\cdot\\text{m}$ (clockwise)",
-          "correct": false
+          "text": "(a) $52.9^\\circ$; (b) $326\\,\\text{N}$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$40\\,\\text{kN}\\cdot\\text{m}$ (clockwise)",
+          "text": "(a) $52.9^\\circ$; (b) $431\\,\\text{N}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-25",
+      "key": "beer-3-47",
       "type": "mcq",
-      "prompt": "Replace the loading system by an equivalent resultant force and couple moment acting at point $A$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-25.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–25",
-      "solution": "$$\\xleftarrow{+} (F_R)_x = 200 - \\tfrac{3}{5}(100) = 140\\,\\text{lb},\\qquad +\\downarrow (F_R)_y = 150 - \\tfrac{4}{5}(100) = 70\\,\\text{lb}$$\n$$F_R = \\sqrt{140^2 + 70^2} = 157\\,\\text{lb},\\qquad \\theta = \\tan^{-1}\\frac{70}{140} = 26.6^\\circ$$\n$$\\circlearrowright +(M_R)_A = \\tfrac{3}{5}(100)(4) - \\tfrac{4}{5}(100)(6) + 150(3) = 210\\,\\text{lb}\\cdot\\text{ft}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–25.*",
+      "prompt": "Knowing that the tension in cable $AB$ is $570\\,\\text{N}$, determine the moments $M_x$, $M_y$, and $M_z$ about each of the coordinate axes of the force exerted by cable $AB$ on the rectangular plate at $B$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-47.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.47",
+      "solution": "Coordinates: $B(0.90,\\,0,\\,0)\\,\\text{m}$ and $A(0,\\,0.60,\\,0.36)\\,\\text{m}$. Form $\\overrightarrow{BA} = -0.90\\mathbf{i} + 0.60\\mathbf{j} + 0.36\\mathbf{k}\\,\\text{m}$, with $d_{BA} = \\sqrt{0.90^2 + 0.60^2 + 0.36^2} = 1.14\\,\\text{m}$.\nForce exerted on plate at $B$:\n$$\\mathbf{F} = \\frac{570}{1.14}(-0.90\\mathbf{i} + 0.60\\mathbf{j} + 0.36\\mathbf{k}) = -450\\mathbf{i} + 300\\mathbf{j} + 180\\mathbf{k}\\,\\text{N}$$\nCompute $\\mathbf{M}_O = \\mathbf{r}_B \\times \\mathbf{F} = (0.90\\mathbf{i}) \\times (-450\\mathbf{i} + 300\\mathbf{j} + 180\\mathbf{k})$:\n$$M_x = 0, \\qquad M_y = -(0.90)(180) = -162.0\\,\\text{N}\\cdot\\text{m}, \\qquad M_z = +(0.90)(300) = +270\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.47.*",
       "difficulty": "medium",
       "tags": [
-        "equivalent-system"
+        "moment-about-axes",
+        "3d-moment"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_R = 157\\,\\text{lb}$ at $26.6^\\circ$ below the $-x$ direction; $(M_R)_A = 690\\,\\text{lb}\\cdot\\text{ft}$ (clockwise)",
+          "text": "$M_x = 0,\\; M_y = +162.0\\,\\text{N}\\cdot\\text{m},\\; M_z = -270\\,\\text{N}\\cdot\\text{m}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$F_R = 157\\,\\text{lb}$ at $26.6^\\circ$ below the $-x$ direction; $(M_R)_A = 210\\,\\text{lb}\\cdot\\text{ft}$ (clockwise)",
-          "correct": true
+          "text": "$M_x = 162.0\\,\\text{N}\\cdot\\text{m},\\; M_y = 0,\\; M_z = 270\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
         },
         {
           "label": "C",
-          "text": "$F_R = 250\\,\\text{lb}$ at $36.9^\\circ$ below the $-x$ direction; $(M_R)_A = 210\\,\\text{lb}\\cdot\\text{ft}$ (clockwise)",
+          "text": "$M_x = 0,\\; M_y = -270\\,\\text{N}\\cdot\\text{m},\\; M_z = +162.0\\,\\text{N}\\cdot\\text{m}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F_R = 157\\,\\text{lb}$ at $63.4^\\circ$ below the $-x$ direction; $(M_R)_A = 210\\,\\text{lb}\\cdot\\text{ft}$ (counterclockwise)",
-          "correct": false
+          "text": "$M_x = 0,\\; M_y = -162.0\\,\\text{N}\\cdot\\text{m},\\; M_z = +270\\,\\text{N}\\cdot\\text{m}$",
+          "correct": true
         }
       ]
     },
     {
-      "key": "hibbeler-f4-27",
+      "key": "beer-3-54",
       "type": "mcq",
-      "prompt": "Replace the loading system by an equivalent resultant force and couple moment acting at point $A$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-27.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–27",
-      "solution": "$$\\xrightarrow{+} (F_R)_x = 900\\sin 30^\\circ = 450\\,\\text{N},\\qquad +\\uparrow (F_R)_y = -900\\cos 30^\\circ - 300 = -1079.4\\,\\text{N}$$\n$$F_R = \\sqrt{450^2 + 1079.4^2} = 1.17\\,\\text{kN},\\qquad \\theta = \\tan^{-1}\\frac{1079.4}{450} = 67.4^\\circ$$\n$$\\circlearrowleft +(M_R)_A = 300 - 900\\cos 30^\\circ(0.75) - 300(2.25) = -960\\,\\text{N}\\cdot\\text{m}$$\nSo $(M_R)_A = 960\\,\\text{N}\\cdot\\text{m}$ clockwise (the free couple moment is the same about every point).\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–27.*",
+      "prompt": "A single force $\\mathbf{P}$ acts at end $C$ of the crank in a direction perpendicular to handle $BC$ (so $P_x = 0$). Knowing that $\\theta = 65^\\circ$, $M_y = -15\\,\\text{N}\\cdot\\text{m}$, and $M_z = -36\\,\\text{N}\\cdot\\text{m}$, determine the moment $M_x$ of $\\mathbf{P}$ about the $x$ axis.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-54.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.54",
+      "solution": "Coordinates of $C$: $x_C = 0.150 + 0.100 = 0.250\\,\\text{m}$, $y_C = 0.200\\sin 65^\\circ = 0.18126\\,\\text{m}$, $z_C = 0.200\\cos 65^\\circ = 0.08452\\,\\text{m}$.\nBecause $\\mathbf{P} \\perp BC$ (which is parallel to the $x$ axis), $P_x = 0$. Therefore $\\mathbf{M}_O = \\mathbf{r}_C \\times \\mathbf{P}$ gives:\n$$M_y = -x_C P_z = -15 \\implies P_z = \\frac{15}{0.250} = +60.0\\,\\text{N}$$\n$$M_z = x_C P_y = -36 \\implies P_y = \\frac{-36}{0.250} = -144.0\\,\\text{N}$$\nNow compute the torque $M_x$ about the shaft ($x$) axis:\n$$M_x = y_C P_z - z_C P_y = (0.18126)(60.0) - (0.08452)(-144.0) = 10.88 + 12.17 = 23.0\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.54.*",
       "difficulty": "medium",
       "tags": [
-        "equivalent-system"
+        "moment-about-axes",
+        "3d-moment",
+        "inverse-problem"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_R = 1.17\\,\\text{kN}$ at $67.4^\\circ$ below $+x$; $(M_R)_A = 1.56\\,\\text{kN}\\cdot\\text{m}$ (clockwise)",
-          "correct": false
+          "text": "$M_x = 23.0\\,\\text{N}\\cdot\\text{m}$",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$F_R = 1.20\\,\\text{kN}$ at $90^\\circ$ below $+x$; $(M_R)_A = 960\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
+          "text": "$M_x = -1.29\\,\\text{N}\\cdot\\text{m}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$F_R = 1.17\\,\\text{kN}$ at $22.6^\\circ$ below $+x$; $(M_R)_A = 960\\,\\text{N}\\cdot\\text{m}$ (counterclockwise)",
+          "text": "$M_x = 31.2\\,\\text{N}\\cdot\\text{m}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F_R = 1.17\\,\\text{kN}$ at $67.4^\\circ$ below $+x$; $(M_R)_A = 960\\,\\text{N}\\cdot\\text{m}$ (clockwise)",
-          "correct": true
+          "text": "$M_x = 18.4\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-28",
+      "key": "beer-3-80",
       "type": "mcq",
-      "prompt": "Replace the loading system by an equivalent resultant force and couple moment acting at point $A$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-28.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–28",
-      "solution": "$$\\xrightarrow{+} (F_R)_x = 150\\left(\\tfrac{3}{5}\\right) + 50 - 100\\left(\\tfrac{4}{5}\\right) = 60\\,\\text{lb}$$\n$$+\\uparrow (F_R)_y = -150\\left(\\tfrac{4}{5}\\right) - 100\\left(\\tfrac{3}{5}\\right) = -180\\,\\text{lb}$$\n$$F_R = \\sqrt{60^2 + 180^2} = 190\\,\\text{lb},\\qquad \\theta = \\tan^{-1}\\frac{180}{60} = 71.6^\\circ$$\n$$\\circlearrowleft +(M_R)_A = 100\\left(\\tfrac{4}{5}\\right)(1) - 100\\left(\\tfrac{3}{5}\\right)(6) - 150\\left(\\tfrac{4}{5}\\right)(3) = -640\\,\\text{lb}\\cdot\\text{ft}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–28.*",
+      "prompt": "In a manufacturing operation, three holes are drilled simultaneously perpendicular to the faces of the workpiece shown, applying drill couples of $1.5\\,\\text{N}\\cdot\\text{m}$ (front $20^\\circ$ face), $1.5\\,\\text{N}\\cdot\\text{m}$ (top horizontal face), and $1.75\\,\\text{N}\\cdot\\text{m}$ (back $25^\\circ$ face). Replace the three couples with a single equivalent couple, specifying its magnitude and coordinate direction angles.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-80.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.80",
+      "solution": "By the right-hand rule, each clockwise drill couple points **into** its workpiece face (all lie in the $yz$ plane, so $M_x = 0$):\n- Top horizontal face: $\\mathbf{M}_1 = -(1.50\\,\\text{N}\\cdot\\text{m})\\mathbf{j}$.\n- Front $20^\\circ$ face: $\\mathbf{M}_2 = -(1.50\\cos 20^\\circ)\\mathbf{j} - (1.50\\sin 20^\\circ)\\mathbf{k} = -1.4095\\mathbf{j} - 0.5130\\mathbf{k}\\,\\text{N}\\cdot\\text{m}$.\n- Back $25^\\circ$ face: $\\mathbf{M}_3 = -(1.75\\cos 25^\\circ)\\mathbf{j} + (1.75\\sin 25^\\circ)\\mathbf{k} = -1.5860\\mathbf{j} + 0.7396\\mathbf{k}\\,\\text{N}\\cdot\\text{m}$.\nSum the free couple vectors:\n$$\\mathbf{M} = -(4.496\\,\\text{N}\\cdot\\text{m})\\mathbf{j} + (0.2266\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$$\nMagnitude and direction angles:\n$$M = \\sqrt{(-4.496)^2 + 0.2266^2} = 4.50\\,\\text{N}\\cdot\\text{m}$$\n$$\\theta_x = 90.0^\\circ, \\qquad \\theta_y = \\cos^{-1}\\left(\\frac{-4.496}{4.501}\\right) = 177.1^\\circ, \\qquad \\theta_z = \\cos^{-1}\\left(\\frac{0.2266}{4.501}\\right) = 87.1^\\circ$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.80.*",
       "difficulty": "medium",
       "tags": [
-        "equivalent-system"
+        "3d-couples",
+        "couple-addition"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_R = 190\\,\\text{lb}$ at $18.4^\\circ$ below $+x$; $(M_R)_A = 640\\,\\text{lb}\\cdot\\text{ft}$ (clockwise)",
+          "text": "$M = 4.75\\,\\text{N}\\cdot\\text{m}$; $\\theta_x = 90.0^\\circ,\\; \\theta_y = 180.0^\\circ,\\; \\theta_z = 90.0^\\circ$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$F_R = 190\\,\\text{lb}$ at $71.6^\\circ$ below $+x$; $(M_R)_A = 640\\,\\text{lb}\\cdot\\text{ft}$ (clockwise)",
+          "text": "$M = 4.50\\,\\text{N}\\cdot\\text{m}$; $\\theta_x = 90.0^\\circ,\\; \\theta_y = 177.1^\\circ,\\; \\theta_z = 87.1^\\circ$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$F_R = 190\\,\\text{lb}$ at $71.6^\\circ$ below $+x$; $(M_R)_A = 340\\,\\text{lb}\\cdot\\text{ft}$ (counterclockwise)",
+          "text": "$M = 4.50\\,\\text{N}\\cdot\\text{m}$; $\\theta_x = 90.0^\\circ,\\; \\theta_y = 2.9^\\circ,\\; \\theta_z = 92.9^\\circ$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F_R = 300\\,\\text{lb}$ at $53.1^\\circ$ below $+x$; $(M_R)_A = 640\\,\\text{lb}\\cdot\\text{ft}$ (clockwise)",
+          "text": "$M = 4.67\\,\\text{N}\\cdot\\text{m}$; $\\theta_x = 90.0^\\circ,\\; \\theta_y = 164.4^\\circ,\\; \\theta_z = 74.4^\\circ$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-31",
+      "key": "beer-3-83",
       "type": "mcq",
-      "prompt": "Replace the loading system by an equivalent resultant force and specify where the resultant's line of action intersects the beam measured from $O$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-31.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–31",
-      "solution": "$$+\\downarrow F_R = 500 + 250 + 500 = 1250\\,\\text{lb}$$\n$$\\circlearrowright\\; F_R\\,x = \\Sigma M_O:\\quad 1250x = 500(3) + 250(6) + 500(9) \\Rightarrow x = 6\\,\\text{ft}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–31.*",
-      "difficulty": "easy",
+      "prompt": "Force $\\mathbf{P}$ of magnitude $250\\,\\text{N}$ is applied at end $C$ of a $500\\text{-mm}$ rod $AC$ attached to a bracket at $A$ and $B$ ($AB = 200\\,\\text{mm}$, $BC = 300\\,\\text{mm}$). Assuming $\\alpha = 30^\\circ$ and $\\beta = 60^\\circ$, replace $\\mathbf{P}$ with (a) an equivalent force-couple system at $B$, and (b) an equivalent system formed by two parallel forces applied at $A$ and $B$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-83.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.83",
+      "solution": "Notice that rod $AC$ is at $30^\\circ$ above $+x$ while $\\mathbf{P}$ acts $60^\\circ$ below $+x$, so $\\mathbf{P}$ is **perpendicular** to rod $AC$ ($30^\\circ + 60^\\circ = 90^\\circ$).\n(a) Moving $\\mathbf{P}$ from $C$ to $B$ requires adding couple moment $M_B = (250\\,\\text{N})(0.300\\,\\text{m}) = 75.0\\,\\text{N}\\cdot\\text{m}$ clockwise, with $\\mathbf{F}_B = 250\\,\\text{N}$ at $60.0^\\circ$ below $+x$.\n(b) Replace the $75.0\\,\\text{N}\\cdot\\text{m}$ clockwise couple with two equal and opposite forces perpendicular to $AB$ ($d = 0.200\\,\\text{m}$): $F_c = 75.0 / 0.200 = 375\\,\\text{N}$ (up-left at $A$ and down-right at $B$).\nCombining at $B$ gives $F_B = 250 + 375 = 625\\,\\text{N}$ at $60.0^\\circ$ below $+x$, while at $A$ we have $F_A = 375\\,\\text{N}$ at $60.0^\\circ$ above $-x$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.83.*",
+      "difficulty": "medium",
       "tags": [
+        "force-couple-system",
+        "equivalent-forces"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $F_B = 250\\,\\text{N}$ ($60^\\circ$ below $+x$), $M_B = 125.0\\,\\text{N}\\cdot\\text{m}$ cw; (b) $F_A = 625\\,\\text{N}$ ($60^\\circ$ above $-x$), $F_B = 875\\,\\text{N}$ ($60^\\circ$ below $+x$)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $F_B = 250\\,\\text{N}$ ($60^\\circ$ below $+x$), $M_B = 75.0\\,\\text{N}\\cdot\\text{m}$ cw; (b) $F_A = 375\\,\\text{N}$ ($60^\\circ$ above $-x$), $F_B = 375\\,\\text{N}$ ($60^\\circ$ below $+x$)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $F_B = 250\\,\\text{N}$ ($60^\\circ$ below $+x$), $M_B = 75.0\\,\\text{N}\\cdot\\text{m}$ cw; (b) $F_A = 375\\,\\text{N}$ ($60^\\circ$ above $-x$), $F_B = 625\\,\\text{N}$ ($60^\\circ$ below $+x$)",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $F_B = 250\\,\\text{N}$ ($60^\\circ$ below $+x$), $M_B = 75.0\\,\\text{N}\\cdot\\text{m}$ ccw; (b) $F_A = 125\\,\\text{N}$ ($60^\\circ$ below $+x$), $F_B = 375\\,\\text{N}$ ($60^\\circ$ above $-x$)",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-3-87",
+      "type": "mcq",
+      "prompt": "Three control rods attached to lever $ABC$ (inclined $30^\\circ$ above $+x$, with $AB = 600\\,\\text{mm}$ and $BC = 450\\,\\text{mm}$) exert the forces shown ($90\\,\\text{N}$ at $A$, $90\\,\\text{N}$ and $216\\,\\text{N}$ at $C$). (a) Replace the three forces with an equivalent force-couple system at $B$. (b) Determine the point of application along the lever for the equivalent single force.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-87.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.87",
+      "solution": "(a) The two opposite $90\\text{-N}$ forces form a clockwise couple whose perpendicular component to lever $AC$ ($1.05\\,\\text{m}$) is $90\\cos 20^\\circ = 84.57\\,\\text{N}$:\n$$M_{90} = -(84.57\\,\\text{N})(1.05\\,\\text{m}) = -88.80\\,\\text{N}\\cdot\\text{m}$$\nThe single remaining force is $F = 216\\,\\text{N}$ at $35^\\circ$ above the lever line (i.e., $30^\\circ + 35^\\circ = 65.0^\\circ$ above $+x$). Its component perpendicular to $BC$ is $F_{\\perp} = 216\\sin 35^\\circ = 123.89\\,\\text{N}$, giving counterclockwise moment about $B$:\n$$M_{216} = +(123.89\\,\\text{N})(0.450\\,\\text{m}) = +55.75\\,\\text{N}\\cdot\\text{m}$$\nNet moment at $B$: $M_B = -88.80 + 55.75 = -33.05\\,\\text{N}\\cdot\\text{m} \\approx 33.0\\,\\text{N}\\cdot\\text{m}$ clockwise.\n(b) To eliminate $M_B = 33.05\\,\\text{N}\\cdot\\text{m}$ clockwise using $F_{\\perp} = 123.89\\,\\text{N}$ (acting up-left perpendicular to lever), place $\\mathbf{F}$ along the lever to the **left** of $B$ at distance:\n$$d = \\frac{33.05}{123.89} = 0.2668\\,\\text{m} = 267\\,\\text{mm} \\text{ to the left of } B$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.87.*",
+      "difficulty": "medium",
+      "tags": [
+        "force-couple-system",
         "single-resultant"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_R = 1250\\,\\text{lb}$ (downward), $x = 4.8\\,\\text{ft}$",
+          "text": "(a) $F = 216\\,\\text{N}$ at $65.0^\\circ$ above $+x$, $M_B = 33.0\\,\\text{N}\\cdot\\text{m}$ cw; (b) $267\\,\\text{mm}$ to the right of $B$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$F_R = 1250\\,\\text{lb}$ (downward), $x = 7.5\\,\\text{ft}$",
+          "text": "(a) $F = 216\\,\\text{N}$ at $65.0^\\circ$ above $+x$, $M_B = 144.6\\,\\text{N}\\cdot\\text{m}$ cw; (b) $1167\\,\\text{mm}$ to the left of $B$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$F_R = 1250\\,\\text{lb}$ (downward), $x = 6\\,\\text{ft}$",
-          "correct": true
+          "text": "(a) $F = 216\\,\\text{N}$ at $85.0^\\circ$ above $+x$, $M_B = 33.0\\,\\text{N}\\cdot\\text{m}$ cw; (b) $153\\,\\text{mm}$ to the left of $B$",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$F_R = 1000\\,\\text{lb}$ (downward), $x = 6\\,\\text{ft}$",
+          "text": "(a) $F = 216\\,\\text{N}$ at $65.0^\\circ$ above $+x$, $M_B = 33.0\\,\\text{N}\\cdot\\text{m}$ cw; (b) $267\\,\\text{mm}$ to the left of $B$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-3-96",
+      "type": "mcq",
+      "prompt": "An eccentric compressive $1220\\text{-N}$ force $\\mathbf{P}$ is applied parallel to the $-x$ axis at corner $A$ ($100\\,\\text{mm}$ below $G$ and $60\\,\\text{mm}$ along $-z$ from $G$) of the end face of a cantilever beam. Replace $\\mathbf{P}$ with an equivalent force-couple system at centroid $G$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-96.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.96",
+      "solution": "Express the force and relative position vector from $G$ to $A$:\n$$\\mathbf{F} = -(1220\\,\\text{N})\\mathbf{i}, \\qquad \\mathbf{r}_{A/G} = -(0.100\\,\\text{m})\\mathbf{j} - (0.060\\,\\text{m})\\mathbf{k}$$\nCompute the couple moment $\\mathbf{M}_G = \\mathbf{r}_{A/G} \\times \\mathbf{F}$:\n$$\\mathbf{M}_G = (-0.100\\mathbf{j} - 0.060\\mathbf{k}) \\times (-1220\\mathbf{i}) = (73.2\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (122\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$$\n(Using $\\mathbf{j}\\times\\mathbf{i} = -\\mathbf{k}$ and $\\mathbf{k}\\times\\mathbf{i} = +\\mathbf{j}$.)\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.96.*",
+      "difficulty": "medium",
+      "tags": [
+        "3d-force-couple",
+        "eccentric-loading"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\mathbf{F} = -(1220\\,\\text{N})\\mathbf{i}$; $\\mathbf{M}_G = (73.2\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (122\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$\\mathbf{F} = -(1220\\,\\text{N})\\mathbf{i}$; $\\mathbf{M}_G = -(73.2\\,\\text{N}\\cdot\\text{m})\\mathbf{j} + (122\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\mathbf{F} = -(1220\\,\\text{N})\\mathbf{i}$; $\\mathbf{M}_G = -(122\\,\\text{N}\\cdot\\text{m})\\mathbf{j} + (73.2\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\mathbf{F} = +(1220\\,\\text{N})\\mathbf{i}$; $\\mathbf{M}_G = (73.2\\,\\text{N}\\cdot\\text{m})\\mathbf{j} - (122\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-33",
+      "key": "beer-3-116",
       "type": "mcq",
-      "prompt": "Replace the loading system by an equivalent resultant force and specify where the resultant's line of action intersects the horizontal segment of the member measured from $A$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-33.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–33",
-      "solution": "$$\\xrightarrow{+} (F_R)_x = 15\\left(\\tfrac{4}{5}\\right) = 12\\,\\text{kN},\\qquad +\\uparrow (F_R)_y = -20 + 15\\left(\\tfrac{3}{5}\\right) = -11\\,\\text{kN}$$\n$$F_R = \\sqrt{12^2 + 11^2} = 16.3\\,\\text{kN},\\qquad \\theta = \\tan^{-1}\\frac{11}{12} = 42.5^\\circ$$\nMoments about $A$ (only the vertical component of $F_R$ has a moment when it acts on the horizontal segment):\n$$\\circlearrowleft\\; -11d = -20(2) - 15\\left(\\tfrac{4}{5}\\right)(2) + 15\\left(\\tfrac{3}{5}\\right)(6) \\Rightarrow d = 0.909\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–33.*",
+      "prompt": "Four forces act on a $700\\,\\text{mm} \\times 375\\,\\text{mm}$ rectangular plate as shown ($600\\,\\text{N}$ upward at $C$, $760\\,\\text{N}$ leftward at $E$, $500\\,\\text{N}$ along $DA$ at $A$, and $340\\,\\text{N}$ along $DB$ at $B$). Determine (a) the resultant of these forces, and (b) the two points where its line of action intersects edges $CE$ and $CA$ of the plate.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-116.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.116",
+      "solution": "(a) Slopes: $DA$ is $(-500,\\,+375)$ with $L = 625\\,\\text{mm}$, so $\\mathbf{F}_A = (-400\\mathbf{i} + 300\\mathbf{j})\\,\\text{N}$; $DB$ is $(+200,\\,+375)$ with $L = 425\\,\\text{mm}$, so $\\mathbf{F}_B = (+160\\mathbf{i} + 300\\mathbf{j})\\,\\text{N}$.\nSum all four forces:\n$$R_x = -400 + 160 - 760 = -1000\\,\\text{N}, \\qquad R_y = 600 + 300 + 300 = +1200\\,\\text{N}$$\n$$R = \\sqrt{(-1000)^2 + 1200^2} = 1562\\,\\text{N} \\text{ at } \\theta = \\tan^{-1}\\left(\\frac{1200}{1000}\\right) = 50.2^\\circ \\text{ above the } -x \\text{ axis}$$\n(b) Sum moments about $C(0,0)$ (both $600\\,\\text{N}$ and $760\\,\\text{N}$ pass through $C$):\n$$M_C^R = -(-400)(0.375) + (300)(0.700) - (160)(0.375) = 150 + 210 - 60 = +300\\,\\text{N}\\cdot\\text{m}$$\nLine of action $x R_y - y R_x = M_C^R \\implies 1200x + 1000y = 300$:\n- On edge $CE$ ($y = 0$): $x = 300/1200 = 0.250\\,\\text{m} = 250\\,\\text{mm}$ right of $C$.\n- On edge $CA$ ($x = 0$): $y = 300/1000 = 0.300\\,\\text{m} = 300\\,\\text{mm}$ above $C$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.116.*",
+      "difficulty": "medium",
+      "tags": [
+        "coplanar-reduction",
+        "resultant-line-of-action"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $1562\\,\\text{N}$ at $50.2^\\circ$ above $-x$; (b) $300\\,\\text{mm}$ right of $C$ and $250\\,\\text{mm}$ above $C$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $1562\\,\\text{N}$ at $50.2^\\circ$ above $-x$; (b) $250\\,\\text{mm}$ right of $C$ and $300\\,\\text{mm}$ above $C$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $1308\\,\\text{N}$ at $66.6^\\circ$ above $+x$; (b) $412\\,\\text{mm}$ right of $A$ and $250\\,\\text{mm}$ right of $C$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $1562\\,\\text{N}$ at $39.8^\\circ$ above $-x$; (b) $250\\,\\text{mm}$ right of $C$ and $300\\,\\text{mm}$ above $C$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-3-60",
+      "type": "mcq",
+      "prompt": "Frame $ACD$ is hinged at $A$ and $D$ and is supported by a cable passing through a ring at $B$ and attached to wall hooks $G$ and $H$ as shown. Knowing that the tension in the cable is $450\\,\\text{N}$, determine the moment about diagonal axis $AD$ (directed from $A$ to $D$) of the force exerted on the frame by portion $BG$ of the cable.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-60.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.60",
+      "solution": "Coordinates: $A(0,\\,0,\\,0.75)$, $B(0.50,\\,0,\\,0.75)$, $D(1.00,\\,0,\\,0)$, $G(0,\\,0.925,\\,0.35)\\,\\text{m}$.\nUnit vector along axis $AD$: $\\overrightarrow{AD} = 1.00\\mathbf{i} - 0.75\\mathbf{k}\\,\\text{m}$ ($d_{AD} = 1.25\\,\\text{m}$), so $\\boldsymbol{\\lambda}_{AD} = 0.80\\mathbf{i} - 0.60\\mathbf{k}$.\nForce along $BG$: $\\overrightarrow{BG} = -0.50\\mathbf{i} + 0.925\\mathbf{j} - 0.40\\mathbf{k}\\,\\text{m}$, length $d_{BG} = \\sqrt{0.25 + 0.855625 + 0.16} = 1.125\\,\\text{m}$.\n$$\\mathbf{F}_{BG} = \\frac{450}{1.125}(-0.50\\mathbf{i} + 0.925\\mathbf{j} - 0.40\\mathbf{k}) = -200\\mathbf{i} + 370\\mathbf{j} - 160\\mathbf{k}\\,\\text{N}$$\nChoose $\\mathbf{r}_{B/A} = 0.50\\mathbf{i}\\,\\text{m}$ and evaluate the mixed triple product $M_{AD} = \\boldsymbol{\\lambda}_{AD} \\cdot (\\mathbf{r}_{B/A} \\times \\mathbf{F}_{BG})$:\n$$M_{AD} = \\begin{vmatrix} 0.80 & 0 & -0.60 \\\\ 0.50 & 0 & 0 \\\\ -200 & 370 & -160 \\end{vmatrix} = -0.60(0.50)(370) = -111.0\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.60.*",
       "difficulty": "hard",
       "tags": [
-        "single-resultant"
+        "moment-about-axis",
+        "mixed-triple-product"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_R = 16.3\\,\\text{kN}$ at $42.5^\\circ$ below $+x$; $d = 0.909\\,\\text{m}$",
-          "correct": true
+          "text": "$-138.8\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$F_R = 16.3\\,\\text{kN}$ at $42.5^\\circ$ below $+x$; $d = 3.64\\,\\text{m}$",
+          "text": "$-90.0\\,\\text{N}\\cdot\\text{m}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$F_R = 35.0\\,\\text{kN}$ at $90^\\circ$ below $+x$; $d = 0.909\\,\\text{m}$",
-          "correct": false
+          "text": "$-111.0\\,\\text{N}\\cdot\\text{m}$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$F_R = 16.3\\,\\text{kN}$ at $47.5^\\circ$ below $+x$; $d = 2.18\\,\\text{m}$",
+          "text": "$+111.0\\,\\text{N}\\cdot\\text{m}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-38",
+      "key": "beer-3-97",
       "type": "mcq",
-      "prompt": "Determine the resultant force and specify where it acts on the beam measured from $A$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-38.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–38",
-      "solution": "Triangular part: $\\tfrac{1}{2}(6)(150) = 450\\,\\text{lb}$ acting $\\tfrac{2}{3}(6) = 4\\,\\text{ft}$ from $A$. Uniform part: $8(150) = 1200\\,\\text{lb}$ acting at $6 + 4 = 10\\,\\text{ft}$ from $A$.\n$$F_R = 450 + 1200 = 1650\\,\\text{lb}$$\n$$1650d = 450(4) + 1200(10) \\Rightarrow d = 8.36\\,\\text{ft}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–38.*",
-      "difficulty": "medium",
+      "prompt": "To keep a door closed, a wooden stick is wedged between the floor at $A$ and the doorknob at $B$ as shown. The stick exerts at $B$ a $175\\text{-N}$ force directed along line $AB$ (from $A$ toward $B$). Replace that force with an equivalent force-couple system at upper hinge $C$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-97.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.97",
+      "solution": "With origin $O$ on the floor below the latch edge: $A(-0.100,\\,0,\\,0.594)\\,\\text{m}$, $B(-0.067,\\,0.990,\\,0)\\,\\text{m}$, $C(-0.750,\\,1.850,\\,0)\\,\\text{m}$.\nForm $\\overrightarrow{AB} = +0.033\\mathbf{i} + 0.990\\mathbf{j} - 0.594\\mathbf{k}\\,\\text{m}$, length $d_{AB} = \\sqrt{0.033^2 + 0.990^2 + 0.594^2} = 1.155\\,\\text{m}$.\nForce vector at $B$ (and $C$):\n$$\\mathbf{F}_C = \\frac{175}{1.155}(0.033\\mathbf{i} + 0.990\\mathbf{j} - 0.594\\mathbf{k}) = (5.00\\,\\text{N})\\mathbf{i} + (150.0\\,\\text{N})\\mathbf{j} - (90.0\\,\\text{N})\\mathbf{k}$$\nRelative position $\\mathbf{r}_{B/C} = B - C = +0.683\\mathbf{i} - 0.860\\mathbf{j}\\,\\text{m}$. Compute $\\mathbf{M}_C = \\mathbf{r}_{B/C} \\times \\mathbf{F}$:\n$$\\mathbf{M}_C = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 0.683 & -0.860 & 0 \\\\ 5.00 & 150.0 & -90.0 \\end{vmatrix} = (77.4\\,\\text{N}\\cdot\\text{m})\\mathbf{i} + (61.5\\,\\text{N}\\cdot\\text{m})\\mathbf{j} + (106.8\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.97.*",
+      "difficulty": "hard",
       "tags": [
-        "distributed-load"
+        "3d-force-couple",
+        "cross-product"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_R = 2100\\,\\text{lb}$, $d = 7.00\\,\\text{ft}$",
+          "text": "$\\mathbf{F}_C = -(5.00\\,\\text{N})\\mathbf{i} + (150.0\\,\\text{N})\\mathbf{j} - (90.0\\,\\text{N})\\mathbf{k}$; $\\mathbf{M}_C = (77.4\\mathbf{i} + 61.5\\mathbf{j} + 98.2\\mathbf{k})\\,\\text{N}\\cdot\\text{m}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$F_R = 1650\\,\\text{lb}$, $d = 8.36\\,\\text{ft}$",
-          "correct": true
+          "text": "$\\mathbf{F}_C = (5.00\\,\\text{N})\\mathbf{i} + (150.0\\,\\text{N})\\mathbf{j} - (90.0\\,\\text{N})\\mathbf{k}$; $\\mathbf{M}_C = -(77.4\\mathbf{i} + 61.5\\mathbf{j} + 106.8\\mathbf{k})\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
         },
         {
           "label": "C",
-          "text": "$F_R = 1650\\,\\text{lb}$, $d = 7.00\\,\\text{ft}$",
+          "text": "$\\mathbf{F}_C = (5.00\\,\\text{N})\\mathbf{i} + (150.0\\,\\text{N})\\mathbf{j} - (90.0\\,\\text{N})\\mathbf{k}$; $\\mathbf{M}_C = (77.4\\mathbf{i} - 61.5\\mathbf{j} + 98.2\\mathbf{k})\\,\\text{N}\\cdot\\text{m}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F_R = 1650\\,\\text{lb}$, $d = 9.09\\,\\text{ft}$",
+          "text": "$\\mathbf{F}_C = (5.00\\,\\text{N})\\mathbf{i} + (150.0\\,\\text{N})\\mathbf{j} - (90.0\\,\\text{N})\\mathbf{k}$; $\\mathbf{M}_C = (77.4\\mathbf{i} + 61.5\\mathbf{j} + 106.8\\mathbf{k})\\,\\text{N}\\cdot\\text{m}$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-3-119",
+      "type": "mcq",
+      "prompt": "Four forces parallel to the coordinate axes act on a $60\\text{-mm}$-diameter cylindrical sheet-metal enclosure as shown ($17\\,\\text{N}$ downward at $A$, $12\\,\\text{N}$ downward at $B$, $16\\,\\text{N}$ along $+z$ at $C$, and $21\\,\\text{N}$ along $-x$ at $D$). Replace these four forces with an equivalent force-couple system at point $C$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-119.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.119",
+      "solution": "Cylinder radius is $r = 30\\,\\text{mm} = 0.030\\,\\text{m}$. Coordinates of the four points:\n$C(0,\\,0.030,\\,0.030)$, $D(0.030,\\,0.060,\\,0)$, $A(0,\\,0.140,\\,0)$, $B(0.020,\\,0.140,\\,0)\\,\\text{m}$.\nSum the four forces:\n$$\\mathbf{R} = -(21.0\\,\\text{N})\\mathbf{i} - (29.0\\,\\text{N})\\mathbf{j} + (16.00\\,\\text{N})\\mathbf{k}$$\nCompute $\\mathbf{M}_C^R = \\sum (\\mathbf{r}_{/C} \\times \\mathbf{F})$ (the $16\\text{-N}$ force passes through $C$):\n- $\\mathbf{r}_{D/C} \\times \\mathbf{F}_D = (0.030\\mathbf{i} + 0.030\\mathbf{j} - 0.030\\mathbf{k}) \\times (-21\\mathbf{i}) = +0.630\\mathbf{j} + 0.630\\mathbf{k}\\,\\text{N}\\cdot\\text{m}$\n- $\\mathbf{r}_{A/C} \\times \\mathbf{F}_A = (0.110\\mathbf{j} - 0.030\\mathbf{k}) \\times (-17\\mathbf{j}) = -0.510\\mathbf{i}\\,\\text{N}\\cdot\\text{m}$\n- $\\mathbf{r}_{B/C} \\times \\mathbf{F}_B = (0.020\\mathbf{i} + 0.110\\mathbf{j} - 0.030\\mathbf{k}) \\times (-12\\mathbf{j}) = -0.360\\mathbf{i} - 0.240\\mathbf{k}\\,\\text{N}\\cdot\\text{m}$\nSumming gives $\\mathbf{M}_C^R = -(0.870\\,\\text{N}\\cdot\\text{m})\\mathbf{i} + (0.630\\,\\text{N}\\cdot\\text{m})\\mathbf{j} + (0.390\\,\\text{N}\\cdot\\text{m})\\mathbf{k}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.119.*",
+      "difficulty": "hard",
+      "tags": [
+        "3d-force-couple",
+        "force-system-reduction"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\mathbf{R} = -(21.0\\mathbf{i} + 29.0\\mathbf{j} - 16.00\\mathbf{k})\\,\\text{N}$; $\\mathbf{M}_C^R = (-0.870\\mathbf{i} + 0.630\\mathbf{j} + 0.390\\mathbf{k})\\,\\text{N}\\cdot\\text{m}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$\\mathbf{R} = -(21.0\\mathbf{i} + 29.0\\mathbf{j} - 16.00\\mathbf{k})\\,\\text{N}$; $\\mathbf{M}_C^R = (0.870\\mathbf{i} - 0.630\\mathbf{j} + 0.870\\mathbf{k})\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\mathbf{R} = -(21.0\\mathbf{i} + 29.0\\mathbf{j} + 16.00\\mathbf{k})\\,\\text{N}$; $\\mathbf{M}_C^R = (-0.870\\mathbf{i} + 0.630\\mathbf{j} + 0.390\\mathbf{k})\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$\\mathbf{R} = -(21.0\\mathbf{i} + 29.0\\mathbf{j} - 16.00\\mathbf{k})\\,\\text{N}$; $\\mathbf{M}_C^R = (-0.870\\mathbf{i} + 1.260\\mathbf{j} + 0.870\\mathbf{k})\\,\\text{N}\\cdot\\text{m}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-40",
+      "key": "beer-3-127",
       "type": "mcq",
-      "prompt": "Determine the resultant force and specify where it acts on the beam measured from $A$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-40.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–40",
-      "solution": "Split the 150-to-200 lb/ft load on the first 6 ft into a uniform part $150(6) = 900\\,\\text{lb}$ at 3 ft and a triangular part $\\tfrac{1}{2}(50)(6) = 150\\,\\text{lb}$ at 4 ft; the 500-lb force acts at 9 ft.\n$$F_R = 900 + 150 + 500 = 1550\\,\\text{lb}$$\n$$1550d = 150(4) + 900(3) + 500(9) \\Rightarrow d = 5.03\\,\\text{ft}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–40.*",
-      "difficulty": "medium",
+      "prompt": "Three children are standing on a $5\\,\\text{m} \\times 5\\,\\text{m}$ square raft as shown, with weights $375\\,\\text{N}$ at $A$, $260\\,\\text{N}$ at $B$, and $400\\,\\text{N}$ at $C$. Determine the magnitude and point of application of the single resultant weight (distances from edges $OG$ and $OE$).",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-127.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.127",
+      "solution": "Read each child's $(x, z)$ coordinates from edges $OG$ ($x = 0$) and $OE$ ($z = 0$):\n- $A$: $x_A = 1.00\\,\\text{m}$, $z_A = 5.00 - 2.00 = 3.00\\,\\text{m}$\n- $B$: $x_B = 1.50\\,\\text{m}$, $z_B = 0.50\\,\\text{m}$\n- $C$: $x_C = 5.00 - 0.25 = 4.75\\,\\text{m}$, $z_C = 5.00 - 0.25 = 4.75\\,\\text{m}$\nResultant downward weight:\n$$R = 375 + 260 + 400 = 1035\\,\\text{N}$$\nEquating moments about the $z$ and $x$ axes ($xR = \\sum x_i W_i$, $zR = \\sum z_i W_i$):\n$$x = \\frac{375(1.00) + 260(1.50) + 400(4.75)}{1035} = \\frac{2665}{1035} = 2.57\\,\\text{m} \\text{ from } OG$$\n$$z = \\frac{375(3.00) + 260(0.50) + 400(4.75)}{1035} = \\frac{3155}{1035} = 3.05\\,\\text{m} \\text{ from } OE$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.127.*",
+      "difficulty": "hard",
       "tags": [
-        "distributed-load"
+        "parallel-forces",
+        "3d-resultant"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_R = 1550\\,\\text{lb}$, $d = 5.03\\,\\text{ft}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$F_R = 1700\\,\\text{lb}$, $d = 5.03\\,\\text{ft}$",
+          "text": "$R = 1035\\,\\text{N}$; $2.57\\,\\text{m}$ from $OG$ and $2.69\\,\\text{m}$ from $OE$",
           "correct": false
         },
         {
+          "label": "B",
+          "text": "$R = 1035\\,\\text{N}$; $2.57\\,\\text{m}$ from $OG$ and $3.05\\,\\text{m}$ from $OE$",
+          "correct": true
+        },
+        {
           "label": "C",
-          "text": "$F_R = 1550\\,\\text{lb}$, $d = 4.55\\,\\text{ft}$",
+          "text": "$R = 1035\\,\\text{N}$; $3.05\\,\\text{m}$ from $OG$ and $2.57\\,\\text{m}$ from $OE$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F_R = 1050\\,\\text{lb}$, $d = 3.14\\,\\text{ft}$",
+          "text": "$R = 1035\\,\\text{N}$; $2.42\\,\\text{m}$ from $OG$ and $2.75\\,\\text{m}$ from $OE$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f4-41",
+      "key": "beer-3-137",
       "type": "mcq",
-      "prompt": "Determine the resultant force and specify where it acts on the beam measured from $A$.",
-      "image": "/diagrams/get-207/force-system-resultants-hibbeler-f4-41.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–41",
-      "solution": "Treat the load as a uniform 3 kN/m over the whole 6 m plus a triangle that falls from 3 kN/m to zero over the first 4.5 m:\n$$F_R = \\tfrac{1}{2}(3)(4.5) + 3(6) = 6.75 + 18 = 24.75\\,\\text{kN}$$\n$$24.75d = 6.75(1.5) + 18(3) \\Rightarrow d = 2.59\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F4–41.*",
-      "difficulty": "medium",
+      "prompt": "Two bolts at $A$ and $B$ are tightened by applying the wrenches shown ($80\\,\\text{N}$ and $32\\,\\text{N}\\cdot\\text{m}$ along $-z$ at $A$; $84\\,\\text{N}$ and $30\\,\\text{N}\\cdot\\text{m}$ along $-y$ at $B$). Replace the two wrenches with a single equivalent wrench and determine (a) resultant force $\\mathbf{R}$, (b) pitch $p$, and (c) the point where the wrench axis intersects the $xz$ plane.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-137.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.137",
+      "solution": "(a) Resultant force: $\\mathbf{R} = -(84.0\\,\\text{N})\\mathbf{j} - (80.0\\,\\text{N})\\mathbf{k}$, so $R^2 = 84^2 + 80^2 = 13{,}456\\,\\text{N}^2$.\nReduce to origin $O$ ($\\mathbf{r}_A = 0.4\\mathbf{i} + 0.3\\mathbf{j} + z_A\\mathbf{k}$, $\\mathbf{r}_B = 0.6\\mathbf{i} + y_B\\mathbf{j} + 0.1\\mathbf{k}$):\n$$\\mathbf{M}_O^R = (-30\\mathbf{j} - 32\\mathbf{k}) + (0.4\\mathbf{i}+0.3\\mathbf{j})\\times(-80\\mathbf{k}) + (0.6\\mathbf{i}+0.1\\mathbf{k})\\times(-84\\mathbf{j})$$\n$$\\mathbf{M}_O^R = (-30\\mathbf{j} - 32\\mathbf{k}) + (-24\\mathbf{i} + 32\\mathbf{j}) + (8.4\\mathbf{i} - 50.4\\mathbf{k}) = -15.6\\mathbf{i} + 2.0\\mathbf{j} - 82.4\\mathbf{k}\\,\\text{N}\\cdot\\text{m}$$\n(b) Pitch $p = \\dfrac{\\mathbf{R}\\cdot\\mathbf{M}_O^R}{R^2} = \\dfrac{(-84)(2.0) + (-80)(-82.4)}{13{,}456} = \\dfrac{6424}{13{,}456} = 0.4774\\,\\text{m} \\approx 0.477\\,\\text{m}$.\n(c) Parallel couple $\\mathbf{M}_1 = p\\mathbf{R} = -40.10\\mathbf{j} - 38.19\\mathbf{k}\\,\\text{N}\\cdot\\text{m}$. On the $xz$ plane ($\\mathbf{r} = x\\mathbf{i} + z\\mathbf{k}$), enforce $\\mathbf{M}_1 + \\mathbf{r}\\times\\mathbf{R} = \\mathbf{M}_O^R$:\n$$(84z)\\mathbf{i} + (-40.10 + 80x)\\mathbf{j} + (-38.19 - 84x)\\mathbf{k} = -15.6\\mathbf{i} + 2.0\\mathbf{j} - 82.4\\mathbf{k}$$\nSolving gives $z = -15.6/84 = -0.1857\\,\\text{m}$ and $x = 42.10/80 = 0.526\\,\\text{m}$ ($y = 0$).\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.137.*",
+      "difficulty": "hard",
       "tags": [
-        "distributed-load"
+        "wrench",
+        "pitch",
+        "3d-reduction"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F_R = 27.0\\,\\text{kN}$, $d = 2.59\\,\\text{m}$",
+          "text": "(a) $-(84.0\\mathbf{j} + 80.0\\mathbf{k})\\,\\text{N}$; (b) $p = 0.378\\,\\text{m}$; (c) $x = 0.526\\,\\text{m},\\; y = 0,\\; z = -0.1857\\,\\text{m}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$F_R = 24.75\\,\\text{kN}$, $d = 2.59\\,\\text{m}$",
-          "correct": true
+          "text": "(a) $-(84.0\\mathbf{j} + 80.0\\mathbf{k})\\,\\text{N}$; (b) $p = 0.477\\,\\text{m}$; (c) $x = -0.526\\,\\text{m},\\; y = 0,\\; z = +0.1857\\,\\text{m}$",
+          "correct": false
         },
         {
           "label": "C",
-          "text": "$F_R = 24.75\\,\\text{kN}$, $d = 3.00\\,\\text{m}$",
+          "text": "(a) $-(84.0\\mathbf{j} + 80.0\\mathbf{k})\\,\\text{N}$; (b) $p = 0.477\\,\\text{m}$; (c) $x = 0.526\\,\\text{m},\\; y = 0,\\; z = -0.1857\\,\\text{m}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $-(80.0\\mathbf{j} + 84.0\\mathbf{k})\\,\\text{N}$; (b) $p = 0.477\\,\\text{m}$; (c) $x = 0.1857\\,\\text{m},\\; y = 0,\\; z = -0.526\\,\\text{m}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-3-147",
+      "type": "mcq",
+      "prompt": "(Review) A $300\\text{-N}$ force is applied at lower-left corner $A$ of a $300\\,\\text{mm} \\times 200\\,\\text{mm}$ rectangular plate pinned at $D$ as shown ($D$ is $100\\,\\text{mm}$ right of the left edge on the top border). Determine (a) the moment of the $300\\text{-N}$ force about $D$, and (b) the smallest force applied at corner $B$ that creates the same moment about $D$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-147.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.147",
+      "solution": "(a) Relative to $D(0.100,\\,0.200)\\,\\text{m}$, point $A(0,\\,0)$ has $\\mathbf{r}_{A/D} = -0.100\\mathbf{i} - 0.200\\mathbf{j}\\,\\text{m}$.\nResolve the $300\\text{-N}$ force ($25^\\circ$ above $+x$): $F_x = 300\\cos 25^\\circ = +271.89\\,\\text{N}$, $F_y = 300\\sin 25^\\circ = +126.79\\,\\text{N}$.\n$$M_D = x_{A/D} F_y - y_{A/D} F_x = (-0.100)(126.79) - (-0.200)(271.89) = -12.68 + 54.38 = +41.7\\,\\text{N}\\cdot\\text{m} \\text{ ccw}$$\n(b) Relative to $D$, corner $B(0.300,\\,0)$ lies at $\\mathbf{r}_{B/D} = +0.200\\mathbf{i} - 0.200\\mathbf{j}\\,\\text{m}$ (distance $d_{BD} = 0.200\\sqrt{2} = 0.2828\\,\\text{m}$ at $45^\\circ$ below $+x$).\nThe smallest force at $B$ giving a counterclockwise moment acts perpendicular to $DB$ (at $45.0^\\circ$ above $+x$):\n$$F_{B,\\min} = \\frac{41.70}{0.2828} = 147.4\\,\\text{N} \\text{ at } 45.0^\\circ \\text{ above the } +x \\text{ axis}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.147.*",
+      "difficulty": "hard",
+      "tags": [
+        "moment-about-point",
+        "smallest-force",
+        "review-problem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $67.1\\,\\text{N}\\cdot\\text{m}$ ccw; (b) $237\\,\\text{N}$ at $45.0^\\circ$ above $+x$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $41.7\\,\\text{N}\\cdot\\text{m}$ cw; (b) $147.4\\,\\text{N}$ at $45.0^\\circ$ below $-x$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $41.7\\,\\text{N}\\cdot\\text{m}$ ccw; (b) $208.5\\,\\text{N}$ vertically upward",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F_R = 24.75\\,\\text{kN}$, $d = 2.25\\,\\text{m}$",
+          "text": "(a) $41.7\\,\\text{N}\\cdot\\text{m}$ ccw; (b) $147.4\\,\\text{N}$ at $45.0^\\circ$ above $+x$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-3-151",
+      "type": "mcq",
+      "prompt": "(Review) To lift a heavy crate, a man pulls on rope $AB$ attached to a block and tackle at I-beam hook $B(0,\\,4.8\\,\\text{m},\\,a)$ as shown. Knowing that the moments about the $y$ and $z$ axes of the force exerted at $B$ by rope $AB$ are $M_y = +120\\,\\text{N}\\cdot\\text{m}$ and $M_z = -460\\,\\text{N}\\cdot\\text{m}$, respectively, determine the distance $a$.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-151.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.151",
+      "solution": "Point $B$ lies in the $yz$ plane with position vector $\\mathbf{r}_B = (4.8\\,\\text{m})\\mathbf{j} + a\\mathbf{k}$.\nLet the force exerted by rope $AB$ at $B$ be $\\mathbf{F} = F_x\\mathbf{i} + F_y\\mathbf{j} + F_z\\mathbf{k}$. Compute $\\mathbf{M}_O = \\mathbf{r}_B \\times \\mathbf{F}$:\n$$\\mathbf{M}_O = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 0 & 4.8 & a \\\\ F_x & F_y & F_z \\end{vmatrix} = (4.8 F_z - a F_y)\\mathbf{i} + (a F_x)\\mathbf{j} - (4.8 F_x)\\mathbf{k}$$\nTaking the ratio of $M_y$ and $M_z$ eliminates $F_x$ directly:\n$$\\frac{M_y}{M_z} = \\frac{a F_x}{-4.8 F_x} = -\\frac{a}{4.8} \\implies a = -4.8\\left(\\frac{120}{-460}\\right) = 1.252\\,\\text{m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.151.*",
+      "difficulty": "hard",
+      "tags": [
+        "moment-about-axes",
+        "3d-moment",
+        "review-problem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$a = 1.252\\,\\text{m}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$a = 1.840\\,\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$a = 0.870\\,\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$a = 2.50\\,\\text{m}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-3-156",
+      "type": "mcq",
+      "prompt": "(Review) A $9\\text{-m}$ beam $AB$ carries three downward loads ($1300\\,\\text{N}$ at $A$, $400\\,\\text{N}$ at $x = a$, and $600\\,\\text{N}$ at $x = a + b$) and an upward load $400(a/b)\\,\\text{N}$ at $x = a/2$. Given $b = 1.5\\,\\text{m}$, determine (a) the value of $a$ that maximizes the distance $x$ from support $A$ to the line of action of the single equivalent force, and (b) the magnitude and location of that equivalent force.",
+      "image": "/diagrams/get-207/force-system-resultants-beer-p3-156.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.156",
+      "solution": "With $b = 1.5\\,\\text{m}$, the upward force is $\\frac{800}{3}a\\,\\text{N}$. The downward resultant magnitude is:\n$$R(a) = 1300 + 400 + 600 - \\frac{800}{3}a = 2300 - \\frac{800}{3}a$$\nClockwise moment of all four loads about $A$:\n$$M_A(a) = -\\left(\\frac{800}{3}a\\right)\\left(\\frac{a}{2}\\right) + 400a + 600(a + 1.5) = -\\frac{400}{3}a^2 + 1000a + 900$$\nDistance from $A$: $x(a) = \\dfrac{M_A(a)}{R(a)}$. Setting $\\dfrac{dx}{da} = 0$ gives $M'_A R - M_A R' = 0$:\n$$\\left(-\\frac{800}{3}a + 1000\\right)\\left(2300 - \\frac{800}{3}a\\right) - \\left(-\\frac{400}{3}a^2 + 1000a + 900\\right)\\left(-\\frac{800}{3}\\right) = 0$$\nSimplifying yields $\\frac{320{,}000}{9}a^2 - \\frac{1{,}840{,}000}{3}a + 2{,}540{,}000 = 0 \\implies 32a^2 - 552a + 2286 = 0$.\nThe root inside the beam ($a < 7.5\\,\\text{m}$) is $a = 6.91\\,\\text{m}$. At $a = 6.91\\,\\text{m}$:\n$$R = 2300 - \\frac{800}{3}(6.91) = 458\\,\\text{N} \\downarrow, \\qquad x = \\frac{M_A(6.91)}{458} = 3.16\\,\\text{m} \\text{ to the right of } A$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 3.156.*",
+      "difficulty": "hard",
+      "tags": [
+        "coplanar-reduction",
+        "optimization",
+        "review-problem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $a = 3.75\\,\\text{m}$; (b) $R = 1300\\,\\text{N}$ at $2.13\\,\\text{m}$ right of $A$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $a = 6.91\\,\\text{m}$; (b) $R = 458\\,\\text{N}$ at $3.16\\,\\text{m}$ right of $A$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $a = 6.91\\,\\text{m}$; (b) $R = 458\\,\\text{N}$ at $6.32\\,\\text{m}$ right of $A$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $a = 5.50\\,\\text{m}$; (b) $R = 833\\,\\text{N}$ at $2.84\\,\\text{m}$ right of $A$",
           "correct": false
         }
       ]

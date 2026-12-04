@@ -5,6 +5,7 @@ topicId: "22222222-2222-4222-8222-222222270008"
 courseCode: "GET 207"
 courseSlug: "get-207"
 ccmasRef: "Newton's laws of motion; equations of motion; dynamic equilibrium"
+textbookRef: "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers: Statics & Dynamics, 10th ed., Ch. 12 (§12.1–12.13)"
 outcomes:
   - "State Newton's second law, the linear-momentum form of the law, and work consistently in SI and U.S. customary kinetic units (W = mg, m = W/g)"
   - "Draw a free-body diagram and the equivalent kinetic (ma) diagram and write the equations of motion in rectangular components for single bodies and connected systems"
@@ -21,7 +22,7 @@ Kinematics describes motion without asking what causes it. Kinetics links motion
 
 The chapter has two parts. The first states the second law and the related **linear-momentum** form, reviews the SI and U.S. customary **systems of units**, and shows how to write **equations of motion** in rectangular or in tangential–normal components — or, equivalently, as **dynamic equilibrium** with an inertia vector $-m\mathbf{a}$. The second introduces the **angular momentum** of a particle, the equations of motion in **radial and transverse components**, **motion under a central force** (where angular momentum is conserved), **Newton's law of gravitation**, and their application to **space mechanics** and **Kepler's laws**. The emphasis of this course is on the first part; the second is treated more briefly.
 
-All nine Sample Problems of the chapter are worked below, together with four end-of-section problems solved in full; further problems are listed with the standard answers.
+All nine Sample Problems of the chapter are worked below, together with four end-of-section problems solved in full; further problems are listed with Beer & Johnston 10e answers.
 
 ---
 
@@ -161,7 +162,9 @@ $$
 </RuleBox>
 
 <StepRevealExample
-  title="Block pushed on a rough plane (U.S. units)" figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-1.png"
+  title="Block pushed on a rough plane (U.S. units)"
+  source="Beer & Johnston 10e, Sample Problem 12.1"
+   figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-1.png"
   problem="A $200\text{-lb}$ block rests on a horizontal plane. Find the magnitude of the force $\mathbf{P}$ required to give the block an acceleration of $10\,\text{ft/s}^2$ to the right. The coefficient of kinetic friction between the block and the plane is $\mu_k = 0.25$. ($\mathbf{P}$ acts downward to the right at $30^\circ$ below the horizontal.)"
   steps={[
     "Mass of the block: $m = \\dfrac{W}{g} = \\dfrac{200\\,\\text{lb}}{32.2\\,\\text{ft/s}^2} = 6.21\\,\\text{lb}\\cdot\\text{s}^2/\\text{ft}$.",
@@ -174,7 +177,9 @@ $$
 />
 
 <StepRevealExample
-  title="The same block in SI units" figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-2.png"
+  title="The same block in SI units"
+  source="Beer & Johnston 10e, Sample Problem 12.2"
+   figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-2.png"
   problem="An $80\text{-kg}$ block rests on a horizontal plane. Find the magnitude of the force $\mathbf{P}$ required to give the block an acceleration of $2.5\,\text{m/s}^2$ to the right. The coefficient of kinetic friction between the block and the plane is $\mu_k = 0.25$. ($\mathbf{P}$ acts downward to the right at $30^\circ$ below the horizontal.)"
   steps={[
     "Weight of the block: $W = mg = (80\\,\\text{kg})(9.81\\,\\text{m/s}^2) = 785\\,\\text{N}$.",
@@ -187,7 +192,9 @@ $$
 />
 
 <StepRevealExample
-  title="Two blocks connected over a pulley" figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-3.png"
+  title="Two blocks connected over a pulley"
+  source="Beer & Johnston 10e, Sample Problem 12.3"
+   figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-3.png"
   problem="The two blocks shown start from rest. The horizontal plane and the pulley are frictionless, and the pulley is assumed to be of negligible mass. Determine the acceleration of each block and the tension in each cord. ($m_A = 100\,\text{kg}$ on the horizontal plane; $m_B = 300\,\text{kg}$ hangs from the movable pulley $C$.)"
   steps={[
     "Kinematics. If block $A$ moves through $x_A$ to the right, block $B$ moves down through $x_B = \\tfrac12 x_A$. Differentiating twice: $a_B = \\tfrac12 a_A \\quad (1)$.",
@@ -201,7 +208,9 @@ $$
 />
 
 <StepRevealExample
-  title="Block sliding on a movable wedge" figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-4.png"
+  title="Block sliding on a movable wedge"
+  source="Beer & Johnston 10e, Sample Problem 12.4"
+   figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-4.png"
   problem="The $12\text{-lb}$ block $B$ starts from rest and slides on the $30\text{-lb}$ wedge $A$, which is supported by a horizontal surface. Neglecting friction, determine (a) the acceleration of the wedge, (b) the acceleration of the block relative to the wedge. (The inclined face of the wedge makes $30^\circ$ with the horizontal.)"
   steps={[
     "Kinematics. The wedge is constrained to move horizontally; assume $\\mathbf{a}_A$ to the right. For the block, $\\mathbf{a}_B = \\mathbf{a}_A + \\mathbf{a}_{B/A}$, where $\\mathbf{a}_{B/A}$ is directed along the inclined surface.",
@@ -215,7 +224,9 @@ $$
 />
 
 <StepRevealExample
-  title="Pendulum bob" figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-5.png"
+  title="Pendulum bob"
+  source="Beer & Johnston 10e, Sample Problem 12.5"
+   figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-5.png"
   problem="The bob of a $2\text{-m}$ pendulum describes an arc of circle in a vertical plane. If the tension in the cord is $2.5$ times the weight of the bob for the position shown ($30^\circ$ from the vertical), find the velocity and the acceleration of the bob in that position."
   steps={[
     "The weight of the bob is $W = mg$, so the tension is $T = 2.5mg$. $\\mathbf{a}_n$ is directed toward $O$; assume $\\mathbf{a}_t$ in the sense shown (downward along the path).",
@@ -227,7 +238,9 @@ $$
 />
 
 <StepRevealExample
-  title="Rated speed of a banked curve" figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-6.png"
+  title="Rated speed of a banked curve"
+  source="Beer & Johnston 10e, Sample Problem 12.6"
+   figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-6.png"
   problem="Determine the rated speed of a highway curve of radius $\rho = 400\,\text{ft}$ banked through an angle $\theta = 18^\circ$. The rated speed of a banked highway curve is the speed at which a car should travel if no lateral friction force is to be exerted on its wheels."
   steps={[
     "The car travels in a **horizontal** circle of radius $\\rho$; $\\mathbf{a}_n$ points horizontally toward the center with $a_n = v^2/\\rho$. Its mass is $m = W/g$. With no lateral friction, the road reaction $\\mathbf{R}$ is perpendicular to the roadway.",
@@ -240,7 +253,9 @@ $$
 />
 
 <StepRevealExample
-  title="Maximum speed: four-, front- and rear-wheel drive" problem="Determine the maximum theoretical speed that may be achieved over a distance of $60\,\text{m}$ by a car starting from rest, knowing that the coefficient of static friction is $0.80$ between the tires and the pavement and that 60 percent of the weight of the car is distributed over its front wheels and 40 percent over its rear wheels. Assume (a) four-wheel drive, (b) front-wheel drive, (c) rear-wheel drive."
+  title="Maximum speed: four-, front- and rear-wheel drive"
+  source="Beer & Johnston 10e, Prob. 12.8"
+   problem="Determine the maximum theoretical speed that may be achieved over a distance of $60\,\text{m}$ by a car starting from rest, knowing that the coefficient of static friction is $0.80$ between the tires and the pavement and that 60 percent of the weight of the car is distributed over its front wheels and 40 percent over its rear wheels. Assume (a) four-wheel drive, (b) front-wheel drive, (c) rear-wheel drive."
   steps={[
     "The driving force is the friction force on the driven wheels; its maximum is $\\mu_s$ times the normal force on those wheels. The total normal force is $N = W = mg$ (level road).",
     "(a) Four-wheel drive: $F_{\\max} = 0.80mg \\Rightarrow a = 0.80(9.81) = 7.848\\,\\text{m/s}^2$. Uniformly accelerated from rest: $v^2 = 2ax = 2(7.848)(60) = 941.8 \\Rightarrow v = 30.69\\,\\text{m/s} = 110.5\\,\\text{km/h}$.",
@@ -251,7 +266,9 @@ $$
 />
 
 <StepRevealExample
-  title="Child on a swing" figure="/diagrams/get-207/kinetics-force-and-acceleration-prob-12-46.png"
+  title="Child on a swing"
+  source="Beer & Johnston 10e, Prob. 12.46"
+   figure="/diagrams/get-207/kinetics-force-and-acceleration-prob-12-46.png"
   problem="A child having a mass of $22\,\text{kg}$ sits on a swing and is held in the position shown (rope at $35^\circ$ to the vertical) by a second child. Neglecting the mass of the swing, determine the tension in rope $AB$ (a) while the second child holds the swing with his arms outstretched horizontally, (b) immediately after the swing is released."
   steps={[
     "Weight: $W = (22)(9.81) = 215.8\\,\\text{N}$. The seat hangs from two ropes like $AB$ (one on each side), which share the load equally, so each carries $T$ and the pair exerts $2T$ along the rope direction.",
@@ -263,7 +280,9 @@ $$
 />
 
 <StepRevealExample
-  title="Braking roller-coaster car on curved and straight track" figure="/diagrams/get-207/kinetics-force-and-acceleration-prob-12-47.png"
+  title="Braking roller-coaster car on curved and straight track"
+  source="Beer & Johnston 10e, Prob. 12.47"
+   figure="/diagrams/get-207/kinetics-force-and-acceleration-prob-12-47.png"
   problem="The roller-coaster track shown is contained in a vertical plane. The portion of track between $A$ and $B$ is straight and horizontal, while the portions to the left of $A$ and to the right of $B$ have radii of curvature as indicated ($\rho = 30\,\text{m}$ and $\rho = 45\,\text{m}$). A car is traveling at a speed of $72\,\text{km/h}$ when the brakes are suddenly applied, causing the wheels of the car to slide on the track ($\mu_k = 0.20$). Determine the initial deceleration of the car if the brakes are applied as the car (a) has almost reached $A$, (b) is traveling between $A$ and $B$, (c) has just passed $B$."
   steps={[
     "$v = 72\\,\\text{km/h} = 20\\,\\text{m/s}$. At each point the track is horizontal, so the friction force $\\mu_k N$ is the only tangential force: $\\sum F_t = ma_t \\Rightarrow a_t = -\\mu_k N/m$. The normal force follows from $\\sum F_n = ma_n$ with $a_n = v^2/\\rho$ toward the center of curvature.",
@@ -275,7 +294,9 @@ $$
 />
 
 <ExerciseSet
-  title="Practice Set" items={[
+  title="Practice Set: Newton's Second Law & Equations of Motion"
+  source="Beer & Johnston 10e, Ch. 12 (§12.1–12.6)"
+   items={[
     { q: "A $400\\text{-kg}$ satellite has been placed in a circular orbit $1500\\,\\text{km}$ above the surface of the earth. The acceleration of gravity at this elevation is $6.43\\,\\text{m/s}^2$. Determine the linear momentum of the satellite, knowing that its orbital speed is $25.6 \\times 10^3\\,\\text{km/h}$.", a: "$2.84 \\times 10^6\\,\\text{kg}\\cdot\\text{m/s}$" },
     { q: "A spring scale $A$ and a lever scale $B$ having equal lever arms are fastened to the roof of an elevator, and identical packages are attached to the scales. Knowing that when the elevator moves downward with an acceleration of $1\\,\\text{m/s}^2$ the spring scale indicates a load of $60\\,\\text{N}$, determine (a) the weight of the packages, (b) the load indicated by the spring scale and the mass needed to balance the lever scale when the elevator moves upward with an acceleration of $1\\,\\text{m/s}^2$.", a: "(a) $66.8\\,\\text{N}$; (b) load indicated $= 73.6\\,\\text{N}$, $m = 6.81\\,\\text{kg}$" },
     { q: "If an automobile's braking distance from $90\\,\\text{km/h}$ is $45\\,\\text{m}$ on level pavement, determine the automobile's braking distance from $90\\,\\text{km/h}$ when it is (a) going up a $5^\\circ$ incline, (b) going down a 3-percent incline. Assume the braking force is independent of grade.", a: "(a) $40.1\\,\\text{m}$; (b) $47.0\\,\\text{m}$" },
@@ -309,7 +330,7 @@ In tangential and normal components, the inertia vector is resolved into $-m\,\d
 
 </RuleBox>
 
-The inertia vector is not a force: it measures the resistance a particle offers to a change of motion. Using it is a matter of preference — the dynamic-equilibrium and the $\sum\mathbf{F} = m\mathbf{a}$ approaches give identical equations. the syllabus prefers the kinetic diagram ($\mathbf{F}$'s equivalent to $m\mathbf{a}$) because it keeps the physics clear. For example, in Sample Problem 12.5 the inertia components $ma_t$ and $ma_n$ would be drawn opposite to $\mathbf{a}_t$ and $\mathbf{a}_n$, and $\sum F_t = 0$, $\sum F_n = 0$ would reproduce the same results.
+The inertia vector is not a force: it measures the resistance a particle offers to a change of motion. Using it is a matter of preference — the dynamic-equilibrium and the $\sum\mathbf{F} = m\mathbf{a}$ approaches give identical equations. Beer & Johnston prefer the kinetic diagram ($\mathbf{F}$'s equivalent to $m\mathbf{a}$) because it keeps the physics clear. For example, in Sample Problem 12.5 the inertia components $ma_t$ and $ma_n$ would be drawn opposite to $\mathbf{a}_t$ and $\mathbf{a}_n$, and $\sum F_t = 0$, $\sum F_n = 0$ would reproduce the same results.
 
 ---
 
@@ -384,7 +405,9 @@ Eq. (12.22) can also be derived from (12.19): $r\sum F_\theta = \dfrac{d}{dt}(mr
 </RuleBox>
 
 <StepRevealExample
-  title="Block released on a rotating frictionless arm" figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-7.png"
+  title="Block released on a rotating frictionless arm"
+  source="Beer & Johnston 10e, Sample Problem 12.7"
+   figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-7.png"
   problem="A block $B$ of mass $m$ can slide freely on a frictionless arm $OA$ which rotates in a horizontal plane at a constant rate $\dot\theta_0$. Knowing that $B$ is released at a distance $r_0$ from $O$, express as a function of $r$, (a) the component $v_r$ of the velocity of $B$ along $OA$, (b) the magnitude of the horizontal force $\mathbf{F}$ exerted on $B$ by the arm $OA$."
   steps={[
     "All other forces are perpendicular to the plane of the figure, so the only horizontal force on $B$ is $\\mathbf{F}$, perpendicular to $OA$ (the arm is frictionless).",
@@ -461,7 +484,9 @@ with $R = 6.37 \times 10^6\,\text{m} = 3960\,\text{mi}$ and $g = 9.81\,\text{m/s
 The force exerted by the earth on a satellite is directed toward the earth's center — a central force — so the central-force equations apply to satellites, planets and spacecraft.
 
 <StepRevealExample
-  title="Satellite speed at maximum altitude" figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-8.png"
+  title="Satellite speed at maximum altitude"
+  source="Beer & Johnston 10e, Sample Problem 12.8"
+   figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-8.png"
   problem="A satellite is launched in a direction parallel to the surface of the earth with a velocity of $18{,}820\,\text{mi/h}$ from an altitude of $240\,\text{mi}$. Determine the velocity of the satellite as it reaches its maximum altitude of $2340\,\text{mi}$. It is recalled that the radius of the earth is $3960\,\text{mi}$."
   steps={[
     "The satellite moves under a central force directed toward the earth's center $O$, so its angular momentum $H_O$ is constant. From Eq. (12.13): $rmv\\sin\\phi = H_O = \\text{constant}$.",
@@ -473,7 +498,9 @@ The force exerted by the earth on a satellite is directed toward the earth's cen
 />
 
 <StepRevealExample
-  title="Geosynchronous orbit" problem="Communication satellites are placed in a geosynchronous orbit, i.e., in a circular orbit such that they complete one full revolution about the earth in one sidereal day ($23.934\,\text{h}$), and thus appear stationary with respect to the ground. Determine (a) the altitude of these satellites above the surface of the earth, (b) the velocity with which they describe their orbit (SI units)."
+  title="Geosynchronous orbit"
+  source="Beer & Johnston 10e, Prob. 12.80"
+   problem="Communication satellites are placed in a geosynchronous orbit, i.e., in a circular orbit such that they complete one full revolution about the earth in one sidereal day ($23.934\,\text{h}$), and thus appear stationary with respect to the ground. Determine (a) the altitude of these satellites above the surface of the earth, (b) the velocity with which they describe their orbit (SI units)."
   steps={[
     "For a circular orbit of radius $r$, the gravitational force supplies the normal acceleration: $\\dfrac{GMm}{r^2} = m\\dfrac{v^2}{r} \\Rightarrow v = \\sqrt{\\dfrac{GM}{r}}$, and the periodic time is $\\tau = \\dfrac{2\\pi r}{v} = \\dfrac{2\\pi r^{3/2}}{\\sqrt{GM}}$.",
     "$GM = gR^2 = (9.81)(6.37 \\times 10^6)^2 = 398.1 \\times 10^{12}\\,\\text{m}^3/\\text{s}^2$; $\\tau = 23.934\\,\\text{h} = 86\\,162\\,\\text{s}$.",
@@ -485,7 +512,9 @@ The force exerted by the earth on a satellite is directed toward the earth's cen
 />
 
 <ExerciseSet
-  title="Practice Set" items={[
+  title="Practice Set: Radial–Transverse & Orbital Mechanics"
+  source="Beer & Johnston 10e, Ch. 12 (§12.7–12.12)"
+   items={[
     { q: "The horizontal rod $OA$ rotates about a vertical shaft according to the relation $\\dot\\theta = 10t$, where $\\dot\\theta$ and $t$ are expressed in rad/s and seconds, respectively. A $250\\text{-g}$ collar $B$ is held by a cord with a breaking strength of $18\\,\\text{N}$. Neglecting friction, determine, immediately after the cord breaks, (a) the relative acceleration of the collar with respect to the rod, (b) the magnitude of the horizontal force exerted on the collar by the rod.", a: "(a) $72.0\\,\\text{m/s}^2$ radially outward; (b) $1.250\\,\\text{N}$", figure: "/diagrams/get-207/kinetics-force-and-acceleration-prob-12-69.png" },
     { q: "Show that the radius $r$ of the moon's orbit can be determined from the radius $R$ of the earth, the acceleration of gravity $g$ at the surface of the earth, and the time $\\tau$ required for the moon to complete one full revolution about the earth. Compute $r$ knowing that $\\tau = 27.3$ days.", a: "$r = 383 \\times 10^3\\,\\text{km}$ ($238 \\times 10^3\\,\\text{mi}$)" },
     { q: "Geosynchronous orbit (one revolution per sidereal day, $23.934\\,\\text{h}$): determine (a) the altitude above the earth's surface, (b) the orbital velocity.", a: "(a) $35\\,800\\,\\text{km}$ ($22\\,200\\,\\text{mi}$); (b) $3.07\\,\\text{km/s}$ ($10.09 \\times 10^3\\,\\text{ft/s}$)" },
@@ -584,7 +613,9 @@ $$
 </RuleBox>
 
 <StepRevealExample
-  title="Maximum altitude and periodic time of a satellite" figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-9.png"
+  title="Maximum altitude and periodic time of a satellite"
+  source="Beer & Johnston 10e, Sample Problem 12.9"
+   figure="/diagrams/get-207/kinetics-force-and-acceleration-sp-12-9.png"
   problem="A satellite is launched in a direction parallel to the surface of the earth with a velocity of $36\,900\,\text{km/h}$ from an altitude of $500\,\text{km}$. Determine (a) the maximum altitude reached by the satellite, (b) the periodic time of the satellite."
   steps={[
     "After launch the satellite is subject only to the earth's attraction, so its motion is governed by Eq. (12.39): $\\dfrac{1}{r} = \\dfrac{GM}{h^2} + C\\cos\\theta \\quad (1)$. The radial velocity is zero at launch point $A$, so $h = r_0v_0$.",
@@ -634,7 +665,7 @@ The first law is a particular case of Eq. (12.39); the second expresses the cons
 
 ## Summary of Formulas
 
-<RuleBox kind="formula" title="key equations">
+<RuleBox kind="formula" title="Key Equations (Beer & Johnston 10e, Ch. 12)">
 
 | Context | Equations | Notes |
 |---|---|---|

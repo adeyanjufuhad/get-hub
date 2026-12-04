@@ -43,6 +43,25 @@ func (q *Queries) ListQuestionsByTopic(ctx context.Context, topicID uuid.UUID, i
 	return items, rows.Err()
 }
 
+func (q *Queries) CountQuestionsByCourseGroupByTopic(ctx context.Context, courseID uuid.UUID, includeDraft bool) (map[uuid.UUID]int, error) {
+	const query = `SELECT topic_id, COUNT(*)::int FROM questions WHERE course_id = $1 AND ($2::boolean = TRUE OR status = 'published') GROUP BY topic_id`
+	rows, err := q.db.Query(ctx, query, courseID, includeDraft)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	counts := make(map[uuid.UUID]int)
+	for rows.Next() {
+		var topicID uuid.UUID
+		var count int
+		if err := rows.Scan(&topicID, &count); err != nil {
+			return nil, err
+		}
+		counts[topicID] = count
+	}
+	return counts, rows.Err()
+}
+
 func (q *Queries) ListQuestionsByCourseRandom(ctx context.Context, courseID uuid.UUID, includeDraft bool, limit int32) ([]Question, error) {
 	const query = `SELECT ` + questionCols + ` FROM questions WHERE course_id = $1 AND ($2::boolean = TRUE OR status = 'published') ORDER BY RANDOM() LIMIT $3`
 	rows, err := q.db.Query(ctx, query, courseID, includeDraft, limit)

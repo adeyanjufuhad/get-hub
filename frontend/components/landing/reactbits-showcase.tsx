@@ -8,6 +8,7 @@ import BounceCards from "@/components/reactbits/bounce-cards";
 import StarBorder from "@/components/reactbits/star-border";
 import TiltedCard from "@/components/reactbits/tilted-card";
 import { COURSE_BANNER_IMAGES, COURSE_TOPICS_FALLBACK, COURSES } from "@/lib/config";
+import { useRichEffects } from "@/lib/use-low-power";
 
 /** True once mounted and the resolved theme is dark (false during SSR to avoid mismatches). */
 export function useIsDark() {
@@ -39,9 +40,30 @@ const STAR_SIZES = {
 
 export function StarCta({ href, children, tone = "ink", size = "lg", className = "" }: StarCtaProps) {
   const isDark = useIsDark();
+  const richEffects = useRichEffects();
   const accent = tone === "accent";
   // The star glides on a dark surface in "dark" mode and on a light surface in "light" mode.
   const surfaceIsDark = accent ? true : !isDark;
+
+  if (!richEffects) {
+    return (
+      <Link
+        href={href}
+        className={`pressable inline-flex items-center justify-center ${
+          size === "lg" ? "rounded-full" : "rounded-[12px]"
+        } ${
+          accent
+            ? "bg-[#EA580C] text-white hover:bg-[#C2410C]"
+            : "bg-[var(--ink-cta)] text-[var(--ink-cta-text)] hover:opacity-90"
+        } ${STAR_SIZES[size].className} ${className}`}
+      >
+        <span className="inline-flex items-center gap-2">
+          {children}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </span>
+      </Link>
+    );
+  }
 
   return (
     <StarBorder

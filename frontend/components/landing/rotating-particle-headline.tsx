@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ParticleText from "@/components/reactbits/ParticleText";
+import { useRichEffects } from "@/lib/use-low-power";
 
 // Same rhythm and similar length so the line never jumps in width.
 const PHRASES = ["step by step.", "topic by topic.", "drill by drill.", "test by test."];
@@ -17,6 +18,7 @@ const HOLD_MS = 5000;
  */
 export function RotatingParticleHeadline() {
   const [index, setIndex] = useState(0);
+  const richEffects = useRichEffects();
 
   useEffect(() => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
@@ -28,9 +30,22 @@ export function RotatingParticleHeadline() {
     return () => window.clearInterval(id);
   }, []);
 
+  const phrase = PHRASES[index] ?? PHRASES[0];
+
+  if (!richEffects) {
+    return (
+      <span
+        className="block font-extrabold tracking-tight text-[var(--accent)]"
+        style={{ fontSize: "clamp(1.85rem, 7.2vw, 4.1rem)", lineHeight: 1.12 }}
+      >
+        {phrase}
+      </span>
+    );
+  }
+
   return (
     <ParticleText
-      text={PHRASES[index] ?? PHRASES[0]}
+      text={phrase}
       particleSize={2}
       density={3}
       color="currentColor"

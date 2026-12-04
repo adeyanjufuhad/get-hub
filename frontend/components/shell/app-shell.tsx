@@ -220,8 +220,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Area */}
       <div className="min-w-0 md:pl-[70px]">
-        {/* Mobile & Tablet Top Bar */}
-        <header className="translucent-chrome safe-top sticky top-0 z-20 border-b border-[var(--border-hairline)]/80 bg-[var(--bg-canvas)]/92 backdrop-blur-md">
+        {/* Mobile & Tablet Top Bar (solid surface on phones to avoid compositor blur lag) */}
+        <header className="translucent-chrome safe-top sticky top-0 z-20 border-b border-[var(--border-hairline)]/80 bg-[var(--bg-canvas)]/98 md:bg-[var(--bg-canvas)]/92 md:backdrop-blur-md">
           <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-3.5 sm:px-6">
             <Link
               href={user ? "/dashboard" : "/"}

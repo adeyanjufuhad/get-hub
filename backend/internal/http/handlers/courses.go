@@ -111,15 +111,16 @@ func (h *CoursesHandler) GetBySlug(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	countsByTopic, _ := h.queries.CountQuestionsByCourseGroupByTopic(r.Context(), course.ID, h.cfg.IncludeDraftContent)
+
 	topicDTOs := make([]TopicWithProgress, 0, len(topics))
 	for _, t := range topics {
-		qs, _ := h.queries.ListQuestionsByTopic(r.Context(), t.ID, h.cfg.IncludeDraftContent)
 		allowed := access.CanAccess(accessUser, access.Item{ID: t.ID, Kind: "topic", IsFree: t.IsFree}, h.policy)
 		topicDTOs = append(topicDTOs, TopicWithProgress{
 			Topic:         t,
 			Completed:     completedByTopic[t.ID],
 			CanAccess:     allowed,
-			QuestionCount: len(qs),
+			QuestionCount: countsByTopic[t.ID],
 		})
 	}
 

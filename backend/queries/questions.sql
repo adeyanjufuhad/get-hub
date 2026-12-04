@@ -4,6 +4,13 @@ WHERE topic_id = $1
   AND ($2::boolean = TRUE OR status = 'published')
 ORDER BY created_at ASC;
 
+-- name: CountQuestionsByCourseGroupByTopic :many
+SELECT topic_id, COUNT(*)::int AS question_count
+FROM questions
+WHERE course_id = $1
+  AND ($2::boolean = TRUE OR status = 'published')
+GROUP BY topic_id;
+
 -- name: ListQuestionsByCourseRandom :many
 SELECT * FROM questions
 WHERE course_id = $1

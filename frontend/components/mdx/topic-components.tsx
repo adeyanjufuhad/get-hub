@@ -602,16 +602,62 @@ export function Callout({
   );
 }
 
+const READ_SECONDS_PREFIX = "gethub:read-seconds:";
+const READ_TICK_SECONDS = 15;
+
+/** Seconds of reading needed before "Mark as read": a quarter of the topic, 1.5–8 min. */
+function requiredReadSeconds(readMins: number): number {
+  return Math.round(Math.min(8 * 60, Math.max(90, readMins * 60 * 0.25)));
+}
+
+function readStoredSeconds(topicId: string): number {
+  try {
+    return Number(window.localStorage.getItem(READ_SECONDS_PREFIX + topicId)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Counts the time this topic is actually open on screen (paused while the phone is locked
+ * or another app is in front), kept per topic on the device.
+ */
+function useReadingSeconds(topicId: string): number {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    setSeconds(readStoredSeconds(topicId));
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      const next = readStoredSeconds(topicId) + READ_TICK_SECONDS;
+      try {
+        window.localStorage.setItem(READ_SECONDS_PREFIX + topicId, String(next));
+      } catch {
+        // Storage blocked: count in memory for this visit only.
+      }
+      setSeconds((s) => Math.max(s + READ_TICK_SECONDS, next));
+    }, READ_TICK_SECONDS * 1000);
+    return () => window.clearInterval(timer);
+  }, [topicId]);
+  return seconds;
+}
+
 export function TopicActionBar({
   topicId,
   courseSlug,
+  readMins = 10,
 }: {
   topicId: string;
   courseSlug: string;
+  readMins?: number;
 }) {
   const { user } = useAuth();
   const [completed, setCompleted] = useState(false);
   const [busy, setBusy] = useState(false);
+  const readSeconds = useReadingSeconds(topicId);
+  const needed = requiredReadSeconds(readMins);
+  // Ticking "read" without reading only fools yourself (and your readiness score).
+  const canMark = completed || readSeconds >= needed;
+  const minsToGo = Math.max(1, Math.ceil((needed - readSeconds) / 60));
 
   useEffect(() => {
     if (!user || !topicId) return;
@@ -655,7 +701,9 @@ export function TopicActionBar({
             Finished studying this topic?
           </p>
           <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-            Test yourself with practice questions for this chapter.
+            {canMark
+              ? "Test yourself with practice questions for this chapter."
+              : `Keep reading: you can mark this topic as read in about ${minsToGo} min. Practice is open now.`}
           </p>
         </div>
       </div>
@@ -664,9 +712,10 @@ export function TopicActionBar({
           type="button"
           variant={completed ? "secondary" : "subtle"}
           size="md"
-          disabled={busy}
+          disabled={busy || !canMark}
           onClick={toggleCompleted}
           className="w-full min-[420px]:w-auto"
+          title={canMark ? undefined : `Available after about ${minsToGo} more min of reading`}
         >
           <CheckCircle2
             aria-hidden="true"

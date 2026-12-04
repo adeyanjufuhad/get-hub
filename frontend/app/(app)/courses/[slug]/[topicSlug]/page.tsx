@@ -278,6 +278,7 @@ export default async function TopicReaderPage({
   return (
     <article className="mx-auto max-w-4xl">
       <BookReader
+        key={frontmatter.topicId}
         topicId={frontmatter.topicId}
         courseCode={frontmatter.courseCode}
         courseHref={`/courses/${slug}`}
@@ -286,7 +287,7 @@ export default async function TopicReaderPage({
         headings={headings}
         cover={cover}
         body={notes}
-        endMatter={<TopicActionBar topicId={frontmatter.topicId} courseSlug={slug} />}
+        endMatter={<TopicActionBar topicId={frontmatter.topicId} courseSlug={slug} readMins={readMins} />}
         nextTopic={nextTopic ? { href: `/courses/${slug}/${nextTopic.slug}`, title: nextTopic.title } : null}
         scrollTop={scrollTop}
         scrollToc={scrollToc}

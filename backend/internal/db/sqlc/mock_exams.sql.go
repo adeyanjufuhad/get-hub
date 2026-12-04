@@ -122,3 +122,19 @@ FROM mock_exam_answers WHERE mock_exam_id = $1`
 	}
 	return items, rows.Err()
 }
+
+// QuestionInRunningMockExam reports whether questionID is in one of the user's mock exams
+// whose clock (plus the 45s submit grace) is still running.
+func (q *Queries) QuestionInRunningMockExam(ctx context.Context, userID, questionID uuid.UUID) (bool, error) {
+	const query = `
+SELECT EXISTS (
+    SELECT 1 FROM mock_exams
+    WHERE user_id = $1
+      AND submitted_at IS NULL
+      AND $2::uuid = ANY(question_ids)
+      AND started_at + make_interval(secs => duration_seconds + 45) > NOW()
+)`
+	var inExam bool
+	err := q.db.QueryRow(ctx, query, userID, questionID).Scan(&inExam)
+	return inExam, err
+}

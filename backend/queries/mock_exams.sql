@@ -48,3 +48,14 @@ RETURNING *;
 -- name: ListMockExamAnswers :many
 SELECT * FROM mock_exam_answers
 WHERE mock_exam_id = $1;
+
+-- name: QuestionInRunningMockExam :one
+-- True while the question is part of one of the user's mock exams whose clock is still
+-- running (45s grace, matching the submit deadline). Practice must not reveal its answer.
+SELECT EXISTS (
+    SELECT 1 FROM mock_exams
+    WHERE user_id = $1
+      AND submitted_at IS NULL
+      AND $2::uuid = ANY(question_ids)
+      AND started_at + make_interval(secs => duration_seconds + 45) > NOW()
+);

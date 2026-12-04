@@ -779,3 +779,30 @@ button,
   margin-top: 0;
   margin-bottom: 0;
 }
+
+/* A formula too wide to shrink readably scrolls sideways inside its own line
+   instead of spilling onto the next page (set by the reader's fitting pass). */
+.book-flow .katex.book-math-scroll {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  padding-bottom: 2px;
+}
+
+/* Long words, units and URLs wrap rather than run past the page edge. */
+.book-flow {
+  overflow-wrap: break-word;
+}
+
+.book-flow img,
+.book-flow svg:not(.katex svg) {
+  max-width: 100%;
+}
+
+/* Exam focus mode: while a timed mock exam is running, the app's navigation is hidden so
+   the notes are not one tap away (set on <html> by the exam runner). */
+html[data-focus="exam"] [data-app-nav] {
+  display: none !important;
+}

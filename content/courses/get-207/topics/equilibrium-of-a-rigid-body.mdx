@@ -5,6 +5,7 @@ topicId: "22222222-2222-4222-8222-222222270005"
 courseCode: "GET 207"
 courseSlug: "get-207"
 ccmasRef: "Equilibrium of simple structures and machine parts; free-body diagrams"
+textbookRef: "Beer & Johnston 10e · Ch. 4, §4.1–4.9"
 outcomes:
   - "Construct complete, unambiguous two- and three-dimensional free-body diagrams showing all applied loads, body weights, and support reactions"
   - "Classify 2D and 3D supports and connections and determine the number and nature of unknown reaction components"
@@ -69,7 +70,7 @@ Omitting an acting force or introducing an extraneous one invalidates the equili
 
 ### 4.3 Reactions at Supports and Connections for a Two-Dimensional Structure
 
-In a two-dimensional (planar) structure, the body and all applied forces lie in a single plane, and all support reactions lie in that same plane. standard mechanics classify 2D supports and connections into three groups according to the number of unknown scalar quantities they introduce.
+In a two-dimensional (planar) structure, the body and all applied forces lie in a single plane, and all support reactions lie in that same plane. Beer & Johnston classify 2D supports and connections into three groups according to the number of unknown scalar quantities they introduce.
 
 <RuleBox kind="definition" title="Three Groups of 2D Support Reactions">
 
@@ -142,9 +143,9 @@ Counting unknown reactions and checking their geometric arrangement reveals whet
 <RuleBox kind="definition" title="Constraint Classifications in Two Dimensions">
 
 - **Completely Constrained & Statically Determinate:** The supports prevent all rigid-body motion under any loading, and the **3 unknowns** can be found directly from the 3 equilibrium equations.
-- **Statically Indeterminate Reactions ($> 3$ unknowns):** Supports provide redundant constraints (e.g., two pins, the diagram). Some reaction components cannot be determined from statics alone (though partial reactions such as $A_y$ and $B_y$ may still be obtainable).
-- **Partially Constrained ($< 3$ unknowns):** Supports do not restrain all possible motions (e.g., two rollers, the diagram). Equilibrium fails under general loading unless the applied loads happen to satisfy the unrestrained equation.
-- **Improperly Constrained (Geometric Instability):** Even with $\ge 3$ unknowns, the body can still move if the support reactions are **parallel**) or **concurrent** at a single point). Improper constraints also render the reactions statically indeterminate.
+- **Statically Indeterminate Reactions ($> 3$ unknowns):** Supports provide redundant constraints (e.g., two pins, Fig. 4.4). Some reaction components cannot be determined from statics alone (though partial reactions such as $A_y$ and $B_y$ may still be obtainable).
+- **Partially Constrained ($< 3$ unknowns):** Supports do not restrain all possible motions (e.g., two rollers, Fig. 4.5). Equilibrium fails under general loading unless the applied loads happen to satisfy the unrestrained equation.
+- **Improperly Constrained (Geometric Instability):** Even with $\ge 3$ unknowns, the body can still move if the support reactions are **parallel** or **concurrent** at a single point. Improper constraints also render the reactions statically indeterminate.
 
 In summary, a 2D rigid body is completely constrained and statically determinate if and only if: (1) its reactions involve **exactly three unknowns**, and (2) the support reactions are **neither parallel nor concurrent**.
 
@@ -171,7 +172,8 @@ In summary, a 2D rigid body is completely constrained and statically determinate
 />
 
 <StepRevealExample
-  title="Fixed Crane Reactions"
+  title="Sample Problem 4.1 — Fixed Crane Reactions"
+  source="Beer & Johnston 10e, Sample Problem 4.1"
   figure="/diagrams/get-207/equilibrium-of-a-rigid-body-sp-4-1.png"
   problem="A fixed crane has a mass of $1000\,\text{kg}$ and is used to lift a $2400\text{-kg}$ crate. It is held in place by a pin at $A$ and a rocker at $B$. The center of gravity of the crane is located at $G$. Determine the components of the reactions at $A$ and $B$."
   steps={[
@@ -185,7 +187,8 @@ In summary, a 2D rigid body is completely constrained and statically determinate
 />
 
 <StepRevealExample
-  title="Beam with Roller and Pin"
+  title="Sample Problem 4.2 — Beam with Roller and Pin"
+  source="Beer & Johnston 10e, Sample Problem 4.2"
   figure="/diagrams/get-207/equilibrium-of-a-rigid-body-sp-4-2.png"
   problem="Three loads are applied to a beam as shown. The beam is supported by a roller at $A$ and by a pin at $B$. Neglecting the weight of the beam, determine the reactions at $A$ and $B$ when $P = 15\,\text{kips}$."
   steps={[
@@ -199,7 +202,8 @@ In summary, a 2D rigid body is completely constrained and statically determinate
 />
 
 <StepRevealExample
-  title="Loading Car on Inclined Track"
+  title="Sample Problem 4.3 — Loading Car on Inclined Track"
+  source="Beer & Johnston 10e, Sample Problem 4.3"
   figure="/diagrams/get-207/equilibrium-of-a-rigid-body-sp-4-3.png"
   problem="A loading car is at rest on a track forming an angle of $25^\circ$ with the vertical. The gross weight of the car and its load is $5500\,\text{lb}$, and it is applied at a point $30\,\text{in.}$ from the track, halfway between the two axles. The car is held by a cable attached $24\,\text{in.}$ from the track. Determine the tension in the cable and the reaction at each pair of wheels."
   steps={[
@@ -213,7 +217,8 @@ In summary, a 2D rigid body is completely constrained and statically determinate
 />
 
 <StepRevealExample
-  title="Roof Frame with Fixed End"
+  title="Sample Problem 4.4 — Roof Frame with Fixed End"
+  source="Beer & Johnston 10e, Sample Problem 4.4"
   figure="/diagrams/get-207/equilibrium-of-a-rigid-body-sp-4-4.png"
   problem="The frame shown supports part of the roof of a small building. Knowing that the tension in the cable is $150\,\text{kN}$, determine the reaction at the fixed end $E$."
   steps={[
@@ -227,7 +232,8 @@ In summary, a 2D rigid body is completely constrained and statically determinate
 />
 
 <StepRevealExample
-  title="Lever with Linear Spring"
+  title="Sample Problem 4.5 — Lever with Linear Spring"
+  source="Beer & Johnston 10e, Sample Problem 4.5"
   figure="/diagrams/get-207/equilibrium-of-a-rigid-body-sp-4-5.png"
   problem="A $400\text{-lb}$ weight is attached at $A$ to the lever shown. The constant of the spring $BC$ is $k = 250\,\text{lb/in.}$, and the spring is unstretched when $\theta = 0$. Determine the position of equilibrium."
   steps={[
@@ -241,6 +247,7 @@ In summary, a 2D rigid body is completely constrained and statically determinate
 
 <ExerciseSet
   title="Equilibrium in Two Dimensions"
+  source="Beer & Johnston 10e, Ch. 4"
   items={[
     {
       q: "Two crates, each of mass $350\\,\\text{kg}$, are placed as shown in the bed of a $1400\\text{-kg}$ pickup truck. Determine the reactions at each of the two (a) rear wheels $A$, (b) front wheels $B$.",
@@ -319,7 +326,8 @@ This property allows problems with three forces to be solved directly from geome
 />
 
 <StepRevealExample
-  title="Joist as a Three-Force Body"
+  title="Sample Problem 4.6 — Joist as a Three-Force Body"
+  source="Beer & Johnston 10e, Sample Problem 4.6"
   figure="/diagrams/get-207/equilibrium-of-a-rigid-body-sp-4-6.png"
   problem="A man raises a $10\text{-kg}$ joist, of length $4\,\text{m}$, by pulling on a rope. Find the tension $T$ in the rope and the reaction at $A$."
   steps={[
@@ -334,6 +342,7 @@ This property allows problems with three forces to be solved directly from geome
 
 <ExerciseSet
   title="Two-Force and Three-Force Bodies"
+  source="Beer & Johnston 10e, Ch. 4"
   items={[
     {
       q: "Determine the reactions at $A$ and $B$ when $a = 150\\,\\text{mm}$.",
@@ -402,7 +411,8 @@ If there are **$> 6$ unknowns**, the reactions are statically indeterminate. If 
 />
 
 <StepRevealExample
-  title="3D Ladder on Rails (Partially Constrained)"
+  title="Sample Problem 4.7 — 3D Ladder on Rails (Partially Constrained)"
+  source="Beer & Johnston 10e, Sample Problem 4.7"
   figure="/diagrams/get-207/equilibrium-of-a-rigid-body-sp-4-7.png"
   problem="A $20\text{-kg}$ ladder used to reach high shelves in a storeroom is supported by two flanged wheels $A$ and $B$ mounted on a rail and by an unflanged wheel $C$ resting against a rail fixed to the wall. An $80\text{-kg}$ man stands on the ladder and leans to the right. The line of action of the combined weight $\mathbf{W}$ of the man and ladder intersects the floor at point $D$. Determine the reactions at $A$, $B$, and $C$."
   steps={[
@@ -417,7 +427,8 @@ If there are **$> 6$ unknowns**, the reactions are statically indeterminate. If 
 />
 
 <StepRevealExample
-  title="Sign Held by Ball-and-Socket & Cables"
+  title="Sample Problem 4.8 — Sign Held by Ball-and-Socket & Cables"
+  source="Beer & Johnston 10e, Sample Problem 4.8"
   figure="/diagrams/get-207/equilibrium-of-a-rigid-body-sp-4-8.png"
   problem="A $5 \times 8\text{-ft}$ sign of uniform density weighs $270\,\text{lb}$ and is supported by a ball-and-socket joint at $A$ and by two cables. Determine the tension in each cable and the reaction at $A$."
   steps={[
@@ -431,7 +442,8 @@ If there are **$> 6$ unknowns**, the reactions are statically indeterminate. If 
 />
 
 <StepRevealExample
-  title="Hinged Pipe Cover"
+  title="Sample Problem 4.9 — Hinged Pipe Cover"
+  source="Beer & Johnston 10e, Sample Problem 4.9"
   figure="/diagrams/get-207/equilibrium-of-a-rigid-body-sp-4-9.png"
   problem="A uniform pipe cover of radius $r = 240\,\text{mm}$ and mass $30\,\text{kg}$ is held in a horizontal position by the cable $CD$. Assuming that the bearing at $B$ does not exert any axial thrust, determine the tension in the cable and the reactions at $A$ and $B$."
   steps={[
@@ -445,7 +457,8 @@ If there are **$> 6$ unknowns**, the reactions are statically indeterminate. If 
 />
 
 <StepRevealExample
-  title="Minimum Cable Tension via Moment About an Axis"
+  title="Sample Problem 4.10 — Minimum Cable Tension via Moment About an Axis"
+  source="Beer & Johnston 10e, Sample Problem 4.10"
   figure="/diagrams/get-207/equilibrium-of-a-rigid-body-sp-4-10.png"
   problem="A $450\text{-lb}$ load hangs from the corner $C$ of a rigid piece of pipe $ABCD$ which has been bent as shown. The pipe is supported by the ball-and-socket joints $A$ and $D$, which are fastened, respectively, to the floor and to a vertical wall, and by a cable attached at the midpoint $E$ of the portion $BC$ of the pipe and at a point $G$ on the wall. Determine (a) where $G$ should be located if the tension in the cable is to be minimum, (b) the corresponding minimum value of the tension."
   steps={[
@@ -461,6 +474,7 @@ If there are **$> 6$ unknowns**, the reactions are statically indeterminate. If 
 
 <ExerciseSet
   title="Equilibrium in Three Dimensions"
+  source="Beer & Johnston 10e, Ch. 4"
   items={[
     {
       q: "A $200\\text{-mm}$ lever and a $240\\text{-mm}$-diameter pulley are welded to the axle $BE$ that is supported by bearings at $C$ and $D$. If a $720\\text{-N}$ vertical load is applied at $A$ when the lever is horizontal, determine (a) the tension in the cord, (b) the reactions at $C$ and $D$. Assume that the bearing at $D$ does not exert any axial thrust.",
@@ -489,7 +503,7 @@ If there are **$> 6$ unknowns**, the reactions are statically indeterminate. If 
 
 ## Common Exam Pitfalls
 
-<Callout variant="warning" title="Frequent Mistakes in Rigid-Body Equilibrium Problems">
+<Callout variant="warning" title="Solving Problems on Your Own — Key Exam Pitfalls (Beer Ch. 4)">
 
 1. **Omitting zero reaction components prematurely:** Never drop $B_x$ at a pin just because there are no visible horizontal loads. Keep all support reaction unknowns on the FBD and show $\sum F_x = 0 \implies B_x = 0$ explicitly so you preserve the equation count.
 2. **Double-counting or omitting internal forces:** When isolating a composite assembly (frame + cable), never draw the internal tension inside the cut-free segment; draw forces only where external supports or cables are cut. Conversely, always include the body's weight at $G$ unless stated as negligible.

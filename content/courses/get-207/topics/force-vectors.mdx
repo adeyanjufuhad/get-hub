@@ -5,6 +5,7 @@ topicId: "22222222-2222-4222-8222-222222270004"
 courseCode: "GET 207"
 courseSlug: "get-207"
 ccmasRef: "Forces as vectors; resolution and composition of forces; equilibrium of a particle"
+textbookRef: "Beer & Johnston 10e · Ch. 2, §2.1–2.15"
 outcomes:
   - "Combine and resolve coplanar forces graphically and trigonometrically using the parallelogram law, triangle rule, and polygon rule"
   - "Express 2D and 3D forces in rectangular component form using unit vectors i, j, k and compute resultants by summing scalar components"
@@ -68,7 +69,7 @@ Physical quantities that possess **both magnitude and direction** and **obey the
 
 <Callout variant="info" title="Why Finite Rotations Are Not Vectors">
 
-Possessing magnitude and direction is **necessary but not sufficient** for a quantity to be a vector. Finite rotations of a rigid body (e.g., two $180^\circ$ rotations about perpendicular axes, standard mechanics the diagram) depend on the order of application and do not obey the parallelogram law; therefore finite rotations are **not** vectors.
+Possessing magnitude and direction is **necessary but not sufficient** for a quantity to be a vector. Finite rotations of a rigid body (e.g., two $180^\circ$ rotations about perpendicular axes, Beer & Johnston 10e, Fig. 2.4) depend on the order of application and do not obey the parallelogram law; therefore finite rotations are **not** vectors.
 
 </Callout>
 
@@ -103,7 +104,7 @@ Note carefully that the magnitude $|\mathbf{P} + \mathbf{Q}|$ is **not**, in gen
 
 <DiagramFigure
   src="/diagrams/get-207/force-vectors-fig-2-7-8.png"
-  caption="standard mechanics Figs. 2.7 and 2.8 — Triangle rule confirming commutativity P + Q = Q + P, and vector subtraction P - Q = P + (-Q)."
+  caption="Beer & Johnston 10e, Figs. 2.7 and 2.8 — Triangle rule confirming commutativity P + Q = Q + P, and vector subtraction P - Q = P + (-Q)."
 />
 
 <DiagramFigure
@@ -125,8 +126,8 @@ Conversely, a single force $\mathbf{F}$ acting on a particle may be replaced by 
 
 <RuleBox kind="working-rule" title="Two Standard Cases of Force Resolution">
 
-1. **One Component ($\mathbf{P}$) Is Known:** Apply the triangle rule by joining the tip of $\mathbf{P}$ to the tip of $\mathbf{F}$; the closing side gives the second component $\mathbf{Q}$).
-2. **Line of Action of Each Component Is Known:** Apply the parallelogram law by drawing lines through the tip of $\mathbf{F}$ parallel to the two known lines of action). Solve the resulting force triangle graphically or via the **law of sines**.
+1. **One Component ($\mathbf{P}$) Is Known:** Apply the triangle rule by joining the tip of $\mathbf{P}$ to the tip of $\mathbf{F}$; the closing side gives the second component $\mathbf{Q}$.
+2. **Line of Action of Each Component Is Known:** Apply the parallelogram law by drawing lines through the tip of $\mathbf{F}$ parallel to the two known lines of action. Solve the resulting force triangle graphically or via the **law of sines**.
 
 When solving oblique force triangles by trigonometry:
 - Use the **law of cosines** ($R^2 = P^2 + Q^2 - 2PQ\cos B$) first when **two sides and the included angle** are known.
@@ -136,11 +137,12 @@ When solving oblique force triangles by trigonometry:
 
 <DiagramFigure
   src="/diagrams/get-207/force-vectors-fig-2-16-17.png"
-  caption="standard mechanics Figs. 2.16 and 2.17 — Resolving F when one component P is known (top) and when both lines of action are known (bottom)."
+  caption="Beer & Johnston 10e, Figs. 2.16 and 2.17 — Resolving F when one component P is known (top) and when both lines of action are known (bottom)."
 />
 
 <StepRevealExample
-  title="Resultant of Two Forces by Law of Cosines & Sines"
+  title="Sample Problem 2.1 — Resultant of Two Forces by Law of Cosines & Sines"
+  source="Beer & Johnston 10e, Sample Problem 2.1"
   figure="/diagrams/get-207/force-vectors-sp-2-1.png"
   problem="The two forces $\mathbf{P}$ ($P = 40\,\text{N}$ at $20^\circ$ above the horizontal) and $\mathbf{Q}$ ($Q = 60\,\text{N}$ at $25^\circ$ above $\mathbf{P}$, i.e., $45^\circ$ above horizontal) act on a bolt $A$. Determine their resultant $\mathbf{R}$."
   steps={[
@@ -158,7 +160,8 @@ When solving oblique force triangles by trigonometry:
 />
 
 <StepRevealExample
-  title="Resolving a Force & Minimum Tension Condition"
+  title="Sample Problem 2.2 — Resolving a Force & Minimum Tension Condition"
+  source="Beer & Johnston 10e, Sample Problem 2.2"
   figure="/diagrams/get-207/force-vectors-sp-2-2.png"
   problem="A barge is pulled by two tugboats. If the resultant of the forces exerted by the tugboats is a $5000\text{-lb}$ force directed along the horizontal axis of the barge, determine (a) the tension in each rope knowing that $\alpha = 45^\circ$, and (b) the value of $\alpha$ for which the tension in rope 2 is minimum."
   steps={[
@@ -178,6 +181,7 @@ When solving oblique force triangles by trigonometry:
 
 <ExerciseSet
   title="Problems 2.1–2.13 — Parallelogram Law & Trigonometry"
+  source="Beer & Johnston 10e, Ch. 2"
   items={[
     {
       q: "Two forces ($2\\,\\text{kN}$ at $40^\\circ$ left of downward vertical, $3\\,\\text{kN}$ at $60^\\circ$ right of downward vertical) are applied at point $B$ of beam $AB$. Determine the magnitude and direction of their resultant.",
@@ -252,9 +256,10 @@ $$
 />
 
 <StepRevealExample
-  title="Example 1 — Rectangular Components from Angle"
+  title="Example 1 (§2.7) — Rectangular Components from Angle"
+  source="Beer & Johnston 10e, §2.7 Example 1"
   figure="/diagrams/get-207/force-vectors-fig-2-22.png"
-  problem="A force of $800\,\text{N}$ is exerted on a bolt $A$ at $35^\circ$ above the negative $x$ axis, as shown in the diagram Determine the horizontal and vertical components of the force."
+  problem="A force of $800\,\text{N}$ is exerted on a bolt $A$ at $35^\circ$ above the negative $x$ axis, as shown in the diagram. Determine the horizontal and vertical components of the force."
   steps={[
     "Either substitute $\\theta = 180^\\circ - 35^\\circ = 145^\\circ$ into Eqs. (2.8), or—more practically—determine the signs by inspection from the diagram ($F_x$ points left, negative; $F_y$ points up, positive) and use the acute angle $\\alpha = 35^\\circ$.",
     "Compute scalar components: $F_x = -F\\cos 35^\\circ = -(800\\,\\text{N})\\cos 35^\\circ = -655\\,\\text{N}$, and $F_y = +F\\sin 35^\\circ = +(800\\,\\text{N})\\sin 35^\\circ = +459\\,\\text{N}$.",
@@ -264,9 +269,10 @@ $$
 />
 
 <StepRevealExample
-  title="Example 2 — Rectangular Components from Geometry Proportions"
+  title="Example 2 (§2.7) — Rectangular Components from Geometry Proportions"
+  source="Beer & Johnston 10e, §2.7 Example 2"
   figure="/diagrams/get-207/force-vectors-fig-2-23.png"
-  problem="A man pulls with a force of $300\,\text{N}$ on a rope attached to a building at $A$ ($8\,\text{m}$ horizontally to the left of $B$ and $6\,\text{m}$ above $B$), as shown in the diagram What are the horizontal and vertical components of the force exerted by the rope at point $A$?"
+  problem="A man pulls with a force of $300\,\text{N}$ on a rope attached to a building at $A$ ($8\,\text{m}$ horizontally to the left of $B$ and $6\,\text{m}$ above $B$), as shown in the diagram. What are the horizontal and vertical components of the force exerted by the rope at point $A$?"
   steps={[
     "From the diagram, the force acting on $A$ pulls toward $B$ (downward and to the right), so $F_x = +(300\\,\\text{N})\\cos\\alpha$ and $F_y = -(300\\,\\text{N})\\sin\\alpha$.",
     "Compute the rope length $AB = \\sqrt{(8\\,\\text{m})^2 + (6\\,\\text{m})^2} = 10\\,\\text{m}$. Using direct geometric ratios (without needing to evaluate $\\alpha$): $\\cos\\alpha = \\dfrac{8\\,\\text{m}}{10\\,\\text{m}} = \\dfrac{4}{5}$ and $\\sin\\alpha = \\dfrac{6\\,\\text{m}}{10\\,\\text{m}} = \\dfrac{3}{5}$.",
@@ -301,7 +307,8 @@ Then $\mathbf{R} = R_x\mathbf{i} + R_y\mathbf{j}$, with magnitude $R = \sqrt{R_x
 />
 
 <StepRevealExample
-  title="Resultant of Four Forces via Component Table"
+  title="Sample Problem 2.3 — Resultant of Four Forces via Component Table"
+  source="Beer & Johnston 10e, Sample Problem 2.3"
   figure="/diagrams/get-207/force-vectors-sp-2-3.png"
   problem="Four forces act on bolt $A$: $F_1 = 150\,\text{N}$ at $30^\circ$ above $+x$, $F_2 = 80\,\text{N}$ at $20^\circ$ left of $+y$, $F_3 = 110\,\text{N}$ straight down ($-y$), and $F_4 = 100\,\text{N}$ at $15^\circ$ below $+x$. Determine the resultant of the forces on the bolt."
   steps={[
@@ -323,9 +330,10 @@ Then $\mathbf{R} = R_x\mathbf{i} + R_y\mathbf{j}$, with magnitude $R = \sqrt{R_x
 
 <ExerciseSet
   title="Problems 2.21–2.36 — Rectangular Components & Summing X/Y"
+  source="Beer & Johnston 10e, Ch. 2"
   items={[
     {
-      q: "& 2.32:** Three forces ($80\\,\\text{N}$ at $40^\\circ$ above $+x$, $120\\,\\text{N}$ at $70^\\circ$ above $+x$, $150\\,\\text{N}$ at $35^\\circ$ above $-x$) act on a bracket. Determine (a) the $x$ and $y$ components of each force, and (b) their resultant.",
+      q: "Probs. 2.21 & 2.32: Three forces ($80\\,\\text{N}$ at $40^\\circ$ above $+x$, $120\\,\\text{N}$ at $70^\\circ$ above $+x$, $150\\,\\text{N}$ at $35^\\circ$ above $-x$) act on a bracket. Determine (a) the $x$ and $y$ components of each force, and (b) their resultant.",
       a: "(a) $(80\\,\\text{N})$: $61.3\\,\\text{N},\\; 51.4\\,\\text{N}$; $(120\\,\\text{N})$: $41.0\\,\\text{N},\\; 112.8\\,\\text{N}$; $(150\\,\\text{N})$: $-122.9\\,\\text{N},\\; 86.0\\,\\text{N}$. (b) $R = 251\\,\\text{N}$ at $85.3^\\circ$ above $-x$ ($R_x = -20.6\\,\\text{N},\\; R_y = 250.2\\,\\text{N}$).",
       figure: "/diagrams/get-207/force-vectors-p2-21.png"
     },
@@ -407,7 +415,8 @@ Engineering problems start from a **space diagram** depicting the physical struc
 </RuleBox>
 
 <StepRevealExample
-  title="Three-Force Equilibrium via Force Triangle"
+  title="Sample Problem 2.4 — Three-Force Equilibrium via Force Triangle"
+  source="Beer & Johnston 10e, Sample Problem 2.4"
   figure="/diagrams/get-207/force-vectors-sp-2-4.png"
   problem="In a ship-unloading operation, a $3500\text{-lb}$ automobile is supported by a cable $AB$ inclined at $2^\circ$ to the vertical. A rope $AC$ tied at $A$ is pulled at $30^\circ$ below the horizontal to center the automobile. Determine the tension in the cable $AB$ and rope $AC$."
   steps={[
@@ -420,7 +429,8 @@ Engineering problems start from a **space diagram** depicting the physical struc
 />
 
 <StepRevealExample
-  title="Smallest Force F for Equilibrium on Rollers"
+  title="Sample Problem 2.5 — Smallest Force F for Equilibrium on Rollers"
+  source="Beer & Johnston 10e, Sample Problem 2.5"
   figure="/diagrams/get-207/force-vectors-sp-2-5.png"
   problem="Determine the magnitude and direction of the smallest force $\mathbf{F}$ that will maintain a $30\text{-kg}$ package in equilibrium on a $15^\circ$ incline. The force $\mathbf{P}$ exerted by the rollers on the package is perpendicular to the incline."
   steps={[
@@ -433,7 +443,8 @@ Engineering problems start from a **space diagram** depicting the physical struc
 />
 
 <StepRevealExample
-  title="Four-Force Equilibrium via X/Y Equations"
+  title="Sample Problem 2.6 — Four-Force Equilibrium via X/Y Equations"
+  source="Beer & Johnston 10e, Sample Problem 2.6"
   figure="/diagrams/get-207/force-vectors-sp-2-6.png"
   problem="A model sailboat hull is held on the centerline of a test channel by three cables. Cable $AB$ has tension $40\,\text{lb}$ and cable $AE$ has tension $60\,\text{lb}$. Using the dimensions shown ($7\,\text{ft}$, $1.5\,\text{ft}$, $4\,\text{ft}$, $4\,\text{ft}$), determine the drag force $F_D$ exerted by the flow and the tension $T_{AC}$ in cable $AC$."
   steps={[
@@ -448,6 +459,7 @@ Engineering problems start from a **space diagram** depicting the physical struc
 
 <ExerciseSet
   title="Problems 2.43–2.53 — 2D Particle Equilibrium"
+  source="Beer & Johnston 10e, Ch. 2"
   items={[
     {
       q: "Two cables are tied together at $C$ and support a $1600\\text{-kg}$ mass ($1100\\,\\text{mm}$ left, $400\\,\\text{mm}$ right, $960\\,\\text{mm}$ drop). Determine the tension (a) in cable $AC$, and (b) in cable $BC$.",
@@ -484,7 +496,7 @@ Engineering problems start from a **space diagram** depicting the physical struc
 In three dimensions, a force $\mathbf{F}$ acting at origin $O$ is resolved into three mutually perpendicular components $\mathbf{F}_x, \mathbf{F}_y, \mathbf{F}_z$ along the $x, y, z$ axes (with right-handed unit vectors $\mathbf{i}, \mathbf{j}, \mathbf{k}$).
 
 Two equivalent ways define $\mathbf{F}$ in space:
-1. **Using elevation angle $\theta_y$ and azimuth angle $\phi$):** First project $\mathbf{F}$ onto the vertical $y$ axis and horizontal $xz$ plane:
+1. **Using elevation angle $\theta_y$ and azimuth angle $\phi$:** First project $\mathbf{F}$ onto the vertical $y$ axis and horizontal $xz$ plane:
    $$
    F_y = F\cos\theta_y, \qquad F_h = F\sin\theta_y \tag{2.16}
    $$
@@ -492,7 +504,7 @@ Two equivalent ways define $\mathbf{F}$ in space:
    $$
    F_x = F_h\cos\phi = F\sin\theta_y\cos\phi, \qquad F_z = F_h\sin\phi = F\sin\theta_y\sin\phi \tag{2.17}
    $$
-2. **Using coordinate angles $\theta_x, \theta_y, \theta_z$):** Measured from the **positive** $x, y, z$ axes ($0^\circ \le \theta_x, \theta_y, \theta_z \le 180^\circ$). An acute angle ($< 90^\circ$) gives a positive component; an obtuse angle ($> 90^\circ$) gives a negative component.
+2. **Using coordinate angles $\theta_x, \theta_y, \theta_z$:** Measured from the **positive** $x, y, z$ axes ($0^\circ \le \theta_x, \theta_y, \theta_z \le 180^\circ$). An acute angle ($< 90^\circ$) gives a positive component; an obtuse angle ($> 90^\circ$) gives a negative component.
 
 <RuleBox kind="formula" title="3D Rectangular Components & Direction Cosines">
 
@@ -568,7 +580,8 @@ $$
 />
 
 <StepRevealExample
-  title="3D Force Components & Direction Angles from Two Points"
+  title="Sample Problem 2.7 — 3D Force Components & Direction Angles from Two Points"
+  source="Beer & Johnston 10e, Sample Problem 2.7"
   figure="/diagrams/get-207/force-vectors-sp-2-7.png"
   problem="A tower guy wire is anchored by a bolt at $A$ ($+40\,\text{m}$ in $x$, $+30\,\text{m}$ in $z$ from tower base $O$). The top of the tower $B$ is $80\,\text{m}$ directly above $O$. If the tension in the wire is $2500\,\text{N}$, determine (a) the components $F_x, F_y, F_z$ of the force acting on the bolt at $A$, and (b) the angles $\theta_x, \theta_y, \theta_z$."
   steps={[
@@ -603,7 +616,8 @@ $$
 </RuleBox>
 
 <StepRevealExample
-  title="Resultant of Two 3D Cable Forces"
+  title="Sample Problem 2.8 — Resultant of Two 3D Cable Forces"
+  source="Beer & Johnston 10e, Sample Problem 2.8"
   figure="/diagrams/get-207/force-vectors-sp-2-8.png"
   problem="A wall section of precast concrete is held by two cables attached to stake $A$. Knowing that the tension is $840\,\text{lb}$ in cable $AB$ and $1200\,\text{lb}$ in cable $AC$, determine the magnitude and direction of the resultant exerted on stake $A$."
   steps={[
@@ -618,6 +632,7 @@ $$
 
 <ExerciseSet
   title="Problems 2.71–2.89 — Forces in Space"
+  source="Beer & Johnston 10e, Ch. 2"
   items={[
     {
       q: "Determine (a) the $x, y, z$ components of the $900\\text{-N}$ force ($65^\\circ$ above horizontal plane, in a vertical plane $20^\\circ$ from $+z$ toward $-x$), and (b) its direction angles $\\theta_x, \\theta_y, \\theta_z$.",
@@ -659,7 +674,8 @@ These three scalar equations can be solved for **at most three unknowns**—typi
 </RuleBox>
 
 <StepRevealExample
-  title="3D Equilibrium of a 200-kg Cylinder"
+  title="Sample Problem 2.9 — 3D Equilibrium of a 200-kg Cylinder"
+  source="Beer & Johnston 10e, Sample Problem 2.9"
   figure="/diagrams/get-207/force-vectors-sp-2-9.png"
   problem="A $200\text{-kg}$ cylinder hangs from two cables $AB$ and $AC$ attached to the top of a vertical wall. A horizontal force $\mathbf{P}$ perpendicular to the wall holds the cylinder in position ($A$ is $1.2\,\text{m}$ from the wall and $10\,\text{m}$ below $BC$; $B$ and $C$ are $8\,\text{m}$ and $10\,\text{m}$ from the $y$ axis along $+z$ and $-z$). Determine $P$, $T_{AB}$, and $T_{AC}$."
   steps={[
@@ -674,7 +690,8 @@ These three scalar equations can be solved for **at most three unknowns**—typi
 />
 
 <StepRevealExample
-  title="Frictionless Ring in 3D Space"
+  title="Prob. 2.121 — Frictionless Ring in 3D Space"
+  source="Beer & Johnston 10e, Prob. 2.121"
   figure="/diagrams/get-207/force-vectors-p2-121.png"
   problem="Cable $BAC$ passes through a frictionless ring $A$ and is attached to supports $B(-17.5, 0, 0)\,\text{in.}$ and $C(0, 0, 25)\,\text{in.}$, while cables $AD$ and $AE$ are tied to $A(0, -60, 0)\,\text{in.}$ and attached to $D(80, 0, 0)\,\text{in.}$ and $E(0, 0, -45)\,\text{in.}$ Knowing that a $200\text{-lb}$ vertical downward load $P$ acts at $A$, determine the tension in each of the three cables."
   steps={[
@@ -690,34 +707,35 @@ These three scalar equations can be solved for **at most three unknowns**—typi
 
 <ExerciseSet
   title="Problems 2.101–2.131 — 3D Equilibrium & Review Problems"
+  source="Beer & Johnston 10e, Ch. 2"
   items={[
     {
-      q: "Three cables tether a balloon at $A(0, 5.60, 0)\\,\\text{m}$ to anchors $B(-4.20, 0, 0)$, $C(2.40, 0, 4.20)$, and $D(0, 0, -3.30)\\,\\text{m}$. Knowing the tension in cable $AD$ is $481\\,\\text{N}$, determine the vertical force $P$ exerted by the balloon at $A$.",
+      q: "Prob. 2.101: Three cables tether a balloon at $A(0, 5.60, 0)\\,\\text{m}$ to anchors $B(-4.20, 0, 0)$, $C(2.40, 0, 4.20)$, and $D(0, 0, -3.30)\\,\\text{m}$. Knowing the tension in cable $AD$ is $481\\,\\text{N}$, determine the vertical force $P$ exerted by the balloon at $A$.",
       a: "$P = 926\\,\\text{N}$ upward.",
       figure: "/diagrams/get-207/force-vectors-p2-101.png"
     },
     {
-      q: "A crate is supported by three cables as shown. Determine the weight of the crate knowing that the tension in cable $AB$ is $750\\,\\text{lb}$.",
+      q: "Prob. 2.103: A crate is supported by three cables as shown. Determine the weight of the crate knowing that the tension in cable $AB$ is $750\\,\\text{lb}$.",
       a: "$W = 2100\\,\\text{lb}$.",
       figure: "/diagrams/get-207/force-vectors-p2-103.png"
     },
     {
-      q: "For the same three-cable suspension of the diagram, determine the tension in each cable when the crate weighs $1600\\,\\text{lb}$.",
+      q: "Prob. 2.106: For the same three-cable suspension of Prob. 2.103, determine the tension in each cable when the crate weighs $1600\\,\\text{lb}$.",
       a: "$T_{AB} = 571\\,\\text{lb},\\; T_{AC} = 830\\,\\text{lb},\\; T_{AD} = 528\\,\\text{lb}$.",
       figure: "/diagrams/get-207/force-vectors-p2-103.png"
     },
     {
-      q: "Collars $A$ and $B$ are connected by a $525\\text{-mm}$ wire and slide freely on frictionless rods ($A$ on $y$ axis, $B$ on line $x=200\\,\\text{mm}$ parallel to $z$). If $\\mathbf{P} = (341\\,\\text{N})\\mathbf{j}$ acts on $A$ when $y = 155\\,\\text{mm}$, determine (a) the wire tension, and (b) the force $Q$ along $+z$ on collar $B$.",
+      q: "Prob. 2.125: Collars $A$ and $B$ are connected by a $525\\text{-mm}$ wire and slide freely on frictionless rods ($A$ on $y$ axis, $B$ on line $x=200\\,\\text{mm}$ parallel to $z$). If $\\mathbf{P} = (341\\,\\text{N})\\mathbf{j}$ acts on $A$ when $y = 155\\,\\text{mm}$, determine (a) the wire tension, and (b) the force $Q$ along $+z$ on collar $B$.",
       a: "(a) $T = 1155\\,\\text{N}$; (b) $Q = 1012\\,\\text{N}$.",
       figure: "/diagrams/get-207/force-vectors-p2-125.png"
     },
     {
-      q: "(Review):** Two structural members $A$ ($15\\,\\text{kN}$ compression) and $B$ ($10\\,\\text{kN}$ compression) are bolted to a bracket as shown. Determine by trigonometry the magnitude and direction of the resultant force applied to the bracket.",
+      q: "Prob. 2.127 (Review): Two structural members $A$ ($15\\,\\text{kN}$ compression) and $B$ ($10\\,\\text{kN}$ compression) are bolted to a bracket as shown. Determine by trigonometry the magnitude and direction of the resultant force applied to the bracket.",
       a: "$R = 21.8\\,\\text{kN}$ directed downward-right at $73.4^\\circ$ below $+x$.",
       figure: "/diagrams/get-207/force-vectors-p2-127.png"
     },
     {
-      q: "(Review):** A welded connection is in equilibrium under four forces. Knowing $F_A = 8\\,\\text{kN}$ and $F_B = 16\\,\\text{kN}$ along the $4:3:5$ line, determine the magnitudes of $F_C$ and $F_D$.",
+      q: "Prob. 2.131 (Review): A welded connection is in equilibrium under four forces. Knowing $F_A = 8\\,\\text{kN}$ and $F_B = 16\\,\\text{kN}$ along the $4:3:5$ line, determine the magnitudes of $F_C$ and $F_D$.",
       a: "$F_C = 6.40\\,\\text{kN},\\; F_D = 4.80\\,\\text{kN}$.",
       figure: "/diagrams/get-207/force-vectors-p2-131.png"
     }
@@ -728,13 +746,14 @@ These three scalar equations can be solved for **at most three unknowns**—typi
 
 ## Common Exam Pitfalls
 
-<Callout variant="warning" title="Five Frequent Errors in Statics of Particles">
+<Callout variant="warning" title="Solving Problems on Your Own — Key Exam Pitfalls (Beer Ch. 2)">
 
-1. **Wrong sense of the displacement vector $\overrightarrow{MN}$ in 3D:** Always form $\overrightarrow{MN} = (x_2 - x_1)\mathbf{i} + (y_2 - y_1)\mathbf{j} + (z_2 - z_1)\mathbf{k}$ from the **point of application** toward the point the force pulls or pushes *toward*. Reversing $M$ and $N$ flips all three component signs!
-2. **Confusing azimuth/elevation angles ($\theta_y, \phi$) with direction angles ($\theta_x, \theta_y, \theta_z$):** Only angles measured directly from the positive $x, y, z$ axes to the force vector itself satisfy $\cos^2\theta_x + \cos^2\theta_y + \cos^2\theta_z = 1$. If an angle lies in a tilted or horizontal plane (like $\phi$), project through $F_h = F\sin\theta_y$ first.
-3. **Forgetting mass-to-weight conversion in SI:** A $75\text{-kg}$ crate has weight $W = mg = 75(9.81) = 736\,\text{N}$, whereas a $3500\text{-lb}$ automobile is already given as a force (weight).
-4. **Assuming perpendicular construction lines for oblique components:** To resolve $\mathbf{F}$ along two non-perpendicular lines of action, draw lines through the tip of $\mathbf{F}$ **parallel** (not perpendicular!) to the two lines of action.
-5. **Assuming different tensions on each side of a frictionless pulley or ring:** When a continuous cable passes over a frictionless pulley or through a frictionless ring (e.g., Probs. 2.53, 2.89, 2.121), the scalar tension $T$ is the **same** in both segments, though their unit vectors $\boldsymbol{\lambda}_1$ and $\boldsymbol{\lambda}_2$ differ.
+1. **Skipping the free-body diagram (FBD):** Always draw a clean, uncluttered FBD showing ONLY the isolated particle, all known forces with magnitudes/angles, and symbols for unknowns before writing any equation.
+2. **Moving knowns to the RHS prematurely:** In analytic solutions ($\sum F_x = 0$, $\sum F_y = 0$), Beer emphasizes keeping **all** terms on the left side set equal to zero—putting unknowns on the left and knowns on the right frequently causes sign flips.
+3. **Choosing the wrong triangle rule first:** For oblique force triangles, apply the **law of cosines** first when two sides and the included angle are known, and the **law of sines** first when one side and all angles are known. For three-force equilibrium, a closed force triangle is usually faster than $\sum F_x = \sum F_y = 0$.
+4. **Wrong sense of the displacement vector $\overrightarrow{MN}$ in 3D:** Always form $\overrightarrow{MN} = (x_2 - x_1)\mathbf{i} + (y_2 - y_1)\mathbf{j} + (z_2 - z_1)\mathbf{k}$ from the **point of application** toward the point the force pulls or pushes *toward*. Reversing $M$ and $N$ flips all three component signs!
+5. **Confusing azimuth/elevation angles ($\theta_y, \phi$) with direction angles ($\theta_x, \theta_y, \theta_z$):** Only angles measured directly from the positive $x, y, z$ axes to the force vector itself satisfy $\cos^2\theta_x + \cos^2\theta_y + \cos^2\theta_z = 1$. If an angle lies in a horizontal plane (like $\phi$), project through $F_h = F\sin\theta_y$ first.
+6. **Forgetting mass-to-weight conversion in SI & frictionless-pulley equal tension:** Convert mass to weight ($W = mg$ with $g = 9.81\,\text{m/s}^2$) in SI problems; remember that a continuous cable passing over a frictionless pulley or through a frictionless ring (Probs. 2.53, 2.89, 2.121) carries the **same** scalar tension $T$ in both segments, though their unit vectors differ.
 
 </Callout>
 

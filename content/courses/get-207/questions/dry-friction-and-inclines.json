@@ -2,587 +2,922 @@
   "topicSlug": "dry-friction-and-inclines",
   "questions": [
     {
-      "key": "hibbeler-f8-1",
+      "key": "beer-8-2",
       "type": "mcq",
-      "prompt": "Determine the friction developed between the 50-kg crate and the ground if (a) $P = 200\\,\\text{N}$, and (b) $P = 400\\,\\text{N}$. The coefficients of static and kinetic friction between the crate and the ground are $\\mu_s = 0.3$ and $\\mu_k = 0.2$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-f8-1.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–1",
-      "solution": "(a) $+\\uparrow\\;N - 50(9.81) - \\tfrac{3}{5}(200) = 0 \\Rightarrow N = 610.5\\,\\text{N}$. For equilibrium $F = \\tfrac{4}{5}(200) = 160\\,\\text{N}$, and $F_{max} = 0.3(610.5) = 183.2\\,\\text{N} > 160\\,\\text{N}$, so the crate does not slip: $F = 160\\,\\text{N}$.\n\n(b) $N = 50(9.81) + \\tfrac{3}{5}(400) = 730.5\\,\\text{N}$. Equilibrium would need $F = 320\\,\\text{N}$, but $F_{max} = 0.3(730.5) = 219.2\\,\\text{N}$, so the crate slips and kinetic friction acts:\n$$F = \\mu_k N = 0.2(730.5) = 146\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–1.*",
+      "prompt": "A $1.2\\text{-kN}$ block rests on an inclined plane ($\\mu_s = 0.35$, $\\mu_k = 0.25$) and is acted on by a horizontal leftward force $P$ as shown. When $\\theta = 30^\\circ$ and $P = 150\\,\\text{N}$, is the block in equilibrium, and what is the friction force acting on it?",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-2.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.2",
+      "solution": "Choose $x$ down-right along the $30^\\circ$ incline and $y$ perpendicular (up-right) to the incline. Assume equilibrium first and solve for $N$ and required friction $F$ (up-left):\n$$\\sum F_y = 0: \\quad N - 1200\\cos 30^\\circ - 150\\sin 30^\\circ = 0 \\implies N = 1039.2 + 75.0 = 1114.2\\,\\text{N}$$\n$$\\sum F_x = 0: \\quad 1200\\sin 30^\\circ - 150\\cos 30^\\circ - F = 0 \\implies F_{\\text{req}} = 600.0 - 129.9 = 470.1\\,\\text{N}$$\n\nCompare $F_{\\text{req}}$ with the maximum static friction force:\n$$F_m = \\mu_s N = 0.35(1114.2) = 390.0\\,\\text{N}$$\nBecause $F_{\\text{req}} = 470.1\\,\\text{N} > F_m = 390.0\\,\\text{N}$, equilibrium cannot be maintained and the **block moves** down the incline. The actual friction force is kinetic friction opposing the motion:\n$$F = F_k = \\mu_k N = 0.25(1114.2) = 278.6\\,\\text{N} \\approx 279\\,\\text{N} \\;\\nwarrow \\text{ (up and to the left)}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.2.*",
       "difficulty": "easy",
       "tags": [
         "dry-friction",
-        "impending-motion"
+        "incline",
+        "equilibrium-check"
       ],
       "options": [
         {
           "label": "A",
-          "text": "(a) $F = 183\\,\\text{N}$; (b) $F = 219\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "(a) $F = 160\\,\\text{N}$; (b) $F = 146\\,\\text{N}$",
+          "text": "Block moves down the incline; $F = 279\\,\\text{N}$ directed up and to the left",
           "correct": true
         },
         {
+          "label": "B",
+          "text": "Block is in equilibrium; $F = 470\\,\\text{N}$ directed up and to the left",
+          "correct": false
+        },
+        {
           "label": "C",
-          "text": "(a) $F = 160\\,\\text{N}$; (b) $F = 320\\,\\text{N}$",
+          "text": "Block moves down the incline; $F = 390\\,\\text{N}$ directed up and to the left",
           "correct": false
         },
         {
           "label": "D",
-          "text": "(a) $F = 122\\,\\text{N}$; (b) $F = 146\\,\\text{N}$",
+          "text": "Block moves down the incline; $F = 241\\,\\text{N}$ directed up and to the left",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f8-2",
+      "key": "beer-8-10",
       "type": "mcq",
-      "prompt": "Determine the minimum force $P$ to prevent the 30-kg rod $AB$ from sliding. The contact surface at $B$ is smooth, whereas the coefficient of static friction between the rod and the wall at $A$ is $\\mu_s = 0.2$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-f8-2.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–2",
-      "solution": "At $A$ the wall exerts $N_A$ (horizontal) and friction $0.2N_A$ (upward, since the rod tends to slide down).\n$$\\circlearrowleft +\\Sigma M_B = 0:\\quad N_A(3) + 0.2N_A(4) - 30(9.81)(2) = 0 \\Rightarrow N_A = 154.89\\,\\text{N}$$\n$$\\xrightarrow{+}\\Sigma F_x = 0:\\quad P - 154.89 = 0 \\Rightarrow P = 155\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–2.*",
+      "prompt": "A $500\\text{-N}$ block rests on a curved surface whose tangent makes an angle of $30^\\circ$ with the horizontal ($\\mu_s = 0.25$, $\\mu_k = 0.20$). Determine the range of horizontal force $P$ (to the right) for which equilibrium is maintained.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-10.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.10",
+      "solution": "Only three forces act on the block ($W = 500\\,\\text{N}$ down, horizontal $P$ right, and surface reaction $\\mathbf{R}$), so the **force-triangle method** applies directly.\n\nCompute the static friction angle:\n$$\\phi_s = \\tan^{-1}(\\mu_s) = \\tan^{-1}(0.25) = 14.04^\\circ$$\n\n- **Minimum $P$ (impending slip down the surface):** $\\mathbf{R}$ tilts $\\phi_s$ past the normal to oppose downward motion, forming angle $30^\\circ - 14.04^\\circ = 15.96^\\circ$ with the vertical:\n  $$P_{\\min} = W\\tan(30^\\circ - \\phi_s) = 500\\tan 15.96^\\circ = 143.0\\,\\text{N}$$\n- **Maximum $P$ (impending slip up the surface):** $\\mathbf{R}$ tilts $\\phi_s$ to oppose upward motion, forming angle $30^\\circ + 14.04^\\circ = 44.04^\\circ$ with the vertical:\n  $$P_{\\max} = W\\tan(30^\\circ + \\phi_s) = 500\\tan 44.04^\\circ = 483\\,\\text{N}$$\n\nThus equilibrium is maintained for $143.0\\,\\text{N} \\le P \\le 483\\,\\text{N}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.10.*",
+      "difficulty": "easy",
+      "tags": [
+        "dry-friction",
+        "angle-of-friction",
+        "equilibrium-range"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$172.0\\,\\text{N} \\le P \\le 445\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$143.0\\,\\text{N} \\le P \\le 483\\,\\text{N}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$115.5\\,\\text{N} \\le P \\le 540\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$143.0\\,\\text{N} \\le P \\le 433\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-71",
+      "type": "mcq",
+      "prompt": "A high-strength bolt (treated as square-threaded) has a mean thread diameter of $22.6\\,\\text{mm}$ and a lead of $3\\,\\text{mm}$. If $\\mu_s = 0.40$ on the threads and washer friction is neglected, what couple must be applied to produce an axial bolt tension of $210\\,\\text{kN}$?",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-71.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.71",
+      "solution": "Mean thread radius is $r = 22.6 / 2 = 11.3\\,\\text{mm} = 0.0113\\,\\text{m}$, and lead is $L = 3\\,\\text{mm}$.\n\nCompute the lead angle $\\theta$ and static friction angle $\\phi_s$:\n$$\\tan\\theta = \\frac{L}{2\\pi r} = \\frac{3}{2\\pi(11.3)} = 0.04225 \\implies \\theta = 2.419^\\circ$$\n$$\\tan\\phi_s = \\mu_s = 0.40 \\implies \\phi_s = 21.801^\\circ$$\n\nThe couple required to tighten the bolt against tension $W = 210\\,\\text{kN}$ is:\n$$M = W r \\tan(\\theta + \\phi_s) = (210\\,000\\,\\text{N})(0.0113\\,\\text{m})\\tan(24.22^\\circ) = 1068\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.71.*",
+      "difficulty": "easy",
+      "tags": [
+        "square-threaded-screw",
+        "bolt"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$949\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$841\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$1068\\,\\text{N}\\cdot\\text{m}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$2135\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-92",
+      "type": "mcq",
+      "prompt": "A vertical shaft carrying a $4\\text{-kN}$ axial load rests on an annular collar thrust bearing with inner diameter $50\\,\\text{mm}$ and outer diameter $120\\,\\text{mm}$ as shown. If a couple of $M = 30\\,\\text{N}\\cdot\\text{m}$ is required to start rotation (assuming uniform pressure), what is the coefficient of static friction $\\mu_s$?",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-92.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.92",
+      "solution": "Radii are $R_1 = 0.025\\,\\text{m}$ and $R_2 = 0.060\\,\\text{m}$, with axial load $P = 4000\\,\\text{N}$.\n\nFor a collar thrust bearing under uniform pressure at impending rotation (Beer Eq. 8.8):\n$$M = \\frac{2}{3}\\mu_s P \\frac{R_2^3 - R_1^3}{R_2^2 - R_1^2}$$\nEvaluate the geometric ratio:\n$$\\frac{(0.060)^3 - (0.025)^3}{(0.060)^2 - (0.025)^2} = \\frac{2.00375 \\times 10^{-4}}{2.975 \\times 10^{-3}} = 0.067353\\,\\text{m}$$\nSolving for $\\mu_s$:\n$$\\mu_s = \\frac{30}{\\frac{2}{3}(4000)(0.067353)} = \\frac{30}{179.61} = 0.1670$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.92.*",
+      "difficulty": "easy",
+      "tags": [
+        "thrust-bearing",
+        "disk-friction"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.1875$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$0.265$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$0.0835$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$0.1670$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-8-98",
+      "type": "mcq",
+      "prompt": "Determine the horizontal force required to move a $2500\\text{-lb}$ automobile equipped with $23\\text{-in.}$-diameter tires along a horizontal road at constant speed, neglecting all friction except rolling resistance with $b = 0.05\\,\\text{in.}$",
+      "image": null,
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.98",
+      "solution": "The tire radius is $r = 23/2 = 11.5\\,\\text{in.}$, total vehicle weight is $W = 2500\\,\\text{lb}$, and the coefficient of rolling resistance is $b = 0.05\\,\\text{in.}$\n\nApplying Beer Eq. (8.10) across all four wheels combined ($\\sum W_i = W$):\n$$P = \\frac{Wb}{r} = \\frac{(2500\\,\\text{lb})(0.05\\,\\text{in.})}{11.5\\,\\text{in.}} = 10.87\\,\\text{lb}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.98.*",
+      "difficulty": "easy",
+      "tags": [
+        "rolling-resistance",
+        "wheel-friction"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$10.87\\,\\text{lb}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$5.43\\,\\text{lb}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$125.0\\,\\text{lb}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$21.7\\,\\text{lb}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-6",
+      "type": "mcq",
+      "prompt": "A $25\\text{-kg}$ block rests on a $30^\\circ$ incline with $\\mu_s = 0.25$ and is pulled by a force $P$ at an angle $\\beta$ above the incline as shown. Determine (a) the smallest value of $P$ required to start the block moving up the incline, and (b) the corresponding angle $\\beta$.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-6.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.6",
+      "solution": "Block weight is $W = 25(9.81) = 245.25\\,\\text{N}$, and the static friction angle is:\n$$\\phi_s = \\tan^{-1}(0.25) = 14.04^\\circ$$\n\nThree forces act on the block: $\\mathbf{W}$ (vertical), $\\mathbf{P}$, and the resultant incline reaction $\\mathbf{R}$ (tilted at $30^\\circ + \\phi_s = 44.04^\\circ$ from the vertical to oppose upward motion).\n\nIn the closed force triangle, the length $P$ is **minimized** when $\\mathbf{P}$ is **perpendicular to $\\mathbf{R}$**. Since $\\mathbf{R}$ is tilted $\\phi_s$ behind the normal, the line perpendicular to $\\mathbf{R}$ makes angle $\\beta = \\phi_s = 14.04^\\circ$ above the incline.\n\nFrom the resulting right force triangle:\n$$P_{\\min} = W\\sin(30^\\circ + \\phi_s) = (245.25\\,\\text{N})\\sin 44.04^\\circ = 170.5\\,\\text{N}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.6.*",
       "difficulty": "medium",
       "tags": [
         "dry-friction",
-        "impending-motion"
+        "incline",
+        "minimum-force"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$P = 196\\,\\text{N}$",
+          "text": "(a) $P = 175.7\\,\\text{N}$; (b) $\\beta = 0^\\circ$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$P = 58.9\\,\\text{N}$",
-          "correct": false
+          "text": "(a) $P = 170.5\\,\\text{N}$; (b) $\\beta = 14.04^\\circ$",
+          "correct": true
         },
         {
           "label": "C",
-          "text": "$P = 221\\,\\text{N}$",
+          "text": "(a) $P = 170.5\\,\\text{N}$; (b) $\\beta = 30.0^\\circ$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$P = 155\\,\\text{N}$",
-          "correct": true
+          "text": "(a) $P = 122.6\\,\\text{N}$; (b) $\\beta = 14.04^\\circ$",
+          "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f8-3",
+      "key": "beer-8-8",
       "type": "mcq",
-      "prompt": "Determine the maximum force $P$ that can be applied without causing the two 50-kg crates to move. The coefficient of static friction between each crate and the ground is $\\mu_s = 0.25$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-f8-3.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–3",
-      "solution": "Crate $A$: $N_A = 490.5\\,\\text{N}$, and the cord tension is $T = 0.25(490.5) = 122.62\\,\\text{N}$.\n\nCrate $B$: $+\\uparrow\\;N_B + P\\sin 30^\\circ - 490.5 = 0 \\Rightarrow N_B = 490.5 - 0.5P$\n$$\\xrightarrow{+}\\;P\\cos 30^\\circ - 0.25(490.5 - 0.5P) - 122.62 = 0 \\Rightarrow P = 247\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–3.*",
+      "prompt": "A $500\\text{-N}$ block slides on a rail inclined at $35^\\circ$ to the horizontal ($\\mu_s = 0.30$, $\\mu_k = 0.25$) and is pulled by a force $P$ directed at $\\theta = 65^\\circ$ above the horizontal as shown. Determine the smallest value of $P$ required (a) to start the block moving up the rail, and (b) to keep it from moving down.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-8.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.8",
+      "solution": "Relative to the $35^\\circ$ rail, force $\\mathbf{P}$ acts at $65^\\circ - 35^\\circ = 30^\\circ$ above the rail. Choose $x$ up along the rail and $y$ normal to it:\n$$\\sum F_y = 0: \\quad N = 500\\cos 35^\\circ - P\\sin 30^\\circ$$\n\n**(a) Impending motion up the rail** ($F_m = \\mu_s N$ acts **down** the rail):\n$$P\\cos 30^\\circ - 500\\sin 35^\\circ - 0.30(500\\cos 35^\\circ - P\\sin 30^\\circ) = 0$$\n$$P(\\cos 30^\\circ + 0.30\\sin 30^\\circ) = 500(\\sin 35^\\circ + 0.30\\cos 35^\\circ)$$\n$$P = \\frac{500(0.8193)}{1.0160} = 403\\,\\text{N}$$\n\n**(b) Impending motion down the rail** ($F_m = \\mu_s N$ acts **up** the rail):\n$$P(\\cos 30^\\circ - 0.30\\sin 30^\\circ) = 500(\\sin 35^\\circ - 0.30\\cos 35^\\circ)$$\n$$P = \\frac{500(0.3278)}{0.7160} = 229\\,\\text{N}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.8.*",
       "difficulty": "medium",
       "tags": [
         "dry-friction",
-        "impending-motion"
+        "incline"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$P = 283\\,\\text{N}$",
+          "text": "(a) $473\\,\\text{N}$; (b) $189.2\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$P = 245\\,\\text{N}$",
+          "text": "(a) $382\\,\\text{N}$; (b) $248\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$P = 247\\,\\text{N}$",
+          "text": "(a) $403\\,\\text{N}$; (b) $229\\,\\text{N}$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$P = 213\\,\\text{N}$",
+          "text": "(a) $403\\,\\text{N}$; (b) $163.8\\,\\text{N}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f8-4",
+      "key": "beer-8-13",
       "type": "mcq",
-      "prompt": "If the coefficient of static friction at contact points $A$ and $B$ is $\\mu_s = 0.3$, determine the maximum force $P$ that can be applied without causing the 100-kg spool to move.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-f8-4.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–4",
-      "solution": "At impending motion $F_A = 0.3N_A$ and $F_B = 0.3N_B$.\n$$\\xrightarrow{+}\\;N_A - 0.3N_B = 0$$\n$$+\\uparrow\\;N_B + 0.3N_A + P - 100(9.81) = 0$$\n$$\\circlearrowleft +\\Sigma M_O = 0:\\quad P(0.6) - 0.3N_B(0.9) - 0.3N_A(0.9) = 0$$\nSolving: $N_A = 175.70\\,\\text{N}$, $N_B = 585.67\\,\\text{N}$, $P = 343\\,\\text{N}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–4.*",
+      "prompt": "A $20\\text{-kg}$ block rests on a $30\\text{-kg}$ block, with $\\mu_s = 0.40$ and $\\mu_k = 0.30$ between all surfaces of contact. Determine the smallest leftward force $P$ required to start the $30\\text{-kg}$ block moving if cable $AB$ around the frictionless pulley is (a) attached as shown, and (b) removed.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-13.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.13",
+      "solution": "Weights are $W_A = 20(9.81) = 196.2\\,\\text{N}$ and $W_B = 30(9.81) = 294.3\\,\\text{N}$.\n\n**(a) Cable $AB$ attached:** As the $30\\text{-kg}$ block tends to move **left**, the pulley forces the $20\\text{-kg}$ block to move **right**.\n- **Top block ($20\\,\\text{kg}$):** $N_1 = W_A = 196.2\\,\\text{N}$, so impending friction to the left is $F_1 = 0.40(196.2) = 78.48\\,\\text{N}$. Horizontal equilibrium gives cable tension $T = F_1 = 78.48\\,\\text{N}$.\n- **Bottom block ($30\\,\\text{kg}$):** Normal force from floor is $N_2 = W_A + W_B = 490.5\\,\\text{N}$, so floor friction to the right is $F_2 = 0.40(490.5) = 196.2\\,\\text{N}$. Both $F_1$ (by Newton's 3rd law) and tension $T$ also pull **right** on the $30\\text{-kg}$ block:\n  $$P = T + F_1 + F_2 = 78.48 + 78.48 + 196.2 = 353\\,\\text{N}\\leftarrow$$\n\n**(b) Cable removed:** Both blocks move left together as one $50\\text{-kg}$ unit:\n$$P = F_2 = 0.40(490.5) = 196.2\\,\\text{N}\\leftarrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.13.*",
+      "difficulty": "medium",
+      "tags": [
+        "dry-friction",
+        "multi-body",
+        "pulley"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $275\\,\\text{N}\\leftarrow$; (b) $196.2\\,\\text{N}\\leftarrow$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $353\\,\\text{N}\\leftarrow$; (b) $117.7\\,\\text{N}\\leftarrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $265\\,\\text{N}\\leftarrow$; (b) $147.2\\,\\text{N}\\leftarrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $353\\,\\text{N}\\leftarrow$; (b) $196.2\\,\\text{N}\\leftarrow$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-8-18",
+      "type": "mcq",
+      "prompt": "A $120\\text{-lb}$ cabinet is mounted on casters $24\\,\\text{in.}$ apart ($\\mu_s = 0.30$ between floor and each caster). Assuming the casters at both $A$ and $B$ are locked against rotation, determine (a) the horizontal force $P$ required to slide the cabinet to the right, and (b) the largest height $h$ at which $P$ can be applied without tipping the cabinet.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-18.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.18",
+      "solution": "**(a) Impending sliding:** Vertical equilibrium gives $N_A + N_B = 120\\,\\text{lb}$. Since all casters are locked and slip simultaneously:\n$$P = F_A + F_B = \\mu_s(N_A + N_B) = 0.30(120\\,\\text{lb}) = 36.0\\,\\text{lb}\\rightarrow$$\n\n**(b) Threshold of tipping about front caster $B$:** Just before the cabinet tips clockwise about $B$, rear caster $A$ loses contact ($N_A = 0$, $F_A = 0$, $N_B = 120\\,\\text{lb}$). Summing moments about $B$ (center of gravity is $12\\,\\text{in.}$ left of $B$):\n$$+\\circlearrowleft\\sum M_B = 0: \\quad 120(12\\,\\text{in.}) - P h_{\\max} = 0 \\implies h_{\\max} = \\frac{1440}{36.0} = 40.0\\,\\text{in.}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.18.*",
+      "difficulty": "medium",
+      "tags": [
+        "dry-friction",
+        "tipping-vs-sliding"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $P = 36.0\\,\\text{lb}\\rightarrow$; (b) $h_{\\max} = 40.0\\,\\text{in.}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $P = 36.0\\,\\text{lb}\\rightarrow$; (b) $h_{\\max} = 80.0\\,\\text{in.}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $P = 18.00\\,\\text{lb}\\rightarrow$; (b) $h_{\\max} = 40.0\\,\\text{in.}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $P = 36.0\\,\\text{lb}\\rightarrow$; (b) $h_{\\max} = 20.0\\,\\text{in.}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-21",
+      "type": "mcq",
+      "prompt": "In the double-shoe drum brake shown, the hydraulic cylinder exerts $3\\,\\text{kN}$ to the right at $B$ and $3\\,\\text{kN}$ to the left at $E$. Knowing that $\\mu_s = 0.40$ and $\\mu_k = 0.30$ between the shoes and the $250\\text{-mm}$-radius drum, determine the magnitude of the couple $M$ required to rotate the drum **clockwise** at constant speed.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-21.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.21",
+      "solution": "Because the drum rotates **clockwise at constant speed**, kinetic friction ($\\mu_k = 0.30$) acts on both shoes:\n- On the **left shoe** (pinned at $A$, $450\\,\\text{mm}$ above the shoe contact, cylinder at $150\\,\\text{mm}$ below $A$, contact offset $150\\,\\text{mm}$ right of $A$), the clockwise drum drags the shoe **upward** ($F_L = 0.30 N_L \\uparrow$). Taking moments about $A$:\n  $$+\\circlearrowleft\\sum M_A = 0: \\quad 3000(150) - N_L(450) + (0.30 N_L)(150) = 0$$\n  $$405 N_L = 450\\,000 \\implies N_L = 1111.1\\,\\text{N}$$\n- On the **right shoe** (pinned at $D$, contact offset $150\\,\\text{mm}$ left of $D$), the clockwise drum drags the shoe **downward** ($F_R = 0.30 N_R \\downarrow$, creating a CCW moment about $D$). Taking moments about $D$:\n  $$+\\circlearrowleft\\sum M_D = 0: \\quad -3000(150) + N_R(450) + (0.30 N_R)(150) = 0$$\n  $$495 N_R = 450\\,000 \\implies N_R = 909.1\\,\\text{N}$$\n\n(Notice the left shoe is self-energizing while the right shoe is de-energizing.) Summing moments about drum center $C$ ($r = 0.250\\,\\text{m}$):\n$$M = (F_L + F_R)r = 0.30(1111.1 + 909.1)(0.250) = 151.5\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.21.*",
+      "difficulty": "medium",
+      "tags": [
+        "dry-friction",
+        "drum-brake",
+        "frames"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$150.0\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$151.5\\,\\text{N}\\cdot\\text{m}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$202\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$136.4\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-25",
+      "type": "mcq",
+      "prompt": "A uniform $6.5\\text{-m}$ ladder $AB$ leans against a vertical wall as shown ($6\\,\\text{m}$ high at $B$, $2.5\\,\\text{m}$ horizontal base at $A$). Assuming the wall at $B$ is frictionless ($\\mu_B = 0$), what is the smallest coefficient of static friction $\\mu_s$ at floor $A$ for which equilibrium is maintained?",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-25.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.25",
+      "solution": "Let the uniform ladder have weight $W$ acting at its midpoint, $1.25\\,\\text{m}$ horizontally from $A$. Because the wall at $B$ is smooth, it exerts only a horizontal normal force $N_B\\leftarrow$.\n\nApply rigid-body equilibrium to ladder $AB$:\n- $+\\!\\uparrow\\sum F_y = 0 \\implies N_A = W$.\n- $+\\circlearrowleft\\sum M_A = 0: \\; N_B(6\\,\\text{m}) - W(1.25\\,\\text{m}) = 0 \\implies N_B = \\frac{1.25}{6}W = 0.2083 W$.\n- $\\xrightarrow{+}\\sum F_x = 0 \\implies F_A = N_B = 0.2083 W$.\n\nAt impending slip ($F_A = \\mu_s N_A$):\n$$\\mu_s = \\frac{F_A}{N_A} = \\frac{0.2083 W}{W} = 0.208$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.25.*",
+      "difficulty": "medium",
+      "tags": [
+        "dry-friction",
+        "ladder"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.417$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$0.1923$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$0.208$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$0.240$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-48",
+      "type": "mcq",
+      "prompt": "Machine part $ABC$ is supported by a frictionless hinge at $B$ and a $10^\\circ$ wedge at $C$ as shown, with an $1800\\text{-N}$ horizontal force at $A$. Knowing $\\mu_s = 0.20$ at both surfaces of the wedge, determine (a) the leftward force $P$ required to drive the wedge, and (b) the reaction components at hinge $B$.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-48.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.48",
+      "solution": "Compute the friction angle: $\\phi_s = \\tan^{-1}(0.20) = 11.31^\\circ$.\n\n**Free body: machine part $ABC$.** As the wedge slides **left**, contact reaction $\\mathbf{R}_1$ at $C$ tilts $(10^\\circ + \\phi_s) = 21.31^\\circ$ to the **left** of vertical. Since $C$ is at the same vertical elevation as hinge $B$, $R_{1x}$ has zero moment arm about $B$:\n$$+\\circlearrowleft\\sum M_B = 0: \\quad R_{1y}(600\\,\\text{mm}) - (1800\\,\\text{N})(350\\,\\text{mm}) = 0 \\implies R_{1y} = 1050\\,\\text{N}\\uparrow$$\nHence $R_{1x} = R_{1y}\\tan 21.31^\\circ = 1050(0.3901) = 409.6\\,\\text{N}\\leftarrow$ on $ABC$.\nEquilibrium of $ABC$ gives the hinge reaction at $B$:\n$$\\xrightarrow{+}\\sum F_x = 0: \\quad 1800 - 409.6 + B_x = 0 \\implies B_x = 1390\\,\\text{N}\\leftarrow$$\n$$+\\!\\uparrow\\sum F_y = 0: \\quad 1050 + B_y = 0 \\implies B_y = 1050\\,\\text{N}\\downarrow$$\n\n**Free body: wedge.** Reaction $-\\mathbf{R}_1$ pushes down-right ($R_{1x} = 409.6\\,\\text{N}\\rightarrow$, $R_{1y} = 1050\\,\\text{N}\\downarrow$), and floor reaction $\\mathbf{R}_2$ tilts $\\phi_s = 11.31^\\circ$ right of vertical:\n$$R_{2y} = R_{1y} = 1050\\,\\text{N}, \\qquad R_{2x} = 1050\\tan 11.31^\\circ = 210.0\\,\\text{N}\\rightarrow$$\n$$P = R_{1x} + R_{2x} = 409.6 + 210.0 = 620\\,\\text{N}\\leftarrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.48.*",
+      "difficulty": "medium",
+      "tags": [
+        "wedges",
+        "frames"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $P = 410\\,\\text{N}\\leftarrow$; (b) $B_x = 1390\\,\\text{N}\\leftarrow$, $B_y = 1050\\,\\text{N}\\downarrow$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $P = 620\\,\\text{N}\\leftarrow$; (b) $B_x = 1800\\,\\text{N}\\leftarrow$, $B_y = 1050\\,\\text{N}\\downarrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $P = 234\\,\\text{N}\\leftarrow$; (b) $B_x = 1390\\,\\text{N}\\leftarrow$, $B_y = 1050\\,\\text{N}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $P = 620\\,\\text{N}\\leftarrow$; (b) $B_x = 1390\\,\\text{N}\\leftarrow$, $B_y = 1050\\,\\text{N}\\downarrow$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-8-54",
+      "type": "mcq",
+      "prompt": "Block $A$ carries a $3\\text{-kN}$ downward pipe-column load and rests on wedge $B$ as shown. Knowing that $\\mu_s = 0.25$ at all contact surfaces and $\\theta = 45^\\circ$, determine the smallest leftward force $P$ required to raise block $A$.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-54.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.54",
+      "solution": "Friction angle at all surfaces: $\\phi_s = \\tan^{-1}(0.25) = 14.04^\\circ$.\n\n**Free body: block $A$ (impending motion upward).**\n- Left vertical wall reaction $\\mathbf{R}_w$ tilts **downward** by $\\phi_s$ from the horizontal ($+x$): $(R_w\\cos\\phi_s,\\; -R_w\\sin\\phi_s)$.\n- Wedge reaction $\\mathbf{R}_1$ on $A$ tilts $\\theta + \\phi_s = 45^\\circ + 14.04^\\circ = 59.04^\\circ$ left of vertical: $(-R_1\\sin 59.04^\\circ,\\; +R_1\\cos 59.04^\\circ)$.\n\nEquilibrium of $A$:\n$$R_w\\cos\\phi_s = R_1\\sin(\\theta + \\phi_s), \\qquad R_1\\cos(\\theta + \\phi_s) - R_w\\sin\\phi_s = 3\\,\\text{kN}$$\nEliminating $R_w$ gives:\n$$R_1\\,\\frac{\\cos(\\theta + 2\\phi_s)}{\\cos\\phi_s} = 3 \\implies R_1 = \\frac{3\\cos 14.04^\\circ}{\\cos 73.07^\\circ} = 9.997\\,\\text{kN}$$\n\n**Free body: wedge $B$ (impending motion left).**\n- $-\\mathbf{R}_1$ pushes down-right at $59.04^\\circ$ right of down; floor reaction $\\mathbf{R}_2$ tilts $\\phi_s = 14.04^\\circ$ right of vertical.\n- Horizontal equilibrium gives:\n  $$P = R_1\\sin(\\theta + \\phi_s) + R_1\\cos(\\theta + \\phi_s)\\tan\\phi_s = R_1\\,\\frac{\\sin(\\theta + 2\\phi_s)}{\\cos\\phi_s} = 3\\tan(\\theta + 2\\phi_s)$$\n  $$P = 3\\tan(45^\\circ + 28.07^\\circ) = 3\\tan 73.07^\\circ = 9.86\\,\\text{kN}\\leftarrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.54.*",
+      "difficulty": "medium",
+      "tags": [
+        "wedges",
+        "force-triangle"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$P = 9.86\\,\\text{kN}\\leftarrow$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$P = 5.10\\,\\text{kN}\\leftarrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$P = 6.95\\,\\text{kN}\\leftarrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$P = 3.00\\,\\text{kN}\\leftarrow$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-75",
+      "type": "mcq",
+      "prompt": "The ends of two fixed rods $A$ (right-handed) and $B$ (left-handed) are single-threaded square screws of mean radius $6\\,\\text{mm}$ and pitch $2\\,\\text{mm}$, carrying a $2\\text{-kN}$ axial tension as shown. If $\\mu_s = 0.12$ between the rods and the turnbuckle sleeve, determine the couple required on the sleeve to draw the rods closer together.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-75.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.75",
+      "solution": "For each single-threaded screw ($L = p = 2\\,\\text{mm}$, $r = 6\\,\\text{mm} = 0.006\\,\\text{m}$):\n$$\\tan\\theta = \\frac{L}{2\\pi r} = \\frac{2}{2\\pi(6)} = 0.05305 \\implies \\theta = 3.037^\\circ$$\n$$\\tan\\phi_s = \\mu_s = 0.12 \\implies \\phi_s = 6.843^\\circ$$\n\nBecause rod $A$ is right-handed and rod $B$ is left-handed, turning the sleeve to draw the rods together overcomes thread friction and lifts the $2\\text{-kN}$ tension at **both** ends simultaneously:\n$$M = 2\\,W r \\tan(\\theta + \\phi_s) = 2(2000\\,\\text{N})(0.006\\,\\text{m})\\tan(9.880^\\circ) = 4.18\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.75.*",
+      "difficulty": "medium",
+      "tags": [
+        "square-threaded-screw",
+        "turnbuckle"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$2.09\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$4.18\\,\\text{N}\\cdot\\text{m}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$3.77\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$1.620\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-77",
+      "type": "mcq",
+      "prompt": "A lever of negligible weight is loosely fitted onto a $30\\text{-mm}$-radius fixed shaft as shown ($40\\text{-kg}$ load at $100\\,\\text{mm}$ left, downward force $P$ at $160\\,\\text{mm}$ right). Knowing that $P = 275\\,\\text{N}$ just starts clockwise rotation, determine (a) $\\mu_s$ between shaft and lever (using $r_f \\approx r\\mu_s$), and (b) the smallest $P$ to prevent counterclockwise rotation.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-77.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.77",
+      "solution": "Weight of the $40\\text{-kg}$ mass is $W = 40(9.81) = 392.4\\,\\text{N}$.\n\n**(a) Impending clockwise rotation ($P = 275\\,\\text{N}$):** The vertical shaft reaction $\\mathbf{R}$ is tangent to the circle of friction at distance $r_f$ to the **right** of center $B$ (opposing clockwise rotation). Summing moments about that contact line:\n$$392.4(100 + r_f) - 275(160 - r_f) = 0$$\n$$(392.4 + 275)r_f = 44\\,000 - 39\\,240 = 4760 \\implies r_f = 7.132\\,\\text{mm}$$\nUsing Beer Eq. (8.7), $r_f = r\\sin\\phi_s \\approx r\\mu_s$:\n$$\\mu_s \\approx \\frac{r_f}{r} = \\frac{7.132}{30} = 0.238$$\n\n**(b) Impending counterclockwise rotation:** The reaction shifts to distance $r_f = 7.132\\,\\text{mm}$ to the **left** of center $B$:\n$$392.4(100 - 7.132) - P(160 + 7.132) = 0 \\implies P = \\frac{36\\,441}{167.132} = 218\\,\\text{N}\\downarrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.77.*",
+      "difficulty": "medium",
+      "tags": [
+        "journal-bearing",
+        "circle-of-friction"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $\\mu_s = 0.238$; (b) $P = 245\\,\\text{N}\\downarrow$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $\\mu_s = 0.119$; (b) $P = 218\\,\\text{N}\\downarrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $\\mu_s = 0.238$; (b) $P = 218\\,\\text{N}\\downarrow$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $\\mu_s = 0.315$; (b) $P = 196.2\\,\\text{N}\\downarrow$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-93",
+      "type": "mcq",
+      "prompt": "A $50\\text{-lb}$ electric floor polisher with an $18\\text{-in.}$-diameter rotating pad operates on a floor with $\\mu_k = 0.25$. Assuming uniform contact pressure, determine the magnitude $Q$ of the horizontal couple forces (spaced $20\\,\\text{in.}$ apart on the handle) required to prevent the machine from rotating.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-93.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.93",
+      "solution": "The circular pad has radius $R = 18/2 = 9\\,\\text{in.}$ and carries axial load $P = 50\\,\\text{lb}$.\n\nFor a full circular disk under uniform pressure (Beer Eq. 8.9), the kinetic friction resisting couple is:\n$$M = \\frac{2}{3}\\mu_k P R = \\frac{2}{3}(0.25)(50\\,\\text{lb})(9\\,\\text{in.}) = 75.0\\,\\text{lb}\\cdot\\text{in.}$$\n\nEquating this to the handle couple $M = Q(20\\,\\text{in.})$:\n$$Q = \\frac{75.0}{20} = 3.75\\,\\text{lb}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.93.*",
+      "difficulty": "medium",
+      "tags": [
+        "disk-friction",
+        "thrust-bearing"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$7.50\\,\\text{lb}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$5.63\\,\\text{lb}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$2.81\\,\\text{lb}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$3.75\\,\\text{lb}$",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "key": "beer-8-105",
+      "type": "mcq",
+      "prompt": "Rope $ABCD$ is looped over two fixed pipes $B$ and $C$ as shown (segment $BC$ inclined at $30^\\circ$ below horizontal, $50\\text{-kg}$ mass at $A$, $\\mu_s = 0.25$). Determine (a) the smallest mass $m$ at $D$ for which equilibrium is maintained, and (b) the corresponding tension in portion $BC$.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-105.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.105",
+      "solution": "For the **smallest** mass $m$, the $50\\text{-kg}$ mass ($T_A = 50\\times 9.81 = 490.5\\,\\text{N}$) is on the verge of falling, so tension drops moving from $A \\to B \\to C \\to D$.\n\nDetermine the wrap angles in radians:\n- On pipe $B$ (vertical left to $30^\\circ$ below horizontal): $\\beta_B = 90^\\circ + 30^\\circ = 120^\\circ = \\frac{2\\pi}{3}\\,\\text{rad}$.\n- On pipe $C$ ($30^\\circ$ below horizontal to vertical down): $\\beta_C = 90^\\circ - 30^\\circ = 60^\\circ = \\frac{\\pi}{3}\\,\\text{rad}$.\n- Total wrap angle: $\\beta_{\\text{tot}} = \\beta_B + \\beta_C = \\pi\\,\\text{rad}$.\n\n**(b) Tension in $BC$:**\n$$T_{BC} = T_A e^{-\\mu_s \\beta_B} = (490.5\\,\\text{N})e^{-0.25(2\\pi/3)} = \\frac{490.5}{1.6881} = 291\\,\\text{N}$$\n\n**(a) Smallest mass $m$:**\n$$m = (50\\,\\text{kg})e^{-\\mu_s \\pi} = (50\\,\\text{kg})e^{-0.25\\pi} = \\frac{50}{2.1933} = 22.8\\,\\text{kg}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.105.*",
+      "difficulty": "medium",
+      "tags": [
+        "belt-friction",
+        "rope-friction"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $m = 22.8\\,\\text{kg}$; (b) $T_{BC} = 291\\,\\text{N}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $m = 22.8\\,\\text{kg}$; (b) $T_{BC} = 378\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $m = 109.7\\,\\text{kg}$; (b) $T_{BC} = 291\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $m = 33.8\\,\\text{kg}$; (b) $T_{BC} = 332\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-109",
+      "type": "mcq",
+      "prompt": "A band brake controls a $360\\text{-mm}$-radius flywheel rotating **counterclockwise** at constant speed ($\\mu_s = 0.30$, $\\mu_k = 0.25$, wrap angle $270^\\circ$). Knowing that a downward force $P = 45\\,\\text{N}$ is applied at $A$, determine the magnitude of the couple being applied to the flywheel.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-109.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.109",
+      "solution": "**Lever $ABC$:** Pin $C$ is $120\\,\\text{mm}$ right of $B$ and $480\\,\\text{mm}$ right of $A$. Summing moments about $C$:\n$$+\\circlearrowleft\\sum M_C = 0: \\quad 45(480) - T_B(120) = 0 \\implies T_B = 180.0\\,\\text{N}$$\n\n**Identify tight vs. slack side:** Because the flywheel rotates **counterclockwise**, the braking friction on the drum must exert a **clockwise** moment; hence the right vertical run attached to lever $B$ carries the larger tension ($T_2 = T_B = 180.0\\,\\text{N}$), and the bottom fixed anchor carries the smaller tension $T_1$.\n\nBecause the flywheel is slipping at constant speed, use **kinetic** friction $\\mu_k = 0.25$ and $\\beta = 270^\\circ = \\frac{3\\pi}{2}\\,\\text{rad}$:\n$$T_1 = T_2 e^{-\\mu_k \\beta} = 180.0\\,e^{-0.25(3\\pi/2)} = \\frac{180.0}{3.2482} = 55.42\\,\\text{N}$$\n\nThe couple applied to the flywheel balances the braking torque:\n$$M = (T_2 - T_1)r = (180.0 - 55.42)(0.360\\,\\text{m}) = 44.9\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.109.*",
+      "difficulty": "medium",
+      "tags": [
+        "belt-friction",
+        "band-brake"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$145.7\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$44.9\\,\\text{N}\\cdot\\text{m}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$49.0\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$33.7\\,\\text{N}\\cdot\\text{m}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-27",
+      "type": "mcq",
+      "prompt": "In the embossing press shown ($P = 250\\,\\text{N}$ down at $C$, $AB = 200\\,\\text{mm}$ at $60^\\circ$, $BC = 400\\,\\text{mm}$ at $15^\\circ$, link $BD$ at $20^\\circ$ to vertical), the coefficient of static friction between the vertical guide and embossing die $D$ is $\\mu_s = 0.30$. Determine the vertical downward force exerted by die $D$ on the seal at $E$.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-27.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.27",
+      "solution": "**Free body: handle $ABC$.** Coordinates relative to pin $A(0,0)$:\n$$x_B = 200\\cos 60^\\circ = 100.0\\,\\text{mm}, \\qquad y_B = 200\\sin 60^\\circ = 173.21\\,\\text{mm}$$\n$$x_C = 100.0 + 400\\cos 15^\\circ = 486.37\\,\\text{mm}$$\nLink $BD$ is a two-force member in compression pushing $B$ up-left with $(-F_{BD}\\sin 20^\\circ,\\; +F_{BD}\\cos 20^\\circ)$. Taking moments about $A$:\n$$+\\circlearrowleft\\sum M_A = 0: \\quad F_{BD}(100.0\\cos 20^\\circ + 173.21\\sin 20^\\circ) - 250(486.37) = 0$$\n$$153.21 F_{BD} = 121\\,593 \\implies F_{BD} = 793.6\\,\\text{N}$$\n\n**Free body: sliding die $D$ (impending downward motion).** Link $BD$ pushes die $D$ down-right with horizontal component $F_{BD}\\sin 20^\\circ$ and downward component $F_{BD}\\cos 20^\\circ$. Horizontal equilibrium fixes the guide normal reaction:\n$$N_{\\text{guide}} = F_{BD}\\sin 20^\\circ = 271.4\\,\\text{N}\\leftarrow$$\nUpward guide friction is $F_{\\text{guide}} = \\mu_s N_{\\text{guide}} = 0.30(271.4) = 81.4\\,\\text{N}\\uparrow$. Vertical equilibrium of die $D$ gives the seal force:\n$$F_{\\text{seal}} = F_{BD}\\cos 20^\\circ - F_{\\text{guide}} = 745.8 - 81.4 = 664\\,\\text{N}\\downarrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.27.*",
       "difficulty": "hard",
       "tags": [
         "dry-friction",
-        "impending-motion"
+        "machines",
+        "press"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$P = 294\\,\\text{N}$",
+          "text": "$746\\,\\text{N}\\downarrow$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$P = 343\\,\\text{N}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$P = 981\\,\\text{N}$",
+          "text": "$794\\,\\text{N}\\downarrow$",
           "correct": false
         },
         {
+          "label": "C",
+          "text": "$664\\,\\text{N}\\downarrow$",
+          "correct": true
+        },
+        {
           "label": "D",
-          "text": "$P = 412\\,\\text{N}$",
+          "text": "$827\\,\\text{N}\\downarrow$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f8-5",
+      "key": "beer-8-72",
       "type": "mcq",
-      "prompt": "Determine the maximum force $P$ that can be applied without causing movement of the 250-lb crate that has a center of gravity at $G$. The coefficient of static friction at the floor is $\\mu_s = 0.4$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-f8-5.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–5",
-      "solution": "Slipping: $N = 250\\,\\text{lb}$, $P - 0.4(250) = 0 \\Rightarrow P = 100\\,\\text{lb}$.\n\nTipping about $A$:\n$$\\circlearrowleft +\\Sigma M_A = 0:\\quad -P(4.5) + 250(1.5) = 0 \\Rightarrow P = 83.3\\,\\text{lb}$$\nThe smaller value governs, so the crate tips when $P = 83.3\\,\\text{lb}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–5.*",
-      "difficulty": "medium",
-      "tags": [
-        "dry-friction",
-        "tipping"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$P = 100\\,\\text{lb}$ (the crate slips)",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$P = 83.3\\,\\text{lb}$ (the crate tips)",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$P = 125\\,\\text{lb}$ (the crate tips)",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$P = 62.5\\,\\text{lb}$ (the crate slips)",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f8-6",
-      "type": "mcq",
-      "prompt": "Determine the minimum coefficient of static friction between the uniform 50-kg spool and the wall so that the spool does not slip.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-f8-6.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–6",
-      "solution": "Weight $W = 50(9.81) = 490.5\\,\\text{N}$. Moments about the contact point $A$ give the cord tension $T = 490.5\\,\\text{N}$.\n$$\\xrightarrow{+}\\;490.5\\sin 60^\\circ - N_A = 0 \\Rightarrow N_A = 424.8\\,\\text{N}$$\n$$+\\uparrow\\;\\mu_s(424.8) + 490.5\\cos 60^\\circ - 490.5 = 0 \\Rightarrow \\mu_s = 0.577$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–6.*",
-      "difficulty": "medium",
-      "tags": [
-        "dry-friction"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$\\mu_s = 0.577$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$\\mu_s = 0.500$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$\\mu_s = 0.866$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$\\mu_s = 0.289$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f8-7",
-      "type": "mcq",
-      "prompt": "Blocks $A$, $B$, and $C$ have weights of $50\\,\\text{N}$, $25\\,\\text{N}$, and $15\\,\\text{N}$, respectively. Determine the smallest horizontal force $P$ that will cause impending motion. The coefficient of static friction between $A$ and $B$ is $\\mu_s = 0.3$, between $B$ and $C$, $\\mu_s' = 0.4$, and between block $C$ and the ground, $\\mu_s'' = 0.35$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-f8-7.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–7",
-      "solution": "Block $A$ is tied to the wall, so it does not move.\n\nCase 1 — $B$ slips on both $A$ and $C$, $C$ stays put: $P - 0.3(50) - 0.4(75) = 0 \\Rightarrow P = 45\\,\\text{N}$.\n\nCase 2 — $B$ and $C$ move together, slipping under $A$ and on the ground: $P - 0.3(50) - 0.35(90) = 0 \\Rightarrow P = 46.5\\,\\text{N}$.\n\nThe smaller force governs: $P = 45\\,\\text{N}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–7.*",
-      "difficulty": "medium",
-      "tags": [
-        "dry-friction",
-        "multiple-surfaces"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$P = 46.5\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$P = 31.5\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$P = 45\\,\\text{N}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$P = 61.5\\,\\text{N}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f8-8",
-      "type": "mcq",
-      "prompt": "If the coefficient of static friction at all contacting surfaces is $\\mu_s$, determine the inclination $\\theta$ at which the identical blocks, each of weight $W$, begin to slide.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-f8-8.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–8",
-      "solution": "Block $A$ (top) moves down the plane and block $B$ moves up; the cord tension is $T$.\n\nBlock $A$: $N = W\\cos\\theta$, $\\;T + \\mu_s W\\cos\\theta - W\\sin\\theta = 0 \\Rightarrow T = W\\sin\\theta - \\mu_s W\\cos\\theta$\n\nBlock $B$: $N' = 2W\\cos\\theta$, $\\;2T - \\mu_s W\\cos\\theta - \\mu_s(2W\\cos\\theta) - W\\sin\\theta = 0$\n\nSubstituting $T$: $W\\sin\\theta = 5\\mu_s W\\cos\\theta \\Rightarrow \\theta = \\tan^{-1}(5\\mu_s)$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–8.*",
+      "prompt": "The scissors automobile jack shown supports an $800\\text{-lb}$ load and is driven by single-threaded screw $ABC$ (right-handed at $A$, left-handed at $C$; pitch $0.1\\,\\text{in.}$, mean diameter $0.375\\,\\text{in.}$, $\\mu_s = 0.15$). Determine the couple $M$ required to raise the automobile at the $25^\\circ$ position shown.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-72.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.72",
+      "solution": "**Truss/linkage equilibrium for axial screw tension $T$:** At top joint $D$, the $800\\text{-lb}$ downward load splits equally into two symmetric arms inclined at $25^\\circ$, giving compressive force $F_{\\text{arm}} = \\frac{400}{\\sin 25^\\circ} = 946.5\\,\\text{lb}$ in each arm.\n\nAt nut $A$, both the upper and lower arms push outward to the left, so the horizontal screw tension pulling $A$ and $C$ together is:\n$$T = 2 F_{\\text{arm}}\\cos 25^\\circ = 800\\cot 25^\\circ = 1715.6\\,\\text{lb}$$\n\n**Double-end screw torque:** Mean radius $r = 0.375/2 = 0.1875\\,\\text{in.}$, lead $L = p = 0.1\\,\\text{in.}$:\n$$\\tan\\theta = \\frac{0.1}{2\\pi(0.1875)} = 0.08488 \\implies \\theta = 4.852^\\circ, \\qquad \\phi_s = \\tan^{-1}(0.15) = 8.531^\\circ$$\nBecause turning screw $ABC$ advances **both** threaded nuts ($A$ right-hand and $C$ left-hand) against tension $T$:\n$$M = 2\\,T r \\tan(\\theta + \\phi_s) = 2(1715.6)(0.1875)\\tan(13.383^\\circ) = 153.1\\,\\text{lb}\\cdot\\text{in.}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.72.*",
       "difficulty": "hard",
       "tags": [
-        "dry-friction",
-        "inclined-plane"
+        "square-threaded-screw",
+        "machines",
+        "jack"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\theta = \\tan^{-1}(3\\mu_s)$",
+          "text": "$76.6\\,\\text{lb}\\cdot\\text{in.}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$\\theta = \\tan^{-1}(\\mu_s)$",
+          "text": "$118.4\\,\\text{lb}\\cdot\\text{in.}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$\\theta = \\tan^{-1}(5\\mu_s)$",
-          "correct": true
+          "text": "$172.0\\,\\text{lb}\\cdot\\text{in.}$",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$\\theta = \\tan^{-1}(2\\mu_s)$",
-          "correct": false
+          "text": "$153.1\\,\\text{lb}\\cdot\\text{in.}$",
+          "correct": true
         }
       ]
     },
     {
-      "key": "hibbeler-f8-9",
+      "key": "beer-8-113",
       "type": "mcq",
-      "prompt": "Blocks $A$ and $B$ have a mass of $7\\,\\text{kg}$ and $10\\,\\text{kg}$, respectively. Using the coefficients of static friction indicated, determine the largest force $P$ which can be applied to the cord without causing motion. There are pulleys at $C$ and $D$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-f8-9.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–9",
-      "solution": "Check each way motion can start:\n\n$B$ slips on $A$: $P = 0.3(10)(9.81) = 29.4\\,\\text{N}$.\n\n$B$ tips on $A$ (normal force at the corner): $10(9.81)(0.15) - P(0.4) = 0 \\Rightarrow P = 36.8\\,\\text{N}$.\n\n$A$ slips on the ground (with $B$ on it): $P = 0.1(7 + 10)(9.81) = 16.7\\,\\text{N}$.\n\nThe smallest value governs: $P = 16.7\\,\\text{N}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F8–9.*",
+      "prompt": "A flat belt connects two $60\\text{-mm}$-radius pulleys $A$ and $B$ as shown. A leftward tensioning force $P = 900\\,\\text{N}$ acts on the axle of pulley $A$, and $\\mu_s = 0.35$. Determine (a) the largest couple that can be transmitted, and (b) the corresponding maximum belt tension.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-113.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.113",
+      "solution": "Both pulleys have equal radius $r = 0.060\\,\\text{m}$, so both belt runs are horizontal and each pulley has wrap angle $\\beta = 180^\\circ = \\pi\\,\\text{rad}$.\n\nHorizontal equilibrium of pulley $A$ (including its wrapped belt) gives:\n$$T_1 + T_2 = P = 900\\,\\text{N}$$\n\nAt impending slip, the flat-belt friction ratio is:\n$$\\frac{T_2}{T_1} = e^{\\mu_s \\beta} = e^{0.35\\pi} = 3.0028$$\n\nSolving the two equations simultaneously:\n$$T_1 = \\frac{900}{1 + 3.0028} = 224.8\\,\\text{N}, \\qquad T_2 = 900 - 224.8 = 675\\,\\text{N}$$\n\nThe largest transmissible couple is:\n$$M = (T_2 - T_1)r = (675.2 - 224.8)(0.060\\,\\text{m}) = 27.0\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.113.*",
       "difficulty": "hard",
       "tags": [
+        "belt-friction",
+        "flat-belt"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $27.0\\,\\text{N}\\cdot\\text{m}$; (b) $675\\,\\text{N}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $54.0\\,\\text{N}\\cdot\\text{m}$; (b) $900\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $27.0\\,\\text{N}\\cdot\\text{m}$; (b) $450\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $19.48\\,\\text{N}\\cdot\\text{m}$; (b) $612\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-133",
+      "type": "mcq",
+      "prompt": "For the same two $60\\text{-mm}$-radius pulleys and $900\\text{-N}$ axle force ($\\mu_s = 0.35$), suppose the flat belt and pulleys are replaced by a **V-belt and V-pulleys** having a groove angle of $\\alpha = 36^\\circ$. Determine (a) the largest couple that can be transmitted, and (b) the corresponding maximum belt tension.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-113.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.133",
+      "solution": "With groove angle $\\alpha = 36^\\circ$ ($\\alpha/2 = 18^\\circ$, $\\sin 18^\\circ = 0.30902$) and wrap angle $\\beta = \\pi\\,\\text{rad}$, Beer Eq. (8.16) gives:\n$$\\frac{T_2}{T_1} = e^{\\mu_s \\beta / \\sin(\\alpha/2)} = e^{0.35\\pi / \\sin 18^\\circ} = e^{3.5582} = 35.10$$\n\nHorizontal equilibrium of pulley $A$ still requires $T_1 + T_2 = 900\\,\\text{N}$:\n$$T_1 = \\frac{900}{1 + 35.10} = 24.93\\,\\text{N}, \\qquad T_2 = 900 - 24.93 = 875\\,\\text{N}$$\n\nLargest transmissible couple:\n$$M = (T_2 - T_1)r = (875.1 - 24.9)(0.060\\,\\text{m}) = 51.0\\,\\text{N}\\cdot\\text{m}$$\n(Notice how the V-groove nearly doubles the torque capacity compared to the flat belt!)\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.133.*",
+      "difficulty": "hard",
+      "tags": [
+        "belt-friction",
+        "v-belt"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $27.0\\,\\text{N}\\cdot\\text{m}$; (b) $675\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $51.0\\,\\text{N}\\cdot\\text{m}$; (b) $875\\,\\text{N}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $41.8\\,\\text{N}\\cdot\\text{m}$; (b) $798\\,\\text{N}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $54.0\\,\\text{N}\\cdot\\text{m}$; (b) $900\\,\\text{N}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-118",
+      "type": "mcq",
+      "prompt": "Bucket $A$ (mass $m$) and $100\\text{-kg}$ block $C$ on a $30^\\circ$ incline are connected by a cable passing over drum $B$, which **rotates slowly counterclockwise** ($\\mu_s = 0.35$, $\\mu_k = 0.25$ at all surfaces). Determine the smallest mass $m$ for which block $C$ will (a) remain at rest, (b) start moving up the incline, and (c) continue moving up at constant speed.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-118.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.118",
+      "solution": "The cable wraps through $\\beta = 90^\\circ + 30^\\circ = 120^\\circ = \\frac{2\\pi}{3}\\,\\text{rad}$ over drum $B$. Because drum $B$ turns counterclockwise, it assists in pulling the cable toward $A$, so $T_C > T_A = mg$.\n\nCompute the two exponential factors on drum $B$:\n$$e^{\\mu_k \\beta} = e^{0.25(2\\pi/3)} = 1.6881, \\qquad e^{\\mu_s \\beta} = e^{0.35(2\\pi/3)} = 2.0813$$\n\n**(a) Block $C$ remains at rest (impending slip down incline):** Block $C$ is stationary while drum $B$ rotates under the cable, so **kinetic** friction ($\\mu_k$) acts on the drum while **static** friction ($\\mu_s$) acts up the incline:\n$$T_C = 100g(\\sin 30^\\circ - 0.35\\cos 30^\\circ) = 19.689g \\implies m = \\frac{19.689}{1.6881} = 11.66\\,\\text{kg}$$\n\n**(b) Start block $C$ moving up the incline:** For the *smallest* $m$, the cable moves with the slowly rotating drum up to impending static slip on the drum ($\\mu_s$) and impending static slip up the incline ($\\mu_s$):\n$$T_C = 100g(\\sin 30^\\circ + 0.35\\cos 30^\\circ) = 80.311g \\implies m = \\frac{80.311}{2.0813} = 38.6\\,\\text{kg}$$\n\n**(c) Continue moving up at constant speed:** The cable moves at the drum's rim speed (no slip on drum $\\implies \\mu_s$ max), while kinetic friction ($\\mu_k$) opposes sliding on the incline:\n$$T_C = 100g(\\sin 30^\\circ + 0.25\\cos 30^\\circ) = 71.651g \\implies m = \\frac{71.651}{2.0813} = 34.4\\,\\text{kg}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.118.*",
+      "difficulty": "hard",
+      "tags": [
+        "belt-friction",
+        "incline",
+        "rotating-drum"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $11.66\\,\\text{kg}$; (b) $47.6\\,\\text{kg}$; (c) $42.4\\,\\text{kg}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $19.69\\,\\text{kg}$; (b) $80.3\\,\\text{kg}$; (c) $71.7\\,\\text{kg}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $11.66\\,\\text{kg}$; (b) $38.6\\,\\text{kg}$; (c) $34.4\\,\\text{kg}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $9.46\\,\\text{kg}$; (b) $38.6\\,\\text{kg}$; (c) $34.4\\,\\text{kg}$",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "key": "beer-8-136",
+      "type": "mcq",
+      "prompt": "A cylinder of weight $W$ and radius $r$ rests in the corner against vertical wall $A$ and horizontal floor $B$ and is subjected to a counterclockwise couple $M$ as shown. Express the largest couple $M$ for which the cylinder will not rotate if $\\mu_s$ is (a) $0$ at $A$ and $0.30$ at $B$, and (b) $0.25$ at $A$ and $0.30$ at $B$.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-136.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.136",
+      "solution": "Under a **counterclockwise** couple $M$, the cylinder tends to slip to the **right** at floor $B$ (so $F_B\\leftarrow$) and **downward** at wall $A$ (so $F_A\\uparrow$).\n\n**(a) $\\mu_A = 0$, $\\mu_B = 0.30$:** Here $F_A = 0$, so vertical equilibrium gives $N_B = W$. At impending rotation:\n$$F_B = 0.30 N_B = 0.30 W \\implies M = F_B r = 0.300\\,Wr$$\n\n**(b) $\\mu_A = 0.25$, $\\mu_B = 0.30$:** At impending rotation, slip must occur simultaneously at both $A$ and $B$ ($F_A = 0.25 N_A$, $F_B = 0.30 N_B$):\n- $\\xrightarrow{+}\\sum F_x = 0: \\; N_A - F_B = 0 \\implies N_A = 0.30 N_B$.\n- $+\\!\\uparrow\\sum F_y = 0: \\; N_B + F_A - W = 0 \\implies N_B + 0.25(0.30 N_B) = W \\implies 1.075 N_B = W \\implies N_B = \\frac{W}{1.075}$.\n\nSumming moments about the cylinder center:\n$$M = (F_A + F_B)r = [0.25(0.30) + 0.30]N_B r = \\frac{0.375}{1.075}Wr = 0.349\\,Wr$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.136.*",
+      "difficulty": "hard",
+      "tags": [
+        "review-problem",
         "dry-friction",
-        "tipping"
+        "cylinder"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$P = 16.7\\,\\text{N}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$P = 29.4\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$P = 36.8\\,\\text{N}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$P = 9.81\\,\\text{N}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-e8-6",
-      "type": "mcq",
-      "prompt": "The uniform stone has a mass of $500\\,\\text{kg}$ and is held in the horizontal position using a wedge at $B$. If the coefficient of static friction is $\\mu_s = 0.3$ at the surfaces of contact, determine the minimum force $P$ needed to remove the wedge. Assume that the stone does not slip at $A$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-e8-6.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Example 8.6",
-      "solution": "Friction acts at full value ($F = \\mu_s N$) on both faces of the wedge.\n\nStone: $\\circlearrowleft +\\Sigma M_A = 0:\\; -4905(0.5) + (N_B\\cos 7^\\circ)(1) + (0.3N_B\\sin 7^\\circ)(1) = 0 \\Rightarrow N_B = 2383.1\\,\\text{N}$\n\nWedge: $+\\uparrow\\;N_C - 2383.1\\cos 7^\\circ - 0.3(2383.1\\sin 7^\\circ) = 0 \\Rightarrow N_C = 2452.5\\,\\text{N}$\n$$\\xrightarrow{+}\\;2383.1\\sin 7^\\circ - 0.3(2383.1\\cos 7^\\circ) + P - 0.3(2452.5) = 0 \\Rightarrow P = 1.15\\,\\text{kN}$$\nSince $P$ is positive the wedge must be pulled out; with $P = 0$ it is self-locking.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Example 8.6.*",
-      "difficulty": "medium",
-      "tags": [
-        "wedges"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$P = 1.47\\,\\text{kN}$",
+          "text": "(a) $0.300\\,Wr$; (b) $0.375\\,Wr$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$P = 0.74\\,\\text{kN}$",
+          "text": "(a) $0.300\\,Wr$; (b) $0.550\\,Wr$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$P = 2.45\\,\\text{kN}$",
+          "text": "(a) $0.300\\,Wr$; (b) $0.324\\,Wr$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$P = 1.15\\,\\text{kN}$",
+          "text": "(a) $0.300\\,Wr$; (b) $0.349\\,Wr$",
           "correct": true
         }
       ]
     },
     {
-      "key": "hibbeler-e8-7",
+      "key": "beer-8-140",
       "type": "mcq",
-      "prompt": "The turnbuckle has a square thread with a mean radius of $5\\,\\text{mm}$ and a lead of $2\\,\\text{mm}$. If the coefficient of static friction between the screw and the turnbuckle is $\\mu_s = 0.25$, determine the moment $M$ that must be applied to draw the end screws closer together.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-e8-7.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Example 8.7",
-      "solution": "Friction must be overcome at two screws, so $M = 2[rW\\tan(\\theta + \\phi_s)]$ with\n$$\\phi_s = \\tan^{-1}0.25 = 14.04^\\circ,\\qquad \\theta = \\tan^{-1}\\frac{l}{2\\pi r} = \\tan^{-1}\\frac{2}{2\\pi(5)} = 3.64^\\circ$$\n$$M = 2\\left[(2000)(0.005)\\tan(14.04^\\circ + 3.64^\\circ)\\right] = 6.37\\,\\text{N}\\cdot\\text{m}$$\nBecause $\\phi_s > \\theta$, the turnbuckle is self-locking when $M$ is removed.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Example 8.7.*",
-      "difficulty": "medium",
+      "prompt": "Slender rod $AB$ ($l = 600\\,\\text{mm}$) is pinned to collar $B$ on a vertical shaft ($\\mu_s = 0.25$) and rests on a frictionless wheel $C$ at horizontal distance $a = 80\\,\\text{mm}$ from the shaft. Neglecting the wheel radius and rod weight, determine the range of vertical downward force $P$ at $B$ for equilibrium when $Q = 100\\,\\text{N}$ and $\\theta = 30^\\circ$.",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-140.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.140",
+      "solution": "**Free body: rod $AB$ + collar $B$.** The distance along the rod from $B$ to wheel $C$ is:\n$$BC = \\frac{a}{\\sin 30^\\circ} = \\frac{80\\,\\text{mm}}{0.5} = 160\\,\\text{mm}$$\nBecause wheel $C$ is frictionless, its reaction $N_C$ is perpendicular to rod $AB$ (pointing up-left at $30^\\circ$ above $-x$). Take moments about pin $B$:\n$$+\\circlearrowleft\\sum M_B = 0: \\quad Q(l\\sin 30^\\circ) - N_C(BC) = 0 \\implies N_C = \\frac{100(600\\times 0.5)}{160} = 187.5\\,\\text{N}$$\n\nHorizontal equilibrium determines the normal force between the shaft and collar $B$:\n$$N_B = N_C\\cos 30^\\circ = 187.5\\cos 30^\\circ = 162.38\\,\\text{N}$$\nMaximum collar static friction is $F_m = \\mu_s N_B = 0.25(162.38) = 40.60\\,\\text{N}$.\n\nVertical equilibrium ($+\\!\\uparrow\\sum F_y = 0$) with friction $F_B \\in [-F_m, +F_m]$:\n$$N_C\\sin 30^\\circ - Q - P + F_B = 0 \\implies P = 187.5(0.5) - 100 + F_B = -6.25 + F_B$$\n- Minimum $P$ (impending upward slip, $F_B = -40.60\\,\\text{N}$): $P_{\\min} = -6.25 - 40.60 = -46.8\\,\\text{N}$ (i.e., $46.8\\,\\text{N}$ upward).\n- Maximum $P$ (impending downward slip, $F_B = +40.60\\,\\text{N}$): $P_{\\max} = -6.25 + 40.60 = +34.3\\,\\text{N}$.\n\nHence $-46.8\\,\\text{N} \\le P \\le 34.3\\,\\text{N}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.140.*",
+      "difficulty": "hard",
       "tags": [
-        "screws"
+        "review-problem",
+        "dry-friction",
+        "collar"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$M = 3.19\\,\\text{N}\\cdot\\text{m}$",
-          "correct": false
+          "text": "$-46.8\\,\\text{N} \\le P \\le 34.3\\,\\text{N}$",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$M = 5.00\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$-34.3\\,\\text{N} \\le P \\le 46.8\\,\\text{N}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$M = 6.37\\,\\text{N}\\cdot\\text{m}$",
-          "correct": true
+          "text": "$0 \\le P \\le 81.2\\,\\text{N}$",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$M = 8.47\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$-27.1\\,\\text{N} \\le P \\le 54.1\\,\\text{N}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-p8-74",
+      "key": "beer-8-144",
       "type": "mcq",
-      "prompt": "The square-threaded bolt is used to join two plates together. If the bolt has a mean diameter of $d = 20\\,\\text{mm}$ and a lead of $l = 3\\,\\text{mm}$, determine the smallest torque $M$ required to loosen the bolt if the tension in the bolt is $T = 40\\,\\text{kN}$. The coefficient of static friction between the threads and the bolt is $\\mu_s = 0.15$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-p8-74.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. 8–74",
-      "solution": "Loosening is downward impending motion of the thread: $M = Wr\\tan(\\phi_s - \\theta)$.\n$$\\phi_s = \\tan^{-1}0.15 = 8.531^\\circ,\\qquad \\theta = \\tan^{-1}\\frac{3}{2\\pi(10)} = 2.734^\\circ$$\n$$M = 40\\,000(0.010)\\tan(8.531^\\circ - 2.734^\\circ) = 40.6\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. 8–74.*",
-      "difficulty": "medium",
+      "prompt": "A lever of negligible weight is loosely fitted onto a $75\\text{-mm}$-diameter fixed shaft and carries $20\\,\\text{kg}$ at $150\\,\\text{mm}$ left of $O$ and $30\\,\\text{kg}$ at $100\\,\\text{mm}$ right of $O$. If adding a $3\\text{-kg}$ mass at $C$ just starts rotation, determine $\\mu_s$ between the shaft and lever (using Beer's Eq. 8.7, $r_f \\approx r\\mu_s$).",
+      "image": "/diagrams/get-207/dry-friction-and-inclines-beer-p8-144.png",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.144",
+      "solution": "With $3\\,\\text{kg}$ added at $C$, the left mass is $m_L = 23\\,\\text{kg}$ and the right mass is $m_R = 30\\,\\text{kg}$. Since $23(150) = 3450 > 30(100) = 3000$, rotation is impending **counterclockwise**.\n\nTherefore, the vertical shaft reaction $\\mathbf{R}$ is tangent to the circle of friction at horizontal distance $r_f$ to the **left** of shaft center $O$ (opposing CCW rotation). Summing moments about that contact line (canceling $g$):\n$$23(150 - r_f) - 30(100 + r_f) = 0$$\n$$3450 - 3000 = (23 + 30)r_f \\implies r_f = \\frac{450}{53} = 8.491\\,\\text{mm}$$\n\nWith shaft radius $r = 75/2 = 37.5\\,\\text{mm}$ and Beer Eq. (8.7) ($r_f = r\\sin\\phi_s \\approx r\\mu_s$):\n$$\\mu_s \\approx \\frac{r_f}{r} = \\frac{8.491}{37.5} = 0.226$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 8.144.*",
+      "difficulty": "hard",
       "tags": [
-        "screws"
+        "review-problem",
+        "journal-bearing",
+        "circle-of-friction"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$M = 79.6\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$0.113$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$M = 60.0\\,\\text{N}\\cdot\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$M = 19.1\\,\\text{N}\\cdot\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$M = 40.6\\,\\text{N}\\cdot\\text{m}$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-p8-79",
-      "type": "mcq",
-      "prompt": "Determine the clamping force on the board $A$ if the screw is tightened with a torque of $M = 8\\,\\text{N}\\cdot\\text{m}$. The square-threaded screw has a mean radius of $10\\,\\text{mm}$ and a lead of $3\\,\\text{mm}$, and the coefficient of static friction is $\\mu_s = 0.35$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-p8-79.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. 8–79",
-      "solution": "Tightening is upward impending motion: $M = Wr\\tan(\\theta + \\phi_s)$.\n$$\\phi_s = \\tan^{-1}0.35 = 19.29^\\circ,\\qquad \\theta = \\tan^{-1}\\frac{3}{2\\pi(10)} = 2.734^\\circ$$\n$$W = \\frac{M}{r\\tan(\\theta + \\phi_s)} = \\frac{8}{0.010\\tan 22.02^\\circ} = 1977\\,\\text{N} \\approx 1.98\\,\\text{kN}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. 8–79.*",
-      "difficulty": "medium",
-      "tags": [
-        "screws"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$2.29\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$0.80\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$1.98\\,\\text{kN}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$16.8\\,\\text{kN}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-p8-80",
-      "type": "mcq",
-      "prompt": "If the required clamping force at the board $A$ is to be $2\\,\\text{kN}$, determine the torque $M$ that must be applied to the screw to tighten it down. The square-threaded screw has a mean radius of $10\\,\\text{mm}$ and a lead of $3\\,\\text{mm}$, and the coefficient of static friction is $\\mu_s = 0.35$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-p8-79.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. 8–80",
-      "solution": "$$\\phi_s = \\tan^{-1}0.35 = 19.29^\\circ,\\qquad \\theta = \\tan^{-1}\\frac{3}{2\\pi(10)} = 2.734^\\circ$$\n$$M = Wr\\tan(\\theta + \\phi_s) = 2000(0.010)\\tan 22.02^\\circ = 8.09\\,\\text{N}\\cdot\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. 8–80.*",
-      "difficulty": "medium",
-      "tags": [
-        "screws"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$M = 7.00\\,\\text{N}\\cdot\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$M = 8.09\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$0.226$",
           "correct": true
         },
         {
           "label": "C",
-          "text": "$M = 6.03\\,\\text{N}\\cdot\\text{m}$",
+          "text": "$0.300$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$M = 0.955\\,\\text{N}\\cdot\\text{m}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-e8-8",
-      "type": "mcq",
-      "prompt": "The maximum tension that can be developed in the cord shown is $500\\,\\text{N}$. If the pulley at $A$ is free to rotate and the coefficient of static friction at the fixed drums $B$ and $C$ is $\\mu_s = 0.25$, determine the largest mass of the cylinder that can be lifted by the cord.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-e8-8.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Example 8.8",
-      "solution": "Lifting the cylinder makes the cord slide over drums $B$ and $C$; the 500-N maximum tension is at $D$. The contact angle at each drum is $\\beta = 135^\\circ = 3\\pi/4\\,\\text{rad}$.\n\nDrum $B$: $500 = T_1e^{0.25(3\\pi/4)} \\Rightarrow T_1 = 277.4\\,\\text{N}$ (the free pulley $A$ does not change the tension).\n\nDrum $C$: $277.4 = We^{0.25(3\\pi/4)} \\Rightarrow W = 153.9\\,\\text{N}$\n$$m = \\frac{153.9}{9.81} = 15.7\\,\\text{kg}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Example 8.8.*",
-      "difficulty": "medium",
-      "tags": [
-        "belt-friction"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$28.3\\,\\text{kg}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$51.0\\,\\text{kg}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$15.7\\,\\text{kg}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$8.72\\,\\text{kg}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-p8-83",
-      "type": "mcq",
-      "prompt": "A cylinder having a mass of $250\\,\\text{kg}$ is to be supported by the cord that wraps over the pipe. Determine the smallest vertical force $F$ needed to support the load if the cord passes (a) once over the pipe, $\\beta = 180^\\circ$, and (b) two times over the pipe, $\\beta = 540^\\circ$. Take $\\mu_s = 0.2$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-p8-83.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. 8–83",
-      "solution": "The load $W = 250(9.81) = 2452.5\\,\\text{N}$ is the larger tension $T_2$, since the cylinder tends to fall. $F = T_1 = T_2e^{-\\mu_s\\beta}$.\n\n(a) $\\beta = \\pi$: $F = 2452.5e^{-0.2\\pi} = 1308\\,\\text{N} \\approx 1.31\\,\\text{kN}$\n\n(b) $\\beta = 3\\pi$: $F = 2452.5e^{-0.6\\pi} = 372\\,\\text{N}$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. 8–83.*",
-      "difficulty": "medium",
-      "tags": [
-        "belt-friction"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "(a) $F = 4.60\\,\\text{kN}$; (b) $F = 16.2\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "(a) $F = 1.96\\,\\text{kN}$; (b) $F = 1.47\\,\\text{kN}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "(a) $F = 1.31\\,\\text{kN}$; (b) $F = 372\\,\\text{N}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "(a) $F = 1.31\\,\\text{kN}$; (b) $F = 698\\,\\text{N}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-p8-85",
-      "type": "mcq",
-      "prompt": "A 180-lb farmer tries to restrain the cow from escaping by wrapping the rope two turns around the tree trunk as shown. If the cow exerts a force of $250\\,\\text{lb}$ on the rope, determine if the farmer can successfully restrain the cow. The coefficient of static friction between the rope and the tree trunk is $\\mu_s = 0.15$, and between the farmer's shoes and the ground $\\mu_s' = 0.3$.",
-      "image": "/diagrams/get-207/dry-friction-and-inclines-hibbeler-p8-85.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. 8–85",
-      "solution": "Two turns give a contact angle $\\beta = 2(2\\pi) = 4\\pi\\,\\text{rad}$. The cow pulls with the larger tension $T_2 = 250\\,\\text{lb}$:\n$$T_1 = T_2e^{-\\mu_s\\beta} = 250e^{-0.15(4\\pi)} = 37.9\\,\\text{lb}$$\nThe most friction the ground can give the farmer is $F_{max} = 0.3(180) = 54\\,\\text{lb} > 37.9\\,\\text{lb}$, so he can restrain the cow.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. 8–85.*",
-      "difficulty": "medium",
-      "tags": [
-        "belt-friction"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "No — he needs $97.4\\,\\text{lb}$, more than the $54\\,\\text{lb}$ his shoes can hold",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "Yes — he needs only $37.9\\,\\text{lb}$, less than the $54\\,\\text{lb}$ his shoes can hold",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "No — he needs $250\\,\\text{lb}$, more than the $54\\,\\text{lb}$ his shoes can hold",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "Yes — he needs only $9.6\\,\\text{lb}$, less than the $27\\,\\text{lb}$ his shoes can hold",
+          "text": "$0.189$",
           "correct": false
         }
       ]

@@ -4,6 +4,7 @@ order: 7
 topicId: "22222222-2222-4222-8222-222222270007"
 courseCode: "GET 207"
 courseSlug: "get-207"
+textbookRef: "Beer & Johnston 10e · Ch. 11, §11.1–11.14"
 ccmasRef: "Kinematics of particles; projectiles; normal–tangential and radial–transverse components"
 outcomes:
   - "Obtain velocity and acceleration from a given position function, and integrate a = f(t), a = f(x) or a = f(v) to recover the motion of a particle in rectilinear motion"
@@ -70,7 +71,7 @@ $$
 
 </RuleBox>
 
-the standard introductory illustration, $x = 6t^2 - t^3$, gives $v = 12t - 3t^2$ and $a = 12 - 6t$. The particle starts from $x = 0$ with $v = 0$ and $a = 12\,\text{m/s}^2$; it moves in the positive direction until $t = 4\,\text{s}$ (where $v = 0$ and $x = 32\,\text{m}$, the maximum), then reverses and moves in the negative direction with ever-increasing speed. Its velocity is maximum at $t = 2\,\text{s}$, when $a = 0$. The three motion curves — $x$–$t$, $v$–$t$ and $a$–$t$ — are related: the velocity at any instant is the **slope** of the $x$–$t$ curve, and the acceleration is the slope of the $v$–$t$ curve.
+Beer & Johnston's introductory illustration, $x = 6t^2 - t^3$, gives $v = 12t - 3t^2$ and $a = 12 - 6t$. The particle starts from $x = 0$ with $v = 0$ and $a = 12\,\text{m/s}^2$; it moves in the positive direction until $t = 4\,\text{s}$ (where $v = 0$ and $x = 32\,\text{m}$, the maximum), then reverses and moves in the negative direction with ever-increasing speed. Its velocity is maximum at $t = 2\,\text{s}$, when $a = 0$. The three motion curves — $x$–$t$, $v$–$t$ and $a$–$t$ — are related: the velocity at any instant is the **slope** of the $x$–$t$ curve, and the acceleration is the slope of the $v$–$t$ curve.
 
 ---
 
@@ -107,7 +108,9 @@ which gives $v$ in terms of $x$; then $dt = dx/v$ gives $t$ in terms of $x$.
 Definite integrals are used so that the initial conditions enter automatically and no separate constant of integration needs to be found.
 
 <StepRevealExample
-  title="Position given as a cubic in time" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-1.png"
+  title="Position given as a cubic in time"
+  source="Beer & Johnston 10e, Sample Problem 11.1"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-1.png"
   problem="The position of a particle which moves along a straight line is defined by the relation $x = t^3 - 6t^2 - 15t + 40$, where $x$ is expressed in feet and $t$ in seconds. Determine (a) the time at which the velocity will be zero, (b) the position and distance traveled by the particle at that time, (c) the acceleration of the particle at that time, (d) the distance traveled by the particle from $t = 4\,\text{s}$ to $t = 6\,\text{s}$."
   steps={[
     "Equations of motion: $x = t^3 - 6t^2 - 15t + 40 \\;(1)$, $\\;v = \\dfrac{dx}{dt} = 3t^2 - 12t - 15 \\;(2)$, $\\;a = \\dfrac{dv}{dt} = 6t - 12 \\;(3)$.",
@@ -121,7 +124,9 @@ Definite integrals are used so that the initial conditions enter automatically a
 />
 
 <StepRevealExample
-  title="Ball tossed upward from a window" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-2.png"
+  title="Ball tossed upward from a window"
+  source="Beer & Johnston 10e, Sample Problem 11.2"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-2.png"
   problem="A ball is tossed with a velocity of $10\,\text{m/s}$ directed vertically upward from a window located $20\,\text{m}$ above the ground. Knowing that the acceleration of the ball is constant and equal to $9.81\,\text{m/s}^2$ downward, determine (a) the velocity $v$ and elevation $y$ of the ball above the ground at any time $t$, (b) the highest elevation reached by the ball and the corresponding value of $t$, (c) the time when the ball will hit the ground and the corresponding velocity. Draw the $v$–$t$ and $y$–$t$ curves."
   steps={[
     "Choose the $y$ axis with origin $O$ on the ground, positive upward. Then $a = -9.81\\,\\text{m/s}^2$, $v_0 = +10\\,\\text{m/s}$, $y_0 = +20\\,\\text{m}$.",
@@ -135,7 +140,9 @@ Definite integrals are used so that the initial conditions enter automatically a
 />
 
 <StepRevealExample
-  title="Recoil brake, a = −kv" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-3.png"
+  title="Recoil brake, a = −kv"
+  source="Beer & Johnston 10e, Sample Problem 11.3"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-3.png"
   problem="The brake mechanism used to reduce recoil in certain types of guns consists essentially of a piston attached to the barrel and moving in a fixed cylinder filled with oil. As the barrel recoils with an initial velocity $v_0$, the piston moves and oil is forced through orifices in the piston, causing the piston and the barrel to decelerate at a rate proportional to their velocity; that is, $a = -kv$. Express (a) $v$ in terms of $t$, (b) $x$ in terms of $t$, (c) $v$ in terms of $x$. Draw the corresponding motion curves."
   steps={[
     "(a) This is a class-3 motion, $a = f(v)$. Substitute $-kv$ for $a$ in $a = dv/dt$: $-kv = \\dfrac{dv}{dt} \\Rightarrow \\dfrac{dv}{v} = -k\\,dt$, so $\\displaystyle\\int_{v_0}^{v}\\frac{dv}{v} = -k\\int_0^t dt \\Rightarrow \\ln\\frac{v}{v_0} = -kt$, giving $v = v_0 e^{-kt}$.",
@@ -148,7 +155,9 @@ Definite integrals are used so that the initial conditions enter automatically a
 />
 
 <ExerciseSet
-  title="Practice Set" items={[
+  title="Practice Set"
+  source="Beer & Johnston 10e, Ch. 11"
+   items={[
     { q: "The motion of a particle is defined by the relation $x = 6t^4 - 2t^3 - 12t^2 + 3t + 3$, where $x$ and $t$ are expressed in meters and seconds, respectively. Determine the time, the position, and the velocity when $a = 0$.", a: "$t = 0.667\\,\\text{s}$, $x = 0.259\\,\\text{m}$, $v = -8.56\\,\\text{m/s}$" },
     { q: "The motion of a particle is defined by the relation $x = 2t^3 - 15t^2 + 24t + 4$, where $x$ is expressed in meters and $t$ in seconds. Determine (a) when the velocity is zero, (b) the position and the total distance traveled when the acceleration is zero.", a: "(a) $1.000\\,\\text{s}$ and $4.00\\,\\text{s}$; (b) $1.500\\,\\text{m}$, $24.5\\,\\text{m}$" },
     { q: "The acceleration of a particle is defined by the relation $a = -0.8v$, where $a$ is expressed in $\\text{m/s}^2$ and $v$ in $\\text{m/s}$. Knowing that at $t = 0$ the velocity is $1\\,\\text{m/s}$, determine (a) the distance the particle will travel before coming to rest, (b) the time required for the particle's velocity to be reduced by 50 percent of its initial value.", a: "(a) $1.250\\,\\text{m}$; (b) $0.866\\,\\text{s}$" },
@@ -228,13 +237,13 @@ A positive $x_{B/A}$ means $B$ is on the positive side of $A$; a positive $v_{B/
 
 <RuleBox kind="working-rule" title="Dependent motions (cables and pulleys)">
 
-When the position of one particle depends on the positions of others — typically blocks connected by an inextensible cable over pulleys — write the **constant-length condition** in terms of position coordinates measured from fixed points. For the single block-and-pulley system of the standard the diagram,
+When the position of one particle depends on the positions of others — typically blocks connected by an inextensible cable over pulleys — write the **constant-length condition** in terms of position coordinates measured from fixed points. For a single movable pulley supporting block $B$ (Beer Fig. 11.7),
 
 $$
 x_A + 2x_B = \text{constant} \qquad (\text{one degree of freedom})
 $$
 
-and for the three blocks of the diagram,
+and for a three-block cable-and-pulley system with two movable pulleys (Beer Fig. 11.8),
 
 $$
 2x_A + 2x_B + x_C = \text{constant} \qquad (\text{two degrees of freedom})
@@ -251,7 +260,9 @@ The number of coordinates that can be chosen arbitrarily is the number of **degr
 </RuleBox>
 
 <StepRevealExample
-  title="Ball thrown up an elevator shaft" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-4.png"
+  title="Ball thrown up an elevator shaft"
+  source="Beer & Johnston 10e, Sample Problem 11.4"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-4.png"
   problem="A ball is thrown vertically upward from the $12\text{-m}$ level in an elevator shaft with an initial velocity of $18\,\text{m/s}$. At the same instant an open-platform elevator passes the $5\text{-m}$ level, moving upward with a constant velocity of $2\,\text{m/s}$. Determine (a) when and where the ball will hit the elevator, (b) the relative velocity of the ball with respect to the elevator when the ball hits the elevator."
   steps={[
     "Motion of ball (uniformly accelerated). Origin $O$ at ground level, positive upward: $y_0 = +12\\,\\text{m}$, $v_0 = +18\\,\\text{m/s}$, $a = -9.81\\,\\text{m/s}^2$. Then $v_B = v_0 + at = 18 - 9.81t \\;(1)$ and $y_B = y_0 + v_0 t + \\tfrac12 at^2 = 12 + 18t - 4.905t^2 \\;(2)$.",
@@ -264,7 +275,9 @@ The number of coordinates that can be chosen arbitrarily is the number of **degr
 />
 
 <StepRevealExample
-  title="Collar, pulleys and block (dependent motion)" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-5.png"
+  title="Collar, pulleys and block (dependent motion)"
+  source="Beer & Johnston 10e, Sample Problem 11.5"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-5.png"
   problem="Collar $A$ and block $B$ are connected by a cable passing over three pulleys $C$, $D$, and $E$ as shown. Pulleys $C$ and $E$ are fixed, while $D$ is attached to a collar which is pulled downward with a constant velocity of $3\,\text{in./s}$. At $t = 0$, collar $A$ starts moving downward from position $K$ with a constant acceleration and no initial velocity. Knowing that the velocity of collar $A$ is $12\,\text{in./s}$ as it passes through point $L$, determine the change in elevation, the velocity, and the acceleration of block $B$ when collar $A$ passes through $L$."
   steps={[
     "Motion of collar $A$. Origin $O$ at the upper horizontal surface, positive downward. At $t = 0$, $A$ is at $K$ with $(v_A)_0 = 0$; at $L$, $v_A = 12\\,\\text{in./s}$ and $x_A - (x_A)_0 = 8\\,\\text{in.}$ Using (11.8): $v_A^2 = (v_A)_0^2 + 2a_A[x_A - (x_A)_0] \\Rightarrow (12)^2 = 0 + 2a_A(8) \\Rightarrow a_A = 9\\,\\text{in./s}^2$.",
@@ -278,7 +291,9 @@ The number of coordinates that can be chosen arbitrarily is the number of **degr
 />
 
 <ExerciseSet
-  title="Practice Set" items={[
+  title="Practice Set"
+  source="Beer & Johnston 10e, Ch. 11"
+   items={[
     { q: "A stone is thrown vertically upward from a point on a bridge located $40\\,\\text{m}$ above the water. Knowing that it strikes the water $4\\,\\text{s}$ after release, determine (a) the speed with which the stone was thrown upward, (b) the speed with which the stone strikes the water.", a: "(a) $9.62\\,\\text{m/s}\\uparrow$; (b) $29.6\\,\\text{m/s}\\downarrow$" },
     { q: "A motorist is traveling at $54\\,\\text{km/h}$ when she observes that a traffic light $240\\,\\text{m}$ ahead of her turns red. The traffic light is timed to stay red for $24\\,\\text{s}$. If the motorist wishes to pass the light without stopping just as it turns green again, determine (a) the required uniform deceleration of the car, (b) the speed of the car as it passes the light.", a: "(a) $-0.417\\,\\text{m/s}^2$; (b) $18.00\\,\\text{km/h}$" },
     { q: "In a boat race, boat $A$ is leading boat $B$ by $50\\,\\text{m}$ and both boats are traveling at a constant speed of $180\\,\\text{km/h}$. At $t = 0$, the boats accelerate at constant rates. Knowing that when $B$ passes $A$, $t = 8\\,\\text{s}$ and $v_A = 225\\,\\text{km/h}$, determine (a) the acceleration of $A$, (b) the acceleration of $B$.", a: "(a) $1.563\\,\\text{m/s}^2$; (b) $3.13\\,\\text{m/s}^2$" },
@@ -307,7 +322,9 @@ $$
 These properties let us construct the $v$–$t$ curve from a known $a$–$t$ curve (and the $x$–$t$ curve from the $v$–$t$ curve), step by step. They are especially useful when the acceleration is piecewise constant, so that the curves are made of straight segments and parabolic arcs. When the $a$–$t$ curve is a horizontal segment, the $v$–$t$ curve is a straight segment and the $x$–$t$ curve is a parabolic arc; when $a = 0$, $v$ is constant and the $x$–$t$ curve is a straight line.
 
 <StepRevealExample
-  title="Subway car between stations" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-6.png"
+  title="Subway car between stations"
+  source="Beer & Johnston 10e, Sample Problem 11.6"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-6.png"
   problem="A subway car leaves station $A$; it gains speed at the rate of $4\,\text{ft/s}^2$ for $6\,\text{s}$ and then at the rate of $6\,\text{ft/s}^2$ until it has reached the speed of $48\,\text{ft/s}$. The car maintains the same speed until it approaches station $B$; brakes are then applied, giving the car a constant deceleration and bringing it to a stop in $6\,\text{s}$. The total running time from $A$ to $B$ is $40\,\text{s}$. Draw the $a$–$t$, $v$–$t$, and $x$–$t$ curves, and determine the distance between stations $A$ and $B$."
   steps={[
     "Acceleration–time curve. The acceleration is either constant or zero, so the $a$–$t$ curve consists of horizontal segments; $t_2$ and $a_4$ are found from 'change in $v$ = area under $a$–$t$ curve'.",
@@ -345,7 +362,9 @@ For a composite area, multiply each component area by the distance from its cent
 A second method uses the **$v$–$x$ curve**: if $AC$ is the normal to the $v$–$x$ curve at a point $A$, the subnormal $BC$ (measured along the $x$ axis) equals the acceleration, $BC = a$, provided the same scale is used for $v$ and $x$ — because $a = v\,dv/dx$ and the slope of $AC$ is $-dx/dv$.
 
 <ExerciseSet
-  title="Practice Set" items={[
+  title="Practice Set"
+  source="Beer & Johnston 10e, Ch. 11"
+   items={[
     { q: "In a water-tank test involving the launching of a small model boat, the model's initial horizontal velocity is $6\\,\\text{m/s}$ and its horizontal acceleration varies linearly from $-12\\,\\text{m/s}^2$ at $t = 0$ to $-2\\,\\text{m/s}^2$ at $t = t_1$ and then remains equal to $-2\\,\\text{m/s}^2$ until $t = 1.4\\,\\text{s}$. Knowing that $v = 1.8\\,\\text{m/s}$ when $t = t_1$, determine (a) the value of $t_1$, (b) the velocity and the position of the model at $t = 1.4\\,\\text{s}$.", a: "(a) $0.600\\,\\text{s}$; (b) $0.200\\,\\text{m/s}$, $2.84\\,\\text{m}$" }
   ]}
 />
@@ -473,7 +492,9 @@ The horizontal motion is **uniform** and the vertical motion is **uniformly acce
 </RuleBox>
 
 <StepRevealExample
-  title="Projectile fired from a cliff" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-7.png"
+  title="Projectile fired from a cliff"
+  source="Beer & Johnston 10e, Sample Problem 11.7"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-7.png"
   problem="A projectile is fired from the edge of a $150\text{-m}$ cliff with an initial velocity of $180\,\text{m/s}$ at an angle of $30^\circ$ with the horizontal. Neglecting air resistance, find (a) the horizontal distance from the gun to the point where the projectile strikes the ground, (b) the greatest elevation above the ground reached by the projectile."
   steps={[
     "Vertical motion (uniformly accelerated). $y$ axis positive upward, origin $O$ at the gun: $(v_y)_0 = (180\\,\\text{m/s})\\sin 30^\\circ = +90\\,\\text{m/s}$, $a = -9.81\\,\\text{m/s}^2$. Then $v_y = 90 - 9.81t \\;(1)$, $\\;y = 90t - 4.90t^2 \\;(2)$, $\\;v_y^2 = 8100 - 19.62y \\;(3)$.",
@@ -486,7 +507,9 @@ The horizontal motion is **uniform** and the vertical motion is **uniformly acce
 />
 
 <StepRevealExample
-  title="Firing angle to hit a target" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-8.png"
+  title="Firing angle to hit a target"
+  source="Beer & Johnston 10e, Sample Problem 11.8"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-8.png"
   problem="A projectile is fired with an initial velocity of $800\,\text{ft/s}$ at a target $B$ located $2000\,\text{ft}$ above the gun $A$ and at a horizontal distance of $12{,}000\,\text{ft}$. Neglecting air resistance, determine the value of the firing angle $\alpha$."
   steps={[
     "Horizontal motion, origin at the gun: $(v_x)_0 = 800\\cos\\alpha$, so $x = (800\\cos\\alpha)t$. Setting $x = 12{,}000\\,\\text{ft}$: $t = \\dfrac{12{,}000}{800\\cos\\alpha} = \\dfrac{15}{\\cos\\alpha}$.",
@@ -527,7 +550,9 @@ $\mathbf{v}_{B/A}$ and $\mathbf{a}_{B/A}$ are the velocity and acceleration of $
 </RuleBox>
 
 <StepRevealExample
-  title="Two automobiles at an intersection" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-9.png"
+  title="Two automobiles at an intersection"
+  source="Beer & Johnston 10e, Sample Problem 11.9"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-9.png"
   problem="Automobile $A$ is traveling east at the constant speed of $36\,\text{km/h}$. As automobile $A$ crosses the intersection shown, automobile $B$ starts from rest $35\,\text{m}$ north of the intersection and moves south with a constant acceleration of $1.2\,\text{m/s}^2$. Determine the position, velocity, and acceleration of $B$ relative to $A$ $5\,\text{s}$ after $A$ crosses the intersection."
   steps={[
     "Axes: origin at the intersection, $x$ east, $y$ north. Speed of $A$: $v_A = (36\\,\\text{km/h})\\Big(\\dfrac{1000\\,\\text{m}}{1\\,\\text{km}}\\Big)\\Big(\\dfrac{1\\,\\text{h}}{3600\\,\\text{s}}\\Big) = 10\\,\\text{m/s}$.",
@@ -541,7 +566,9 @@ $\mathbf{v}_{B/A}$ and $\mathbf{a}_{B/A}$ are the velocity and acceleration of $
 />
 
 <ExerciseSet
-  title="Practice Set" items={[
+  title="Practice Set"
+  source="Beer & Johnston 10e, Ch. 11"
+   items={[
     { q: "A ball is thrown so that the motion is defined by the equations $x = 5t$ and $y = 2 + 6t - 4.9t^2$, where $x$ and $y$ are expressed in meters and $t$ is expressed in seconds. Determine (a) the velocity at $t = 1\\,\\text{s}$, (b) the horizontal distance the ball travels before hitting the ground.", a: "(a) $6.28\\,\\text{m/s}$ at $37.2^\\circ$ below the horizontal; (b) $7.49\\,\\text{m}$" },
     { q: "A helicopter is flying with a constant horizontal velocity of $180\\,\\text{km/h}$ and is directly above point $A$ when a loose part begins to fall. The part lands $6.5\\,\\text{s}$ later at point $B$ on an inclined surface. Determine (a) the distance $d$ between points $A$ and $B$, (b) the initial height $h$.", a: "(a) $330\\,\\text{m}$; (b) $149.9\\,\\text{m}$", figure: "/diagrams/get-207/kinematics-of-a-particle-prob-11-98.png" },
     { q: "During a rainstorm the paths of the raindrops appear to form an angle of $30^\\circ$ with the vertical and to be directed to the left when observed from a side window of a train moving at a speed of $15\\,\\text{km/h}$. A short time later, after the speed of the train has increased to $24\\,\\text{km/h}$, the angle between the vertical and the paths of the drops appears to be $45^\\circ$. If the train were stopped, at what angle and with what velocity would the drops be observed to fall?", a: "$5.96\\,\\text{m/s}$ at $82.8^\\circ$ with the horizontal" }
@@ -580,7 +607,9 @@ $$
 The fact that $a_n$ does not vanish while the speed is constant explains why high-speed highway curves and railway tracks are designed with gradually increasing curvature (transition curves) and why a passenger feels a lateral force on a curve. For a particle moving along a **space curve**, the plane containing $\mathbf{e}_t$ and $\mathbf{e}_n$ is the **osculating plane**; the third unit vector $\mathbf{e}_b = \mathbf{e}_t \times \mathbf{e}_n$ defines the **binormal**, and since the acceleration lies in the osculating plane, Eq. (11.39) still holds with no binormal component.
 
 <StepRevealExample
-  title="Braking on a curved highway" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-10.png"
+  title="Braking on a curved highway"
+  source="Beer & Johnston 10e, Sample Problem 11.10"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-10.png"
   problem="A motorist is traveling on a curved section of highway of radius $2500\,\text{ft}$ at the speed of $60\,\text{mi/h}$. The motorist suddenly applies the brakes, causing the automobile to slow down at a constant rate. Knowing that after $8\,\text{s}$ the speed has been reduced to $45\,\text{mi/h}$, determine the acceleration of the automobile immediately after the brakes have been applied."
   steps={[
     "Convert speeds: $60\\,\\text{mi/h} = \\Big(60\\dfrac{\\text{mi}}{\\text{h}}\\Big)\\Big(\\dfrac{5280\\,\\text{ft}}{1\\,\\text{mi}}\\Big)\\Big(\\dfrac{1\\,\\text{h}}{3600\\,\\text{s}}\\Big) = 88\\,\\text{ft/s}$; $45\\,\\text{mi/h} = 66\\,\\text{ft/s}$.",
@@ -592,7 +621,9 @@ The fact that $a_n$ does not vanish while the speed is constant explains why hig
 />
 
 <StepRevealExample
-  title="Minimum radius of curvature of a trajectory" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-11.png"
+  title="Minimum radius of curvature of a trajectory"
+  source="Beer & Johnston 10e, Sample Problem 11.11"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-11.png"
   problem="Determine the minimum radius of curvature of the trajectory described by the projectile considered in Sample Prob. 11.7."
   steps={[
     "Since $a_n = v^2/\\rho$, we have $\\rho = v^2/a_n$. The radius is small when $v$ is small or when $a_n$ is large.",
@@ -604,7 +635,9 @@ The fact that $a_n$ does not vanish while the speed is constant explains why hig
 />
 
 <StepRevealExample
-  title="Monorail train starting on a curve" problem="A monorail train starts from rest on a curve of radius $400\,\text{m}$ and accelerates at the constant rate $a_t$. If the maximum total acceleration of the train must not exceed $1.5\,\text{m/s}^2$, determine (a) the shortest distance in which the train can reach a speed of $72\,\text{km/h}$, (b) the corresponding constant rate of acceleration $a_t$."
+  title="Monorail train starting on a curve"
+  source="Beer & Johnston 10e, Prob. 11.139"
+   problem="A monorail train starts from rest on a curve of radius $400\,\text{m}$ and accelerates at the constant rate $a_t$. If the maximum total acceleration of the train must not exceed $1.5\,\text{m/s}^2$, determine (a) the shortest distance in which the train can reach a speed of $72\,\text{km/h}$, (b) the corresponding constant rate of acceleration $a_t$."
   steps={[
     "Final speed $v = 72\\,\\text{km/h} = 20\\,\\text{m/s}$. The total acceleration $a = \\sqrt{a_t^2 + a_n^2}$ is largest at the end, when $a_n = v^2/\\rho$ is largest.",
     "At $v = 20\\,\\text{m/s}$: $a_n = \\dfrac{(20)^2}{400} = 1.000\\,\\text{m/s}^2$.",
@@ -615,7 +648,9 @@ The fact that $a_n$ does not vanish while the speed is constant explains why hig
 />
 
 <StepRevealExample
-  title="Radius of curvature of a golf-ball trajectory" problem="A golfer hits a golf ball from point $A$ with an initial velocity of $50\,\text{m/s}$ at an angle of $25^\circ$ with the horizontal. Determine the radius of curvature of the trajectory described by the ball (a) at point $A$, (b) at the highest point of the trajectory."
+  title="Radius of curvature of a golf-ball trajectory"
+  source="Beer & Johnston 10e, Prob. 11.148"
+   problem="A golfer hits a golf ball from point $A$ with an initial velocity of $50\,\text{m/s}$ at an angle of $25^\circ$ with the horizontal. Determine the radius of curvature of the trajectory described by the ball (a) at point $A$, (b) at the highest point of the trajectory."
   steps={[
     "The only acceleration is $\\mathbf{g} = 9.81\\,\\text{m/s}^2\\downarrow$. At any point $a_n$ is the component of $\\mathbf{g}$ normal to the velocity, and $\\rho = v^2/a_n$.",
     "(a) At $A$ the velocity makes $25^\\circ$ with the horizontal, so the normal makes $25^\\circ$ with the vertical: $a_n = g\\cos 25^\\circ = 9.81(0.9063) = 8.891\\,\\text{m/s}^2$. Then $\\rho_A = \\dfrac{(50)^2}{8.891} = 281\\,\\text{m}$.",
@@ -679,7 +714,9 @@ $$
 $$
 
 <StepRevealExample
-  title="Collar sliding on a rotating arm" figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-12.png"
+  title="Collar sliding on a rotating arm"
+  source="Beer & Johnston 10e, Sample Problem 11.12"
+   figure="/diagrams/get-207/kinematics-of-a-particle-sp-11-12.png"
   problem="The rotation of the $0.9\text{-m}$ arm $OA$ about $O$ is defined by the relation $\theta = 0.15t^2$, where $\theta$ is expressed in radians and $t$ in seconds. Collar $B$ slides along the arm in such a way that its distance from $O$ is $r = 0.9 - 0.12t^2$, where $r$ is expressed in meters and $t$ in seconds. After the arm $OA$ has rotated through $30^\circ$, determine (a) the total velocity of the collar, (b) the total acceleration of the collar, (c) the relative acceleration of the collar with respect to the arm."
   steps={[
     "Time when $\\theta = 30^\\circ$: $\\theta = 30^\\circ = 0.524\\,\\text{rad}$, so $0.524 = 0.15t^2 \\Rightarrow t = 1.869\\,\\text{s}$.",
@@ -693,7 +730,9 @@ $$
 />
 
 <ExerciseSet
-  title="Practice Set" items={[
+  title="Practice Set"
+  source="Beer & Johnston 10e, Ch. 11"
+   items={[
     { q: "Determine the smallest radius that should be used for a highway if the normal component of the acceleration of a car traveling at $72\\,\\text{km/h}$ is not to exceed $0.8\\,\\text{m/s}^2$.", a: "$500\\,\\text{m}$" },
     { q: "Determine the maximum speed that the cars of the roller-coaster can reach along the circular portion $AB$ of the track if $\\rho = 25\\,\\text{m}$ and the normal component of their acceleration cannot exceed $3g$.", a: "$97.6\\,\\text{km/h}$" },
     { q: "A bull-roarer is a piece of wood that produces a roaring sound when attached to the end of a string and whirled around in a circle. Determine the magnitude of the normal acceleration of a bull-roarer when it is spun in a circle of radius $0.9\\,\\text{m}$ at a speed of $20\\,\\text{m/s}$.", a: "$444\\,\\text{m/s}^2$" },

@@ -2,592 +2,940 @@
   "topicSlug": "work-energy-and-impulse-momentum",
   "questions": [
     {
-      "key": "hibbeler-f14-2",
+      "key": "beer-13-15",
       "type": "mcq",
-      "prompt": "If the motor exerts a constant force of $300\\,\\text{N}$ on the cable, determine the speed of the 20-kg crate when it travels $s = 10\\,\\text{m}$ up the plane, starting from rest. The coefficient of kinetic friction between the crate and the plane is $\\mu_k = 0.3$.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-2.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–2",
-      "solution": "$N_A = 20(9.81)\\cos 30^\\circ = 169.91\\,\\text{N}$.\n$$T_1 + \\Sigma U_{1-2} = T_2:\\quad 0 + 300(10) - 0.3(169.91)(10) - 20(9.81)(10)\\sin 30^\\circ = \\tfrac{1}{2}(20)v^2$$\n$$v = 12.3\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–2.*",
-      "difficulty": "medium",
+      "prompt": "A $1200\\text{-kg}$ trailer is hitched to a $1400\\text{-kg}$ car, and both are traveling to the right at $72\\text{ km/h}$ when the driver applies the brakes on both vehicles. Knowing that the braking forces on the car and trailer are $5000\\text{ N}$ and $4000\\text{ N}$, respectively, determine (a) the distance traveled before they come to a stop and (b) the horizontal force exerted by the trailer hitch on the car.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.15",
+      "solution": "Initial speed: $v_1 = 72\\text{ km/h} = 20\\text{ m/s}$.\n(a) Apply $T_1 + U_{1\\to 2} = T_2$ to the combined system ($m = 2600\\text{ kg}$, total braking force $= 9000\\text{ N}$):\n$$\\frac{1}{2}(2600)(20)^2 - 9000d = 0 \\implies d = \\frac{520{,}000}{9000} = 57.8\\text{ m}$$\n(b) Apply work–energy to the $1400\\text{-kg}$ car alone, letting $H$ be the horizontal force exerted by the hitch on the car to the right:\n$$\\frac{1}{2}(1400)(20)^2 + (H - 5000)(57.78) = 0 \\implies H = 5000 - \\frac{280{,}000}{57.78} = +154\\text{ N}\\;(\\rightarrow)$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.15.*",
+      "difficulty": "easy",
       "tags": [
-        "work-energy"
+        "work-and-energy",
+        "connected-bodies",
+        "braking"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v = 17.3\\,\\text{m/s}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$v = 12.3\\,\\text{m/s}$",
+          "text": "(a) $d = 57.8\\text{ m}$, (b) $154\\text{ N}\\rightarrow$ (pushing the car forward)",
           "correct": true
         },
         {
+          "label": "B",
+          "text": "(a) $d = 57.8\\text{ m}$, (b) $154\\text{ N}\\leftarrow$ (pulling the car backward)",
+          "correct": false
+        },
+        {
           "label": "C",
-          "text": "$v = 14.2\\,\\text{m/s}$",
+          "text": "(a) $d = 115.6\\text{ m}$, (b) $154\\text{ N}\\rightarrow$ (pushing the car forward)",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$v = 8.71\\,\\text{m/s}$",
+          "text": "(a) $d = 57.8\\text{ m}$, (b) $1000\\text{ N}\\rightarrow$ (pushing the car forward)",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-15.png"
     },
     {
-      "key": "hibbeler-f14-3",
+      "key": "beer-13-44",
       "type": "mcq",
-      "prompt": "If the motor exerts a force of $F = (600 + 2s^2)\\,\\text{N}$ on the cable, determine the speed of the 100-kg crate when it rises to $s = 15\\,\\text{m}$. The crate is initially at rest on the ground.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-3.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–3",
-      "solution": "Two cable segments pull on the pulley at the crate, so the work of the cable force is doubled:\n$$0 + 2\\int_0^{15}(600 + 2s^2)\\,ds - 100(9.81)(15) = \\tfrac{1}{2}(100)v^2$$\n$$2(9000 + 2250) - 14\\,715 = 50v^2 \\Rightarrow v = 12.5\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–3.*",
-      "difficulty": "medium",
+      "prompt": "A small block slides at a speed $v$ on a smooth horizontal surface at height $h = 0.9\\text{ m}$ and enters a frictionless cylindrical surface $BCD$ of radius $h = 0.9\\text{ m}$. Determine the required speed $v$ if the block is to leave the cylindrical surface at $\\theta = 30^\\circ$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.44",
+      "solution": "Work–energy from top point $B$ to point $C$ ($\\theta = 30^\\circ$, vertical drop $h(1 - \\cos 30^\\circ)$):\n$$\\frac{1}{2}mv^2 + mgh(1 - \\cos 30^\\circ) = \\frac{1}{2}mv_C^2 \\implies v_C^2 = v^2 + 2gh(1 - \\cos 30^\\circ)$$\nAt point $C$ the block leaves the surface when $N = 0$. From $\\sum F_n = mv_C^2/h$:\n$$mg\\cos 30^\\circ = \\frac{mv_C^2}{h} \\implies v_C^2 = gh\\cos 30^\\circ$$\nEquating the two expressions for $v_C^2$:\n$$v^2 = gh(3\\cos 30^\\circ - 2) = (9.81)(0.9)(2.5981 - 2) = 5.280 \\implies v = 2.30\\text{ m/s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.44.*",
+      "difficulty": "easy",
       "tags": [
-        "work-energy",
-        "variable-force"
+        "work-and-energy",
+        "normal-tangential",
+        "circular-path"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v = 12.5\\,\\text{m/s}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$v = 7.38\\,\\text{m/s}$",
+          "text": "$1.535\\text{ m/s}$",
           "correct": false
         },
         {
+          "label": "B",
+          "text": "$2.30\\text{ m/s}$",
+          "correct": true
+        },
+        {
           "label": "C",
-          "text": "$v = 15.0\\,\\text{m/s}$",
+          "text": "$2.76\\text{ m/s}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$v = 21.2\\,\\text{m/s}$",
+          "text": "$3.25\\text{ m/s}$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-44.png"
     },
     {
-      "key": "hibbeler-f14-5",
+      "key": "beer-13-46",
       "type": "mcq",
-      "prompt": "When $s = 0.6\\,\\text{m}$, the spring is unstretched and the 10-kg block has a speed of $5\\,\\text{m/s}$ down the smooth plane. Determine the distance $s$ when the block stops.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-5.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–5",
-      "solution": "Let $s'$ be the further distance travelled beyond $s = 0.6\\,\\text{m}$; this is also the spring's stretch. The 100-N force acts down the plane:\n$$\\tfrac{1}{2}(10)(5)^2 + 100s' + 10(9.81)s'\\sin 30^\\circ - \\tfrac{1}{2}(200)s'^2 = 0$$\n$$100s'^2 - 149.05s' - 125 = 0 \\Rightarrow s' = 2.09\\,\\text{m}$$\n$$s = 0.6 + 2.09 = 2.69\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–5.*",
-      "difficulty": "hard",
+      "prompt": "A chair-lift transports $1000\\text{ skiers/h}$ of average mass $70\\text{ kg}$ from base $A$ to summit $B$, a vertical rise of $300\\text{ m}$ (horizontal span $750\\text{ m}$). Determine (a) the average output power required and (b) the required motor capacity if the mechanical efficiency is $85\\%$ and a $300\\%$ overload (i.e., $4\\times$ rated load) is to be allowed.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.46",
+      "solution": "(a) Average rate of lifting gravitational potential energy:\n$$P_{\\text{out}} = \\frac{\\Delta U}{\\Delta t} = \\left(\\frac{1000}{3600}\\text{ s}^{-1}\\right)(70\\text{ kg})(9.81\\text{ m/s}^2)(300\\text{ m}) = 57{,}225\\text{ W} = 57.2\\text{ kW}$$\n(b) A $300\\%$ overload corresponds to $1 + 3.00 = 4$ times the average output power, divided by efficiency $\\eta = 0.85$:\n$$P_{\\text{motor}} = \\frac{4(57.225)}{0.85} = 269\\text{ kW}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.46.*",
+      "difficulty": "easy",
       "tags": [
-        "work-energy",
-        "springs"
+        "power-and-efficiency",
+        "work-and-energy"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$s = 2.09\\,\\text{m}$",
+          "text": "(a) $57.2\\text{ kW}$, (b) $202\\text{ kW}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$s = 1.72\\,\\text{m}$",
+          "text": "(a) $67.3\\text{ kW}$, (b) $269\\text{ kW}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$s = 3.19\\,\\text{m}$",
-          "correct": false
+          "text": "(a) $57.2\\text{ kW}$, (b) $269\\text{ kW}$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$s = 2.69\\,\\text{m}$",
-          "correct": true
+          "text": "(a) $143.1\\text{ kW}$, (b) $673\\text{ kW}$",
+          "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-46.png"
     },
     {
-      "key": "hibbeler-f14-7",
+      "key": "beer-13-120",
       "type": "mcq",
-      "prompt": "If the contact surface between the 20-kg block and the ground is smooth, determine the power of force $\\mathbf{F}$ when $t = 4\\,\\text{s}$. Initially, the block is at rest.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-7.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–7",
-      "solution": "$$\\Sigma F_x = ma_x:\\quad 30\\left(\\tfrac{4}{5}\\right) = 20a \\Rightarrow a = 1.2\\,\\text{m/s}^2,\\qquad v = 1.2(4) = 4.8\\,\\text{m/s}$$\n$$P = \\mathbf{F}\\cdot\\mathbf{v} = 30\\left(\\tfrac{4}{5}\\right)(4.8) = 115\\,\\text{W}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–7.*",
-      "difficulty": "medium",
+      "prompt": "A $2500\\text{-lb}$ automobile is moving on a level road at $60\\text{ mi/h}$ when the brakes are fully applied, causing all four wheels to skid. Using the principle of impulse and momentum, determine the time required to stop the car (a) on dry pavement ($\\mu_k = 0.75$) and (b) on an icy road ($\\mu_k = 0.10$).",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.120",
+      "solution": "Initial speed: $v_1 = 60\\text{ mi/h} = 88\\text{ ft/s}$. Braking friction force is $F = \\mu_k W$.\nBy linear impulse–momentum along the road:\n$$\\frac{W}{g}v_1 - (\\mu_k W)t = 0 \\implies t = \\frac{v_1}{\\mu_k g}$$\n(a) Dry pavement ($\\mu_k = 0.75$): $t = \\dfrac{88}{(0.75)(32.2)} = 3.64\\text{ s}$.\n(b) Icy road ($\\mu_k = 0.10$): $t = \\dfrac{88}{(0.10)(32.2)} = 27.3\\text{ s}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.120.*",
+      "difficulty": "easy",
       "tags": [
-        "power"
+        "impulse-and-momentum",
+        "kinetic-friction",
+        "braking"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$P = 144\\,\\text{W}$",
+          "text": "(a) $2.48\\text{ s}$, (b) $18.63\\text{ s}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$P = 115\\,\\text{W}$",
-          "correct": true
+          "text": "(a) $3.64\\text{ s}$, (b) $18.63\\text{ s}$",
+          "correct": false
         },
         {
           "label": "C",
-          "text": "$P = 24.0\\,\\text{W}$",
+          "text": "(a) $1.82\\text{ s}$, (b) $13.66\\text{ s}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$P = 86.4\\,\\text{W}$",
-          "correct": false
+          "text": "(a) $3.64\\text{ s}$, (b) $27.3\\text{ s}$",
+          "correct": true
         }
       ]
     },
     {
-      "key": "hibbeler-f14-9",
+      "key": "beer-13-155",
       "type": "mcq",
-      "prompt": "If the motor winds in the cable with a constant speed of $v = 3\\,\\text{ft/s}$, determine the power supplied to the motor. The load weighs $100\\,\\text{lb}$ and the efficiency of the motor is $\\epsilon = 0.8$. Neglect the mass of the pulleys.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-9.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–9",
-      "solution": "The load is constant-velocity, so the pulley analysis gives $T_1 = 100\\,\\text{lb}$ and the cable to the motor carries $T_2 = 200\\,\\text{lb}$.\n$$P_{out} = (200)(3) = 600\\,\\text{ft}\\cdot\\text{lb/s} = 1.091\\,\\text{hp}$$\n$$P_{in} = \\frac{P_{out}}{\\epsilon} = \\frac{1.091}{0.8} = 1.36\\,\\text{hp}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–9.*",
-      "difficulty": "medium",
+      "prompt": "Two smooth collars slide on a horizontal rod: collar $A$ ($5\\text{ kg}$) moves to the right at $1\\text{ m/s}$ and collides squarely with collar $B$ ($3\\text{ kg}$) moving to the left at $1.5\\text{ m/s}$. Knowing that $e = 0.70$, determine (a) the velocities of $A$ and $B$ after impact and (b) the kinetic energy lost during impact.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.155",
+      "solution": "Take positive to the right: $v_A = +1.0\\text{ m/s}$, $v_B = -1.5\\text{ m/s}$.\n1. Conservation of linear momentum:\n$$5(1.0) + 3(-1.5) = 5v'_A + 3v'_B \\implies 5v'_A + 3v'_B = 0.5$$\n2. Coefficient of restitution:\n$$v'_B - v'_A = 0.70\\,[1.0 - (-1.5)] = 1.75 \\implies v'_B = v'_A + 1.75$$\n(a) Substituting into momentum: $8v'_A + 5.25 = 0.5 \\implies v'_A = -0.594\\text{ m/s}$ ($0.594\\text{ m/s}\\leftarrow$) and $v'_B = +1.156\\text{ m/s}$ ($1.156\\text{ m/s}\\rightarrow$).\n(b) Initial kinetic energy: $T_1 = \\frac{1}{2}(5)(1)^2 + \\frac{1}{2}(3)(1.5)^2 = 2.50 + 3.375 = 5.875\\text{ J}$.\nFinal kinetic energy: $T_2 = \\frac{1}{2}(5)(0.59375)^2 + \\frac{1}{2}(3)(1.15625)^2 = 0.881 + 2.005 = 2.886\\text{ J}$.\nEnergy lost: $\\Delta T = 5.875 - 2.886 = 2.99\\text{ J}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.155.*",
+      "difficulty": "easy",
       "tags": [
-        "power",
-        "efficiency"
+        "direct-central-impact",
+        "coefficient-of-restitution",
+        "energy-loss"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$P_{in} = 1.09\\,\\text{hp}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$P_{in} = 1.36\\,\\text{hp}$",
+          "text": "(a) $v'_A = 0.594\\text{ m/s}\\leftarrow,\\; v'_B = 1.156\\text{ m/s}\\rightarrow$; (b) $\\Delta T = 2.99\\text{ J}$",
           "correct": true
         },
         {
+          "label": "B",
+          "text": "(a) $v'_A = 0.594\\text{ m/s}\\rightarrow,\\; v'_B = 1.156\\text{ m/s}\\rightarrow$; (b) $\\Delta T = 2.99\\text{ J}$",
+          "correct": false
+        },
+        {
           "label": "C",
-          "text": "$P_{in} = 0.682\\,\\text{hp}$",
+          "text": "(a) $v'_A = 0.875\\text{ m/s}\\leftarrow,\\; v'_B = 1.625\\text{ m/s}\\rightarrow$; (b) $\\Delta T = 0\\text{ J}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$P_{in} = 0.545\\,\\text{hp}$",
+          "text": "(a) $v'_A = 0.594\\text{ m/s}\\leftarrow,\\; v'_B = 1.156\\text{ m/s}\\rightarrow$; (b) $\\Delta T = 5.88\\text{ J}$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-155.png"
     },
     {
-      "key": "hibbeler-f14-10",
+      "key": "beer-13-12",
       "type": "mcq",
-      "prompt": "The coefficient of kinetic friction between the 20-kg block and the inclined plane is $\\mu_k = 0.2$. If the block is traveling up the inclined plane with a constant velocity $v = 5\\,\\text{m/s}$, determine the power of force $\\mathbf{F}$.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-10.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–10",
-      "solution": "$$N = 20(9.81)\\cos 30^\\circ = 169.91\\,\\text{N}$$\n$$F - 20(9.81)\\sin 30^\\circ - 0.2(169.91) = 0 \\Rightarrow F = 132.08\\,\\text{N}$$\n$$P = Fv = 132.08(5) = 660\\,\\text{W}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–10.*",
+      "prompt": "Packages are thrown down a $30^\\circ$ incline at $A$ with a speed of $1\\text{ m/s}$ and slide along $ABC$ ($d = 7.5\\text{ m}$ down the incline, then $7\\text{ m}$ horizontally) onto a conveyor belt moving to the left at $2\\text{ m/s}$. Knowing that $\\mu_k = 0.25$ on all surfaces, determine (a) the speed of a package at $C$ and (b) the distance it slides before coming to rest relative to the belt.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.12",
+      "solution": "(a) Apply work–energy from $A$ to $C$ (mass $m$ cancels):\n$$\\frac{1}{2}v_A^2 + g(d\\sin 30^\\circ) - \\mu_k g(d\\cos 30^\\circ) - \\mu_k g(7) = \\frac{1}{2}v_C^2$$\n$$0.5 + 9.81\\,[7.5(0.5) - 0.25(7.5)(0.8660) - 0.25(7)] = \\frac{1}{2}v_C^2$$\n$$0.5 + 9.81(3.75 - 1.624 - 1.75) = 0.5 + 3.691 = 4.191 \\implies v_C = 2.90\\text{ m/s}$$\n(b) On the belt, kinetic friction $F = \\mu_k mg$ slows the package from $v_C = 2.895\\text{ m/s}$ down to the belt speed $v_2 = 2\\text{ m/s}$ over absolute distance $s$:\n$$\\frac{1}{2}m(2.895)^2 - \\mu_k m g s = \\frac{1}{2}m(2)^2 \\implies s = \\frac{2.895^2 - 4}{2(0.25)(9.81)} = 0.893\\text{ m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.12.*",
       "difficulty": "medium",
       "tags": [
-        "power"
+        "work-and-energy",
+        "kinetic-friction",
+        "inclined-plane"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$P = 490\\,\\text{W}$",
+          "text": "(a) $v_C = 2.90\\text{ m/s}$, (b) $0.163\\text{ m}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$P = 830\\,\\text{W}$",
+          "text": "(a) $v_C = 2.90\\text{ m/s}$, (b) $0.893\\text{ m}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $v_C = 3.56\\text{ m/s}$, (b) $1.77\\text{ m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $v_C = 2.90\\text{ m/s}$, (b) $1.71\\text{ m}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-12.png"
+    },
+    {
+      "key": "beer-13-16",
+      "type": "mcq",
+      "prompt": "A trailer truck enters a $2\\%$ uphill grade at $72\\text{ km/h}$ and accelerates to $108\\text{ km/h}$ over a distance of $300\\text{ m}$. The cab has a mass of $1800\\text{ kg}$ and the trailer has a mass of $5400\\text{ kg}$. Determine (a) the average driving force at the wheels of the cab and (b) the average force in the coupling between the cab and the trailer.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.16",
+      "solution": "Convert speeds: $v_1 = 72\\text{ km/h} = 20\\text{ m/s}$, $v_2 = 108\\text{ km/h} = 30\\text{ m/s}$. Total mass $m = 1800 + 5400 = 7200\\text{ kg}$. Vertical rise over $300\\text{ m}$ on a $2\\%$ grade: $\\Delta y = 300(0.02) = 6.00\\text{ m}$.\n(a) Work–energy on the whole truck:\n$$(F_{\\text{wheel}})(300) - m g\\,\\Delta y = \\frac{1}{2}m(v_2^2 - v_1^2)$$\n$$300F_{\\text{wheel}} = 7200(9.81)(6.00) + \\frac{1}{2}(7200)(900 - 400) = 423{,}792 + 1{,}800{,}000 = 2{,}223{,}792\\text{ J}$$\n$$F_{\\text{wheel}} = 7413\\text{ N} = 7.41\\text{ kN}$$\n(b) Work–energy on the $5400\\text{-kg}$ trailer alone (exact same $\\Delta y$ and $\\Delta v^2$, proportional to mass):\n$$T = \\frac{5400}{7200}F_{\\text{wheel}} = 0.75(7.413) = 5.56\\text{ kN}\\;(\\text{tension})$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.16.*",
+      "difficulty": "medium",
+      "tags": [
+        "work-and-energy",
+        "connected-bodies",
+        "inclined-plane"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $6.00\\text{ kN}$, (b) $4.50\\text{ kN}$ (tension)",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $7.41\\text{ kN}$, (b) $1.85\\text{ kN}$ (tension)",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$P = 660\\,\\text{W}$",
+          "text": "(a) $7.41\\text{ kN}$, (b) $5.56\\text{ kN}$ (tension)",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$P = 981\\,\\text{W}$",
+          "text": "(a) $7.41\\text{ kN}$, (b) $5.56\\text{ kN}$ (compression)",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-16.png"
     },
     {
-      "key": "hibbeler-f14-13",
+      "key": "beer-13-24",
       "type": "mcq",
-      "prompt": "The 2-kg pendulum bob is released from rest when it is at $A$. Determine the speed of the bob and the tension in the cord when the bob passes through its lowest position, $B$.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-13.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–13",
-      "solution": "$$T_A + V_A = T_B + V_B:\\quad 0 + 2(9.81)(1.5) = \\tfrac{1}{2}(2)v_B^2 \\Rightarrow v_B = 5.42\\,\\text{m/s}$$\n$$+\\uparrow\\Sigma F_n = ma_n:\\quad T - 2(9.81) = 2\\frac{(5.42)^2}{1.5} \\Rightarrow T = 58.9\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–13.*",
+      "prompt": "Blocks $A$ ($4\\text{ kg}$) and $B$ ($5\\text{ kg}$) are joined by a cord passing over frictionless pulleys, and a $3\\text{-kg}$ collar $C$ rests on top of $A$. The bottom of $A$ is initially $0.6\\text{ m}$ above fixed stop $D$ ($0.3\\text{ m}$ height of $A$), and stop $D$ is $1.0\\text{ m}$ above the ground. After the blocks move $0.9\\text{ m}$ from rest, collar $C$ is caught by stop $D$ while $A$ and $B$ continue moving. Determine the speed of block $A$ just before it hits the ground.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.24",
+      "solution": "**Phase 1** (first $0.9\\text{ m}$ of drop, with $A + C = 7\\text{ kg}$ falling and $B = 5\\text{ kg}$ rising):\n$$0 + (7 - 5)(9.81)(0.9) = \\frac{1}{2}(7 + 5)v_1^2 \\implies v_1^2 = \\frac{2(2)(9.81)(0.9)}{12} = 2.943\\text{ m}^2/\\text{s}^2$$\n**Phase 2** (after $C$ is removed at stop $D$): the bottom of $A$ started $0.6 + 1.0 = 1.6\\text{ m}$ above the ground and has already dropped $0.9\\text{ m}$, so it drops an additional $1.6 - 0.9 = 0.7\\text{ m}$ while $B$ ($5\\text{ kg}$) rises $0.7\\text{ m}$:\n$$\\frac{1}{2}(4 + 5)v_1^2 + (4 - 5)(9.81)(0.7) = \\frac{1}{2}(4 + 5)v_2^2$$\n$$v_2^2 = 2.943 - \\frac{2(9.81)(0.7)}{9} = 2.943 - 1.526 = 1.417 \\implies v_2 = 1.190\\text{ m/s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.24.*",
       "difficulty": "medium",
       "tags": [
+        "work-and-energy",
+        "connected-bodies",
+        "multi-phase"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$1.716\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$0.874\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$2.14\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$1.190\\text{ m/s}$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-24.png"
+    },
+    {
+      "key": "beer-13-26",
+      "type": "mcq",
+      "prompt": "A $3\\text{-kg}$ block rests on top of a $2\\text{-kg}$ block that is supported by, but not attached to, a vertical spring of constant $k = 40\\text{ N/m}$. If the upper $3\\text{-kg}$ block is suddenly lifted off, determine (a) the maximum speed reached by the $2\\text{-kg}$ block and (b) the maximum height it rises above its starting position.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.26",
+      "solution": "Initial static compression under $5\\text{ kg}$: $x_1 = \\dfrac{5(9.81)}{40} = 1.2263\\text{ m}$.\n(a) Maximum speed occurs when net force on the $2\\text{-kg}$ block is zero ($a = 0$), at compression $x_{\\text{eq}} = \\dfrac{2(9.81)}{40} = 0.4905\\text{ m}$. By work–energy from $x_1$ to $x_{\\text{eq}}$ (rise $\\Delta y = x_1 - x_{\\text{eq}} = 0.7358\\text{ m}$):\n$$\\frac{1}{2}(40)(x_1^2 - x_{\\text{eq}}^2) - 2(9.81)(x_1 - x_{\\text{eq}}) = \\frac{1}{2}(2)v_{\\max}^2$$\n$$v_{\\max}^2 = 20(1.5037 - 0.2406) - 19.62(0.7358) = 25.26 - 14.44 = 10.82 \\implies v_{\\max} = 3.29\\text{ m/s}$$\n(b) Because the block is *not* attached to the spring, all elastic energy $\\frac{1}{2}kx_1^2$ converts into gravitational potential energy $mgh_{\\max}$ at the apex:\n$$\\frac{1}{2}(40)(1.2263)^2 = 2(9.81)h_{\\max} \\implies h_{\\max} = \\frac{30.07}{19.62} = 1.533\\text{ m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.26.*",
+      "difficulty": "medium",
+      "tags": [
+        "work-and-energy",
+        "spring-force",
         "conservation-of-energy"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v_B = 5.42\\,\\text{m/s}$, $T = 58.9\\,\\text{N}$",
+          "text": "(a) $v_{\\max} = 3.29\\text{ m/s}$, (b) $h_{\\max} = 1.533\\text{ m}$",
           "correct": true
         },
         {
           "label": "B",
-          "text": "$v_B = 5.42\\,\\text{m/s}$, $T = 19.6\\,\\text{N}$",
+          "text": "(a) $v_{\\max} = 3.29\\text{ m/s}$, (b) $h_{\\max} = 1.472\\text{ m}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$v_B = 3.84\\,\\text{m/s}$, $T = 39.2\\,\\text{N}$",
+          "text": "(a) $v_{\\max} = 5.48\\text{ m/s}$, (b) $h_{\\max} = 1.533\\text{ m}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$v_B = 7.67\\,\\text{m/s}$, $T = 98.1\\,\\text{N}$",
+          "text": "(a) $v_{\\max} = 2.68\\text{ m/s}$, (b) $h_{\\max} = 1.226\\text{ m}$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-26.png"
     },
     {
-      "key": "hibbeler-f14-17",
+      "key": "beer-13-28",
       "type": "mcq",
-      "prompt": "The 75-lb block is released from rest $5\\,\\text{ft}$ above the plate. Determine the compression of each spring when the block momentarily comes to rest after striking the plate. Neglect the mass of the plate. The springs are initially unstretched.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f14-17.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–17",
-      "solution": "Spring $B$ starts 0.25 ft below the plate, so it compresses $s - 0.25$ when $A$ and $C$ compress $s$.\n$$0 = -75(5 + s) + 2\\left[\\tfrac{1}{2}(1000)s^2\\right] + \\tfrac{1}{2}(1500)(s - 0.25)^2$$\nSolving: $s = s_A = s_C = 0.580\\,\\text{ft}$ and $s_B = 0.580 - 0.25 = 0.330\\,\\text{ft}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F14–17.*",
+      "prompt": "An $8\\text{-lb}$ collar $C$ ($6\\text{ in.}$ long) slides on a horizontal rod between springs $A$ ($k_A = 18\\text{ lb/in.}$) and $B$ ($k_B = 12\\text{ lb/in.}$), which are separated by $16\\text{ in.}$ when undeformed. If the collar is pushed to the right until spring $B$ is compressed $2\\text{ in.}$ and then released, determine the total distance the collar travels to the left before first coming to rest assuming (a) no friction and (b) $\\mu_k = 0.35$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.28",
+      "solution": "Initial elastic energy stored in spring $B$: $V_{e1} = \\frac{1}{2}(12)(2)^2 = 24\\text{ in}\\cdot\\text{lb}$.\nClearance between the $6\\text{-in.}$ collar and the two undeformed springs is $16 - 6 = 10\\text{ in.}$\n(a) With no friction, all $24\\text{ in}\\cdot\\text{lb}$ compresses spring $A$:\n$$\\frac{1}{2}(18)x_A^2 = 24 \\implies x_A = \\sqrt{\\frac{48}{18}} = 1.633\\text{ in.}$$\nTotal distance traveled $= 2 + 10 + 1.633 = 13.63\\text{ in.}$\n(b) With $\\mu_k = 0.35$, the friction force is $F = 0.35(8) = 2.80\\text{ lb}$. If the collar stops before touching spring $A$:\n$$24 - 2.80d = 0 \\implies d = \\frac{24}{2.80} = 8.57\\text{ in.}$$\nSince $8.57\\text{ in.} < 2 + 10 = 12\\text{ in.}$, the collar indeed stops before reaching spring $A$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.28.*",
+      "difficulty": "medium",
+      "tags": [
+        "work-and-energy",
+        "spring-force",
+        "kinetic-friction"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $13.33\\text{ in.}$, (b) $8.57\\text{ in.}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $13.63\\text{ in.}$, (b) $8.57\\text{ in.}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $13.63\\text{ in.}$, (b) $10.57\\text{ in.}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $19.63\\text{ in.}$, (b) $8.57\\text{ in.}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-28.png"
+    },
+    {
+      "key": "beer-13-57",
+      "type": "mcq",
+      "prompt": "A $600\\text{-g}$ collar $C$ slides without friction along a horizontal semicircular rod $ABD$ of radius $200\\text{ mm}$ lying in the plane $y = 300\\text{ mm}$ with endpoints $A(-200, 300, 0)$ and $D(200, 300, 0)$ and midpoint $B(0, 300, 200)\\text{ mm}$. A spring ($k = 135\\text{ N/m}$, undeformed length $250\\text{ mm}$) connects the collar to fixed floor point $E(240, 0, 180)\\text{ mm}$. If the collar is released from rest at $A$, determine its speed (a) at $B$ and (b) at $D$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.57",
+      "solution": "Because the rod is horizontal, $\\Delta V_g = 0$; only elastic potential energy changes. Compute spring lengths to $E(0.24, 0, 0.18)\\text{ m}$:\n- $L_A = \\sqrt{(-0.20 - 0.24)^2 + 0.30^2 + (0 - 0.18)^2} = \\sqrt{0.3160} = 0.5621\\text{ m} \\implies x_A = 0.5621 - 0.25 = 0.3121\\text{ m}$.\n- $L_B = \\sqrt{(0 - 0.24)^2 + 0.30^2 + (0.20 - 0.18)^2} = \\sqrt{0.1480} = 0.3847\\text{ m} \\implies x_B = 0.3847 - 0.25 = 0.1347\\text{ m}$.\n- $L_D = \\sqrt{(0.20 - 0.24)^2 + 0.30^2 + (0 - 0.18)^2} = \\sqrt{0.1240} = 0.3521\\text{ m} \\implies x_D = 0.3521 - 0.25 = 0.1021\\text{ m}$.\nFrom $\\frac{1}{2}mv^2 = \\frac{1}{2}k(x_A^2 - x^2)$ with $k/m = 135/0.6 = 225\\text{ s}^{-2}$:\n(a) $v_B = \\sqrt{225(0.3121^2 - 0.1347^2)} = \\sqrt{17.84} = 4.22\\text{ m/s}$.\n(b) $v_D = \\sqrt{225(0.3121^2 - 0.1021^2)} = \\sqrt{19.58} = 4.42\\text{ m/s}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.57.*",
+      "difficulty": "medium",
+      "tags": [
+        "conservation-of-energy",
+        "3d-geometry",
+        "spring-force"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $v_B = 4.08\\text{ m/s}$, (b) $v_D = 3.86\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $v_B = 4.22\\text{ m/s}$, (b) $v_D = 4.86\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $v_B = 4.22\\text{ m/s}$, (b) $v_D = 4.42\\text{ m/s}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $v_B = 2.99\\text{ m/s}$, (b) $v_D = 3.13\\text{ m/s}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-57.png"
+    },
+    {
+      "key": "beer-13-59",
+      "type": "mcq",
+      "prompt": "A $3\\text{-lb}$ collar $C$ slides without friction along a horizontal rod $6\\text{ in.}$ above a base with three pins $A$, $D$, and $B$ spaced $6\\text{ in.}$ apart. Three identical springs (each $k = 2\\text{ lb/in.}$ and $6\\text{-in.}$ undeformed length) connect $C$ to $A$, $D$, and $B$. If the collar is released from rest directly above $B$, determine the maximum speed it reaches.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.59",
+      "solution": "By symmetry, the minimum potential energy (and thus maximum speed) occurs when the collar passes directly above the middle pin $D$.\n- **Position 1 (above $B$):** $L_{A1} = \\sqrt{12^2 + 6^2} = 13.416\\text{ in.}$ ($x_{A1} = 7.416\\text{ in.}$), $L_{D1} = \\sqrt{6^2 + 6^2} = 8.485\\text{ in.}$ ($x_{D1} = 2.485\\text{ in.}$), $L_{B1} = 6\\text{ in.}$ ($x_{B1} = 0$).\n- **Position 2 (above $D$):** $L_{A2} = 8.485\\text{ in.}$ ($x_{A2} = 2.485\\text{ in.}$), $L_{D2} = 6\\text{ in.}$ ($x_{D2} = 0$), $L_{B2} = 8.485\\text{ in.}$ ($x_{B2} = 2.485\\text{ in.}$).\nNotice the stretches of springs $D$ and $B$ simply swap! Thus:\n$$V_1 - V_2 = \\frac{1}{2}(2)\\left(7.4164^2 - 2.4853^2\\right) = 48.83\\text{ in}\\cdot\\text{lb} = 4.069\\text{ ft}\\cdot\\text{lb}$$\nBy conservation of energy:\n$$\\frac{1}{2}\\left(\\frac{3}{32.2}\\right)v_{\\max}^2 = 4.069 \\implies v_{\\max} = \\sqrt{\\frac{2(32.2)(4.069)}{3}} = 9.35\\text{ ft/s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.59.*",
+      "difficulty": "medium",
+      "tags": [
+        "conservation-of-energy",
+        "spring-force",
+        "multi-spring"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$6.61\\text{ ft/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$8.14\\text{ ft/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$11.24\\text{ ft/s}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$9.35\\text{ ft/s}$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-59.png"
+    },
+    {
+      "key": "beer-13-69",
+      "type": "mcq",
+      "prompt": "A spring ($k = 30\\text{ kN/m}$, held pre-compressed by $50\\text{ mm}$) stops a $50\\text{-kg}$ package sliding down a $20^\\circ$ incline. The package has a speed of $2\\text{ m/s}$ when it is $8\\text{ m}$ from the spring, and $\\mu_k = 0.20$ between the package and the incline. Determine the maximum additional deformation $\\Delta x$ of the spring in bringing the package to rest.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.69",
+      "solution": "Net down-slope force from gravity and friction:\n$$F_{\\text{net}} = mg(\\sin 20^\\circ - 0.20\\cos 20^\\circ) = 50(9.81)(0.34202 - 0.18794) = 75.58\\text{ N}$$\nApply $T_1 + U_{1\\to 2} = T_2 = 0$ over total travel $(8 + \\Delta x)$ with spring deflection increasing from $0.050\\text{ m}$ to $(0.050 + \\Delta x)$:\n$$\\frac{1}{2}(50)(2)^2 + 75.58(8 + \\Delta x) - \\frac{1}{2}(30{,}000)\\left[(0.050 + \\Delta x)^2 - 0.050^2\\right] = 0$$\n$$100 + 604.6 + 75.58\\,\\Delta x - 1500\\,\\Delta x - 15{,}000\\,\\Delta x^2 = 0$$\n$$15{,}000\\,\\Delta x^2 + 1424.4\\,\\Delta x - 704.6 = 0 \\implies \\Delta x = \\frac{-1424.4 + \\sqrt{1424.4^2 + 4(15{,}000)(704.6)}}{30{,}000} = 0.1744\\text{ m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.69.*",
+      "difficulty": "medium",
+      "tags": [
+        "work-and-energy",
+        "spring-force",
+        "kinetic-friction",
+        "inclined-plane"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.1744\\text{ m}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$0.269\\text{ m}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$0.224\\text{ m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$0.1244\\text{ m}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-69.png"
+    },
+    {
+      "key": "beer-13-71",
+      "type": "mcq",
+      "prompt": "A $250\\text{-kg}$ roller-coaster car starts from rest at crest $A$ and drops freely along frictionless track $ABCD$, where circular arc $AB$ has radius $27\\text{ m}$ (spanning $40^\\circ$), $BC$ is straight, and bottom arc $CD$ has radius $72\\text{ m}$, with point $D$ located $45\\text{ m}$ ($27\\text{ m} + 18\\text{ m}$) vertically below $A$. Determine the maximum and minimum normal forces exerted by the track on the car between $A$ and $D$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.71",
+      "solution": "- **Minimum normal force** occurs on convex arc $AB$ right before point $B$ ($\\theta = 40^\\circ$, vertical drop $y = 27(1 - \\cos 40^\\circ)$):\n  By conservation of energy, $v_B^2 = 2g[27(1 - \\cos 40^\\circ)]$. From $\\sum F_n = mv_B^2/27$:\n  $$N_B = mg\\cos 40^\\circ - \\frac{mv_B^2}{27} = mg(3\\cos 40^\\circ - 2) = 250(9.81)(2.2981 - 2) = 731\\text{ N}$$\n- **Maximum normal force** occurs at the bottom of concave arc $CD$ at point $D$ (vertical drop $45\\text{ m}$, $r = 72\\text{ m}$):\n  By conservation of energy, $v_D^2 = 2g(45)$. From $\\sum F_n = mv_D^2/72$:\n  $$N_D = mg + \\frac{mv_D^2}{72} = mg\\!\\left(1 + \\frac{90}{72}\\right) = 2.25(250)(9.81) = 5518 \\approx 5520\\text{ N}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.71.*",
+      "difficulty": "medium",
+      "tags": [
+        "conservation-of-energy",
+        "normal-tangential",
+        "roller-coaster"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$N_{\\max} = 5520\\text{ N}$ at $D$, $N_{\\min} = 1879\\text{ N}$ at $B$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$N_{\\max} = 5520\\text{ N}$ at $D$, $N_{\\min} = 731\\text{ N}$ just above $B$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$N_{\\max} = 3066\\text{ N}$ at $D$, $N_{\\min} = 731\\text{ N}$ just above $B$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$N_{\\max} = 5520\\text{ N}$ at $D$, $N_{\\min} = 1148\\text{ N}$ just above $B$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-71.png"
+    },
+    {
+      "key": "beer-13-124",
+      "type": "mcq",
+      "prompt": "A $10\\text{-ton}$ ($20{,}000\\text{-lb}$) truck with defective brakes enters a $15^\\circ$ uphill safety ramp at $v_0 = 108\\text{ ft/s}$ and slows uniformly to $36\\text{ ft/s}$ in $6\\text{ s}$. Using impulse and momentum, determine (a) the magnitude of the constant braking/rolling-resistance force exerted by the ramp gravel and (b) the additional time required for the truck to come to a complete stop.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.124",
+      "solution": "(a) Apply linear impulse–momentum up the $15^\\circ$ ramp over $\\Delta t = 6\\text{ s}$:\n$$\\frac{W}{g}v_0 - (F + W\\sin 15^\\circ)\\Delta t = \\frac{W}{g}v_1$$\n$$F = \\frac{20{,}000}{32.2}\\left(\\frac{108 - 36}{6}\\right) - 20{,}000\\sin 15^\\circ = 7453 - 5176 = 2277 \\approx 2280\\text{ lb}$$\n(b) Because the total retarding force is constant, the speed decreases at a constant rate of $(108 - 36)/6 = 12\\text{ ft/s}^2$, so the remaining $36\\text{ ft/s}$ takes:\n$$\\Delta t_2 = \\frac{36}{12} = 3.00\\text{ s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.124.*",
+      "difficulty": "medium",
+      "tags": [
+        "impulse-and-momentum",
+        "inclined-plane",
+        "braking"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $7450\\text{ lb}$, (b) $3.00\\text{ s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $2280\\text{ lb}$, (b) $2.00\\text{ s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $2280\\text{ lb}$, (b) $3.00\\text{ s}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $3730\\text{ lb}$, (b) $3.00\\text{ s}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-124.png"
+    },
+    {
+      "key": "beer-13-132",
+      "type": "mcq",
+      "prompt": "The frictionless system shown ($8\\text{-kg}$ collar $B$ on a horizontal rod and $3\\text{-kg}$ hanging block $A$) starts from rest when a constant $150\\text{-N}$ force is applied to collar $B$ to the left. Using impulse and momentum, determine (a) the time at which collar $B$ reaches a velocity of $2.5\\text{ m/s}$ to the left and (b) the corresponding tension in the cable.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.132",
+      "solution": "Tracing the cable from the right wall anchor around the pulley on $B$ and over the fixed pulley to $A$: when $B$ moves left by $x_B$, two horizontal segments lengthen, lifting $A$ by $y_A = 2x_B$, so $v_A = 2v_B = 5.0\\text{ m/s}\\uparrow$.\nWrite impulse–momentum from rest for each body:\n- Collar $B$ (left positive): $(150 - 2T)t = 8(2.5) = 20$.\n- Block $A$ (upward positive): $(T - 3g)t = 3(5.0) = 15 \\implies 2Tt = 30 + 6gt$.\nEliminating $2Tt$:\n$$150t - (30 + 6gt) = 20 \\implies (150 - 58.86)t = 50 \\implies t = \\frac{50}{91.14} = 0.549\\text{ s}$$\nThen $T = 3(9.81) + \\dfrac{15}{0.5486} = 29.43 + 27.34 = 56.8\\text{ N}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.132.*",
+      "difficulty": "medium",
+      "tags": [
+        "impulse-and-momentum",
+        "pulley-systems",
+        "connected-bodies"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $t = 0.228\\text{ s}$, (b) $T = 56.8\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $t = 0.549\\text{ s}$, (b) $T = 43.1\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $t = 0.415\\text{ s}$, (b) $T = 65.5\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $t = 0.549\\text{ s}$, (b) $T = 56.8\\text{ N}$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-132.png"
+    },
+    {
+      "key": "beer-13-134",
+      "type": "mcq",
+      "prompt": "During a crash test, an automobile traveling at $45\\text{ mi/h}$ is brought to a stop in $110\\text{ ms}$. Determine (a) the average impulsive force exerted by a $200\\text{-lb}$ occupant on the seat belt and (b) the peak force $F_m$ if the force–time pulse is triangular as shown.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.134",
+      "solution": "Convert initial speed: $v_1 = 45\\text{ mi/h} = 45\\times\\frac{5280}{3600} = 66\\text{ ft/s}$, with $\\Delta t = 0.110\\text{ s}$.\n(a) Impulse equals change in linear momentum:\n$$F_{\\text{avg}}\\,\\Delta t = \\frac{W}{g}v_1 \\implies F_{\\text{avg}} = \\frac{(200/32.2)(66)}{0.110} = 3727 \\approx 3730\\text{ lb}$$\n(b) For a triangular pulse, the area is $\\frac{1}{2}F_m\\,\\Delta t = F_{\\text{avg}}\\,\\Delta t$, so:\n$$F_m = 2F_{\\text{avg}} = 2(3726.7) = 7453 \\approx 7450\\text{ lb}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.134.*",
+      "difficulty": "medium",
+      "tags": [
+        "impulse-and-momentum",
+        "impulsive-motion",
+        "force-time-graph"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $F_{\\text{avg}} = 3730\\text{ lb}$, (b) $F_m = 7450\\text{ lb}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $F_{\\text{avg}} = 3730\\text{ lb}$, (b) $F_m = 3730\\text{ lb}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $F_{\\text{avg}} = 2540\\text{ lb}$, (b) $F_m = 5080\\text{ lb}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $F_{\\text{avg}} = 7450\\text{ lb}$, (b) $F_m = 14{,}900\\text{ lb}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-134.png"
+    },
+    {
+      "key": "beer-13-146",
+      "type": "mcq",
+      "prompt": "At an intersection, car $A$ ($1500\\text{ kg}$, traveling $30^\\circ$ north of east) and car $B$ ($1200\\text{ kg}$, traveling due south) collided, stuck together, and skidded off at $10^\\circ$ north of east. If the slower car was traveling at the $50\\text{ km/h}$ speed limit, determine (a) which car was going faster and (b) the speed of the faster car just before impact.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.146",
+      "solution": "Total horizontal linear momentum is conserved during the short collision:\n- East ($x$): $1500v_A\\cos 30^\\circ = 2700v\\cos 10^\\circ$\n- North ($y$): $1500v_A\\sin 30^\\circ - 1200v_B = 2700v\\sin 10^\\circ$\nDividing the $y$-equation by the $x$-equation eliminates the post-crash speed $v$:\n$$\\frac{1500v_A\\sin 30^\\circ - 1200v_B}{1500v_A\\cos 30^\\circ} = \\tan 10^\\circ \\implies 1500v_A(\\sin 30^\\circ - \\cos 30^\\circ\\tan 10^\\circ) = 1200v_B$$\n$$\\frac{v_A}{v_B} = \\frac{1200}{1500(0.5000 - 0.1527)} = 2.3035 > 1$$\n(a) **Car $A$** was going faster.\n(b) With the slower car at $v_B = 50\\text{ km/h}$: $v_A = 2.3035(50) = 115.2\\text{ km/h}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.146.*",
+      "difficulty": "medium",
+      "tags": [
+        "conservation-of-momentum",
+        "2d-collision",
+        "plastic-impact"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) Car $B$, (b) $115.2\\text{ km/h}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) Car $A$, (b) $115.2\\text{ km/h}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) Car $A$, (b) $86.6\\text{ km/h}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) Car $A$, (b) $100.0\\text{ km/h}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-146.png"
+    },
+    {
+      "key": "beer-13-72",
+      "type": "mcq",
+      "prompt": "A $1\\text{-lb}$ collar attached to a spring ($k = 10\\text{ lb/ft}$, undeformed length $5\\text{ in.}$) slides without friction along a vertical circular rod of radius $5\\text{ in.}$ The fixed end of the spring is $7\\text{ in.}$ to the left of point $C$ (so $12\\text{ in.}$ to the left of center $O$). If the collar is released from rest at $A$, determine its speed and the normal force exerted by the rod on the collar as it passes through bottom point $B$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.72",
+      "solution": "The wall anchor is $7 + 5 = 12\\text{ in.}$ left of $O$.\n- At $A$: spring length $L_A = 12 + 5 = 17\\text{ in.} \\implies x_A = 17 - 5 = 12\\text{ in.} = 1.00\\text{ ft}$.\n- At $B$ ($5\\text{ in.}$ below $O$): $L_B = \\sqrt{12^2 + 5^2} = 13\\text{ in.} \\implies x_B = 13 - 5 = 8\\text{ in.} = \\frac{2}{3}\\text{ ft}$.\nApply conservation of energy (datum at $B$):\n$$0 + W\\left(\\frac{5}{12}\\right) + \\frac{1}{2}(10)(1)^2 = \\frac{1}{2}\\left(\\frac{1}{32.2}\\right)v_B^2 + \\frac{1}{2}(10)\\left(\\frac{2}{3}\\right)^2$$\n$$0.4167 + 5.000 - 2.2222 = 3.1944 = \\frac{v_B^2}{64.4} \\implies v_B = 14.34\\text{ ft/s}$$\nAt $B$, the spring force is $F_s = 10(\\frac{2}{3}) = 6.667\\text{ lb}$ directed toward the anchor ($5\\text{ up}, 12\\text{ left}$), giving upward component $F_{sy} = 6.667(\\frac{5}{13}) = 2.564\\text{ lb}$.\nFrom $+\\uparrow\\sum F_n = mv_B^2/r$ ($r = \\frac{5}{12}\\text{ ft}$):\n$$N_B + 2.564 - 1 = \\frac{1}{32.2}\\frac{(14.34)^2}{5/12} = 15.333 \\implies N_B = 13.77\\text{ lb}\\uparrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.72.*",
       "difficulty": "hard",
       "tags": [
         "conservation-of-energy",
-        "springs"
+        "spring-force",
+        "normal-tangential"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$s_A = s_C = 0.330\\,\\text{ft}$, $s_B = 0.580\\,\\text{ft}$",
+          "text": "$v_B = 14.34\\text{ ft/s},\\; N_B = 16.33\\text{ lb}\\uparrow$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$s_A = s_C = 0.866\\,\\text{ft}$, $s_B = 0.616\\,\\text{ft}$",
+          "text": "$v_B = 13.85\\text{ ft/s},\\; N_B = 13.77\\text{ lb}\\uparrow$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$s_A = s_C = 0.580\\,\\text{ft}$, $s_B = 0.330\\,\\text{ft}$",
+          "text": "$v_B = 14.34\\text{ ft/s},\\; N_B = 13.77\\text{ lb}\\uparrow$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$s_A = s_C = 0.580\\,\\text{ft}$, $s_B = 0$",
+          "text": "$v_B = 14.34\\text{ ft/s},\\; N_B = 14.34\\text{ lb}\\uparrow$",
           "correct": false
         }
-      ]
-    },
-    {
-      "key": "hibbeler-f15-2",
-      "type": "mcq",
-      "prompt": "If the coefficient of kinetic friction between the 150-lb crate and the ground is $\\mu_k = 0.2$, determine the speed of the crate when $t = 4\\,\\text{s}$. The crate starts from rest and is towed by the 100-lb force.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-2.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–2",
-      "solution": "Vertical: $N(4) + 100(4)\\sin 30^\\circ - 150(4) = 0 \\Rightarrow N = 100\\,\\text{lb}$.\n\nHorizontal:\n$$0 + 100(4)\\cos 30^\\circ - 0.2(100)(4) = \\frac{150}{32.2}v \\Rightarrow v = 57.2\\,\\text{ft/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–2.*",
-      "difficulty": "medium",
-      "tags": [
-        "impulse-momentum"
       ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$v = 74.4\\,\\text{ft/s}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$v = 57.2\\,\\text{ft/s}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$v = 43.2\\,\\text{ft/s}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$v = 92.4\\,\\text{ft/s}$",
-          "correct": false
-        }
-      ]
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-72.png"
     },
     {
-      "key": "hibbeler-f15-3",
+      "key": "beer-13-100",
       "type": "mcq",
-      "prompt": "The motor exerts a force of $F = (20t^2)\\,\\text{N}$ on the cable, where $t$ is in seconds. Determine the speed of the 25-kg crate when $t = 4\\,\\text{s}$. The coefficients of static and kinetic friction between the crate and the plane are $\\mu_s = 0.3$ and $\\mu_k = 0.25$, respectively.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-3.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–3",
-      "solution": "Motion starts when $20t^2 = 0.3(245.25) \\Rightarrow t = 1.918\\,\\text{s}$. From then on:\n$$0 + \\int_{1.918}^{4} 20t^2\\,dt - 0.25(245.25)(4 - 1.918) = 25v \\Rightarrow v = 10.1\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–3.*",
+      "prompt": "A spacecraft describes an elliptic orbit around the earth ($R = 6370\\text{ km}$) with minimum altitude $h_A = 2400\\text{ km}$ and maximum altitude $h_B = 9600\\text{ km}$. Using conservation of energy and conservation of angular momentum, determine the speed $v_A$ of the spacecraft at perigee $A$ (in $\\text{km/h}$).",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.100",
+      "solution": "Orbit radii from Earth's center: $r_A = 6370 + 2400 = 8.77\\times 10^6\\text{ m}$ and $r_B = 6370 + 9600 = 15.97\\times 10^6\\text{ m}$, with $GM = gR^2 = (9.81)(6.37\\times 10^6)^2 = 3.981\\times 10^{14}\\text{ m}^3/\\text{s}^2$.\nAt perigee $A$ and apogee $B$, $\\phi = 90^\\circ$, so conservation of angular momentum gives $r_A v_A = r_B v_B \\implies v_B = v_A(r_A/r_B)$.\nSubstituting into conservation of energy $\\frac{1}{2}v_A^2 - \\frac{GM}{r_A} = \\frac{1}{2}v_B^2 - \\frac{GM}{r_B}$:\n$$\\frac{1}{2}v_A^2\\left(1 - \\frac{r_A^2}{r_B^2}\\right) = GM\\left(\\frac{1}{r_A} - \\frac{1}{r_B}\\right) \\implies v_A = \\sqrt{\\frac{2GM\\,r_B}{r_A(r_A + r_B)}}$$\n$$v_A = \\sqrt{\\frac{2(3.981\\times 10^{14})(15.97\\times 10^6)}{(8.77\\times 10^6)(24.74\\times 10^6)}} = 7656\\text{ m/s} = 27.6\\times 10^3\\text{ km/h}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.100.*",
       "difficulty": "hard",
       "tags": [
-        "impulse-momentum",
+        "conservation-of-energy",
+        "conservation-of-angular-momentum",
+        "orbital-mechanics"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$24.2\\times 10^3\\text{ km/h}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$19.5\\times 10^3\\text{ km/h}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$31.4\\times 10^3\\text{ km/h}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$27.6\\times 10^3\\text{ km/h}$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-100.png"
+    },
+    {
+      "key": "beer-13-126",
+      "type": "mcq",
+      "prompt": "A $2\\text{-kg}$ particle is acted upon by the time-varying force $\\mathbf{F} = (8 - 6t)\\mathbf{i} + (4 - t^2)\\mathbf{j} + (4 + t)\\mathbf{k}\\text{ N}$. Knowing that at $t = 0$ its velocity is $\\mathbf{v}_0 = 150\\mathbf{i} + 100\\mathbf{j} - 250\\mathbf{k}\\text{ m/s}$, determine (a) the time $t > 0$ at which the velocity is parallel to the $yz$ plane and (b) the corresponding velocity vector.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.126",
+      "solution": "Apply $m\\mathbf{v}(t) = m\\mathbf{v}_0 + \\int_0^t \\mathbf{F}\\,dt$:\n- $x$-component: $2v_x = 2(150) + \\int_0^t (8 - 6t)\\,dt = 300 + 8t - 3t^2$.\n(a) Velocity is parallel to the $yz$ plane when $v_x = 0$:\n$$3t^2 - 8t - 300 = 0 \\implies t = \\frac{8 + \\sqrt{64 + 3600}}{6} = 11.42\\text{ s}$$\n(b) Evaluate $v_y$ and $v_z$ at $t = 11.422\\text{ s}$:\n$$v_y = 100 + \\frac{1}{2}\\left(4t - \\frac{t^3}{3}\\right) = 100 + \\frac{1}{2}(45.69 - 496.67) = -125.5\\text{ m/s}$$\n$$v_z = -250 + \\frac{1}{2}\\left(4t + \\frac{t^2}{2}\\right) = -250 + \\frac{1}{2}(45.69 + 65.23) = -194.5\\text{ m/s}$$\nThus $\\mathbf{v} = -(125.5\\text{ m/s})\\mathbf{j} - (194.5\\text{ m/s})\\mathbf{k}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.126.*",
+      "difficulty": "hard",
+      "tags": [
+        "impulse-and-momentum",
+        "3d-vectors",
         "variable-force"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v = 11.4\\,\\text{m/s}$",
-          "correct": false
+          "text": "(a) $t = 11.42\\text{ s}$, (b) $\\mathbf{v} = -(125.5\\text{ m/s})\\mathbf{j} - (194.5\\text{ m/s})\\mathbf{k}$",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$v = 17.3\\,\\text{m/s}$",
+          "text": "(a) $t = 11.42\\text{ s}$, (b) $\\mathbf{v} = -(148.3\\text{ m/s})\\mathbf{j} - (194.5\\text{ m/s})\\mathbf{k}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$v = 10.1\\,\\text{m/s}$",
-          "correct": true
+          "text": "(a) $t = 8.45\\text{ s}$, (b) $\\mathbf{v} = -(33.4\\text{ m/s})\\mathbf{j} - (215\\text{ m/s})\\mathbf{k}$",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$v = 6.73\\,\\text{m/s}$",
+          "text": "(a) $t = 11.42\\text{ s}$, (b) $\\mathbf{v} = +(125.5\\text{ m/s})\\mathbf{j} - (194.5\\text{ m/s})\\mathbf{k}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f15-5",
+      "key": "beer-13-166",
       "type": "mcq",
-      "prompt": "The 2.5-Mg four-wheel-drive SUV tows the 1.5-Mg trailer. The traction force developed at the wheels is $F_D = 9\\,\\text{kN}$. Determine the speed of the truck in $20\\,\\text{s}$, starting from rest. Also, determine the tension developed in the coupling, $A$, between the SUV and the trailer. Neglect the mass of the wheels.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-5.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–5",
-      "solution": "SUV and trailer together:\n$$0 + 9000(20) = (1500 + 2500)v \\Rightarrow v = 45.0\\,\\text{m/s}$$\nTrailer alone:\n$$0 + T(20) = 1500(45.0) \\Rightarrow T = 3375\\,\\text{N} = 3.375\\,\\text{kN}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–5.*",
-      "difficulty": "medium",
+      "prompt": "A smooth $600\\text{-g}$ ball $A$ moving horizontally to the right at $6\\text{ m/s}$ is struck by a $1\\text{-kg}$ ball $B$ moving at $4\\text{ m/s}$ downward and to the left along the line of centers (which makes $40^\\circ$ with the horizontal, $50^\\circ$ with the vertical). Knowing that $e = 0.80$, determine the velocity of each ball immediately after impact.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.166",
+      "solution": "Choose $+n$ along the line of impact ($40^\\circ$ above $+x$, up-right) and $+t$ perpendicular to $n$ ($50^\\circ$ above $-x$, up-left).\nPre-impact components:\n$$(v_A)_n = 6\\cos 40^\\circ = +4.596\\text{ m/s}, \\quad (v_A)_t = -6\\sin 40^\\circ = -3.857\\text{ m/s}$$\n$$(v_B)_n = -4.000\\text{ m/s}, \\quad (v_B)_t = 0$$\n1. Tangential components are unchanged: $(v'_A)_t = -3.857\\text{ m/s}$, $(v'_B)_t = 0$.\n2. Normal momentum and restitution ($e = 0.80$):\n$$0.6(v'_A)_n + 1.0(v'_B)_n = 0.6(4.596) + 1.0(-4.000) = -1.242$$\n$$(v'_B)_n - (v'_A)_n = 0.80\\,[4.596 - (-4.000)] = +6.877$$\nSolving simultaneously:\n$$(v'_A)_n = \\frac{-1.242 - 6.877}{1.6} = -5.074\\text{ m/s}, \\qquad (v'_B)_n = +1.802\\text{ m/s}$$\n- Ball $B$ moves purely along $+n$: $\\mathbf{v}'_B = 1.802\\text{ m/s}\\nearrow 40^\\circ$.\n- Ball $A$: $v'_A = \\sqrt{(-5.074)^2 + (-3.857)^2} = 6.37\\text{ m/s}$; in Cartesian components, $v'_{Ax} = -5.074\\cos 40^\\circ + 3.857\\sin 40^\\circ = -1.408\\text{ m/s}$ and $v'_{Ay} = -5.074\\sin 40^\\circ - 3.857\\cos 40^\\circ = -6.216\\text{ m/s}$, giving angle $\\tan^{-1}(6.216/1.408) = 77.2^\\circ$ below $-x$ ($\\swarrow 77.2^\\circ$).\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.166.*",
+      "difficulty": "hard",
       "tags": [
-        "impulse-momentum"
+        "oblique-central-impact",
+        "coefficient-of-restitution",
+        "2d-collision"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v = 45.0\\,\\text{m/s}$, $T = 3.375\\,\\text{kN}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$v = 72.0\\,\\text{m/s}$, $T = 5.40\\,\\text{kN}$",
+          "text": "$\\mathbf{v}'_A = 6.37\\text{ m/s}\\swarrow 77.2^\\circ,\\; \\mathbf{v}'_B = 1.802\\text{ m/s}\\swarrow 40^\\circ$",
           "correct": false
         },
         {
+          "label": "B",
+          "text": "$\\mathbf{v}'_A = 6.37\\text{ m/s}\\swarrow 77.2^\\circ,\\; \\mathbf{v}'_B = 1.802\\text{ m/s}\\nearrow 40^\\circ$",
+          "correct": true
+        },
+        {
           "label": "C",
-          "text": "$v = 45.0\\,\\text{m/s}$, $T = 5.625\\,\\text{kN}$",
+          "text": "$\\mathbf{v}'_A = 5.05\\text{ m/s}\\searrow 77.2^\\circ,\\; \\mathbf{v}'_B = 1.802\\text{ m/s}\\nearrow 40^\\circ$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$v = 45.0\\,\\text{m/s}$, $T = 9.00\\,\\text{kN}$",
+          "text": "$\\mathbf{v}'_A = 6.37\\text{ m/s}\\swarrow 50.0^\\circ,\\; \\mathbf{v}'_B = 2.40\\text{ m/s}\\nearrow 40^\\circ$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-166.png"
     },
     {
-      "key": "hibbeler-f15-7",
+      "key": "beer-13-169",
       "type": "mcq",
-      "prompt": "The freight cars $A$ and $B$ have a mass of $20\\,\\text{Mg}$ and $15\\,\\text{Mg}$, respectively. Determine the velocity of $A$ after collision if the cars collide and rebound, such that $B$ moves to the right with a speed of $2\\,\\text{m/s}$. If $A$ and $B$ are in contact for $0.5\\,\\text{s}$, find the average impulsive force which acts between them.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-7.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–7",
-      "solution": "$$\\xrightarrow{+}\\;20(10^3)(3) + 15(10^3)(-1.5) = 20(10^3)(v_A)_2 + 15(10^3)(2) \\Rightarrow (v_A)_2 = 0.375\\,\\text{m/s} \\rightarrow$$\nFor car $B$:\n$$15(10^3)(-1.5) + F_{avg}(0.5) = 15(10^3)(2) \\Rightarrow F_{avg} = 105\\,\\text{kN}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–7.*",
-      "difficulty": "medium",
+      "prompt": "A boy standing at point $A$, halfway between the center $O$ of a smooth semicircular wall of radius $R$ and the wall itself ($OA = R/2$), throws a ball at $45^\\circ$ below $OA$ to hit the wall at $B$. Knowing that the ball rebounds horizontally parallel to $OA$, determine the coefficient of restitution $e$ between the ball and the wall.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.169",
+      "solution": "In triangle $OAB$, $OB = R$, $OA = R/2$, and $\\angle OAB = 180^\\circ - 45^\\circ = 135^\\circ$. Let $\\phi = \\angle OBA$ be the incidence angle between the incoming path and the wall normal $BO$. By the Law of Sines:\n$$\\frac{\\sin\\phi}{R/2} = \\frac{\\sin 135^\\circ}{R} \\implies \\sin\\phi = \\frac{\\sqrt{2}}{4} = 0.3536 \\implies \\phi = 20.70^\\circ$$\nThe central angle $\\beta = \\angle AOB = 180^\\circ - 135^\\circ - 20.70^\\circ = 24.30^\\circ$.\nBecause the rebound velocity $\\mathbf{v}'$ is horizontal (parallel to $OA$), it forms angle $\\beta = 24.30^\\circ$ with the wall normal $BO$. For a frictionless fixed wall:\n$$v'\\sin\\beta = v\\sin\\phi, \\qquad v'\\cos\\beta = e\\,v\\cos\\phi$$\nDividing the two equations:\n$$e = \\frac{\\tan\\phi}{\\tan\\beta} = \\frac{\\tan 20.70^\\circ}{\\tan 24.30^\\circ} = \\frac{0.3780}{0.4514} = 0.837$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.169.*",
+      "difficulty": "hard",
       "tags": [
-        "conservation-of-momentum",
-        "impact"
+        "oblique-central-impact",
+        "coefficient-of-restitution",
+        "geometry"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$(v_A)_2 = 0.375\\,\\text{m/s}\\ (\\rightarrow)$, $F_{avg} = 52.5\\,\\text{kN}$",
+          "text": "$0.707$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$(v_A)_2 = 1.88\\,\\text{m/s}\\ (\\rightarrow)$, $F_{avg} = 105\\,\\text{kN}$",
+          "text": "$0.642$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$(v_A)_2 = 0.375\\,\\text{m/s}\\ (\\leftarrow)$, $F_{avg} = 30.0\\,\\text{kN}$",
-          "correct": false
+          "text": "$0.837$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$(v_A)_2 = 0.375\\,\\text{m/s}\\ (\\rightarrow)$, $F_{avg} = 105\\,\\text{kN}$",
-          "correct": true
+          "text": "$0.914$",
+          "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-169.png"
     },
     {
-      "key": "hibbeler-f15-8",
+      "key": "beer-13-190",
       "type": "mcq",
-      "prompt": "The cart and package have a mass of $20\\,\\text{kg}$ and $5\\,\\text{kg}$, respectively. If the cart has a smooth surface and it is initially at rest, while the velocity of the package is as shown, determine the final common velocity of the cart and package after the impact.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-8.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–8",
-      "solution": "Only horizontal momentum is conserved (the vertical component is stopped by the cart's surface):\n$$5\\left[10\\left(\\tfrac{4}{5}\\right)\\right] + 0 = (5 + 20)v_2 \\Rightarrow v_2 = 1.6\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–8.*",
-      "difficulty": "medium",
+      "prompt": "A $32{,}000\\text{-lb}$ airplane lands on an aircraft carrier and is caught at its midpoint by an inextensible arresting cable anchored at deck points $A$ and $B$ ($35\\text{ ft}$ on either side of the centerline). Below-deck pistons pay out cable from both $A$ and $B$ while maintaining a constant tension of $85\\text{ kips}$ in the cable throughout the landing. Determine the landing speed (in $\\text{mi/h}$) if the aircraft comes to rest after traveling $d = 95\\text{ ft}$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.190",
+      "solution": "Because the cable tension $T = 85{,}000\\text{ lb}$ is constant, the negative work done by the arresting system equals $-T$ times the total length of cable paid out from $A$ and $B$:\n$$\\Delta L_{\\text{total}} = 2\\left(\\sqrt{95^2 + 35^2} - 35\\right) = 2(101.242 - 35) = 132.485\\text{ ft}$$\nApply the principle of work and energy ($T_1 + U_{1\\to 2} = T_2 = 0$):\n$$\\frac{1}{2}\\left(\\frac{32{,}000}{32.2}\\right)v_0^2 - (85{,}000)(132.485) = 0$$\n$$v_0 = \\sqrt{\\frac{2(85{,}000)(132.485)(32.2)}{32{,}000}} = 150.5\\text{ ft/s} = 150.5\\times\\frac{3600}{5280} = 102.6\\text{ mi/h}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.190.*",
+      "difficulty": "hard",
       "tags": [
-        "conservation-of-momentum"
+        "work-and-energy",
+        "variable-direction-force",
+        "review-problem"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v_2 = 2.0\\,\\text{m/s}$",
+          "text": "$72.5\\text{ mi/h}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$v_2 = 1.6\\,\\text{m/s}$",
-          "correct": true
+          "text": "$88.9\\text{ mi/h}$",
+          "correct": false
         },
         {
           "label": "C",
-          "text": "$v_2 = 1.2\\,\\text{m/s}$",
+          "text": "$119.4\\text{ mi/h}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$v_2 = 2.5\\,\\text{m/s}$",
-          "correct": false
+          "text": "$102.6\\text{ mi/h}$",
+          "correct": true
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-190.png"
     },
     {
-      "key": "hibbeler-f15-9",
+      "key": "beer-13-195",
       "type": "mcq",
-      "prompt": "The 5-kg block $A$ has an initial speed of $5\\,\\text{m/s}$ as it slides down the smooth ramp, after which it collides with the stationary block $B$ of mass $8\\,\\text{kg}$. If the two blocks couple together after collision, determine their common velocity immediately after collision.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-9.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–9",
-      "solution": "Down the ramp (energy):\n$$\\tfrac{1}{2}(5)(5)^2 + 5(9.81)(1.5) = \\tfrac{1}{2}(5)(v_A)_2^2 \\Rightarrow (v_A)_2 = 7.378\\,\\text{m/s}$$\nCollision (momentum):\n$$5(7.378) + 0 = (5 + 8)v \\Rightarrow v = 2.84\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–9.*",
-      "difficulty": "medium",
+      "prompt": "A $300\\text{-g}$ block is released from rest after compressing a horizontal spring ($k = 600\\text{ N/m}$) by $160\\text{ mm}$ and enters a smooth vertical circular loop $ABCD$ of radius $800\\text{ mm}$ ($D$ at bottom, $C$ at right, $B$ at top, $A$ at left). Determine the force exerted by the loop on the block as it passes through (a) point $A$, (b) point $B$, and (c) point $C$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.195",
+      "solution": "Total mechanical energy (datum at bottom $D$, $m = 0.300\\text{ kg}$, $r = 0.800\\text{ m}$):\n$$E = \\frac{1}{2}kx^2 = \\frac{1}{2}(600)(0.160)^2 = 7.68\\text{ J}$$\nAt any point of height $y$: $\\frac{1}{2}mv^2 = E - mgy \\implies \\dfrac{mv^2}{r} = \\dfrac{2(E - mgy)}{r}$.\n- (a) At left point $A$ ($y = r = 0.800\\text{ m}$, normal inward = right):\n  $$N_A = \\frac{mv_A^2}{r} = \\frac{2[7.68 - 0.3(9.81)(0.8)]}{0.8} = \\frac{2(5.326)}{0.8} = 13.31\\text{ N}\\rightarrow$$\n- (b) At top point $B$ ($y = 2r = 1.600\\text{ m}$, normal inward = down):\n  $$N_B + mg = \\frac{mv_B^2}{r} \\implies N_B = \\frac{2[7.68 - 0.3(9.81)(1.6)]}{0.8} - 0.3(9.81) = 7.428 - 2.943 = 4.49\\text{ N}\\downarrow$$\n- (c) At right point $C$ ($y = r = 0.800\\text{ m}$, normal inward = left): $N_C = 13.31\\text{ N}\\leftarrow$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.195.*",
+      "difficulty": "hard",
       "tags": [
-        "conservation-of-momentum",
-        "conservation-of-energy"
+        "conservation-of-energy",
+        "spring-force",
+        "vertical-loop",
+        "review-problem"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v = 1.92\\,\\text{m/s}$",
-          "correct": false
+          "text": "(a) $13.31\\text{ N}\\rightarrow$, (b) $4.49\\text{ N}\\downarrow$, (c) $13.31\\text{ N}\\leftarrow$",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$v = 4.61\\,\\text{m/s}$",
+          "text": "(a) $13.31\\text{ N}\\rightarrow$, (b) $7.43\\text{ N}\\downarrow$, (c) $13.31\\text{ N}\\leftarrow$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$v = 2.84\\,\\text{m/s}$",
-          "correct": true
+          "text": "(a) $16.25\\text{ N}\\rightarrow$, (b) $4.49\\text{ N}\\downarrow$, (c) $16.25\\text{ N}\\leftarrow$",
+          "correct": false
         },
         {
           "label": "D",
-          "text": "$v = 3.13\\,\\text{m/s}$",
+          "text": "(a) $13.31\\text{ N}\\leftarrow$, (b) $4.49\\text{ N}\\uparrow$, (c) $13.31\\text{ N}\\rightarrow$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-195.png"
     },
     {
-      "key": "hibbeler-f15-13",
+      "key": "beer-13-197",
       "type": "mcq",
-      "prompt": "Determine the coefficient of restitution $e$ between ball $A$ and ball $B$. The velocities of $A$ and $B$ before and after the collision are shown.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-13.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–13",
-      "solution": "$$e = \\frac{(v_B)_2 - (v_A)_2}{(v_A)_1 - (v_B)_1} = \\frac{9 - 1}{8 - (-2)} = 0.8$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–13.*",
-      "difficulty": "easy",
+      "prompt": "A $300\\text{-g}$ collar $A$ is released from rest $1.2\\text{ m}$ up a frictionless $30^\\circ$ inclined rod and strikes a $900\\text{-g}$ collar $B$ resting in static equilibrium on a spring of constant $k = 500\\text{ N/m}$. Knowing that $e = 0.90$ between the collars, determine (a) the maximum distance collar $A$ rebounds up the rod after impact and (b) the maximum distance collar $B$ moves down the rod after impact.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.197",
+      "solution": "**Phase 1 — Slide of $A$ before impact (energy):**\n$$v_A = \\sqrt{2g(1.2\\sin 30^\\circ)} = \\sqrt{2(9.81)(0.6)} = 3.431\\text{ m/s}\\;(\\text{down rod})$$\n**Phase 2 — Direct central impact ($e = 0.90$, down-rod positive):**\n$$0.3v'_A + 0.9v'_B = 0.3v_A, \\qquad v'_B - v'_A = 0.9v_A$$\nSolving gives $v'_A = -0.425v_A = -1.458\\text{ m/s}$ (up the rod) and $v'_B = +0.475v_A = +1.630\\text{ m/s}$ (down the rod).\n**Phase 3 — Post-impact energy:**\n(a) Maximum rebound distance of $A$ up the $30^\\circ$ rod:\n$$d_A = \\frac{(v'_A)^2}{2g\\sin 30^\\circ} = \\frac{1.458^2}{9.81} = 0.2167\\text{ m} = 217\\text{ mm}$$\n(b) Because $B$ starts from static equilibrium where $kx_0 = m_B g\\sin 30^\\circ$, the linear $kx_0 d_B$ term cancels the gravitational work $m_B g\\sin 30^\\circ\\,d_B$, leaving:\n$$\\frac{1}{2}m_B(v'_B)^2 = \\frac{1}{2}k d_B^2 \\implies d_B = v'_B\\sqrt{\\frac{m_B}{k}} = 1.630\\sqrt{\\frac{0.9}{500}} = 0.0691\\text{ m} = 69.1\\text{ mm}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 13.197.*",
+      "difficulty": "hard",
       "tags": [
-        "impact",
-        "coefficient-of-restitution"
+        "energy-and-momentum",
+        "direct-central-impact",
+        "spring-force",
+        "review-problem"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$e = 1.33$",
+          "text": "(a) $217\\text{ mm}$, (b) $78.0\\text{ mm}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$e = 0.6$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$e = 0.8$",
+          "text": "(a) $217\\text{ mm}$, (b) $69.1\\text{ mm}$",
           "correct": true
         },
         {
+          "label": "C",
+          "text": "(a) $270\\text{ mm}$, (b) $69.1\\text{ mm}$",
+          "correct": false
+        },
+        {
           "label": "D",
-          "text": "$e = 0.125$",
+          "text": "(a) $217\\text{ mm}$, (b) $55.3\\text{ mm}$",
           "correct": false
         }
-      ]
-    },
-    {
-      "key": "hibbeler-f15-14",
-      "type": "mcq",
-      "prompt": "The 15-Mg tank car $A$ and 25-Mg freight car $B$ travel toward each other with the velocities shown. If the coefficient of restitution between the bumpers is $e = 0.6$, determine the velocity of each car just after the collision.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-14.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–14",
-      "solution": "$$\\xrightarrow{+}\\;15(5) + 25(-7) = 15(v_A)_2 + 25(v_B)_2 \\Rightarrow 15(v_A)_2 + 25(v_B)_2 = -100$$\n$$e = \\frac{(v_B)_2 - (v_A)_2}{5 - (-7)} = 0.6 \\Rightarrow (v_B)_2 - (v_A)_2 = 7.2$$\nSolving: $(v_B)_2 = 0.2\\,\\text{m/s} \\rightarrow$ and $(v_A)_2 = -7\\,\\text{m/s} = 7\\,\\text{m/s} \\leftarrow$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–14.*",
-      "difficulty": "medium",
-      "tags": [
-        "impact",
-        "coefficient-of-restitution"
       ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$(v_A)_2 = 7\\,\\text{m/s}\\ (\\rightarrow)$, $(v_B)_2 = 0.2\\,\\text{m/s}\\ (\\leftarrow)$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$(v_A)_2 = 7\\,\\text{m/s}\\ (\\leftarrow)$, $(v_B)_2 = 0.2\\,\\text{m/s}\\ (\\rightarrow)$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$(v_A)_2 = 2.5\\,\\text{m/s}\\ (\\leftarrow)$, $(v_B)_2 = 2.5\\,\\text{m/s}\\ (\\leftarrow)$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$(v_A)_2 = 4.6\\,\\text{m/s}\\ (\\leftarrow)$, $(v_B)_2 = 1.24\\,\\text{m/s}\\ (\\leftarrow)$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f15-16",
-      "type": "mcq",
-      "prompt": "The ball strikes the smooth wall with a velocity of $(v_b)_1 = 20\\,\\text{m/s}$. If the coefficient of restitution between the ball and the wall is $e = 0.75$, determine the velocity of the ball just after the impact.",
-      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-hibbeler-f15-16.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–16",
-      "solution": "The wall is smooth, so the component parallel to the wall is unchanged: $[(v_b)_2]_y = 20\\sin 30^\\circ = 10\\,\\text{m/s}$.\n\nNormal to the wall: $0.75 = \\dfrac{0 - [(v_b)_2]_x}{20\\cos 30^\\circ - 0} \\Rightarrow [(v_b)_2]_x = -12.99\\,\\text{m/s}$.\n$$(v_b)_2 = \\sqrt{12.99^2 + 10^2} = 16.4\\,\\text{m/s},\\qquad \\theta = \\tan^{-1}\\frac{10}{12.99} = 37.6^\\circ$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F15–16.*",
-      "difficulty": "medium",
-      "tags": [
-        "impact",
-        "oblique-impact"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$(v_b)_2 = 15.0\\,\\text{m/s}$ at $\\theta = 30.0^\\circ$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$(v_b)_2 = 16.4\\,\\text{m/s}$ at $\\theta = 37.6^\\circ$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$(v_b)_2 = 16.4\\,\\text{m/s}$ at $\\theta = 52.4^\\circ$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$(v_b)_2 = 20.0\\,\\text{m/s}$ at $\\theta = 30.0^\\circ$",
-          "correct": false
-        }
-      ]
+      "image": "/diagrams/get-207/work-energy-and-impulse-momentum-beer-p13-197.png"
     }
   ]
 }

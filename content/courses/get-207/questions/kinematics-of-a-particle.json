@@ -2,621 +2,926 @@
   "topicSlug": "kinematics-of-a-particle",
   "questions": [
     {
-      "key": "hibbeler-f12-1",
+      "key": "beer-11-5",
       "type": "mcq",
-      "prompt": "Initially, the car travels along a straight road with a speed of $35\\,\\text{m/s}$. If the brakes are applied and the speed of the car is reduced to $10\\,\\text{m/s}$ in $15\\,\\text{s}$, determine the constant deceleration of the car.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-1.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–1",
-      "solution": "$$v = v_0 + a_ct:\\quad 10 = 35 + a_c(15) \\Rightarrow a_c = -1.67\\,\\text{m/s}^2$$\nThe car decelerates at $1.67\\,\\text{m/s}^2$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–1.*",
+      "prompt": "The rectilinear motion of a particle is defined by the relation $x = 6t^4 - 2t^3 - 12t^2 + 3t + 3$, where $x$ is in meters and $t$ is in seconds. Determine the time $t$, position $x$, and velocity $v$ when the acceleration is zero ($t > 0$).",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.5",
+      "solution": "Differentiate $x(t)$ twice with respect to time:\n$$v = \\frac{dx}{dt} = 24t^3 - 6t^2 - 24t + 3$$\n$$a = \\frac{dv}{dt} = 72t^2 - 12t - 24 = 12(6t^2 - t - 2) = 12(3t - 2)(2t + 1)$$\nSetting $a = 0$ for $t > 0$ gives $t = \\tfrac{2}{3}\\text{ s} = 0.667\\text{ s}$.\nSubstituting $t = \\tfrac{2}{3}\\text{ s}$:\n$$x = 6\\left(\\frac{2}{3}\\right)^4 - 2\\left(\\frac{2}{3}\\right)^3 - 12\\left(\\frac{2}{3}\\right)^2 + 3\\left(\\frac{2}{3}\\right) + 3 = \\frac{7}{27} = 0.259\\text{ m}$$\n$$v = 24\\left(\\frac{2}{3}\\right)^3 - 6\\left(\\frac{2}{3}\\right)^2 - 24\\left(\\frac{2}{3}\\right) + 3 = -\\frac{77}{9} = -8.56\\text{ m/s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.5.*",
       "difficulty": "easy",
       "tags": [
-        "rectilinear",
-        "constant-acceleration"
+        "rectilinear-motion",
+        "derivatives",
+        "kinematics"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$3.00\\,\\text{m/s}^2$",
-          "correct": false
+          "text": "$t = 0.667\\text{ s},\\; x = 0.259\\text{ m},\\; v = -8.56\\text{ m/s}$",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$2.33\\,\\text{m/s}^2$",
+          "text": "$t = 0.667\\text{ s},\\; x = 1.48\\text{ m},\\; v = -5.56\\text{ m/s}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$0.667\\,\\text{m/s}^2$",
+          "text": "$t = 0.500\\text{ s},\\; x = 1.63\\text{ m},\\; v = -7.50\\text{ m/s}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$1.67\\,\\text{m/s}^2$",
-          "correct": true
+          "text": "$t = 1.33\\text{ s},\\; x = -1.70\\text{ m},\\; v = 16.5\\text{ m/s}$",
+          "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f12-2",
+      "key": "beer-11-9",
       "type": "mcq",
-      "prompt": "A ball is thrown vertically upward with a speed of $15\\,\\text{m/s}$. Determine the time of flight when it returns to its original position.",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–2",
-      "solution": "$$s = s_0 + v_0t + \\tfrac{1}{2}a_ct^2:\\quad 0 = 0 + 15t + \\tfrac{1}{2}(-9.81)t^2 \\Rightarrow t = \\frac{2(15)}{9.81} = 3.06\\,\\text{s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–2.*",
+      "prompt": "The brakes of a car are applied, causing it to slow down at a constant rate of $10\\text{ ft/s}^2$. Knowing that the car stops in $300\\text{ ft}$, determine (a) how fast the car was traveling immediately before the brakes were applied, and (b) the time required for the car to stop.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.9",
+      "solution": "For uniform deceleration $a = -10\\text{ ft/s}^2$ with $v = 0$ at $x - x_0 = 300\\text{ ft}$:\n(a) Use $v^2 = v_0^2 + 2a(x - x_0)$:\n$$0 = v_0^2 + 2(-10)(300) \\implies v_0 = \\sqrt{6000} = 77.46 \\approx 77.5\\text{ ft/s}$$\n(b) Use $v = v_0 + at$:\n$$0 = 77.46 - 10t \\implies t = 7.75\\text{ s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.9.*",
       "difficulty": "easy",
       "tags": [
-        "rectilinear",
-        "free-fall"
+        "uniformly-accelerated-motion",
+        "rectilinear-motion"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$1.53\\,\\text{s}$",
+          "text": "(a) $v_0 = 54.8\\text{ ft/s}$, (b) $t = 5.48\\text{ s}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$1.50\\,\\text{s}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$3.06\\,\\text{s}$",
+          "text": "(a) $v_0 = 77.5\\text{ ft/s}$, (b) $t = 7.75\\text{ s}$",
           "correct": true
         },
         {
+          "label": "C",
+          "text": "(a) $v_0 = 77.5\\text{ ft/s}$, (b) $t = 3.87\\text{ s}$",
+          "correct": false
+        },
+        {
           "label": "D",
-          "text": "$6.12\\,\\text{s}$",
+          "text": "(a) $v_0 = 109.5\\text{ ft/s}$, (b) $t = 11.0\\text{ s}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f12-3",
+      "key": "beer-11-21",
       "type": "mcq",
-      "prompt": "A particle travels along a straight line with a velocity of $v = (4t - 3t^2)\\,\\text{m/s}$, where $t$ is in seconds. Determine the position of the particle when $t = 4\\,\\text{s}$. $s = 0$ when $t = 0$.",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–3",
-      "solution": "$$\\int_0^s ds = \\int_0^t (4t - 3t^2)\\,dt \\Rightarrow s = (2t^2 - t^3)\\,\\text{m}$$\nAt $t = 4\\,\\text{s}$: $s = 2(4)^2 - 4^3 = -32\\,\\text{m}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–3.*",
-      "difficulty": "medium",
-      "tags": [
-        "rectilinear",
-        "variable-velocity"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$s = -32\\,\\text{m}$ (32 m to the left)",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$s = 32\\,\\text{m}$ (32 m to the right)",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$s = -40\\,\\text{m}$ (40 m to the left)",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$s = -16\\,\\text{m}$ (16 m to the left)",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f12-4",
-      "type": "mcq",
-      "prompt": "A particle travels along a straight line with a speed $v = (0.5t^3 - 8t)\\,\\text{m/s}$, where $t$ is in seconds. Determine the acceleration of the particle when $t = 2\\,\\text{s}$.",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–4",
-      "solution": "$$a = \\frac{dv}{dt} = (1.5t^2 - 8)\\,\\text{m/s}^2$$\nAt $t = 2\\,\\text{s}$: $a = 1.5(2)^2 - 8 = -2\\,\\text{m/s}^2$ (i.e. $2\\,\\text{m/s}^2$ to the left).\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–4.*",
+      "prompt": "The acceleration of a particle is defined by the relation $a = -0.8v$, where $a$ is in $\\text{m/s}^2$ and $v$ is in $\\text{m/s}$. Knowing that at $t = 0$ the velocity is $v_0 = 1\\text{ m/s}$, determine (a) the distance the particle will travel before coming to rest, and (b) the time required for the particle's velocity to be reduced by $50\\%$ of its initial value.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.21",
+      "solution": "(a) Use $a = v\\,\\frac{dv}{dx} = -0.8v$. Dividing by $v$ (for $v \\neq 0$) gives $dv = -0.8\\,dx$:\n$$\\int_{1}^{0} dv = -0.8\\int_{0}^{x} dx \\implies -1 = -0.8x \\implies x = 1.250\\text{ m}$$\n(b) Use $a = \\frac{dv}{dt} = -0.8v \\implies \\frac{dv}{v} = -0.8\\,dt$:\n$$\\int_{1}^{0.5} \\frac{dv}{v} = -0.8\\int_{0}^{t} dt \\implies \\ln(0.5) = -0.8t \\implies t = \\frac{\\ln 2}{0.8} = 0.866\\text{ s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.21.*",
       "difficulty": "easy",
       "tags": [
-        "rectilinear",
-        "variable-velocity"
+        "variable-acceleration",
+        "integration",
+        "rectilinear-motion"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$a = -2\\,\\text{m/s}^2$",
-          "correct": true
+          "text": "(a) $x = 0.800\\text{ m}$, (b) $t = 0.625\\text{ s}$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$a = 2\\,\\text{m/s}^2$",
+          "text": "(a) $x = 1.250\\text{ m}$, (b) $t = 0.625\\text{ s}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$a = -12\\,\\text{m/s}^2$",
-          "correct": false
+          "text": "(a) $x = 1.250\\text{ m}$, (b) $t = 0.866\\text{ s}$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$a = -8\\,\\text{m/s}^2$",
+          "text": "(a) $x = 0.625\\text{ m}$, (b) $t = 0.866\\text{ s}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f12-5",
+      "key": "beer-11-49",
       "type": "mcq",
-      "prompt": "The position of the particle is given by $s = (2t^2 - 8t + 6)\\,\\text{m}$, where $t$ is in seconds. Determine the time when the velocity of the particle is zero, and the total distance traveled by the particle when $t = 3\\,\\text{s}$.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-5.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–5",
-      "solution": "$$v = \\frac{ds}{dt} = (4t - 8)\\,\\text{m/s} = 0 \\Rightarrow t = 2\\,\\text{s}$$\nPositions: $s(0) = 6\\,\\text{m}$, $s(2) = -2\\,\\text{m}$, $s(3) = 0$. The particle reverses at $t = 2\\,\\text{s}$, so\n$$s_{\\text{Tot}} = 8\\,\\text{m} + 2\\,\\text{m} = 10\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–5.*",
-      "difficulty": "medium",
-      "tags": [
-        "rectilinear",
-        "distance-travelled"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$t = 2\\,\\text{s}$; total distance $= 6\\,\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$t = 2\\,\\text{s}$; total distance $= 10\\,\\text{m}$",
-          "correct": true
-        },
-        {
-          "label": "C",
-          "text": "$t = 4\\,\\text{s}$; total distance $= 10\\,\\text{m}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$t = 2\\,\\text{s}$; total distance $= 8\\,\\text{m}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f12-6",
-      "type": "mcq",
-      "prompt": "A particle travels along a straight line with an acceleration of $a = (10 - 0.2s)\\,\\text{m/s}^2$, where $s$ is measured in meters. Determine the velocity of the particle when $s = 10\\,\\text{m}$ if $v = 5\\,\\text{m/s}$ at $s = 0$.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-6.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–6",
-      "solution": "$$\\int_5^v v\\,dv = \\int_0^s (10 - 0.2s)\\,ds \\Rightarrow v = \\sqrt{20s - 0.2s^2 + 25}\\ \\text{m/s}$$\nAt $s = 10\\,\\text{m}$: $v = \\sqrt{200 - 20 + 25} = 14.3\\,\\text{m/s}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–6.*",
-      "difficulty": "medium",
-      "tags": [
-        "rectilinear",
-        "acceleration-of-position"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$13.4\\,\\text{m/s}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$10.0\\,\\text{m/s}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$14.3\\,\\text{m/s}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$20.6\\,\\text{m/s}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f12-8",
-      "type": "mcq",
-      "prompt": "A particle travels along a straight line with a velocity of $v = (20 - 0.05s^2)\\,\\text{m/s}$, where $s$ is in meters. Determine the acceleration of the particle at $s = 15\\,\\text{m}$.",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–8",
-      "solution": "$$a = v\\frac{dv}{ds} = (20 - 0.05s^2)(-0.1s)$$\nAt $s = 15\\,\\text{m}$: $a = (8.75)(-1.5) = -13.1\\,\\text{m/s}^2$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–8.*",
-      "difficulty": "medium",
-      "tags": [
-        "rectilinear",
-        "acceleration-of-position"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$a = -1.50\\,\\text{m/s}^2$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$a = 13.1\\,\\text{m/s}^2$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$a = -8.75\\,\\text{m/s}^2$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$a = -13.1\\,\\text{m/s}^2$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f12-17",
-      "type": "mcq",
-      "prompt": "A particle is constrained to travel along the path $y^2 = 4x$. If $x = (4t^4)\\,\\text{m}$, where $t$ is in seconds, determine the magnitude of the particle's velocity and acceleration when $t = 0.5\\,\\text{s}$.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-17.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–17",
-      "solution": "From $y^2 = 4(4t^4)$, $y = 4t^2$.\n$$v_x = 16t^3,\\quad v_y = 8t;\\qquad a_x = 48t^2,\\quad a_y = 8$$\nAt $t = 0.5\\,\\text{s}$: $v_x = 2$, $v_y = 4$, $a_x = 12$, $a_y = 8$.\n$$v = \\sqrt{2^2 + 4^2} = 4.47\\,\\text{m/s},\\qquad a = \\sqrt{12^2 + 8^2} = 14.4\\,\\text{m/s}^2$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–17.*",
-      "difficulty": "medium",
-      "tags": [
-        "curvilinear",
-        "rectangular-components"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$v = 4.47\\,\\text{m/s}$, $a = 14.4\\,\\text{m/s}^2$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$v = 2.00\\,\\text{m/s}$, $a = 12.0\\,\\text{m/s}^2$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$v = 4.47\\,\\text{m/s}$, $a = 8.00\\,\\text{m/s}^2$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$v = 6.00\\,\\text{m/s}$, $a = 20.0\\,\\text{m/s}^2$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f12-19",
-      "type": "mcq",
-      "prompt": "A particle is traveling along the parabolic path $y = 0.25x^2$. If $x = 8\\,\\text{m}$, $v_x = 8\\,\\text{m/s}$, and $a_x = 4\\,\\text{m/s}^2$ when $t = 2\\,\\text{s}$, determine the magnitude of the particle's velocity and acceleration at this instant.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-19.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–19",
-      "solution": "$$v_y = \\dot{y} = 0.5x\\dot{x} = 0.5(8)(8) = 32\\,\\text{m/s} \\Rightarrow v = \\sqrt{8^2 + 32^2} = 33.0\\,\\text{m/s}$$\n$$a_y = \\ddot{y} = 0.5\\dot{x}^2 + 0.5x\\ddot{x} = 0.5(8)^2 + 0.5(8)(4) = 48\\,\\text{m/s}^2 \\Rightarrow a = \\sqrt{4^2 + 48^2} = 48.2\\,\\text{m/s}^2$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–19.*",
-      "difficulty": "medium",
-      "tags": [
-        "curvilinear",
-        "rectangular-components"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$v = 32.0\\,\\text{m/s}$, $a = 48.0\\,\\text{m/s}^2$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$v = 33.0\\,\\text{m/s}$, $a = 16.5\\,\\text{m/s}^2$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$v = 17.9\\,\\text{m/s}$, $a = 32.2\\,\\text{m/s}^2$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$v = 33.0\\,\\text{m/s}$, $a = 48.2\\,\\text{m/s}^2$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f12-21",
-      "type": "mcq",
-      "prompt": "The ball is kicked from point $A$ with the initial velocity $v_A = 10\\,\\text{m/s}$. Determine the maximum height $h$ it reaches.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-21.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–21",
-      "solution": "$(v_A)_y = 10\\sin 30^\\circ = 5\\,\\text{m/s}$. At the top $(v_B)_y = 0$:\n$$0 = 5^2 + 2(-9.81)(h - 0) \\Rightarrow h = 1.27\\,\\text{m}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–21.*",
+      "prompt": "Slider block $A$ moves to the left with a constant velocity of $6\\text{ m/s}$. Determine (a) the velocity of block $B$, (b) the velocity of portion $D$ of the cable, and (c) the relative velocity of portion $C$ of the cable with respect to portion $D$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.49",
+      "solution": "Measure $x_A$ positive to the left from the fixed corner pulley and $y_B$ positive downward from the top fixed pulley. The single cable wraps from $A$ down past $C$ around the pulley on $B$, up along $D$ over the top fixed pulley, and down to the attachment on $B$:\n$$x_A + 3y_B = \\text{const} \\implies v_A + 3v_B = 0$$\n(a) With $v_A = +6\\text{ m/s}$ (left), $v_B = -6/3 = -2.00\\text{ m/s}$, i.e., $v_B = 2.00\\text{ m/s}\\uparrow$.\n(b) The rightmost vertical segment shortens at $2.00\\text{ m/s}$ as $B$ rises, feeding cable up and over the fixed top pulley, so point $D$ moves downward: $v_D = 2.00\\text{ m/s}\\downarrow$.\n(c) Portion $C$ connects directly to $A$ over a fixed pulley, so $v_C = 6.00\\text{ m/s}\\uparrow$. Taking upward as positive:\n$$v_{C/D} = v_C - v_D = (+6.00) - (-2.00) = +8.00\\text{ m/s} = 8.00\\text{ m/s}\\uparrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.49.*",
       "difficulty": "easy",
       "tags": [
-        "projectile"
+        "dependent-motion",
+        "pulley-systems",
+        "relative-motion"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$h = 1.27\\,\\text{m}$",
-          "correct": true
+          "text": "(a) $2.00\\text{ m/s}\\uparrow$, (b) $2.00\\text{ m/s}\\uparrow$, (c) $4.00\\text{ m/s}\\uparrow$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$h = 5.10\\,\\text{m}$",
+          "text": "(a) $3.00\\text{ m/s}\\uparrow$, (b) $3.00\\text{ m/s}\\downarrow$, (c) $9.00\\text{ m/s}\\uparrow$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$h = 3.82\\,\\text{m}$",
+          "text": "(a) $2.00\\text{ m/s}\\downarrow$, (b) $2.00\\text{ m/s}\\uparrow$, (c) $8.00\\text{ m/s}\\downarrow$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$h = 2.55\\,\\text{m}$",
-          "correct": false
+          "text": "(a) $2.00\\text{ m/s}\\uparrow$, (b) $2.00\\text{ m/s}\\downarrow$, (c) $8.00\\text{ m/s}\\uparrow$",
+          "correct": true
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-49.png"
     },
     {
-      "key": "hibbeler-f12-23",
+      "key": "beer-11-135",
       "type": "mcq",
-      "prompt": "Determine the speed at which the basketball at $A$ must be thrown at the angle of $30^\\circ$ so that it makes it to the basket at $B$.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-23.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–23",
-      "solution": "Horizontal: $10 = 0 + v_A\\cos 30^\\circ\\,t$\n\nVertical: $3 = 1.5 + v_A\\sin 30^\\circ\\,t + \\tfrac{1}{2}(-9.81)t^2$\n\nSolving: $t = 0.9334\\,\\text{s}$ and $v_A = 12.4\\,\\text{m/s}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–23.*",
+      "prompt": "A bull-roarer is a piece of wood attached to the end of a string and whirled around in a circle. Determine the magnitude of the normal acceleration of the bull-roarer when it is spun in a circle of radius $0.9\\text{ m}$ at a speed of $20\\text{ m/s}$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.135",
+      "solution": "For motion along a circular path of radius $\\rho = 0.9\\text{ m}$ at speed $v = 20\\text{ m/s}$, the normal component of acceleration is:\n$$a_n = \\frac{v^2}{\\rho} = \\frac{(20\\text{ m/s})^2}{0.9\\text{ m}} = 444.4 \\approx 444\\text{ m/s}^2$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.135.*",
+      "difficulty": "easy",
+      "tags": [
+        "normal-tangential",
+        "circular-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$444\\text{ m/s}^2$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "$22.2\\text{ m/s}^2$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$360\\text{ m/s}^2$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$889\\text{ m/s}^2$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-135.png"
+    },
+    {
+      "key": "beer-11-7",
+      "type": "mcq",
+      "prompt": "The motion of a particle is defined by the relation $x = 2t^3 - 15t^2 + 24t + 4$, where $x$ is in meters and $t$ is in seconds. Determine (a) the times when the velocity is zero, and (b) the position and the total distance traveled when the acceleration is zero.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.7",
+      "solution": "Differentiate $x(t)$:\n$$v = \\frac{dx}{dt} = 6t^2 - 30t + 24 = 6(t - 1)(t - 4)$$\n$$a = \\frac{dv}{dt} = 12t - 30$$\n(a) $v = 0$ at $t = 1.000\\text{ s}$ and $t = 4.00\\text{ s}$.\n(b) $a = 0$ at $t = 2.5\\text{ s}$. Because the particle reverses direction at $t = 1\\text{ s}$ (before $t = 2.5\\text{ s}$), evaluate positions at $t = 0, 1, 2.5\\text{ s}$:\n$$x(0) = 4\\text{ m}, \\quad x(1) = 2 - 15 + 24 + 4 = 15\\text{ m}, \\quad x(2.5) = 2(15.625) - 15(6.25) + 60 + 4 = 1.500\\text{ m}$$\nTotal distance traveled from $t = 0$ to $t = 2.5\\text{ s}$:\n$$d = |x(1) - x(0)| + |x(2.5) - x(1)| = |15 - 4| + |1.5 - 15| = 11 + 13.5 = 24.5\\text{ m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.7.*",
       "difficulty": "medium",
       "tags": [
-        "projectile"
+        "rectilinear-motion",
+        "total-distance",
+        "derivatives"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v_A = 12.4\\,\\text{m/s}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$v_A = 10.6\\,\\text{m/s}$",
+          "text": "(a) $t = 1.000\\text{ s}$ and $4.00\\text{ s}$, (b) $x = 1.500\\text{ m}$, total distance $= 2.50\\text{ m}$",
           "correct": false
         },
         {
+          "label": "B",
+          "text": "(a) $t = 1.000\\text{ s}$ and $4.00\\text{ s}$, (b) $x = 1.500\\text{ m}$, total distance $= 24.5\\text{ m}$",
+          "correct": true
+        },
+        {
           "label": "C",
-          "text": "$v_A = 9.91\\,\\text{m/s}$",
+          "text": "(a) $t = 1.000\\text{ s}$ and $4.00\\text{ s}$, (b) $x = 1.500\\text{ m}$, total distance $= 13.5\\text{ m}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$v_A = 14.3\\,\\text{m/s}$",
+          "text": "(a) $t = 2.00\\text{ s}$ and $3.00\\text{ s}$, (b) $x = -2.50\\text{ m}$, total distance $= 24.5\\text{ m}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f12-26",
+      "key": "beer-11-23",
       "type": "mcq",
-      "prompt": "A projectile is fired with an initial velocity of $v_A = 150\\,\\text{m/s}$ off the roof of the building. Determine the range $R$ where it strikes the ground at $B$.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-26.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–26",
-      "solution": "$(v_A)_x = \\tfrac{4}{5}(150) = 120\\,\\text{m/s}$, $(v_A)_y = \\tfrac{3}{5}(150) = 90\\,\\text{m/s}$.\n$$-150 = 0 + 90t_{AB} + \\tfrac{1}{2}(-9.81)t_{AB}^2 \\Rightarrow t_{AB} = 19.89\\,\\text{s}$$\n$$R = 120(19.89) = 2386\\,\\text{m} = 2.39\\,\\text{km}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–26.*",
+      "prompt": "A ball is dropped from a boat so that it strikes the surface of a lake with a speed of $16.5\\text{ ft/s}$. While in the water the ball experiences a downward acceleration $a = 10 - 0.8v$, where $a$ is in $\\text{ft/s}^2$ and $v$ is in $\\text{ft/s}$. Knowing that the ball takes $3\\text{ s}$ to reach the bottom of the lake, determine (a) the depth $d$ of the lake and (b) the speed of the ball when it hits the bottom.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.23",
+      "solution": "Separate variables in $\\frac{dv}{dt} = 10 - 0.8v$ with $v(0) = 16.5\\text{ ft/s}$:\n$$\\int_{16.5}^{v} \\frac{dv}{10 - 0.8v} = \\int_{0}^{t} dt \\implies -\\frac{1}{0.8}\\ln\\!\\left(\\frac{10 - 0.8v}{10 - 0.8(16.5)}\\right) = t$$\nSince $10 - 0.8(16.5) = -3.2$, solving for $v(t)$ gives:\n$$v(t) = 12.5 + 4e^{-0.8t}$$\n(b) At $t = 3\\text{ s}$:\n$$v(3) = 12.5 + 4e^{-2.4} = 12.5 + 0.363 = 12.86\\text{ ft/s}$$\n(a) Integrate $v = \\frac{dx}{dt}$ from $t = 0$ to $t = 3\\text{ s}$:\n$$d = \\int_{0}^{3} \\left(12.5 + 4e^{-0.8t}\\right)dt = \\left[12.5t - 5e^{-0.8t}\\right]_{0}^{3} = 37.5 + 5\\left(1 - e^{-2.4}\\right) = 42.05 \\approx 42.0\\text{ ft}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.23.*",
       "difficulty": "medium",
       "tags": [
-        "projectile"
+        "variable-acceleration",
+        "integration",
+        "rectilinear-motion"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$R = 2.29\\,\\text{km}$",
+          "text": "(a) $d = 37.5\\text{ ft}$, (b) $v = 12.50\\text{ ft/s}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$R = 2.39\\,\\text{km}$",
-          "correct": true
+          "text": "(a) $d = 49.5\\text{ ft}$, (b) $v = 12.86\\text{ ft/s}$",
+          "correct": false
         },
         {
           "label": "C",
-          "text": "$R = 1.79\\,\\text{km}$",
-          "correct": false
+          "text": "(a) $d = 42.0\\text{ ft}$, (b) $v = 12.86\\text{ ft/s}$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$R = 2.20\\,\\text{km}$",
+          "text": "(a) $d = 42.0\\text{ ft}$, (b) $v = 16.14\\text{ ft/s}$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-23.png"
     },
     {
-      "key": "hibbeler-f12-27",
+      "key": "beer-11-25",
       "type": "mcq",
-      "prompt": "The boat is traveling along the circular path with a speed of $v = (0.0625t^2)\\,\\text{m/s}$, where $t$ is in seconds. Determine the magnitude of its acceleration when $t = 10\\,\\text{s}$.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-27.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–27",
-      "solution": "$$a_t = \\frac{dv}{dt} = 0.125t = 1.25\\,\\text{m/s}^2,\\qquad a_n = \\frac{v^2}{\\rho} = \\frac{(6.25)^2}{40} = 0.9766\\,\\text{m/s}^2$$\n$$a = \\sqrt{1.25^2 + 0.9766^2} = 1.59\\,\\text{m/s}^2$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–27.*",
+      "prompt": "A particle is projected to the right from $x = 0$ with an initial velocity of $9\\text{ m/s}$. If its acceleration is defined by $a = -0.6v^{3/2}$, where $a$ is in $\\text{m/s}^2$ and $v$ is in $\\text{m/s}$, determine (a) the distance traveled when $v = 4\\text{ m/s}$, (b) the time when $v = 1\\text{ m/s}$, and (c) the time required to travel $6\\text{ m}$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.25",
+      "solution": "(a) Use $v\\,\\frac{dv}{dx} = -0.6v^{3/2} \\implies v^{-1/2}\\,dv = -0.6\\,dx$:\n$$\\int_{9}^{v} v^{-1/2}\\,dv = -0.6\\int_{0}^{x} dx \\implies 2\\left(\\sqrt{v} - 3\\right) = -0.6x$$\nAt $v = 4\\text{ m/s}$: $2(2 - 3) = -0.6x \\implies x = \\frac{2}{0.6} = 3.33\\text{ m}$.\n(b) Use $\\frac{dv}{dt} = -0.6v^{3/2} \\implies v^{-3/2}\\,dv = -0.6\\,dt$:\n$$\\int_{9}^{v} v^{-3/2}\\,dv = -0.6t \\implies -2\\left(v^{-1/2} - \\frac{1}{3}\\right) = -0.6t \\implies t = \\frac{10}{3}\\left(\\frac{1}{\\sqrt{v}} - \\frac{1}{3}\\right)$$\nAt $v = 1\\text{ m/s}$: $t = \\frac{10}{3}\\left(1 - \\frac{1}{3}\\right) = \\frac{20}{9} = 2.22\\text{ s}$.\n(c) When $x = 6\\text{ m}$, from part (a): $2(\\sqrt{v} - 3) = -0.6(6) = -3.6 \\implies \\sqrt{v} = 1.2$.\nSubstituting into $t(v)$:\n$$t = \\frac{10}{3}\\left(\\frac{1}{1.2} - \\frac{1}{3}\\right) = \\frac{10}{3}\\left(\\frac{5}{6} - \\frac{2}{6}\\right) = \\frac{5}{3} = 1.667\\text{ s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.25.*",
       "difficulty": "medium",
       "tags": [
-        "normal-tangential"
+        "variable-acceleration",
+        "integration",
+        "rectilinear-motion"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$1.59\\,\\text{m/s}^2$",
-          "correct": true
+          "text": "(a) $x = 3.33\\text{ m}$, (b) $t = 1.667\\text{ s}$, (c) $t = 2.22\\text{ s}$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$1.25\\,\\text{m/s}^2$",
+          "text": "(a) $x = 1.667\\text{ m}$, (b) $t = 2.22\\text{ s}$, (c) $t = 1.667\\text{ s}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$0.977\\,\\text{m/s}^2$",
+          "text": "(a) $x = 3.33\\text{ m}$, (b) $t = 3.33\\text{ s}$, (c) $t = 2.78\\text{ s}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$2.23\\,\\text{m/s}^2$",
-          "correct": false
+          "text": "(a) $x = 3.33\\text{ m}$, (b) $t = 2.22\\text{ s}$, (c) $t = 1.667\\text{ s}$",
+          "correct": true
         }
       ]
     },
     {
-      "key": "hibbeler-f12-28",
+      "key": "beer-11-27",
       "type": "mcq",
-      "prompt": "The car is traveling along the road with a speed of $v = (2s)\\,\\text{m/s}$, where $s$ is in meters. Determine the magnitude of its acceleration when $s = 10\\,\\text{m}$.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-28.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–28",
-      "solution": "At $s = 10\\,\\text{m}$, $v = 20\\,\\text{m/s}$.\n$$a_n = \\frac{v^2}{\\rho} = \\frac{20^2}{50} = 8\\,\\text{m/s}^2,\\qquad a_t = v\\frac{dv}{ds} = (2s)(2) = 40\\,\\text{m/s}^2$$\n$$a = \\sqrt{40^2 + 8^2} = 40.8\\,\\text{m/s}^2$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–28.*",
+      "prompt": "Experimental data indicate that in a region downstream of a louvered supply vent, the velocity of the emitted air is defined by $v = 0.18v_0 / x$, where $v$ and $x$ are in $\\text{m/s}$ and meters, respectively, and $v_0$ is the initial discharge velocity. For $v_0 = 3.6\\text{ m/s}$, determine (a) the acceleration of the air at $x = 2\\text{ m}$ and (b) the time required for the air to flow from $x = 1\\text{ m}$ to $x = 3\\text{ m}$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.27",
+      "solution": "Let $k = 0.18v_0 = 0.18(3.6) = 0.648\\text{ m}^2/\\text{s}$, so $v = k/x$.\n(a) Using $a = v\\,\\frac{dv}{dx}$:\n$$a = \\left(\\frac{k}{x}\\right)\\left(-\\frac{k}{x^2}\\right) = -\\frac{k^2}{x^3} = -\\frac{(0.648)^2}{2^3} = -0.05249 \\approx -0.0525\\text{ m/s}^2$$\n(b) Using $dt = \\frac{dx}{v} = \\frac{x}{k}\\,dx$:\n$$t = \\int_{1}^{3} \\frac{x}{k}\\,dx = \\frac{3^2 - 1^2}{2(0.648)} = \\frac{8}{1.296} = 6.17\\text{ s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.27.*",
       "difficulty": "medium",
       "tags": [
-        "normal-tangential"
+        "variable-acceleration",
+        "velocity-function-of-position"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$8.00\\,\\text{m/s}^2$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$40.8\\,\\text{m/s}^2$",
+          "text": "(a) $a = -0.0525\\text{ m/s}^2$, (b) $t = 6.17\\text{ s}$",
           "correct": true
         },
         {
+          "label": "B",
+          "text": "(a) $a = -0.1620\\text{ m/s}^2$, (b) $t = 6.17\\text{ s}$",
+          "correct": false
+        },
+        {
           "label": "C",
-          "text": "$40.0\\,\\text{m/s}^2$",
+          "text": "(a) $a = -0.0525\\text{ m/s}^2$, (b) $t = 3.09\\text{ s}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$20.4\\,\\text{m/s}^2$",
+          "text": "(a) $a = +0.0525\\text{ m/s}^2$, (b) $t = 6.94\\text{ s}$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-27.png"
     },
     {
-      "key": "hibbeler-f12-29",
+      "key": "beer-11-51",
       "type": "mcq",
-      "prompt": "If the car decelerates uniformly along the curved road from $25\\,\\text{m/s}$ at $A$ to $15\\,\\text{m/s}$ at $C$, determine the acceleration of the car at $B$.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-29.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–29",
-      "solution": "Arc length $A$ to $C$ is $300\\,\\text{m}$:\n$$15^2 = 25^2 + 2a_t(300) \\Rightarrow a_t = -0.6667\\,\\text{m/s}^2$$\n$$v_B^2 = 25^2 + 2(-0.6667)(250) \\Rightarrow v_B = 17.08\\,\\text{m/s}$$\n$$(a_B)_n = \\frac{17.08^2}{300} = 0.9722\\,\\text{m/s}^2,\\qquad a_B = \\sqrt{0.6667^2 + 0.9722^2} = 1.18\\,\\text{m/s}^2$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–29.*",
+      "prompt": "Slider block $B$ moves to the right with a constant velocity of $300\\text{ mm/s}$. Determine (a) the velocity of slider block $A$, (b) the velocity of portion $C$ of the cable, (c) the velocity of portion $D$ of the cable, and (d) the relative velocity of portion $C$ of the cable with respect to slider block $A$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.51",
+      "solution": "Measure $x_A$ and $x_B$ positive to the right from the left wall, and let $L_0$ be the fixed distance from the left wall to the right fixed pulley.\nThe single cable segments are: $x_B$ (wall to pulley on $B$), $(x_B - x_A)$ (pulley on $B$ along $C$ to pulley on $A$), $(L_0 - x_A)$ (pulley on $A$ along $D$ to right fixed pulley), and $(L_0 - x_A)$ (right fixed pulley back to attachment on $A$).\nSumming cable lengths:\n$$2x_B - 3x_A = \\text{const} \\implies 2v_B - 3v_A = 0$$\n(a) $v_A = \\tfrac{2}{3}(300) = 200\\text{ mm/s}\\rightarrow$.\n(b) From the left wall around pulley $B$ to point $C$: $x_B + (x_B - x_C) = \\text{const} \\implies v_C = 2v_B = 600\\text{ mm/s}\\rightarrow$.\n(c) From the attachment on $A$ around the right fixed pulley to point $D$: $(L_0 - x_A) + (L_0 - x_D) = \\text{const} \\implies v_D = -v_A = 200\\text{ mm/s}\\leftarrow$.\n(d) $v_{C/A} = v_C - v_A = 600 - 200 = 400\\text{ mm/s}\\rightarrow$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.51.*",
       "difficulty": "medium",
       "tags": [
-        "normal-tangential"
+        "dependent-motion",
+        "pulley-systems",
+        "relative-motion"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$1.18\\,\\text{m/s}^2$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$0.972\\,\\text{m/s}^2$",
+          "text": "(a) $150\\text{ mm/s}\\rightarrow$, (b) $600\\text{ mm/s}\\rightarrow$, (c) $150\\text{ mm/s}\\leftarrow$, (d) $450\\text{ mm/s}\\rightarrow$",
           "correct": false
         },
         {
+          "label": "B",
+          "text": "(a) $200\\text{ mm/s}\\rightarrow$, (b) $600\\text{ mm/s}\\rightarrow$, (c) $200\\text{ mm/s}\\leftarrow$, (d) $400\\text{ mm/s}\\rightarrow$",
+          "correct": true
+        },
+        {
           "label": "C",
-          "text": "$0.667\\,\\text{m/s}^2$",
+          "text": "(a) $200\\text{ mm/s}\\rightarrow$, (b) $300\\text{ mm/s}\\rightarrow$, (c) $200\\text{ mm/s}\\rightarrow$, (d) $100\\text{ mm/s}\\rightarrow$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$2.08\\,\\text{m/s}^2$",
+          "text": "(a) $450\\text{ mm/s}\\rightarrow$, (b) $600\\text{ mm/s}\\rightarrow$, (c) $450\\text{ mm/s}\\leftarrow$, (d) $150\\text{ mm/s}\\rightarrow$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-51.png"
+    },
+    {
+      "key": "beer-11-55",
+      "type": "mcq",
+      "prompt": "Block $C$ starts from rest at $t = 0$ and moves downward with a constant acceleration of $4\\text{ in./s}^2$. Knowing that block $B$ has a constant velocity of $3\\text{ in./s}$ upward, determine (a) the time when the velocity of block $A$ is zero, (b) the time when the velocity of block $A$ is equal to the velocity of block $D$, and (c) the change in position of block $A$ after $5\\text{ s}$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.55",
+      "solution": "Measure $y_A, y_B, y_C, y_D$ positive downward from the fixed ceiling.\nUpper cable: $2y_A + 2y_B + y_C = \\text{const} \\implies 2v_A + 2v_B + v_C = 0$.\nLower cable: $(y_D - y_A) + (y_D - y_B) = \\text{const} \\implies 2v_D = v_A + v_B$.\nGiven $v_B = -3\\text{ in./s}$ (constant) and $v_C = 4t$:\n$$v_A = -v_B - \\frac{1}{2}v_C = 3 - 2t\\text{ in./s}$$\n(a) $v_A = 0 \\implies 3 - 2t = 0 \\implies t = 1.500\\text{ s}$.\n(b) $v_A = v_D = \\frac{v_A + v_B}{2} \\implies v_A = v_B = -3 \\implies 3 - 2t = -3 \\implies t = 3.00\\text{ s}$.\n(c) Integrate $v_A$ from $t = 0$ to $t = 5\\text{ s}$:\n$$\\Delta y_A = \\int_{0}^{5} (3 - 2t)\\,dt = \\left[3t - t^2\\right]_{0}^{5} = 15 - 25 = -10.00\\text{ in.} = 10.00\\text{ in.}\\uparrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.55.*",
+      "difficulty": "medium",
+      "tags": [
+        "dependent-motion",
+        "pulley-systems",
+        "uniformly-accelerated-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $t = 0.750\\text{ s}$, (b) $t = 1.500\\text{ s}$, (c) $10.00\\text{ in.}\\downarrow$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $t = 1.500\\text{ s}$, (b) $t = 3.00\\text{ s}$, (c) $10.00\\text{ in.}\\downarrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $t = 1.500\\text{ s}$, (b) $t = 3.00\\text{ s}$, (c) $10.00\\text{ in.}\\uparrow$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $t = 3.00\\text{ s}$, (b) $t = 6.00\\text{ s}$, (c) $5.00\\text{ in.}\\uparrow$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-55.png"
+    },
+    {
+      "key": "beer-11-63",
+      "type": "mcq",
+      "prompt": "A particle moves in a straight line with the velocity–time curve shown. Knowing that $x = -540\\text{ m}$ at $t = 0$, determine (a) the total distance traveled by the particle during $0 \\le t \\le 50\\text{ s}$ and (b) the two times at which $x = 0$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.63",
+      "solution": "Between $t = 10\\text{ s}$ and $t = 26\\text{ s}$, the slope is $a = \\frac{-20 - 60}{16} = -5\\text{ m/s}^2$, so $v = 0$ at $t = 10 + \\frac{60}{5} = 22\\text{ s}$.\nCompute signed areas $\\Delta x = \\int v\\,dt$ over each interval:\n- $[0, 10]$: $A_1 = 60(10) = +600\\text{ m} \\implies x(10) = -540 + 600 = +60\\text{ m}$\n- $[10, 22]$: $A_2 = \\tfrac{1}{2}(12)(60) = +360\\text{ m} \\implies x(22) = +420\\text{ m}$\n- $[22, 26]$: $A_3 = \\tfrac{1}{2}(4)(-20) = -40\\text{ m} \\implies x(26) = +380\\text{ m}$\n- $[26, 41]$: $A_4 = 15(-20) = -300\\text{ m} \\implies x(41) = +80\\text{ m}$\n- $[41, 46]$: $A_5 = \\tfrac{1}{2}(5)(-20 - 5) = -62.5\\text{ m} \\implies x(46) = +17.5\\text{ m}$\n- $[46, 50]$: $A_6 = 4(-5) = -20\\text{ m} \\implies x(50) = -2.5\\text{ m}$\n(a) Total distance $= \\sum |A_i| = 600 + 360 + 40 + 300 + 62.5 + 20 = 1382.5 \\approx 1383\\text{ m}$.\n(b) Position crosses $x = 0$ in $[0, 10]$ at $t_1 = \\frac{540}{60} = 9.00\\text{ s}$, and in $[46, 50]$ where $17.5 - 5(t_2 - 46) = 0 \\implies t_2 = 46 + 3.5 = 49.5\\text{ s}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.63.*",
+      "difficulty": "medium",
+      "tags": [
+        "graphical-kinematics",
+        "v-t-curve",
+        "total-distance"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $1383\\text{ m}$, (b) $t = 9.00\\text{ s}$ and $t = 46.0\\text{ s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $538\\text{ m}$, (b) $t = 9.00\\text{ s}$ and $t = 49.5\\text{ s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $1343\\text{ m}$, (b) $t = 10.00\\text{ s}$ and $t = 49.5\\text{ s}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $1383\\text{ m}$, (b) $t = 9.00\\text{ s}$ and $t = 49.5\\text{ s}$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-63.png"
+    },
+    {
+      "key": "beer-11-99",
+      "type": "mcq",
+      "prompt": "A baseball pitching machine throws baseballs with a horizontal velocity $\\mathbf{v}_0$ from a height of $1.5\\text{ m}$ at a horizontal distance of $12.2\\text{ m}$ from the batter. Knowing that the height $h$ at point $B$ varies between $788\\text{ mm}$ and $1068\\text{ mm}$, determine (a) the range of values of $v_0$ (in $\\text{km/h}$) and (b) the angle $\\alpha$ below the horizontal at which the ball arrives for $h = 788\\text{ mm}$ and $h = 1068\\text{ mm}$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.99",
+      "solution": "With horizontal launch ($v_{y0} = 0$), vertical drop is $\\Delta y = 1.5 - h = \\tfrac{1}{2}gt^2$, giving $t = \\sqrt{2(1.5 - h)/g}$ and $v_0 = x/t$, while $\\tan\\alpha = |v_y|/v_0 = gt/v_0 = 2(1.5 - h)/x$.\n- For $h = 0.788\\text{ m}$ ($\\Delta y = 0.712\\text{ m}$):\n  $$t = \\sqrt{\\frac{2(0.712)}{9.81}} = 0.3810\\text{ s}, \\quad v_0 = \\frac{12.2}{0.3810} = 32.02\\text{ m/s} = 115.3\\text{ km/h}$$\n  $$\\alpha = \\tan^{-1}\\!\\left(\\frac{2(0.712)}{12.2}\\right) = 6.66^\\circ$$\n- For $h = 1.068\\text{ m}$ ($\\Delta y = 0.432\\text{ m}$):\n  $$t = \\sqrt{\\frac{2(0.432)}{9.81}} = 0.2968\\text{ s}, \\quad v_0 = \\frac{12.2}{0.2968} = 41.11\\text{ m/s} = 148.0\\text{ km/h}$$\n  $$\\alpha = \\tan^{-1}\\!\\left(\\frac{2(0.432)}{12.2}\\right) = 4.05^\\circ$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.99.*",
+      "difficulty": "medium",
+      "tags": [
+        "projectile-motion",
+        "curvilinear-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $115.3\\text{ km/h} \\le v_0 \\le 148.0\\text{ km/h}$, (b) $\\alpha = 6.66^\\circ$ and $\\alpha = 4.05^\\circ$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $32.0\\text{ km/h} \\le v_0 \\le 41.1\\text{ km/h}$, (b) $\\alpha = 6.66^\\circ$ and $\\alpha = 4.05^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $115.3\\text{ km/h} \\le v_0 \\le 148.0\\text{ km/h}$, (b) $\\alpha = 3.34^\\circ$ and $\\alpha = 2.03^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $102.4\\text{ km/h} \\le v_0 \\le 131.5\\text{ km/h}$, (b) $\\alpha = 7.48^\\circ$ and $\\alpha = 4.55^\\circ$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-99.png"
+    },
+    {
+      "key": "beer-11-103",
+      "type": "mcq",
+      "prompt": "A volleyball player serves the ball from point $A$ ($2.1\\text{ m}$ above the floor, $9\\text{ m}$ from the net) with an initial velocity $v_0 = 13.40\\text{ m/s}$ at an angle of $20^\\circ$ above the horizontal. The net is $2.43\\text{ m}$ high. Determine (a) whether the ball clears the top of the net and (b) how far beyond the net the ball lands on the floor.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.103",
+      "solution": "Initial velocity components:\n$$v_{x0} = 13.40\\cos 20^\\circ = 12.592\\text{ m/s}, \\quad v_{y0} = 13.40\\sin 20^\\circ = 4.583\\text{ m/s}$$\n(a) At the net ($x = 9\\text{ m}$): $t_C = 9 / 12.592 = 0.7147\\text{ s}$.\n$$y_C = 2.1 + 4.583(0.7147) - \\tfrac{1}{2}(9.81)(0.7147)^2 = 2.1 + 3.276 - 2.506 = 2.87\\text{ m} > 2.43\\text{ m}$$\nSo the ball clears the net.\n(b) At landing ($y = 0$):\n$$2.1 + 4.583t - 4.905t^2 = 0 \\implies t = \\frac{4.583 + \\sqrt{4.583^2 + 4(4.905)(2.1)}}{9.81} = 1.2711\\text{ s}$$\nTotal horizontal range $x = 12.592(1.2711) = 16.01\\text{ m}$. Distance past the net $= 16.01 - 9 = 7.01\\text{ m}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.103.*",
+      "difficulty": "medium",
+      "tags": [
+        "projectile-motion",
+        "curvilinear-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) Ball clears the net ($y_C = 2.87\\text{ m}$), (b) $16.01\\text{ m}$ from the net",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) Ball clears the net ($y_C = 2.87\\text{ m}$), (b) $7.01\\text{ m}$ from the net",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) Ball hits the net ($y_C = 2.18\\text{ m}$), (b) $4.85\\text{ m}$ from the net",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) Ball clears the net ($y_C = 2.87\\text{ m}$), (b) $5.44\\text{ m}$ from the net",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-103.png"
+    },
+    {
+      "key": "beer-11-105",
+      "type": "mcq",
+      "prompt": "A homeowner uses a snowblower to clear his driveway. The snow leaves the chute at point $A$ ($2\\text{ ft}$ above the ground) at an angle of $40^\\circ$ with the horizontal and lands at point $B$ ($14\\text{ ft}$ horizontally from $A$ and $3.5\\text{ ft}$ above the ground). Determine the initial velocity $v_0$ of the snow.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.105",
+      "solution": "Taking $A$ as the origin, point $B$ has coordinates $x = 14\\text{ ft}$ and $y = 3.5 - 2 = 1.5\\text{ ft}$. Using the trajectory equation:\n$$y = x\\tan\\theta - \\frac{g x^2}{2v_0^2 \\cos^2\\theta}$$\n$$1.5 = 14\\tan 40^\\circ - \\frac{32.2(14)^2}{2v_0^2 \\cos^2 40^\\circ}$$\nSince $14\\tan 40^\\circ - 1.5 = 11.747 - 1.5 = 10.247\\text{ ft}$:\n$$v_0^2 = \\frac{32.2(196)}{2(0.5868)(10.247)} = 524.8 \\implies v_0 = 22.9\\text{ ft/s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.105.*",
+      "difficulty": "medium",
+      "tags": [
+        "projectile-motion",
+        "curvilinear-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$18.6\\text{ ft/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$21.4\\text{ ft/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$22.9\\text{ ft/s}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$25.8\\text{ ft/s}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-105.png"
+    },
+    {
+      "key": "beer-11-123",
+      "type": "mcq",
+      "prompt": "Knowing that at the instant shown collar assembly $A$ has a downward velocity of $9\\text{ in./s}$ and a downward acceleration of $15\\text{ in./s}^2$, determine (a) the velocity of block $B$ and (b) the acceleration of block $B$. (The inclined guide attached to $A$ makes an angle $\\theta = 50^\\circ$ with the downward vertical, and the cable runs from the ceiling over a pulley on $A$, around a pulley on $B$, and back to an attachment on $A$.)",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.123",
+      "solution": "Let $y_A$ be the vertical length from the ceiling to $A$ and $s_{B/A}$ be the distance from $A$ to $B$ along the inclined rod. Because the cable wraps around the pulley on $B$ and returns to $A$:\n$$y_A + 2s_{B/A} = \\text{const} \\implies v_{B/A} = -\\frac{1}{2}v_A, \\quad a_{B/A} = -\\frac{1}{2}a_A$$\nThus relative to $A$, block $B$ moves *up* the incline ($50^\\circ$ left of $+y$) with $v_{B/A} = 4.5\\text{ in./s}$ and $a_{B/A} = 7.5\\text{ in./s}^2$.\n(a) Using $\\mathbf{v}_B = \\mathbf{v}_A + \\mathbf{v}_{B/A}$:\n$$v_{Bx} = -4.5\\sin 50^\\circ = -3.447\\text{ in./s}, \\quad v_{By} = -9 + 4.5\\cos 50^\\circ = -6.107\\text{ in./s}$$\n$$v_B = \\sqrt{(-3.447)^2 + (-6.107)^2} = 7.01\\text{ in./s}, \\quad \\phi = \\tan^{-1}\\!\\left(\\frac{6.107}{3.447}\\right) = 60.6^\\circ\\text{ below }-x\\; (\\swarrow)$$\n(b) Because $\\mathbf{a}_A$ and $\\mathbf{a}_{B/A}$ are scaled by $15/9 = 5/3$ in the exact same directions:\n$$a_B = \\frac{5}{3}(7.013) = 11.69\\text{ in./s}^2 \\swarrow 60.6^\\circ$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.123.*",
+      "difficulty": "medium",
+      "tags": [
+        "relative-motion",
+        "dependent-motion",
+        "curvilinear-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $7.61\\text{ in./s} \\swarrow 25.0^\\circ$, (b) $12.68\\text{ in./s}^2 \\swarrow 25.0^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $7.01\\text{ in./s} \\searrow 60.6^\\circ$, (b) $11.69\\text{ in./s}^2 \\searrow 60.6^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $12.26\\text{ in./s} \\swarrow 60.6^\\circ$, (b) $20.4\\text{ in./s}^2 \\swarrow 60.6^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $7.01\\text{ in./s} \\swarrow 60.6^\\circ$, (b) $11.69\\text{ in./s}^2 \\swarrow 60.6^\\circ$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-123.png"
+    },
+    {
+      "key": "beer-11-139",
+      "type": "mcq",
+      "prompt": "A monorail train starts from rest on a horizontal curve of radius $400\\text{ m}$ and accelerates at a constant tangential rate $a_t$. If the magnitude of the total acceleration of the train must not exceed $1.5\\text{ m/s}^2$, determine (a) the shortest distance in which the train can reach a speed of $72\\text{ km/h}$ and (b) the corresponding constant tangential acceleration $a_t$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.139",
+      "solution": "Convert the final speed: $v = 72\\text{ km/h} = 20\\text{ m/s}$.\nSince $a_t$ is constant and $a_n = v^2/\\rho$ increases with speed, the total acceleration is largest right when $v = 20\\text{ m/s}$:\n$$a_{n,\\max} = \\frac{20^2}{400} = 1.000\\text{ m/s}^2$$\n(b) From $a_{\\max}^2 = a_t^2 + a_{n,\\max}^2$:\n$$a_t = \\sqrt{1.5^2 - 1.0^2} = \\sqrt{1.25} = 1.118\\text{ m/s}^2$$\n(a) Since $a_t$ is constant and $v_0 = 0$:\n$$v^2 = 2a_t s \\implies s = \\frac{20^2}{2(1.1180)} = 178.9\\text{ m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.139.*",
+      "difficulty": "medium",
+      "tags": [
+        "normal-tangential",
+        "curvilinear-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $s = 178.9\\text{ m}$, (b) $a_t = 1.118\\text{ m/s}^2$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $s = 133.3\\text{ m}$, (b) $a_t = 1.500\\text{ m/s}^2$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $s = 400\\text{ m}$, (b) $a_t = 0.500\\text{ m/s}^2$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $s = 178.9\\text{ m}$, (b) $a_t = 1.000\\text{ m/s}^2$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f12-31",
+      "key": "beer-11-145",
       "type": "mcq",
-      "prompt": "If the motorcycle has a deceleration of $a_t = -(0.001s)\\,\\text{m/s}^2$ and its speed at position $A$ is $25\\,\\text{m/s}$, determine the magnitude of its acceleration when it passes point $B$.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-31.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–31",
-      "solution": "The arc $AB$ is a quarter circle of radius 300 m, so $s_B = 150\\pi\\,\\text{m}$.\n$$(a_B)_t = -0.001(150\\pi) = -0.4712\\,\\text{m/s}^2$$\n$$\\int_{25}^{v_B} v\\,dv = \\int_0^{150\\pi} -0.001s\\,ds \\Rightarrow v_B = 20.07\\,\\text{m/s}$$\n$$(a_B)_n = \\frac{20.07^2}{300} = 1.343\\,\\text{m/s}^2,\\qquad a_B = \\sqrt{0.4712^2 + 1.343^2} = 1.42\\,\\text{m/s}^2$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–31.*",
+      "prompt": "A golfer hits a golf ball from point $A$ with an initial velocity of $50\\text{ m/s}$ at an angle of $25^\\circ$ above the horizontal. Neglecting air resistance, determine the radius of curvature $\\rho$ of the trajectory (a) at point $A$ and (b) at the highest point of the trajectory.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.145",
+      "solution": "The total acceleration of the projectile is $\\mathbf{a} = g\\downarrow$ everywhere.\n(a) At point $A$, the velocity is $25^\\circ$ above the horizontal, so the normal component of $\\mathbf{g}$ (perpendicular to $\\mathbf{v}_A$) is $a_n = g\\cos 25^\\circ$:\n$$\\rho_A = \\frac{v_A^2}{a_n} = \\frac{50^2}{9.81\\cos 25^\\circ} = 281\\text{ m}$$\n(b) At the highest point, the velocity is purely horizontal ($v = v_A\\cos 25^\\circ = 45.32\\text{ m/s}$) and gravity is entirely normal ($a_n = g$):\n$$\\rho_{\\text{top}} = \\frac{(50\\cos 25^\\circ)^2}{9.81} = 209\\text{ m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.145.*",
+      "difficulty": "medium",
+      "tags": [
+        "normal-tangential",
+        "radius-of-curvature",
+        "projectile-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $\\rho_A = 255\\text{ m}$, (b) $\\rho_{\\text{top}} = 209\\text{ m}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $\\rho_A = 281\\text{ m}$, (b) $\\rho_{\\text{top}} = 209\\text{ m}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $\\rho_A = 281\\text{ m}$, (b) $\\rho_{\\text{top}} = 255\\text{ m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $\\rho_A = 603\\text{ m}$, (b) $\\rho_{\\text{top}} = 209\\text{ m}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-145.png"
+    },
+    {
+      "key": "beer-11-106",
+      "type": "mcq",
+      "prompt": "At halftime of a football game, souvenir balls are thrown from point $A$ ($2\\text{ m}$ above ground) at an angle of $40^\\circ$ above the horizontal toward a grandstand sloped at $35^\\circ$ that starts $8\\text{ m}$ horizontally from $A$ at a height of $1.5\\text{ m}$. Points $B$ and $C$ lie $10\\text{ m}$ and $17\\text{ m}$ up the $35^\\circ$ incline from the front edge, respectively. Determine the range of values of $v_0$ for which the balls land between $B$ and $C$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.106",
+      "solution": "Take the origin at $A$ ($x_A = 0, y_A = 0$, i.e., $2\\text{ m}$ above ground). A point at distance $s$ along the $35^\\circ$ grandstand has coordinates relative to $A$:\n$$x = 8 + s\\cos 35^\\circ, \\quad y = (1.5 - 2) + s\\sin 35^\\circ = s\\sin 35^\\circ - 0.5$$\nFrom the trajectory equation $y = x\\tan 40^\\circ - \\frac{gx^2}{2v_0^2\\cos^2 40^\\circ}$:\n$$v_0 = \\sqrt{\\frac{g x^2}{2\\cos^2 40^\\circ\\,(x\\tan 40^\\circ - y)}}$$\n- At $B$ ($s = 10\\text{ m}$): $x_B = 16.192\\text{ m}$, $y_B = 5.236\\text{ m}$, $x_B\\tan 40^\\circ - y_B = 8.350\\text{ m}$:\n  $$v_{0B} = \\sqrt{\\frac{9.81(16.192)^2}{2\\cos^2 40^\\circ(8.350)}} = 16.20\\text{ m/s}$$\n- At $C$ ($s = 17\\text{ m}$): $x_C = 21.926\\text{ m}$, $y_C = 9.251\\text{ m}$, $x_C\\tan 40^\\circ - y_C = 9.147\\text{ m}$:\n  $$v_{0C} = \\sqrt{\\frac{9.81(21.926)^2}{2\\cos^2 40^\\circ(9.147)}} = 20.96 \\approx 21.0\\text{ m/s}$$\nThus $16.20\\text{ m/s} < v_0 < 21.0\\text{ m/s}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.106.*",
       "difficulty": "hard",
       "tags": [
-        "normal-tangential"
+        "projectile-motion",
+        "inclined-target",
+        "curvilinear-motion"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$1.34\\,\\text{m/s}^2$",
+          "text": "$14.85\\text{ m/s} < v_0 < 19.20\\text{ m/s}$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$0.471\\,\\text{m/s}^2$",
+          "text": "$16.20\\text{ m/s} < v_0 < 23.4\\text{ m/s}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$1.42\\,\\text{m/s}^2$",
+          "text": "$16.20\\text{ m/s} < v_0 < 21.0\\text{ m/s}$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$2.13\\,\\text{m/s}^2$",
+          "text": "$17.45\\text{ m/s} < v_0 < 22.8\\text{ m/s}$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-106.png"
     },
     {
-      "key": "hibbeler-f12-34",
+      "key": "beer-11-129",
       "type": "mcq",
-      "prompt": "The platform is rotating about the vertical axis such that at any instant its angular position is $\\theta = (4t^{3/2})\\,\\text{rad}$, where $t$ is in seconds. A ball rolls outward along the radial groove so that its position is $r = (0.1t^3)\\,\\text{m}$, where $t$ is in seconds. Determine the magnitudes of the velocity and acceleration of the ball when $t = 1.5\\,\\text{s}$.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-34.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–34",
-      "solution": "At $t = 1.5\\,\\text{s}$: $r = 0.3375\\,\\text{m}$, $\\dot{r} = 0.3t^2 = 0.675\\,\\text{m/s}$, $\\ddot{r} = 0.6t = 0.900\\,\\text{m/s}^2$; $\\dot{\\theta} = 6t^{1/2} = 7.348\\,\\text{rad/s}$, $\\ddot{\\theta} = 3t^{-1/2} = 2.449\\,\\text{rad/s}^2$.\n$$v_r = 0.675,\\quad v_\\theta = r\\dot{\\theta} = 2.480 \\Rightarrow v = 2.57\\,\\text{m/s}$$\n$$a_r = \\ddot{r} - r\\dot{\\theta}^2 = -17.33,\\quad a_\\theta = r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta} = 10.75 \\Rightarrow a = 20.4\\,\\text{m/s}^2$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–34.*",
+      "prompt": "During a rainstorm, the paths of the raindrops appear to form an angle of $30^\\circ$ with the vertical and to be directed to the left when observed from a side window of a train moving to the right at $15\\text{ km/h}$. A short time later, after the speed of the train has increased to $24\\text{ km/h}$, the angle between the vertical and the apparent paths of the drops is $45^\\circ$ (still directed to the left). If the train were stopped, with what velocity (magnitude in $\\text{m/s}$ and direction relative to the horizontal) would the drops be observed to fall?",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.129",
+      "solution": "Let the true rain velocity be $\\mathbf{v}_R = v_{Rx}\\mathbf{i} - v_{Ry}\\mathbf{j}$ ($v_{Ry} > 0$, train moving in $+x$).\nRelative to a train at speed $v_T$, $\\mathbf{v}_{R/T} = (v_{Rx} - v_T)\\mathbf{i} - v_{Ry}\\mathbf{j}$. Because the drops appear directed to the left at angle $\\phi$ from the vertical:\n$$\\tan\\phi = \\frac{v_T - v_{Rx}}{v_{Ry}}$$\nFor the two observations:\n$$15 - v_{Rx} = v_{Ry}\\tan 30^\\circ, \\qquad 24 - v_{Rx} = v_{Ry}\\tan 45^\\circ$$\nSubtracting the first equation from the second:\n$$9 = v_{Ry}(1 - \\tan 30^\\circ) \\implies v_{Ry} = \\frac{9}{1 - 0.57735} = 21.294\\text{ km/h}$$\n$$v_{Rx} = 24 - 21.294 = +2.706\\text{ km/h}\\quad (\\text{to the right})$$\nTrue rain speed and angle below the $+x$ horizontal:\n$$v_R = \\frac{\\sqrt{2.706^2 + 21.294^2}}{3.6} = \\frac{21.465}{3.6} = 5.96\\text{ m/s}, \\quad \\theta = \\tan^{-1}\\!\\left(\\frac{21.294}{2.706}\\right) = 82.8^\\circ\\; (\\searrow)$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.129.*",
       "difficulty": "hard",
       "tags": [
-        "cylindrical-components"
+        "relative-motion",
+        "curvilinear-motion",
+        "2d-vectors"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v = 2.48\\,\\text{m/s}$, $a = 17.3\\,\\text{m/s}^2$",
+          "text": "$5.96\\text{ m/s} \\swarrow 82.8^\\circ$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$v = 2.57\\,\\text{m/s}$, $a = 20.4\\,\\text{m/s}^2$",
-          "correct": true
+          "text": "$5.96\\text{ m/s} \\searrow 7.24^\\circ$",
+          "correct": false
         },
         {
           "label": "C",
-          "text": "$v = 2.57\\,\\text{m/s}$, $a = 10.7\\,\\text{m/s}^2$",
+          "text": "$8.62\\text{ m/s} \\searrow 72.4^\\circ$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$v = 0.675\\,\\text{m/s}$, $a = 0.900\\,\\text{m/s}^2$",
-          "correct": false
+          "text": "$5.96\\text{ m/s} \\searrow 82.8^\\circ$",
+          "correct": true
         }
       ]
     },
     {
-      "key": "hibbeler-f12-39",
+      "key": "beer-11-141",
       "type": "mcq",
-      "prompt": "Determine the velocity of block $D$ if end $A$ of the rope is pulled down with a speed of $v_A = 3\\,\\text{m/s}$.",
-      "image": "/diagrams/get-207/kinematics-of-a-particle-hibbeler-f12-39.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–39",
-      "solution": "Three rope segments support the pulley at $D$, so the rope length is $l_T = 3s_D + s_A$. Differentiating:\n$$0 = 3v_D + v_A = 3v_D + 3 \\Rightarrow v_D = -1\\,\\text{m/s}$$\nThe negative sign means $D$ moves up at $1\\,\\text{m/s}$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F12–39.*",
-      "difficulty": "easy",
+      "prompt": "Race car $A$ is traveling to the left at $240\\text{ km/h}$ on a straight portion of track while increasing its speed at $10\\text{ m/s}^2$. Race car $B$ is traveling counterclockwise at $200\\text{ km/h}$ along a circular portion of radius $300\\text{ m}$ at $\\theta = 50^\\circ$ past the top of the curve while decreasing its speed at $6\\text{ m/s}^2$. For the position shown, determine (a) the velocity of $B$ relative to $A$ and (b) the acceleration of $B$ relative to $A$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.141",
+      "solution": "At $50^\\circ$ counterclockwise from the vertical top of the curve, the unit tangent in $B$'s direction of motion is $\\mathbf{e}_t = (-\\cos 50^\\circ)\\mathbf{i} + (-\\sin 50^\\circ)\\mathbf{j}$, and the inward normal is $\\mathbf{e}_n = (\\sin 50^\\circ)\\mathbf{i} + (-\\cos 50^\\circ)\\mathbf{j}$.\n(a) Relative velocity $\\mathbf{v}_{B/A} = \\mathbf{v}_B - \\mathbf{v}_A$ (in $\\text{km/h}$):\n$$\\mathbf{v}_A = -240\\mathbf{i}, \\qquad \\mathbf{v}_B = 200(-\\cos 50^\\circ\\mathbf{i} - \\sin 50^\\circ\\mathbf{j}) = -128.56\\mathbf{i} - 153.21\\mathbf{j}$$\n$$\\mathbf{v}_{B/A} = (-128.56 + 240)\\mathbf{i} - 153.21\\mathbf{j} = 111.44\\mathbf{i} - 153.21\\mathbf{j}\\text{ km/h}$$\n$$v_{B/A} = \\sqrt{111.44^2 + 153.21^2} = 189.5\\text{ km/h}, \\quad \\theta_v = \\tan^{-1}\\!\\left(\\frac{153.21}{111.44}\\right) = 54.0^\\circ\\;(\\searrow)$$\n(b) Convert $v_B = 200/3.6 = 55.56\\text{ m/s}$, so $a_{nB} = v_B^2/300 = 10.288\\text{ m/s}^2$, while $a_{tB} = -6\\text{ m/s}^2$ (decelerating) and $\\mathbf{a}_A = -10\\mathbf{i}\\text{ m/s}^2$:\n$$\\mathbf{a}_B = (-6)\\mathbf{e}_t + (10.288)\\mathbf{e}_n = (6\\cos 50^\\circ + 10.288\\sin 50^\\circ)\\mathbf{i} + (6\\sin 50^\\circ - 10.288\\cos 50^\\circ)\\mathbf{j} = 11.738\\mathbf{i} - 2.017\\mathbf{j}\\text{ m/s}^2$$\n$$\\mathbf{a}_{B/A} = \\mathbf{a}_B - \\mathbf{a}_A = 21.738\\mathbf{i} - 2.017\\mathbf{j}\\text{ m/s}^2 \\implies a_{B/A} = 21.8\\text{ m/s}^2 \\searrow 5.3^\\circ$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.141.*",
+      "difficulty": "hard",
       "tags": [
-        "dependent-motion"
+        "normal-tangential",
+        "relative-motion",
+        "curvilinear-motion"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v_D = 1.5\\,\\text{m/s}$ upward",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$v_D = 1\\,\\text{m/s}$ upward",
+          "text": "(a) $189.5\\text{ km/h} \\searrow 54.0^\\circ$, (b) $21.8\\text{ m/s}^2 \\searrow 5.3^\\circ$",
           "correct": true
         },
         {
+          "label": "B",
+          "text": "(a) $189.5\\text{ km/h} \\swarrow 54.0^\\circ$, (b) $21.8\\text{ m/s}^2 \\searrow 5.3^\\circ$",
+          "correct": false
+        },
+        {
           "label": "C",
-          "text": "$v_D = 3\\,\\text{m/s}$ upward",
+          "text": "(a) $189.5\\text{ km/h} \\searrow 54.0^\\circ$, (b) $14.3\\text{ m/s}^2 \\searrow 43.2^\\circ$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$v_D = 1\\,\\text{m/s}$ downward",
+          "text": "(a) $399\\text{ km/h} \\swarrow 22.6^\\circ$, (b) $21.8\\text{ m/s}^2 \\searrow 5.3^\\circ$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-141.png"
+    },
+    {
+      "key": "beer-11-165",
+      "type": "mcq",
+      "prompt": "As rod $OA$ rotates at a constant angular rate $\\theta = kt$, pin $P$ moves along the parabola $BCD$ defined by $r = \\dfrac{2b}{1 + \\cos\\theta}$. Determine the velocity $\\mathbf{v}$ and acceleration $\\mathbf{a}$ of pin $P$ in polar components ($\\mathbf{e}_r, \\mathbf{e}_\\theta$) at (a) $\\theta = 0$ and (b) $\\theta = 90^\\circ$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.165",
+      "solution": "With $\\dot\\theta = k$ and $\\ddot\\theta = 0$, differentiate $r = 2b(1 + \\cos\\theta)^{-1}$ twice:\n$$\\dot{r} = \\frac{2bk\\sin\\theta}{(1 + \\cos\\theta)^2}$$\n$$\\ddot{r} = 2bk^2\\frac{\\cos\\theta(1 + \\cos\\theta) + 2\\sin^2\\theta}{(1 + \\cos\\theta)^3} = 2bk^2\\frac{(2 - \\cos\\theta)(1 + \\cos\\theta)}{(1 + \\cos\\theta)^3} = \\frac{2bk^2(2 - \\cos\\theta)}{(1 + \\cos\\theta)^2}$$\n(a) At $\\theta = 0$: $r = b$, $\\dot{r} = 0$, $\\ddot{r} = \\frac{1}{2}bk^2$:\n$$\\mathbf{v} = \\dot{r}\\mathbf{e}_r + r\\dot\\theta\\mathbf{e}_\\theta = bk\\mathbf{e}_\\theta$$\n$$\\mathbf{a} = (\\ddot{r} - r\\dot\\theta^2)\\mathbf{e}_r + (r\\ddot\\theta + 2\\dot{r}\\dot\\theta)\\mathbf{e}_\\theta = \\left(\\frac{1}{2}bk^2 - bk^2\\right)\\mathbf{e}_r = -\\frac{bk^2}{2}\\mathbf{e}_r$$\n(b) At $\\theta = 90^\\circ$: $r = 2b$, $\\dot{r} = 2bk$, $\\ddot{r} = 4bk^2$:\n$$\\mathbf{v} = 2bk\\mathbf{e}_r + 2bk\\mathbf{e}_\\theta$$\n$$\\mathbf{a} = (4bk^2 - 2bk^2)\\mathbf{e}_r + (0 + 2(2bk)k)\\mathbf{e}_\\theta = 2bk^2\\mathbf{e}_r + 4bk^2\\mathbf{e}_\\theta$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.165.*",
+      "difficulty": "hard",
+      "tags": [
+        "polar-coordinates",
+        "radial-transverse",
+        "curvilinear-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $\\mathbf{v} = bk\\mathbf{e}_\\theta,\\; \\mathbf{a} = -bk^2\\mathbf{e}_r$; (b) $\\mathbf{v} = 2bk\\mathbf{e}_r + 2bk\\mathbf{e}_\\theta,\\; \\mathbf{a} = 2bk^2\\mathbf{e}_r + 4bk^2\\mathbf{e}_\\theta$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $\\mathbf{v} = bk\\mathbf{e}_\\theta,\\; \\mathbf{a} = -\\frac{1}{2}bk^2\\mathbf{e}_r$; (b) $\\mathbf{v} = 2bk\\mathbf{e}_r + 2bk\\mathbf{e}_\\theta,\\; \\mathbf{a} = 2bk^2\\mathbf{e}_r + 4bk^2\\mathbf{e}_\\theta$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $\\mathbf{v} = bk\\mathbf{e}_\\theta,\\; \\mathbf{a} = -\\frac{1}{2}bk^2\\mathbf{e}_r$; (b) $\\mathbf{v} = 2bk\\mathbf{e}_r + 2bk\\mathbf{e}_\\theta,\\; \\mathbf{a} = 4bk^2\\mathbf{e}_r + 2bk^2\\mathbf{e}_\\theta$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $\\mathbf{v} = 2bk\\mathbf{e}_\\theta,\\; \\mathbf{a} = -\\frac{1}{2}bk^2\\mathbf{e}_r$; (b) $\\mathbf{v} = bk\\mathbf{e}_r + 2bk\\mathbf{e}_\\theta,\\; \\mathbf{a} = 2bk^2\\mathbf{e}_r + 4bk^2\\mathbf{e}_\\theta$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-165.png"
+    },
+    {
+      "key": "beer-11-169",
+      "type": "mcq",
+      "prompt": "At the bottom of a loop in the vertical plane, an airplane has a horizontal velocity of $315\\text{ mi/h}$ to the right and is speeding up at a rate of $10\\text{ ft/s}^2$. The radius of curvature of the loop is $1\\text{ mi}$ ($5280\\text{ ft}$). The plane is tracked by radar at $O$, located $2400\\text{ ft}$ horizontally behind and $1800\\text{ ft}$ below the plane. Determine the recorded values of $\\dot{r}$, $\\ddot{r}$, $\\dot{\\theta}$, and $\\ddot{\\theta}$ at this instant.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.169",
+      "solution": "Convert speed: $v = 315\\times\\frac{5280}{3600} = 462\\text{ ft/s}$ horizontally right.\nRadar geometry: $r = \\sqrt{2400^2 + 1800^2} = 3000\\text{ ft}$, with $\\cos\\theta = 0.8$ and $\\sin\\theta = 0.6$.\nResolve $\\mathbf{v} = 462\\mathbf{i}$ into $(\\mathbf{e}_r, \\mathbf{e}_\\theta)$:\n$$\\dot{r} = v\\cos\\theta = 462(0.8) = 369.6 \\approx 370\\text{ ft/s}$$\n$$r\\dot\\theta = -v\\sin\\theta = -462(0.6) = -277.2\\text{ ft/s} \\implies \\dot\\theta = \\frac{-277.2}{3000} = -0.0924\\text{ rad/s}$$\nAt the bottom of the loop, $a_x = a_t = 10\\text{ ft/s}^2$ and $a_y = a_n = \\frac{462^2}{5280} = 40.425\\text{ ft/s}^2$ upward. Project $\\mathbf{a}$ onto $(\\mathbf{e}_r, \\mathbf{e}_\\theta)$:\n$$a_r = 10(0.8) + 40.425(0.6) = 32.255\\text{ ft/s}^2$$\n$$a_\\theta = -10(0.6) + 40.425(0.8) = 26.340\\text{ ft/s}^2$$\nSolve the polar acceleration equations:\n$$\\ddot{r} = a_r + r\\dot\\theta^2 = 32.255 + 3000(-0.0924)^2 = 32.255 + 25.613 = 57.9\\text{ ft/s}^2$$\n$$\\ddot\\theta = \\frac{a_\\theta - 2\\dot{r}\\dot\\theta}{r} = \\frac{26.340 - 2(369.6)(-0.0924)}{3000} = \\frac{94.64}{3000} = 0.0315\\text{ rad/s}^2$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.169.*",
+      "difficulty": "hard",
+      "tags": [
+        "polar-coordinates",
+        "normal-tangential",
+        "radar-tracking"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\dot{r} = 370\\text{ ft/s},\\; \\ddot{r} = 32.3\\text{ ft/s}^2,\\; \\dot{\\theta} = -0.0924\\text{ rad/s},\\; \\ddot{\\theta} = 0.0315\\text{ rad/s}^2$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$\\dot{r} = 370\\text{ ft/s},\\; \\ddot{r} = 57.9\\text{ ft/s}^2,\\; \\dot{\\theta} = +0.0924\\text{ rad/s},\\; \\ddot{\\theta} = -0.0141\\text{ rad/s}^2$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$\\dot{r} = 370\\text{ ft/s},\\; \\ddot{r} = 57.9\\text{ ft/s}^2,\\; \\dot{\\theta} = -0.0924\\text{ rad/s},\\; \\ddot{\\theta} = 0.0315\\text{ rad/s}^2$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "$\\dot{r} = 277\\text{ ft/s},\\; \\ddot{r} = 57.9\\text{ ft/s}^2,\\; \\dot{\\theta} = -0.1232\\text{ rad/s},\\; \\ddot{\\theta} = 0.0315\\text{ rad/s}^2$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-169.png"
+    },
+    {
+      "key": "beer-11-185",
+      "type": "mcq",
+      "prompt": "Commuter train $A$ moves to the left at a constant $66\\text{ km/h}$ along a horizontal track, while commuter train $B$ moves up and to the right at $25^\\circ$ above the horizontal at a constant $48\\text{ km/h}$. Knowing that $B$ reaches the crossing $10\\text{ min}$ after $A$ passed through the same crossing, determine (a) the relative velocity of $B$ with respect to $A$ and (b) the distance between the fronts of the two engines $3\\text{ min}$ after $A$ passed through the crossing.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.185",
+      "solution": "(a) Express both velocities in Cartesian components:\n$$\\mathbf{v}_A = -66\\mathbf{i}\\text{ km/h}, \\qquad \\mathbf{v}_B = 48\\cos 25^\\circ\\mathbf{i} + 48\\sin 25^\\circ\\mathbf{j} = 43.50\\mathbf{i} + 20.29\\mathbf{j}\\text{ km/h}$$\n$$\\mathbf{v}_{B/A} = \\mathbf{v}_B - \\mathbf{v}_A = 109.50\\mathbf{i} + 20.29\\mathbf{j}\\text{ km/h}$$\n$$v_{B/A} = \\sqrt{109.50^2 + 20.29^2} = 111.4\\text{ km/h}, \\quad \\theta = \\tan^{-1}\\!\\left(\\frac{20.29}{109.50}\\right) = 10.50^\\circ\\;(\\nearrow)$$\n(b) At $t = 3\\text{ min}$ ($0.05\\text{ h}$) after $A$ passes the crossing (origin), $B$ is still $7\\text{ min}$ ($\\frac{7}{60}\\text{ h}$) *before* reaching the crossing:\n$$\\mathbf{r}_A = -66\\left(\\frac{3}{60}\\right)\\mathbf{i} = -3.300\\mathbf{i}\\text{ km}$$\n$$\\mathbf{r}_B = -48\\left(\\frac{7}{60}\\right)(\\cos 25^\\circ\\mathbf{i} + \\sin 25^\\circ\\mathbf{j}) = -5.075\\mathbf{i} - 2.367\\mathbf{j}\\text{ km}$$\n$$d = |\\mathbf{r}_B - \\mathbf{r}_A| = \\sqrt{(-1.775)^2 + (-2.367)^2} = 2.96\\text{ km}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.185.*",
+      "difficulty": "hard",
+      "tags": [
+        "relative-motion",
+        "review-problem",
+        "2d-vectors"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $30.0\\text{ km/h} \\nearrow 42.1^\\circ$, (b) $2.96\\text{ km}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $111.4\\text{ km/h} \\nearrow 10.50^\\circ$, (b) $5.57\\text{ km}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $111.4\\text{ km/h} \\nwarrow 10.50^\\circ$, (b) $2.96\\text{ km}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $111.4\\text{ km/h} \\nearrow 10.50^\\circ$, (b) $2.96\\text{ km}$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-185.png"
+    },
+    {
+      "key": "beer-11-187",
+      "type": "mcq",
+      "prompt": "Collar $A$ starts from rest at $t = 0$ and moves downward with a constant acceleration of $7\\text{ in./s}^2$. Collar $B$ moves upward with a constant acceleration, and its initial velocity is $8\\text{ in./s}$ upward. Knowing that collar $B$ moves through $20\\text{ in.}$ upward between $t = 0$ and $t = 2\\text{ s}$, determine (a) the accelerations of collar $B$ and block $C$, (b) the time at which the velocity of block $C$ is zero, and (c) the distance through which block $C$ has moved at that time.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.187",
+      "solution": "Measure $y_A, y_B, y_C$ positive downward from the top fixed pulley (floor at $H$).\n(a) For collar $B$ moving upward: $20 = 8(2) + \\tfrac{1}{2}a_{B,\\text{up}}(2)^2 \\implies a_B = 2.00\\text{ in./s}^2\\uparrow$ ($a_B = -2\\text{ in./s}^2$, $v_{B0} = -8\\text{ in./s}$).\nTracing the single cable from the floor anchor over pulley $A$, under the left pulley of $C$, over the top fixed pulley, under the right pulley of $C$, and up to the bottom of $B$:\n$$(H - y_A) + (y_C - y_A) + y_C + y_C + (y_C - y_B) = \\text{const} \\implies 4y_C - 2y_A - y_B = \\text{const}$$\nDifferentiating:\n$$4a_C = 2a_A + a_B = 2(7) + (-2) = 12 \\implies a_C = +3.00\\text{ in./s}^2 = 3.00\\text{ in./s}^2\\downarrow$$\n$$4v_{C0} = 2v_{A0} + v_{B0} = 0 + (-8) = -8 \\implies v_{C0} = -2.00\\text{ in./s}\\; (2.00\\text{ in./s}\\uparrow)$$\n(b) Setting $v_C = v_{C0} + a_C t = 0$: $-2 + 3t = 0 \\implies t = \\tfrac{2}{3} = 0.667\\text{ s}$.\n(c) Displacement of $C$ at $t = \\tfrac{2}{3}\\text{ s}$:\n$$\\Delta y_C = v_{C0}t + \\frac{1}{2}a_C t^2 = -2\\left(\\frac{2}{3}\\right) + \\frac{1}{2}(3)\\left(\\frac{2}{3}\\right)^2 = -\\frac{2}{3} = -0.667\\text{ in.} = 0.667\\text{ in.}\\uparrow$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.187.*",
+      "difficulty": "hard",
+      "tags": [
+        "dependent-motion",
+        "pulley-systems",
+        "review-problem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $a_B = 2.00\\text{ in./s}^2\\uparrow,\\; a_C = 3.00\\text{ in./s}^2\\downarrow$; (b) $t = 0.667\\text{ s}$; (c) $0.667\\text{ in.}\\uparrow$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $a_B = 2.00\\text{ in./s}^2\\uparrow,\\; a_C = 4.00\\text{ in./s}^2\\downarrow$; (b) $t = 0.500\\text{ s}$; (c) $0.500\\text{ in.}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $a_B = 1.00\\text{ in./s}^2\\uparrow,\\; a_C = 3.25\\text{ in./s}^2\\downarrow$; (b) $t = 0.615\\text{ s}$; (c) $0.615\\text{ in.}\\uparrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $a_B = 2.00\\text{ in./s}^2\\uparrow,\\; a_C = 3.00\\text{ in./s}^2\\downarrow$; (b) $t = 0.667\\text{ s}$; (c) $1.333\\text{ in.}\\uparrow$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-187.png"
+    },
+    {
+      "key": "beer-11-190",
+      "type": "mcq",
+      "prompt": "A motorist traveling along a straight portion of a highway decreases the speed of his automobile at a constant rate before exiting onto a circular exit ramp of radius $560\\text{ ft}$. He continues to decelerate at the same constant rate so that $10\\text{ s}$ after entering the ramp, his speed has decreased to $20\\text{ mi/h}$, which he then maintains. Knowing that at this constant speed on the ramp the total acceleration is one-quarter of its value prior to entering the ramp, determine the maximum value of the total acceleration of the automobile.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.190",
+      "solution": "Convert the maintained speed: $v_f = 20\\text{ mi/h} = 20\\times\\frac{5280}{3600} = 29.333\\text{ ft/s}$.\nAt constant speed on the ramp ($\\rho = 560\\text{ ft}$), $a_t = 0$, so the total acceleration is purely normal:\n$$a_{\\text{const}} = \\frac{v_f^2}{\\rho} = \\frac{(29.333)^2}{560} = 1.5365\\text{ ft/s}^2$$\nPrior to entering the ramp (straight highway, $a_n = 0$), the total acceleration equals $|a_t|$. Since $a_{\\text{const}} = \\frac{1}{4}|a_t|$:\n$$|a_t| = 4(1.5365) = 6.146\\text{ ft/s}^2$$\nDuring the $10\\text{ s}$ deceleration on the ramp, the speed drops from $v_0$ (at ramp entry) to $v_f$:\n$$v_0 = v_f + |a_t|t = 29.333 + 6.146(10) = 90.79\\text{ ft/s}$$\nThe maximum total acceleration occurs immediately after entering the ramp, where both $a_t$ and the largest $a_n = v_0^2/\\rho$ act simultaneously:\n$$a_{n,\\max} = \\frac{(90.79)^2}{560} = 14.720\\text{ ft/s}^2$$\n$$a_{\\max} = \\sqrt{a_t^2 + a_{n,\\max}^2} = \\sqrt{(6.146)^2 + (14.720)^2} = 15.95\\text{ ft/s}^2$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 11.190.*",
+      "difficulty": "hard",
+      "tags": [
+        "normal-tangential",
+        "curvilinear-motion",
+        "review-problem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$14.72\\text{ ft/s}^2$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$15.95\\text{ ft/s}^2$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$6.15\\text{ ft/s}^2$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$18.42\\text{ ft/s}^2$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinematics-of-a-particle-beer-p11-190.png"
     }
   ]
 }

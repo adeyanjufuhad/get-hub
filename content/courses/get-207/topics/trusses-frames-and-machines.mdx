@@ -4,6 +4,7 @@ order: 4
 topicId: "22222222-2222-4222-8222-222222270006"
 courseCode: "GET 207"
 courseSlug: "get-207"
+textbookRef: "Beer & Johnston 10e · Ch. 6, §6.1–6.12"
 ccmasRef: "Analysis of plane trusses (joints and sections), frames and machines"
 outcomes:
   - "Identify simple, compound, overrigid and nonrigid trusses using $m = 2n - 3$ and $m + r = 2n$, and classify a truss as completely, partially or improperly constrained"
@@ -30,7 +31,7 @@ Throughout the chapter, one principle does most of the work: **Newton's third la
 
 ### 6.1 Introduction
 
-Look at the crane of the diagram It carries a load $W$ and consists of three beams $AD$, $CF$ and $BE$ connected by frictionless pins. It is supported by a pin at $A$ and by a cable $DG$. The free-body diagram of the *whole* crane) shows only the external forces: the weight $W$, the reaction components $A_x$ and $A_y$, and the cable tension $\mathbf{T}$ at $D$. The forces holding the beams together do not appear. They only show up when the crane is **dismembered** and a free-body diagram is drawn for each part).
+Look at the crane shown below. It carries a load $W$ and consists of three beams $AD$, $CF$ and $BE$ connected by frictionless pins. It is supported by a pin at $A$ and by a cable $DG$. The free-body diagram of the *whole* crane shows only the external forces: the weight $W$, the reaction components $A_x$ and $A_y$, and the cable tension $\mathbf{T}$ at $D$. The forces holding the beams together do not appear. They only show up when the crane is **dismembered** and a free-body diagram is drawn for each part.
 
 <DiagramFigure
   src="/diagrams/get-207/trusses-frames-and-machines-fig-6-1.png"
@@ -41,7 +42,7 @@ Look at the crane of the diagram It carries a load $W$ and consists of three bea
 
 The force exerted at a connection by member 1 on member 2 is **equal and opposite** to the force exerted at the same point by member 2 on member 1. The two forces have the **same magnitude**, the **same line of action**, and **opposite sense**.
 
-in the diagram: the force exerted at $B$ by $BE$ on $AD$ is equal and opposite to the force exerted at $B$ by $AD$ on $BE$. Likewise the forces at $E$ between $BE$ and $CF$ are equal and opposite, and so are the components at $C$ between $CF$ and $AD$.
+In the dismembered crane above: the force exerted at $B$ by $BE$ on $AD$ is equal and opposite to the force exerted at $B$ by $AD$ on $BE$. Likewise the forces at $E$ between $BE$ and $CF$ are equal and opposite, and so are the components at $C$ between $CF$ and $AD$.
 
 </RuleBox>
 
@@ -59,15 +60,15 @@ in the diagram: the force exerted at $B$ by $BE$ on $AD$ is equal and opposite t
 
 ### 6.2 Definition of a Truss
 
-A truss consists of **straight members connected at joints**. Members are connected **at their extremities only**, so no member is continuous through a joint. in the diagram, for example, there is no member $AB$. There are instead two distinct members, $AD$ and $DB$. Most real structures are made of several trusses joined into a space framework. Each truss is designed to carry the loads acting in its own plane, so it can be treated as a two-dimensional structure.
+A truss consists of **straight members connected at joints**. Members are connected **at their extremities only**, so no member is continuous through a joint. In a bridge truss, for example, there is no continuous member $AB$ passing through $D$; there are instead two distinct members, $AD$ and $DB$. Most real structures are made of several trusses joined into a space framework. Each truss is designed to carry the loads acting in its own plane, so it can be treated as a two-dimensional structure.
 
 <RuleBox kind="definition" title="Idealizing Assumptions for Truss Analysis">
 
-1. **Loads applied at joints only.** Truss members are slender and can carry little lateral load. A load applied between joints, or a distributed load such as bridge traffic, is carried to the joints by a floor system of **stringers and floor beams**).
+1. **Loads applied at joints only.** Truss members are slender and can carry little lateral load. A load applied between joints, or a distributed load such as bridge traffic, is carried to the joints by a floor system of **stringers and floor beams**.
 2. **Member weights at the joints.** Half of the weight of each member is applied to each of the two joints it connects.
 3. **Pinned joints.** Real joints are welded, bolted or riveted, but the members are assumed to be **pinned together**. The forces at each end of a member therefore reduce to a **single force and no couple**.
 
-Consequently each member is a **two-force member**, and the entire truss may be treated as a **group of pins and two-force members**).
+Consequently each member is a **two-force member**, and the entire truss may be treated as a **group of pins and two-force members**.
 
 </RuleBox>
 
@@ -78,7 +79,7 @@ Consequently each member is a **two-force member**, and the entire truss may be 
 
 </RuleBox>
 
-The common bridge and roof trusses are shown in the diagram: Pratt, Howe and Fink roof trusses; Pratt, Howe, Warren, Baltimore and K-truss bridge trusses; and other types (stadium, cantilever, bascule).
+Common bridge and roof trusses are shown below: Pratt, Howe and Fink roof trusses; Pratt, Howe, Warren, Baltimore and K-truss bridge trusses; and other types (stadium, cantilever, bascule).
 
 <DiagramFigure
   src="/diagrams/get-207/trusses-frames-and-machines-fig-6-5.png"
@@ -89,7 +90,7 @@ The common bridge and roof trusses are shown in the diagram: Pratt, Howe and Fin
 
 ### 6.3 Simple Trusses
 
-The four-member truss of the diagram, pinned at $A$, $B$, $C$, $D$, **collapses** under a load at $B$. The three-member truss of the diagram deforms only slightly: its only possible deformation is small changes in member lengths. Such a truss is called **rigid**, which here means that it *will not collapse*.
+The four-member truss in (a), pinned at $A$, $B$, $C$, $D$, **collapses** under a load at $B$. The three-member truss in (b) deforms only slightly: its only possible deformation is small changes in member lengths. Such a truss is called **rigid**, which here means that it *will not collapse*.
 
 <DiagramFigure
   src="/diagrams/get-207/trusses-frames-and-machines-fig-6-6.png"
@@ -100,8 +101,8 @@ The four-member truss of the diagram, pinned at $A$, $B$, $C$, $D$, **collapses*
 
 Start from the basic triangular truss (three members, three joints, the joints not in a straight line). Then repeatedly **add two new members, attached to two existing joints and connected at one new joint**. The resulting truss is rigid and is called a **simple truss**.
 
-- A simple truss is **not necessarily made only of triangles**is simple).
-- A rigid truss is **not necessarily simple**, even if it appears to be made of triangles. The **Fink** and **Baltimore** trusses of the diagram are *not* simple. All the other trusses of the diagram are simple (for the K truss, start from one of the central triangles).
+- A simple truss is **not necessarily made only of triangles** (for example, a truss built by adding pairs of bars to non-adjacent joints can contain quadrilateral panels and still be simple).
+- A rigid truss is **not necessarily simple**, even if it appears to be made of triangles. The **Fink** and **Baltimore** trusses above are *not* simple. All the other trusses shown are simple (for the K truss, start from one of the central triangles).
 
 </RuleBox>
 
@@ -119,11 +120,11 @@ $$
 
 ### 6.4 Analysis of Trusses by the Method of Joints
 
-A truss is a group of pins and two-force members. When it is dismembered), each member carries two equal and opposite forces along its own axis. By Newton's third law, the member exerts equal and opposite forces on the two pins it connects. The common magnitude of these forces is called the **force in the member**, even though it is strictly a scalar. Since the line of action of every internal force is known, analysing a truss reduces to finding **the force in each member** and deciding **whether it is in tension or compression**.
+A truss is a group of pins and two-force members. When it is dismembered, each member carries two equal and opposite forces along its own axis. By Newton's third law, the member exerts equal and opposite forces on the two pins it connects. The common magnitude of these forces is called the **force in the member**, even though it is strictly a scalar. Since the line of action of every internal force is known, analysing a truss reduces to finding **the force in each member** and deciding **whether it is in tension or compression**.
 
 <DiagramFigure
   src="/diagrams/get-207/trusses-frames-and-machines-fig-6-7.png"
-  caption="(a) Free body of the truss of the diagram; (b) the truss dismembered into pins and two-force members."
+  caption="(a) Free body of the truss; (b) the truss dismembered into pins and two-force members."
 />
 
 <RuleBox kind="theorem" title="Counting Equations for the Method of Joints">
@@ -136,11 +137,11 @@ The three equilibrium equations of the **whole truss** contain no new informatio
 
 </RuleBox>
 
-The procedure for the truss of the diagram runs as follows. Every pin has at least three unknown forces, so first find the reactions from the free body of the whole truss: $\mathbf{R}_A$ is vertical, and $R_A$ and $R_B$ follow. Joint $A$ now has only two unknowns, $F_{AC}$ and $F_{AD}$. These are found from a **force triangle**). $\mathbf{F}_{AC}$ points *toward* joint $A$, so member $AC$ pushes on the pin and is in **compression**. $\mathbf{F}_{AD}$ points *away* from $A$, so $AD$ pulls on the pin and is in **tension**. We then proceed to joint $D$, where only $F_{DC}$ and $F_{DB}$ remain unknown. With more than three forces at a joint it is easier to solve $\sum F_x = 0$, $\sum F_y = 0$ than to draw a polygon. At joint $C$ only $F_{CB}$ is unknown, so the second equation gives a **check**. At joint $B$ everything is known, and the closing of its force triangle is a further check.
+The procedure for the truss above runs as follows. Every pin has at least three unknown forces, so first find the reactions from the free body of the whole truss: $\mathbf{R}_A$ is vertical, and $R_A$ and $R_B$ follow. Joint $A$ now has only two unknowns, $F_{AC}$ and $F_{AD}$. These are found from a **force triangle**. $\mathbf{F}_{AC}$ points *toward* joint $A$, so member $AC$ pushes on the pin and is in **compression**. $\mathbf{F}_{AD}$ points *away* from $A$, so $AD$ pulls on the pin and is in **tension**. We then proceed to joint $D$, where only $F_{DC}$ and $F_{DB}$ remain unknown. With more than three forces at a joint it is easier to solve $\sum F_x = 0$, $\sum F_y = 0$ than to draw a polygon. At joint $C$ only $F_{CB}$ is unknown, so the second equation gives a **check**. At joint $B$ everything is known, and the closing of its force triangle is a further check.
 
 <RuleBox kind="note" title="Maxwell's Diagram">
 
-Draw each joint's force polygon with the forces placed tip to tail **in the order their lines of action are met when moving clockwise around the joint**. The polygons for all the joints can then be fitted into a **single diagram**, Maxwell's diagram), which greatly simplifies graphical truss analysis.
+Draw each joint's force polygon with the forces placed tip to tail **in the order their lines of action are met when moving clockwise around the joint**. The polygons for all the joints can then be fitted into a **single diagram**, Maxwell's diagram, which greatly simplifies graphical truss analysis.
 
 </RuleBox>
 
@@ -162,20 +163,20 @@ Draw each joint's force polygon with the forces placed tip to tail **in the orde
 
 <DiagramFigure
   src="/diagrams/get-207/trusses-frames-and-machines-fig-6-12-6-13.png"
-  caption="standard mechanics Figs. 6.12 and 6.13 — (6.12a) two collinear members plus a load P along the third member; (6.12b) the same joint with P = 0, so AC is a zero-force member; (6.13a) two collinear members; (6.13b) two non-collinear members, both zero-force."
+  caption="Special joint loading conditions (Beer Figs. 6.12 and 6.13) — (6.12a) two collinear members plus a load P along the third member; (6.12b) the same joint with P = 0, so AC is a zero-force member; (6.13a) two collinear members; (6.13b) two non-collinear members, both zero-force."
 />
 
 <RuleBox kind="theorem" title="Special Joint Rules">
 
-1. **Four members on two intersecting straight lines):** the pin carries two pairs of directly opposite forces, so the force polygon is a **parallelogram**. The forces in **opposite members are equal**.
-2. **Three members, two of them collinear, with load $\mathbf{P}$ along the third):** the forces in the two collinear members are **equal**, and the force in the third member **equals $P$**.
-3. **Same joint with no external load ($P = 0$, the diagram):** the third member is a **zero-force member**.
-4. **Two collinear members, no load):** the forces in the two members are **equal**.
-5. **Two non-collinear members, no load):** the pin cannot be in equilibrium unless **both forces are zero**. Both are **zero-force members**.
+1. **Four members on two intersecting straight lines:** the pin carries two pairs of directly opposite forces, so the force polygon is a **parallelogram**. The forces in **opposite members are equal**.
+2. **Three members, two of them collinear, with load $\mathbf{P}$ along the third:** the forces in the two collinear members are **equal**, and the force in the third member **equals $P$**.
+3. **Same joint with no external load ($P = 0$):** the third member is a **zero-force member**.
+4. **Two collinear members, no load:** the forces in the two members are **equal**.
+5. **Two non-collinear members, no load:** the pin cannot be in equilibrium unless **both forces are zero**. Both are **zero-force members**.
 
 </RuleBox>
 
-**Example — Howe truss of the diagram** The members drawn in green are zero-force members.
+**Example — Howe truss shown below:** The members drawn in green are zero-force members.
 
 - Joint $C$ connects three members, two of them collinear, with no load. So $BC$ is zero-force, and $F_{AC} = F_{CE}$.
 - By the same reasoning at joint $K$, $JK$ is zero-force and $F_{IK} = F_{KL}$.
@@ -189,7 +190,7 @@ Draw each joint's force polygon with the forces placed tip to tail **in the orde
 
 <Callout variant="warning" title="Where the rules do NOT apply">
 
-The rules do **not** apply at joints $B$ and $D$ of the diagram It would be wrong to conclude that $F_{DE} = 25\,\text{kN}$ or that $F_{AB} = F_{BD}$. Those forces, and all the others, must come from the usual analysis of joints $A, B, D, E, F, G, H, L$. Until the special conditions are familiar, draw every pin's free-body diagram anyway.
+The rules do **not** apply at joints $B$ and $D$ of the Howe truss above. It would be wrong to conclude that $F_{DE} = 25\,\text{kN}$ or that $F_{AB} = F_{BD}$. Those forces, and all the others, must come from the usual analysis of joints $A, B, D, E, F, G, H, L$. Until the special conditions are familiar, draw every pin's free-body diagram anyway.
 
 Zero-force members are **not useless**. They carry load under other loading conditions, they support the truss's own weight, and they keep the truss in shape.
 
@@ -203,7 +204,7 @@ When straight members are joined at their ends to form a **three-dimensional** c
 
 <RuleBox kind="definition" title="Simple Space Truss">
 
-The most elementary rigid space truss is a **tetrahedron** $ABCD$: six members and four joints, with the four joints *not lying in one plane*). Add **three members at a time** (e.g. $AE$, $BE$, $CE$), attached to three existing joints and connected at one new joint. The result is a **simple space truss**). Since the tetrahedron has 6 members and 4 joints, and each step adds 3 members and 1 joint,
+The most elementary rigid space truss is a **tetrahedron** $ABCD$: six members and four joints, with the four joints *not lying in one plane*. Add **three members at a time** (e.g. $AE$, $BE$, $CE$), attached to three existing joints and connected at one new joint. The result is a **simple space truss**. Since the tetrahedron has 6 members and 4 joints, and each step adds 3 members and 1 joint,
 
 $$
 m = 3n - 6
@@ -229,6 +230,7 @@ $$
 
 <StepRevealExample
   title="Method of Joints"
+  source="Beer & Johnston 10e, Sample Problem 6.1"
   figure="/diagrams/get-207/trusses-frames-and-machines-sp-6-1.png"
   problem="Using the method of joints, determine the force in each member of the truss shown. (Loads: $2000\,\text{lb}$ down at $A$ and $1000\,\text{lb}$ down at $B$; pin support at $C$ and roller at $E$; top chord $A$–$B$–$C$ with $12\text{-ft}$ panels, bottom joints $D$ and $E$ $8\,\text{ft}$ below, $D$ being $6\,\text{ft}$ right of $A$ and $E$ being $6\,\text{ft}$ left of $C$.)"
   steps={[
@@ -248,6 +250,7 @@ $$
 
 <StepRevealExample
   title="Three-Member Truss (worked)"
+  source="Beer & Johnston 10e, Prob. 6.1"
   figure="/diagrams/get-207/trusses-frames-and-machines-p6-1.png"
   problem="Using the method of joints, determine the force in each member of the truss shown. State whether each member is in tension or compression. ($A$ is $3\,\text{m}$ right of the line $BC$ and $4\,\text{m}$ above $B$; $B$ is $3.2\,\text{m}$ above $C$; a $48\text{-kN}$ horizontal force acts to the right at $A$; pin at $B$, roller against the vertical wall at $C$.)"
   steps={[
@@ -261,6 +264,7 @@ $$
 
 <StepRevealExample
   title="Cantilever Truss (worked)"
+  source="Beer & Johnston 10e, Prob. 6.8"
   figure="/diagrams/get-207/trusses-frames-and-machines-p6-8.png"
   problem="Using the method of joints, determine the force in each member of the truss shown. State whether each member is in tension or compression. (Pins at $A$ and $C$ on the wall, $0.9\,\text{m}$ apart vertically; $B$ and $D$ are $1.2\,\text{m}$ from the wall, $E$ is $2.4\,\text{m}$ from the wall at the level of $C$; $6\,\text{kN}$ down at $B$ and $3\,\text{kN}$ down at $E$.)"
   steps={[
@@ -275,6 +279,7 @@ $$
 
 <ExerciseSet
   title="Problems 6.1–6.42 — Method of Joints (selected)"
+  source="Beer & Johnston 10e, Ch. 6"
   items={[
     {
       q: "Using the method of joints, determine the force in each member of the truss shown. State whether each member is in tension or compression.",
@@ -340,6 +345,7 @@ A section may cut **more than three members** if an equation can be written that
 
 <StepRevealExample
   title="Forces in EF and GI"
+  source="Beer & Johnston 10e, Sample Problem 6.2"
   figure="/diagrams/get-207/trusses-frames-and-machines-sp-6-2.png"
   problem="Determine the force in members $EF$ and $GI$ of the truss shown. (Top chord $A$–$C$–$E$–$G$–$I$–$K$, bottom chord $B$–$D$–$F$–$H$–$J$, depth $10\,\text{ft}$, panels $8\,\text{ft}$; $28\,\text{kips}$ down at $C$ and at $G$; $16\,\text{kips}$ horizontal to the right at $K$; pin at $B$, roller at $J$.)"
   steps={[
@@ -354,6 +360,7 @@ A section may cut **more than three members** if an equation can be written that
 
 <StepRevealExample
   title="Roof Truss: FH, GH and GI"
+  source="Beer & Johnston 10e, Sample Problem 6.3"
   figure="/diagrams/get-207/trusses-frames-and-machines-sp-6-3.png"
   problem="Determine the force in members $FH$, $GH$, and $GI$ of the roof truss shown. (Six panels at $5\,\text{m} = 30\,\text{m}$, height $h = 8\,\text{m}$ at $F$; $1\,\text{kN}$ at each of $B, D, F, H, J$; $5\,\text{kN}$ at each of $C, E, G$; pin at $A$, roller at $L$.)"
   steps={[
@@ -370,6 +377,7 @@ A section may cut **more than three members** if an equation can be written that
 
 <StepRevealExample
   title="Members CD and DF (worked)"
+  source="Beer & Johnston 10e, Prob. 6.43"
   figure="/diagrams/get-207/trusses-frames-and-machines-p6-43.png"
   problem="Determine the force in members $CD$ and $DF$ of the truss shown. (Four panels at $2.4\,\text{m} = 9.6\,\text{m}$, depth $1.8\,\text{m}$; $12\,\text{kN}$ down at $E$ and at $G$; pin at $B$, roller at $J$; diagonals $AD$, $CF$, $FG$, $HI$.)"
   steps={[
@@ -383,6 +391,7 @@ A section may cut **more than three members** if an equation can be written that
 
 <StepRevealExample
   title="Cantilever Roof Truss: CD and DF (worked)"
+  source="Beer & Johnston 10e, Prob. 6.53"
   figure="/diagrams/get-207/trusses-frames-and-machines-p6-53.png"
   problem="Determine the force in members $CD$ and $DF$ of the truss shown. (Top chord $A$–$C$–$E$–$G$–$I$ with $3\text{-m}$ panels; the bottom chord runs straight from $B$, $5\,\text{m}$ below $A$, to $I$; $10\,\text{kN}$ down at each of $C, E, G, I$.)"
   steps={[
@@ -399,7 +408,7 @@ A section may cut **more than three members** if an equation can be written that
 
 ### 6.8 Trusses Made of Several Simple Trusses
 
-Two simple trusses $ABC$ and $DEF$ can be joined into one rigid truss either by **three bars** ($BD$, $BE$, $CE$), or by **one pin and one bar**: joints $B$ and $D$ merged into a single joint $B$, plus bar $CE$, the **Fink truss**). Neither is a simple truss, but both are rigid. This can be checked by comparing the connections with the support systems from rigid-body equilibrium. Trusses made of several simple trusses rigidly connected are called **compound trusses**.
+Two simple trusses $ABC$ and $DEF$ can be joined into one rigid truss either by **three bars** ($BD$, $BE$, $CE$), or by **one pin and one bar**: joints $B$ and $D$ merged into a single joint $B$, plus bar $CE$, the **Fink truss**. Neither is a simple truss, but both are rigid. This can be checked by comparing the connections with the support systems from rigid-body equilibrium. Trusses made of several simple trusses rigidly connected are called **compound trusses**.
 
 <DiagramFigure
   src="/diagrams/get-207/trusses-frames-and-machines-fig-6-17.png"
@@ -410,9 +419,9 @@ Two simple trusses $ABC$ and $DEF$ can be joined into one rigid truss either by 
 
 With $m$ members, $n$ joints and $r$ unknown reaction components:
 
-- A compound truss on a **pin and roller** still satisfies $m = 2n - 3$. It is **statically determinate, rigid and completely constrained**. Its member forces are, however, best found with **sections** (e.g. a section through $BD$, $BE$, $CE$ of the diagram), not by joints, which would need many simultaneous equations.
-- **Four connecting bars**): $m > 2n - 3$. The truss is **overrigid**, one member is **redundant**, and the truss is **statically indeterminate**, since $m + 3 > 2n$.
-- **Joined by a single pin**): $m < 2n - 3$. On a pin and roller the truss is **nonrigid** and collapses. With **two pins** as supports) it becomes rigid, and the unknowns $m + 4 = 2n$.
+- A compound truss on a **pin and roller** still satisfies $m = 2n - 3$. It is **statically determinate, rigid and completely constrained**. Its member forces are, however, best found with **sections** (e.g. a section through $BD$, $BE$, $CE$ above), not by joints, which would need many simultaneous equations.
+- **Four connecting bars:** $m > 2n - 3$. The truss is **overrigid**, one member is **redundant**, and the truss is **statically indeterminate**, since $m + 3 > 2n$.
+- **Joined by a single pin:** $m < 2n - 3$. On a pin and roller the truss is **nonrigid** and collapses. With **two pins** as supports it becomes rigid, and the unknowns satisfy $m + 4 = 2n$.
 - **General condition:** a compound truss is statically determinate, rigid and completely constrained when
 
 $$
@@ -435,6 +444,7 @@ This condition is **necessary but not sufficient** (see above).
 
 <ExerciseSet
   title="Problems 6.43–6.74 — Method of Sections; Constraint (selected)"
+  source="Beer & Johnston 10e, Ch. 6"
   items={[
     {
       q: "Determine the force in members $CD$ and $DF$ of the truss shown.",
@@ -490,7 +500,7 @@ A truss contains only pins and straight two-force members, so every member force
 
 Consider the crane introduced earlier. The free body of the **entire frame** gives the external forces. $\sum M_A = 0$ gives the cable tension $T$, and $\sum F_x = 0$, $\sum F_y = 0$ give $A_x$ and $A_y$.
 
-To find the internal forces, **dismember** the frame):
+To find the internal forces, **dismember** the frame:
 
 1. **Two-force members first.** $BE$ is the only two-force member. Its end forces are directed along $BE$ and labelled $\mathbf{F}_{BE}$ and $-\mathbf{F}_{BE}$. Their sense is assumed, and the sign of $F_{BE}$ later confirms or corrects it.
 2. **Multiforce members next.** By Newton's third law, $BE$ exerts $-\mathbf{F}_{BE}$ on $AD$ at $B$ and $\mathbf{F}_{BE}$ on $CF$ at $E$. At $C$ two multiforce members meet, so neither the direction nor the magnitude is known. Show components $C_x$ (right) and $C_y$ (up) on $AD$, and $-C_x$, $-C_y$ on $CF$.
@@ -512,7 +522,7 @@ To find the internal forces, **dismember** the frame):
 
 ### 6.11 Frames Which Cease to Be Rigid When Detached from Their Supports
 
-Some frames **collapse when detached from their supports** and so cannot be treated as a single rigid body. in the diagram, members $AC$ and $CB$ carry loads $P$ and $Q$ at their midpoints, are pinned to supports at $A$ and $B$, and are joined by a pin at $C$. Detached from its supports, the frame loses its shape. It must be treated as **two distinct rigid parts**, $AC$ and $CB$.
+Some frames **collapse when detached from their supports** and so cannot be treated as a single rigid body. In the two-member frame below, members $AC$ and $CB$ carry loads $P$ and $Q$ at their midpoints, are pinned to supports at $A$ and $B$, and are joined by a pin at $C$. Detached from its supports, the frame loses its shape. It must be treated as **two distinct rigid parts**, $AC$ and $CB$.
 
 <DiagramFigure
   src="/diagrams/get-207/trusses-frames-and-machines-fig-6-21.png"
@@ -522,7 +532,7 @@ Some frames **collapse when detached from their supports** and so cannot be trea
 <RuleBox kind="theorem" title="Counting Unknowns for a Nonrigid Frame">
 
 - Each member ($AC$, $CB$) carries **four** unknown components but gives only **three** equations. Altogether, however, there are **six** different unknowns ($A_x, A_y, B_x, B_y, C_x, C_y$) and **six** independent equations, so the frame is **statically determinate and rigid** (rigid in the sense that it keeps its shape while attached to its supports).
-- The equations of the **whole frame** $ACB$) must also hold, since the internal forces at $C$ cancel. But for a nonrigid structure they are **necessary but not sufficient**: they *cannot* determine all the reactions. You must dismember the frame **even if only the external reactions are wanted**.
+- The equations of the **whole frame** $ACB$ must also hold, since the internal forces at $C$ cancel. But for a nonrigid structure they are **necessary but not sufficient**: they *cannot* determine all the reactions. You must dismember the frame **even if only the external reactions are wanted**.
 
 </RuleBox>
 
@@ -549,6 +559,7 @@ Draw the free body of every component part. Count the unknown reactions and inte
 
 <StepRevealExample
   title="Frame with Link DE"
+  source="Beer & Johnston 10e, Sample Problem 6.4"
   figure="/diagrams/get-207/trusses-frames-and-machines-sp-6-4.png"
   problem="In the frame shown, members $ACE$ and $BCD$ are connected by a pin at $C$ and by the link $DE$. For the loading shown ($480\,\text{N}$ down on $BCD$, $100\,\text{mm}$ right of $C$), determine the force in link $DE$ and the components of the force exerted at $C$ on member $BCD$."
   steps={[
@@ -565,6 +576,7 @@ Draw the free body of every component part. Count the unknown reactions and inte
 
 <StepRevealExample
   title="Components on Each Member"
+  source="Beer & Johnston 10e, Sample Problem 6.5"
   figure="/diagrams/get-207/trusses-frames-and-machines-sp-6-5.png"
   problem="Determine the components of the forces acting on each member of the frame shown. (Members $ABE$ (vertical), $ACF$ (inclined) and $BCD$ (horizontal); $2400\,\text{N}$ down at $D$, $3.6\,\text{m}$ right of $A$; $AB = BE = 2.7\,\text{m}$; $C$ is $2.4\,\text{m}$ right of $B$ and $D$ is $1.2\,\text{m}$ right of $C$; $EF = 4.8\,\text{m}$; pin at $E$, roller at $F$.)"
   steps={[
@@ -580,6 +592,7 @@ Draw the free body of every component part. Count the unknown reactions and inte
 
 <StepRevealExample
   title="Frame That Is Not Rigid Without Its Supports"
+  source="Beer & Johnston 10e, Sample Problem 6.6"
   figure="/diagrams/get-207/trusses-frames-and-machines-sp-6-6.png"
   problem="A $600\text{-lb}$ horizontal force is applied to pin $A$ of the frame shown. Determine the forces acting on the two vertical members of the frame. (Vertical members $ACE$ and $BDF$, $6\,\text{ft}$ apart, pinned to the ground at $E$ and $F$; links $AB$ and $CD$; $A$ is $10\,\text{ft}$ and $C$ is $2.5\,\text{ft}$ above $E$; $B$ and $D$ are $7.5\,\text{ft}$ and $5\,\text{ft}$ above $F$.)"
   steps={[
@@ -598,6 +611,7 @@ Draw the free body of every component part. Count the unknown reactions and inte
 
 <StepRevealExample
   title="Bracket with Link BD (worked)"
+  source="Beer & Johnston 10e, Prob. 6.76"
   figure="/diagrams/get-207/trusses-frames-and-machines-p6-76.png"
   problem="Determine the force in member $BD$ and the components of the reaction at $C$. (Member $ABC$ hangs from pin $C$; $B$ is $450\,\text{mm}$ below $C$; $A$ is $120\,\text{mm}$ below $B$ and $135\,\text{mm}$ left of line $CB$; link $BD$ ($510\,\text{mm}$) runs to pin $D$, $240\,\text{mm}$ right of $C$; $400\,\text{N}$ down at $A$.)"
   steps={[
@@ -623,6 +637,7 @@ Draw the free body of every component part. Count the unknown reactions and inte
 
 <ExerciseSet
   title="Problems 6.75–6.121 — Frames (selected)"
+  source="Beer & Johnston 10e, Ch. 6"
   items={[
     {
       q: "Determine the force in member $BD$ and the components of the reaction at $C$.",
@@ -656,7 +671,7 @@ Draw the free body of every component part. Count the unknown reactions and inte
 
 ### 6.12 Machines
 
-Machines are structures designed to **transmit and modify forces**. Whatever their complexity, their purpose is to turn **input forces** into **output forces**. Take a pair of cutting pliers). Equal and opposite forces $\mathbf{P}$ and $-\mathbf{P}$ on the handles produce equal and opposite forces $\mathbf{Q}$ and $-\mathbf{Q}$ on the wire.
+Machines are structures designed to **transmit and modify forces**. Whatever their complexity, their purpose is to turn **input forces** into **output forces**. Take a pair of cutting pliers. Equal and opposite forces $\mathbf{P}$ and $-\mathbf{P}$ on the handles produce equal and opposite forces $\mathbf{Q}$ and $-\mathbf{Q}$ on the wire.
 
 <DiagramFigure
   src="/diagrams/get-207/trusses-frames-and-machines-fig-6-22.png"
@@ -687,6 +702,7 @@ The same free body gives the internal pin force: $A_x = 0$ and $A_y = P + Q$.
 
 <StepRevealExample
   title="Hydraulic-Lift Table"
+  source="Beer & Johnston 10e, Sample Problem 6.7"
   figure="/diagrams/get-207/trusses-frames-and-machines-sp-6-7.png"
   problem="A hydraulic-lift table is used to raise a $1000\text{-kg}$ crate. It consists of a platform and two identical linkages on which hydraulic cylinders exert equal forces. (Only one linkage and one cylinder are shown.) Members $EDB$ and $CG$ are each of length $2a$, and member $AD$ is pinned to the midpoint of $EDB$. If the crate is placed on the table, so that half of its weight is supported by the system shown, determine the force exerted by each cylinder in raising the crate for $\theta = 60^\circ$, $a = 0.70\,\text{m}$, and $L = 3.20\,\text{m}$. Show that the result obtained is independent of the distance $d$."
   steps={[
@@ -705,6 +721,7 @@ The same free body gives the internal pin force: $A_x = 0$ and $A_y = P + Q$.
 
 <StepRevealExample
   title="Bolt Cutter (worked)"
+  source="Beer & Johnston 10e, Prob. 6.148"
   figure="/diagrams/get-207/trusses-frames-and-machines-p6-148.png"
   problem="In using the bolt cutter shown, a worker applies two $300\text{-N}$ forces to the handles. Determine the magnitude of the forces exerted by the cutter on the bolt. (Bolt at $24\,\text{mm}$ left of the link $AD$; $B$ and $E$ are $96\,\text{mm}$ right of $AD$; pivot $C$ is $12\,\text{mm}$ right of $B$; handle forces act $460\,\text{mm}$ right of $B$.)"
   steps={[
@@ -719,6 +736,7 @@ The same free body gives the internal pin force: $A_x = 0$ and $A_y = P + Q$.
 
 <ExerciseSet
   title="Problems 6.122–6.163 — Machines (selected)"
+  source="Beer & Johnston 10e, Ch. 6"
   items={[
     {
       q: "In using the bolt cutter shown, a worker applies two $300\\text{-N}$ forces to the handles. Determine the magnitude of the forces exerted by the cutter on the bolt.",
@@ -735,6 +753,7 @@ The same free body gives the internal pin force: $A_x = 0$ and $A_y = P + Q$.
 
 <ExerciseSet
   title="Review Problems (selected)"
+  source="Beer & Johnston 10e, Ch. 6 Review Problems"
   items={[
     {
       q: "Using the method of joints, determine the force in each member of the truss shown. State whether each member is in tension or compression.",
@@ -751,11 +770,11 @@ The same free body gives the internal pin force: $A_x = 0$ and $A_y = P + Q$.
 <Callout variant="warning" title="Frequent Mistakes in Trusses, Frames and Machines">
 
 1. **Losing the sign convention.** Assume every unknown member force is **tension** (arrow pointing *away* from the joint or cut). A negative answer then means **compression**. Always report the magnitude **with T or C**, never a bare negative number.
-2. **Using the joint rules where they do not apply.** A member is zero-force only at an **unloaded** joint with three members, two of them collinear, or at an unloaded joint with two non-collinear members. At joints $B$ and $D$ of the diagram the rules do *not* apply.
+2. **Using the joint rules where they do not apply.** A member is zero-force only at an **unloaded** joint with three members, two of them collinear, or at an unloaded joint with two non-collinear members. At loaded joints or joints where non-collinear members carry loads (such as joints $B$ and $D$ of the Howe truss above), the rules do *not* apply.
 3. **Cutting more than three members.** A section normally cuts **three** members with unknown forces. Cut more only when one equation, such as a moment about the intersection of all the others, isolates the desired force (Probs. 6.61–6.64).
 4. **Treating a multiforce member as a two-force member.** A member with a load between its ends, or with three or more connections (e.g. $ACE$ in Sample Prob. 6.6), has forces **not along its axis**. Use two components at each pin.
 5. **Breaking Newton's third law when dismembering.** Forces at a shared pin must be **equal and opposite** on the two members, with the same name. Writing independent unknowns on each side doubles the unknown count.
-6. **Expecting the whole-frame equations to give every reaction.** For a frame that is **not rigid without its supports**, Sample Prob. 6.6), the whole-frame equations are **necessary but not sufficient**. You must dismember it.
+6. **Expecting the whole-frame equations to give every reaction.** For a frame that is **not rigid without its supports** (Sample Prob. 6.6), the whole-frame equations are **necessary but not sufficient**. You must dismember it.
 7. **Forgetting where a loaded pin belongs.** When a load is applied to a pin, or a pin joins three or more members, decide which member owns the pin before writing equations (Sample Prob. 6.6 attaches pin $A$ to $ACE$).
 8. **Trusting $m + r = 2n$ alone.** Equal counts do not guarantee complete constraint. Check for **improper constraint**, e.g. support reactions that are concurrent or parallel.
 
@@ -779,7 +798,7 @@ The same free body gives the internal pin force: $A_x = 0$ and $A_y = P + Q$.
 | Method of sections | $\sum F_x = 0,\ \sum F_y = 0,\ \sum M = 0$ on a portion | cut $\le 3$ unknown members |
 | Two-force member | equal, opposite, collinear end forces along the member | T pulls the pin, C pushes the pin |
 | Multiforce member | two components per pin; Newton's 3rd law between members | frames and machines |
-| Pliers) | $Pa = Qb$; $A_x = 0$, $A_y = P + Q$ | input $P$, output $Q$ |
+| Cutting pliers | $Pa = Qb$; $A_x = 0$, $A_y = P + Q$ | input $P$, output $Q$ |
 | Hydraulic-lift table (SP 6.7) | $F_{DH} = W\dfrac{\cos\theta}{\sin\phi} = W\dfrac{DH}{EH}\cot\theta$ | independent of $d$ |
 
 </RuleBox>

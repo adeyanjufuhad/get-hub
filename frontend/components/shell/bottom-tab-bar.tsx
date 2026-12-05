@@ -38,6 +38,25 @@ export function BottomTabBar({ tabs, activeIndex }: { tabs: BottomTab[]; activeI
   // Once navigation lands, the real active index takes over again.
   useEffect(() => setPending(null), [activeIndex]);
 
+  const hrefKey = tabs.map((t) => t.href).join("|");
+
+  // Warm the tab routes once the phone is idle, so switching tabs feels instant.
+  useEffect(() => {
+    const prefetchAll = () => {
+      for (const href of hrefKey.split("|")) router.prefetch(href);
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(prefetchAll, { timeout: 1500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(prefetchAll, 400);
+    return () => window.clearTimeout(timer);
+  }, [router, hrefKey]);
+
   const shownIndex = pending ?? activeIndex;
   const count = tabs.length;
 

@@ -5,6 +5,7 @@ topicId: "22222222-2222-4222-8222-222222270009"
 courseCode: "GET 207"
 courseSlug: "get-207"
 ccmasRef: "Work, energy and power; impulse and momentum; impact"
+textbookRef: "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers: Statics & Dynamics, 10th ed., Ch. 13 (§13.1–13.15)"
 outcomes:
   - "Compute the work of constant forces, weights, spring forces and gravitational forces, and apply the principle of work and energy $T_1 + U_{1\\to 2} = T_2$ to single particles and connected systems"
   - "Determine power and mechanical efficiency of machines from forces, velocities and work rates"
@@ -23,7 +24,7 @@ Previously, every kinetics problem went through $\mathbf{F} = m\mathbf{a}$: find
 - the **method of work and energy**, which relates **force, mass, velocity and displacement**, and
 - the **method of impulse and momentum**, which relates **force, mass, velocity and time**, and is the only practical tool for **impact**.
 
-Section 13.15 then shows how to choose among $\sum \mathbf{F} = m\mathbf{a}$, work–energy and impulse–momentum, and how to chain them (energy → impact → energy) in a single problem. Section 13.9 (motion under a conservative central force, space mechanics) is outside the scope of these notes and is only summarized.
+Section 13.15 then shows how to choose among $\sum \mathbf{F} = m\mathbf{a}$, work–energy and impulse–momentum, and how to chain them (energy → impact → energy) in a single problem. Section 13.9 combines conservation of energy with conservation of angular momentum for conservative central forces and orbital mechanics.
 
 ---
 
@@ -77,7 +78,7 @@ $$
 U_{1\to 2} = \int_{A_1}^{A_2} (F_x\,dx + F_y\,dy + F_z\,dz) \tag{13.2$''$}
 $$
 
-The work $U_{1\to2}$ equals the **area under the curve** of $F_t = F\cos\alpha$ plotted against the path coordinate $s$).
+The work $U_{1\to2}$ equals the **area under the curve** of $F_t = F\cos\alpha$ plotted against the path coordinate $s$.
 
 </RuleBox>
 
@@ -90,7 +91,7 @@ The following special cases cover almost every problem in the chapter.
 
 <RuleBox kind="formula" title="Work of common forces">
 
-**Constant force in rectilinear motion**), $\alpha$ = angle between the force and the direction of motion, $\Delta x$ = displacement from $A_1$ to $A_2$:
+**Constant force in rectilinear motion**, $\alpha$ = angle between the force and the direction of motion, $\Delta x$ = displacement from $A_1$ to $A_2$:
 
 $$
 U_{1\to 2} = (F\cos\alpha)\,\Delta x \tag{13.3}
@@ -204,7 +205,7 @@ $$
 
 ### 13.4 Applications of the Principle of Work and Energy
 
-**Pendulum example).** A bob of weight $W$ on a cord of length $l$ is released from rest at the horizontal position $A_1$. On the free-body diagram the cord force $\mathbf{P}$ is normal to the path and does no work; only $W$ works, through a vertical drop $l$: $U_{1\to2} = Wl$. Then
+**Pendulum example.** A bob of weight $W$ on a cord of length $l$ is released from rest at the horizontal position $A_1$. On the free-body diagram the cord force $\mathbf{P}$ is normal to the path and does no work; only $W$ works, through a vertical drop $l$: $U_{1\to2} = Wl$. Then
 
 $$
 T_1 + U_{1\to2} = T_2:\qquad 0 + Wl = \tfrac12\frac{W}{g}v_2^2 \quad\Longrightarrow\quad v_2 = \sqrt{2gl}
@@ -219,7 +220,7 @@ $$
 
 The example shows the three **advantages** of the method: (1) no need to find the acceleration at an intermediate position and integrate; (2) all quantities are scalars and add directly; (3) forces which do no work drop out.
 
-The same features are **limitations**: work–energy cannot give an acceleration directly, and a force normal to the path (which does no work) must be found with Newton's second law. For the cord tension at $A_2$), $\sum F_n = ma_n$ gives
+The same features are **limitations**: work–energy cannot give an acceleration directly, and a force normal to the path (which does no work) must be found with Newton's second law. For the cord tension at $A_2$, $\sum F_n = ma_n$ gives
 
 $$
 P - W = ma_n = \frac{W}{g}\frac{v_2^2}{l} \quad\Longrightarrow\quad P = W + \frac{W}{g}\frac{2gl}{l} = 3W
@@ -249,6 +250,7 @@ $$
 
 <StepRevealExample
   title="Braking distance on a 5° incline"
+  source="Beer & Johnston 10e, Sample Problem 13.1"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-1.png"
   problem="An automobile weighing $4000\,\text{lb}$ is driven down a $5^\circ$ incline at a speed of $60\,\text{mi/h}$ when the brakes are applied, causing a constant total braking force (applied by the road on the tires) of $1500\,\text{lb}$. Determine the distance traveled by the automobile as it comes to a stop."
   steps={[
@@ -262,6 +264,7 @@ $$
 
 <StepRevealExample
   title="Two blocks joined by a cable"
+  source="Beer & Johnston 10e, Sample Problem 13.2"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-2.png"
   problem="Two blocks are joined by an inextensible cable as shown. If the system is released from rest, determine the velocity of block $A$ ($200\,\text{kg}$, on the horizontal plane) after it has moved $2\,\text{m}$. Block $B$ has a mass of $300\,\text{kg}$. Assume that the coefficient of kinetic friction between block $A$ and the plane is $\mu_k = 0.25$ and that the pulley is weightless and frictionless."
   steps={[
@@ -275,6 +278,7 @@ $$
 
 <StepRevealExample
   title="Spring stopping a sliding package"
+  source="Beer & Johnston 10e, Sample Problem 13.3"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-3.png"
   problem="A spring is used to stop a $60\text{-kg}$ package which is sliding on a horizontal surface. The spring has a constant $k = 20\,\text{kN/m}$ and is held by cables so that it is initially compressed $120\,\text{mm}$. Knowing that the package has a velocity of $2.5\,\text{m/s}$ in the position shown ($600\,\text{mm}$ from the spring) and that the maximum additional deflection of the spring is $40\,\text{mm}$, determine (a) the coefficient of kinetic friction between the package and the surface, (b) the velocity of the package as it passes again through the position shown."
   steps={[
@@ -290,6 +294,7 @@ $$
 
 <StepRevealExample
   title="Car on a frictionless track"
+  source="Beer & Johnston 10e, Sample Problem 13.4"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-4.png"
   problem="A $2000\text{-lb}$ car starts from rest at point 1 and moves without friction down the track shown. (a) Determine the force exerted by the track on the car at point 2, where the radius of curvature of the track is $20\,\text{ft}$. (b) Determine the minimum safe value of the radius of curvature at point 3. (Point 2 is $40\,\text{ft}$ below point 1; point 3 is $15\,\text{ft}$ above point 2.)"
   steps={[
@@ -304,6 +309,7 @@ $$
 
 <StepRevealExample
   title="Package projected up a 15° incline"
+  source="Beer & Johnston 10e, Prob. 13.9"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-p13-9.png"
   problem="A package is projected up a $15^\circ$ incline at $A$ with an initial velocity of $8\,\text{m/s}$. Knowing that the coefficient of kinetic friction between the package and the incline is $0.12$, determine (a) the maximum distance $d$ that the package will move up the incline, (b) the velocity of the package as it returns to its original position."
   steps={[
@@ -318,6 +324,7 @@ $$
 
 <ExerciseSet
   title="Work and Kinetic Energy"
+  source="Beer & Johnston 10e, Ch. 13 (§13.2–13.4)"
   items={[
     { q: "A $400\\text{-kg}$ satellite was placed in a circular orbit $1500\\,\\text{km}$ above the surface of the earth. At this elevation the acceleration of gravity is $6.43\\,\\text{m/s}^2$. Determine the kinetic energy of the satellite, knowing that its orbital speed is $25.6\\times 10^3\\,\\text{km/h}$.", a: "$T = 10.11\\,\\text{GJ}$" },
     { q: "A $1\\text{-lb}$ stone is dropped down the bottomless pit at Carlsbad Caverns and strikes the ground with a speed of $95\\,\\text{ft/s}$. Neglecting air resistance, (a) determine the kinetic energy of the stone as it strikes the ground and the height $h$ from which it was dropped. (b) Solve part a assuming the same stone is dropped down a hole on the moon ($g_{\\text{moon}} = 5.31\\,\\text{ft/s}^2$).", a: "(a) $140.1\\,\\text{ft}\\cdot\\text{lb}$, $h = 140.1\\,\\text{ft}$; (b) $140.1\\,\\text{ft}\\cdot\\text{lb}$, $h = 850\\,\\text{ft}$" },
@@ -369,6 +376,7 @@ Because of friction losses, $\eta < 1$ always. For machines converting electric 
 
 <StepRevealExample
   title="Power delivered to a dumbwaiter"
+  source="Beer & Johnston 10e, Sample Problem 13.5"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-5.png"
   problem="The dumbwaiter $D$ and its load have a combined weight of $600\,\text{lb}$, while the counterweight $C$ weighs $800\,\text{lb}$. Determine the power delivered by the electric motor $M$ when the dumbwaiter (a) is moving up at a constant speed of $8\,\text{ft/s}$, (b) has an instantaneous velocity of $8\,\text{ft/s}$ and an acceleration of $2.5\,\text{ft/s}^2$, both directed upward."
   steps={[
@@ -385,6 +393,7 @@ Because of friction losses, $\eta < 1$ always. For machines converting electric 
 
 <StepRevealExample
   title="Average power of a hydraulic car-lift"
+  source="Beer & Johnston 10e, Prob. 13.47"
   problem="It takes $15\,\text{s}$ to raise a $1200\text{-kg}$ car and the supporting $300\text{-kg}$ hydraulic car-lift platform to a height of $2.8\,\text{m}$. Determine (a) the average output power delivered by the hydraulic pump to lift the system, (b) the average electric power required, knowing that the overall conversion efficiency from electric to mechanical power for the system is 82 percent."
   steps={[
     "**Work done.** The lift starts and ends at rest, so the pump's work equals the increase in potential energy (the negative of the work of gravity): $W = (1200 + 300)(9.81) = 14\\,715\\,\\text{N}$, $\\;\\Delta U = W\\,\\Delta y = (14\\,715)(2.8) = 41\\,202\\,\\text{J}$.",
@@ -396,6 +405,7 @@ Because of friction losses, $\eta < 1$ always. For machines converting electric 
 
 <ExerciseSet
   title="Power and Efficiency"
+  source="Beer & Johnston 10e, Ch. 13 (§13.5)"
   items={[
     { q: "The frictional resistance of a ship varies directly as the $1.75$ power of its speed $v$. A single tugboat at full power can tow the ship at a constant speed of $4.5\\,\\text{km/h}$ by exerting a constant force of $300\\,\\text{kN}$. Determine (a) the power developed by the tugboat, (b) the maximum speed at which two tugboats, capable of delivering the same power, can tow the ship.", a: "(a) $375\\,\\text{kW}$; (b) $5.79\\,\\text{km/h}$" }
   ]}
@@ -439,7 +449,7 @@ $$
 U_{1\to 2} = (V_e)_1 - (V_e)_2 \qquad\text{with}\qquad V_e = \tfrac12 k x^2 \tag{13.18}
 $$
 
-The deflection $x$ **must be measured from the undeformed position** of the spring. Eq. (13.18) remains valid even when the spring rotates about its fixed end): only the initial and final deflections matter.
+The deflection $x$ **must be measured from the undeformed position** of the spring. Eq. (13.18) remains valid even when the spring rotates about its fixed end: only the initial and final deflections matter.
 
 </RuleBox>
 
@@ -501,7 +511,7 @@ $$
 
 When a particle moves under the action of conservative forces, the sum $E = T + V$, its **total mechanical energy**, remains constant.
 
-- **Pendulum):** with the datum at $A_2$, $T_1 + V_1 = 0 + Wl$ and $T_2 + V_2 = \tfrac12 \dfrac{W}{g}(2gl) + 0 = Wl$. The energy is all potential at $A_1$, all kinetic at $A_2$, all potential again at $A_3$.
+- **Pendulum:** with the datum at $A_2$, $T_1 + V_1 = 0 + Wl$ and $T_2 + V_2 = \tfrac12 \dfrac{W}{g}(2gl) + 0 = Wl$. The energy is all potential at $A_1$, all kinetic at $A_2$, all potential again at $A_3$.
 - If the only forces are the **weight and a normal reaction**, the speed is the same at all points at the same level, whatever the shape of the path.
 - **Friction forces are nonconservative**: their work depends on the path and is always negative, so the total mechanical energy of a system with friction **decreases** (it is converted into heat). Considering all forms of energy, the total energy is always conserved.
 
@@ -518,6 +528,7 @@ When a particle moves under the action of conservative forces, the sum $E = T + 
 
 <StepRevealExample
   title="Collar on a vertical rod with a spring"
+  source="Beer & Johnston 10e, Sample Problem 13.6"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-6.png"
   problem="A $20\text{-lb}$ collar slides without friction along a vertical rod as shown. The spring attached to the collar has an undeformed length of $4\,\text{in.}$ and a constant of $3\,\text{lb/in.}$ If the collar is released from rest in position 1 (spring horizontal, $8\,\text{in.}$ long), determine its velocity after it has moved $6\,\text{in.}$ to position 2."
   steps={[
@@ -531,6 +542,7 @@ When a particle moves under the action of conservative forces, the sum $E = T + 
 
 <StepRevealExample
   title="Pellet around a loop"
+  source="Beer & Johnston 10e, Sample Problem 13.7"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-7.png"
   problem="The $0.5\text{-lb}$ pellet is pushed against the spring ($k = 3\,\text{lb/in.}$) at $A$ and released from rest. Neglecting friction, determine the smallest deflection of the spring for which the pellet will travel around the loop $ABCDE$ (radius $2\,\text{ft}$) and remain at all times in contact with the loop."
   steps={[
@@ -544,6 +556,7 @@ When a particle moves under the action of conservative forces, the sum $E = T + 
 
 <ExerciseSet
   title="Conservation of Energy"
+  source="Beer & Johnston 10e, Ch. 13 (§13.6–13.8)"
   items={[
     { q: "The sphere at $A$ (level with $O$) is given a downward velocity $v_0$ and swings in a vertical circle of radius $l$ and center $O$. Determine the smallest $v_0$ for which the sphere will reach point $B$ (directly above $O$) (a) if $AO$ is a rope, (b) if $AO$ is a slender rod of negligible mass.", a: "(a) $\\sqrt{3gl}$; (b) $\\sqrt{2gl}$", figure: "/diagrams/get-207/work-energy-and-impulse-momentum-p13-39.png" },
     { q: "An elastic cable is to be designed for bungee jumping from a tower $130\\,\\text{ft}$ high. The cable is to be $85\\,\\text{ft}$ long unstretched and to stretch to a total length of $100\\,\\text{ft}$ when a $600\\text{-lb}$ weight is attached to it and dropped from the tower. Determine (a) the required spring constant $k$, (b) how close to the ground a $186\\text{-lb}$ man will come if he uses this cable.", a: "(a) $533\\,\\text{lb/ft}$; (b) $37.0\\,\\text{ft}$" },
@@ -556,7 +569,55 @@ When a particle moves under the action of conservative forces, the sum $E = T + 
 
 ### 13.9 Motion Under a Conservative Central Force. Application to Space Mechanics
 
-*(Outside the scope of these notes.)* When a particle moves under a force that is both **central** and **conservative** (e.g., a space vehicle under the earth's gravity), both its angular momentum about the center of force and its total energy are conserved. standard mechanics combine $r_0 m v_0 \sin\phi_0 = r m v \sin\phi$ (13.25) with $\tfrac12 mv_0^2 - GMm/r_0 = \tfrac12 mv^2 - GMm/r$ (13.26) to find speeds and the maximum and minimum distances of orbits (Sample Probs. 13.8 and 13.9).
+When a particle moves under a force that is both **central** (always directed toward or away from a fixed center $O$) and **conservative** (such as an elastic cord anchored at $O$ or the earth's gravitational attraction on a spacecraft), **both** its angular momentum about $O$ and its total mechanical energy are conserved simultaneously.
+
+<RuleBox kind="theorem" title="Conservation of angular momentum and energy for a conservative central force">
+
+$$
+r_0 m v_0 \sin\phi_0 = r m v \sin\phi \tag{13.25}
+$$
+
+For motion under Newton's law of gravitation ($V_g = -GMm/r$):
+
+$$
+\tfrac12 m v_0^2 - \frac{GMm}{r_0} = \tfrac12 m v^2 - \frac{GMm}{r} \tag{13.26}
+$$
+
+At points of maximum distance (apogee) and minimum distance (perigee), the velocity is perpendicular to the radius vector ($\phi = 90^\circ$, $\sin\phi = 1$), so Eqs. (13.25) and (13.26) yield two algebraic equations in two unknowns $(r, v)$ without needing the full trajectory equation.
+
+</RuleBox>
+
+<StepRevealExample
+  title="Sphere attached to an elastic cord on a horizontal plane"
+  source="Beer & Johnston 10e, Sample Problem 13.8"
+  figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-8.png"
+  problem="A sphere of mass $m = 0.6\,\text{kg}$ is attached to an elastic cord of constant $k = 100\,\text{N/m}$, which is undeformed when the sphere is located at the origin $O$. Knowing that the sphere may slide without friction on the horizontal surface and that in the position shown ($r_A = 0.5\,\text{m}$, $\phi_A = 60^\circ$) its velocity $\mathbf{v}_A$ has a magnitude of $20\,\text{m/s}$, determine (a) the maximum and minimum distances from the sphere to the origin $O$, and (b) the corresponding values of its speed."
+  steps={[
+    "The cord force passes through fixed point $O$ and derives from $V_e = \tfrac12 k r^2$, so it is a **conservative central force**: both angular momentum about $O$ and total energy are conserved.",
+    "**Conservation of angular momentum about O.** At both maximum distance $r_m$ (point $B$) and minimum distance $r'_m$ (point $C$), the velocity is perpendicular to the radius vector ($\sin\phi = 1$): $r_A m v_A \sin 60^\circ = r_m m v_m$.",
+    "Substitute $r_A = 0.5\,\text{m}$, $v_A = 20\,\text{m/s}$: $(0.5)(0.6)(20)\sin 60^\circ = r_m(0.6)v_m \Rightarrow v_m = \dfrac{8.66}{r_m} \quad (1)$.",
+    "**Conservation of energy.** At $A$: $T_A = \tfrac12(0.6)(20)^2 = 120\,\text{J}$ and $V_A = \tfrac12(100)(0.5)^2 = 12.5\,\text{J}$. At $B$ (or $C$): $T_B = 0.3v_m^2$ and $V_B = 50r_m^2$. Thus $T_A + V_A = T_B + V_B \Rightarrow 120 + 12.5 = 0.3v_m^2 + 50r_m^2 \quad (2)$.",
+    "**(a) Maximum and minimum distances.** Substitute (1) into (2): $132.5 = 0.3(8.66/r_m)^2 + 50r_m^2 \Rightarrow 50r_m^4 - 132.5r_m^2 + 22.50 = 0$. Solving the quadratic in $r_m^2$ gives $r_m^2 = 2.468$ or $0.1824$, so $r_m = 1.571\,\text{m}$ and $r'_m = 0.427\,\text{m}$.",
+    "**(b) Corresponding speeds.** From (1): $v_m = 8.66/1.571 = 5.51\,\text{m/s}$ (at maximum distance) and $v'_m = 8.66/0.427 = 20.3\,\text{m/s}$ (at minimum distance)."
+  ]}
+  answer="(a) $r_m = 1.571\,\text{m}$, $r'_m = 0.427\,\text{m}$; (b) $v_m = 5.51\,\text{m/s}$, $v'_m = 20.3\,\text{m/s}$"
+/>
+
+<StepRevealExample
+  title="Satellite maximum altitude and allowable launch-angle error"
+  source="Beer & Johnston 10e, Sample Problem 13.9"
+  figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-9.png"
+  problem="A satellite is launched in a direction parallel to the surface of the earth with a velocity of $36\,900\,\text{km/h}$ from an altitude of $500\,\text{km}$. Determine (a) the maximum altitude reached by the satellite, and (b) the maximum allowable error in the direction of launching if the satellite is to go into orbit and come no closer than $200\,\text{km}$ to the surface of the earth."
+  steps={[
+    "**(a) Maximum altitude.** Between launch point $A$ ($r_0$) and apogee $A'$ ($r_1$), conservation of energy gives $\tfrac12 m v_0^2 - \dfrac{GMm}{r_0} = \tfrac12 m v_1^2 - \dfrac{GMm}{r_1} \quad (1)$, and conservation of angular momentum gives $r_0 m v_0 = r_1 m v_1 \Rightarrow v_1 = v_0(r_0/r_1) \quad (2)$.",
+    "Substitute (2) into (1), divide by $m$, and factor $(1 - r_0/r_1)$: $\tfrac12 v_0^2\left(1 - \dfrac{r_0^2}{r_1^2}\right) = \dfrac{GM}{r_0}\left(1 - \dfrac{r_0}{r_1}\right) \Rightarrow 1 + \dfrac{r_0}{r_1} = \dfrac{2GM}{r_0 v_0^2} \quad (3)$.",
+    "Data: $R = 6370\,\text{km}$, $r_0 = 6870\,\text{km} = 6.87\times 10^6\,\text{m}$, $v_0 = 36\,900\,\text{km/h} = 10.25\times 10^3\,\text{m/s}$, $GM = gR^2 = (9.81)(6.37\times 10^6)^2 = 398\times 10^{12}\,\text{m}^3/\text{s}^2$.",
+    "From (3): $1 + \dfrac{6.87\times 10^6}{r_1} = \dfrac{2(398\times 10^{12})}{(6.87\times 10^6)(10.25\times 10^3)^2} = 1.1029 \Rightarrow r_1 = 66.8\times 10^6\,\text{m}$. Maximum altitude $= 66.8\times 10^6 - 6.37\times 10^6 = 60\,400\,\text{km}$.",
+    "**(b) Allowable error in launch direction.** Let launch occur at angle $\phi_0$ to the vertical $OP_0$, with closest approach $r_{\min} = 6370 + 200 = 6570\,\text{km}$ ($\phi = 90^\circ$). Energy: $\tfrac12 v_0^2 - \dfrac{GM}{r_0} = \tfrac12 v_{\max}^2 - \dfrac{GM}{r_{\min}} \quad (4)$. Angular momentum: $r_0 v_0 \sin\phi_0 = r_{\min} v_{\max} \quad (5)$.",
+    "Eliminate $v_{\max}$ using $r_0/r_{\min} = 6870/6570 = 1.0457$: $\sin^2\phi_0 = \dfrac{1}{(1.0457)^2}\left[1 + \dfrac{2GM}{r_0 v_0^2}(1.0457 - 1)\right] = 0.9606 \Rightarrow \sin\phi_0 = 0.9801$, so $\phi_0 = 90^\circ \pm 11.5^\circ$ (allowable error $= \pm 11.5^\circ$)."
+  ]}
+  answer="(a) $60\,400\,\text{km}$; (b) $\pm 11.5^\circ$"
+/>
 
 ---
 
@@ -582,7 +643,7 @@ $$
 \mathbf{Imp}_{1\to2} = \int_{t_1}^{t_2}\mathbf{F}\,dt = \mathbf{i}\int_{t_1}^{t_2} F_x\,dt + \mathbf{j}\int_{t_1}^{t_2} F_y\,dt + \mathbf{k}\int_{t_1}^{t_2} F_z\,dt \tag{13.29}
 $$
 
-Each component of the impulse equals the **area under the $F$–$t$ curve**). For a constant force, $\mathbf{Imp} = \mathbf{F}(t_2 - t_1)$. Units: $\text{N}\cdot\text{s} = \text{kg}\cdot\text{m/s}$ (SI) and $\text{lb}\cdot\text{s}$ (U.S.) — the same units as momentum.
+Each component of the impulse equals the **area under the $F$–$t$ curve**. For a constant force, $\mathbf{Imp} = \mathbf{F}(t_2 - t_1)$. Units: $\text{N}\cdot\text{s} = \text{kg}\cdot\text{m/s}$ (SI) and $\text{lb}\cdot\text{s}$ (U.S.) — the same units as momentum.
 
 $$
 m\mathbf{v}_1 + \mathbf{Imp}_{1\to2} = m\mathbf{v}_2 \tag{13.30}
@@ -636,7 +697,7 @@ Note the contrast: the sum of the **impulses** of internal forces is always zero
 
 ### 13.11 Impulsive Motion
 
-A force acting during a very short interval but large enough to produce a definite change in momentum is an **impulsive force**; the resulting motion is **impulsive motion** (e.g., a bat striking a ball, the diagram).
+A force acting during a very short interval but large enough to produce a definite change in momentum is an **impulsive force**; the resulting motion is **impulsive motion** (e.g., a bat striking a ball).
 
 <RuleBox kind="theorem" title="Impulsive motion">
 
@@ -668,6 +729,7 @@ where only **impulsive external** forces appear. If all external forces are noni
 
 <StepRevealExample
   title="Stopping time on a 5° incline"
+  source="Beer & Johnston 10e, Sample Problem 13.10"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-10.png"
   problem="An automobile weighing $4000\,\text{lb}$ is driven down a $5^\circ$ incline at a speed of $60\,\text{mi/h}$ when the brakes are applied, causing a constant total braking force (applied by the road on the tires) of $1500\,\text{lb}$. Determine the time required for the automobile to come to a stop."
   steps={[
@@ -681,6 +743,7 @@ where only **impulsive external** forces appear. If all external forces are noni
 
 <StepRevealExample
   title="Average impulsive force of a bat"
+  source="Beer & Johnston 10e, Sample Problem 13.11"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-11.png"
   problem="A $4\text{-oz}$ baseball is pitched with a velocity of $80\,\text{ft/s}$ toward a batter. After the ball is hit by the bat $B$, it has a velocity of $120\,\text{ft/s}$ in the direction shown ($40^\circ$ above the horizontal, away from the pitcher). If the bat and ball are in contact $0.015\,\text{s}$, determine the average impulsive force exerted on the ball during the impact."
   steps={[
@@ -694,6 +757,7 @@ where only **impulsive external** forces appear. If all external forces are noni
 
 <StepRevealExample
   title="Package dropped into a cart"
+  source="Beer & Johnston 10e, Sample Problem 13.12"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-12.png"
   problem="A $10\text{-kg}$ package drops from a chute into a $25\text{-kg}$ cart with a velocity of $3\,\text{m/s}$ directed $30^\circ$ below the horizontal. Knowing that the cart is initially at rest and can roll freely, determine (a) the final velocity of the cart, (b) the impulse exerted by the cart on the package, (c) the fraction of the initial energy lost in the impact."
   steps={[
@@ -708,6 +772,7 @@ where only **impulsive external** forces appear. If all external forces are noni
 
 <ExerciseSet
   title="Impulse and Momentum, Impulsive Motion"
+  source="Beer & Johnston 10e, Ch. 13 (§13.10–13.11)"
   items={[
     { q: "A $35\\,000\\text{-Mg}$ ocean liner has an initial velocity of $4\\,\\text{km/h}$. Neglecting the frictional resistance of the water, determine the time required to bring the liner to rest by using a single tugboat which exerts a constant force of $150\\,\\text{kN}$.", a: "$4\\,\\text{min}\\;19\\,\\text{s}$" },
     { q: "A $2500\\text{-lb}$ automobile is moving at $60\\,\\text{mi/h}$ when the brakes are fully applied, causing all four wheels to skid. Determine the time required to stop the automobile (a) on dry pavement ($\\mu_k = 0.75$), (b) on an icy road ($\\mu_k = 0.10$).", a: "(a) $3.64\\,\\text{s}$; (b) $27.3\\,\\text{s}$" },
@@ -728,8 +793,8 @@ where only **impulsive external** forces appear. If all external forces are noni
 - **Impact:** a collision between two bodies occurring in a very small interval of time, during which they exert relatively large forces on each other.
 - **Line of impact:** the common normal to the surfaces in contact during the impact.
 - **Central impact:** the mass centers of both bodies lie on the line of impact; otherwise the impact is **eccentric** (rigid bodies, Sec. 17.12).
-- **Direct impact:** the velocities of both particles are directed along the line of impact).
-- **Oblique impact:** either or both particles move along a line other than the line of impact).
+- **Direct impact:** the velocities of both particles are directed along the line of impact.
+- **Oblique impact:** either or both particles move along a line other than the line of impact.
 
 </RuleBox>
 
@@ -742,7 +807,7 @@ where only **impulsive external** forces appear. If all external forces are noni
 
 ### 13.13 Direct Central Impact
 
-Particles $A$ and $B$ move along the same line with $v_A > v_B$. During the **period of deformation** they deform until they share a common velocity $u$; then, during the **period of restitution**, they either regain their shape or stay permanently deformed). No external impulsive force acts on the pair, so total momentum is conserved:
+Particles $A$ and $B$ move along the same line with $v_A > v_B$. During the **period of deformation** they deform until they share a common velocity $u$; then, during the **period of restitution**, they either regain their shape or stay permanently deformed. No external impulsive force acts on the pair, so total momentum is conserved:
 
 <RuleBox kind="theorem" title="Conservation of momentum and the coefficient of restitution">
 
@@ -817,6 +882,7 @@ $$
 
 <StepRevealExample
   title="Coefficient of restitution between railroad cars"
+  source="Beer & Johnston 10e, Sample Problem 13.13"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-13.png"
   problem="A $20\text{-Mg}$ railroad car moving at a speed of $0.5\,\text{m/s}$ to the right collides with a $35\text{-Mg}$ car which is at rest. If after the collision the $35\text{-Mg}$ car is observed to move to the right at a speed of $0.3\,\text{m/s}$, determine the coefficient of restitution between the two cars."
   steps={[
@@ -829,6 +895,7 @@ $$
 
 <ExerciseSet
   title="Direct Central Impact"
+  source="Beer & Johnston 10e, Ch. 13 (§13.13)"
   items={[
     { q: "A $25\\text{-ton}$ railroad car moving at $2.5\\,\\text{mi/h}$ is to be coupled to a $50\\text{-ton}$ car which is at rest with locked wheels ($\\mu_k = 0.30$). Determine (a) the velocity of both cars after the coupling is completed, (b) the time it takes for both cars to come to rest.", a: "(a) $0.833\\,\\text{mi/h}\\rightarrow$; (b) $0.190\\,\\text{s}$" },
     { q: "When dropped onto a rigid surface from a height of $100\\,\\text{in.}$, the first bounce of an official tennis ball must satisfy $53\\,\\text{in.} \\le h \\le 58\\,\\text{in.}$ Determine the range of the coefficients of restitution of tennis balls satisfying this requirement.", a: "$0.728 \\le e \\le 0.762$" },
@@ -840,7 +907,7 @@ $$
 
 ### 13.14 Oblique Central Impact
 
-When the velocities are not along the line of impact), $\mathbf{v}'_A$ and $\mathbf{v}'_B$ are unknown in both magnitude and direction: **four** equations are needed. Take the **$n$ axis along the line of impact** (common normal) and the **$t$ axis along the common tangent**. For perfectly smooth, frictionless particles the only impulses are the internal forces along $n$).
+When the velocities are not along the line of impact, $\mathbf{v}'_A$ and $\mathbf{v}'_B$ are unknown in both magnitude and direction: **four** equations are needed. Take the **$n$ axis along the line of impact** (common normal) and the **$t$ axis along the common tangent**. For perfectly smooth, frictionless particles the only impulses are the internal forces along $n$.
 
 <RuleBox kind="theorem" title="Oblique central impact of two free particles">
 
@@ -885,7 +952,7 @@ $$
 m_A v_A + m_B(v_B)_x = m_A v'_A + m_B(v'_B)_x \tag{13.51}
 $$
 
-3. The relative-velocity relation (13.49) along $n$ **still holds**. standard mechanics prove this by applying impulse–momentum to $A$ during deformation and restitution, $m_A v_A - (\int P\,dt)\cos\theta = m_A u$ (13.52) and $m_A u - (\int R\,dt)\cos\theta = m_A v'_A$ (13.53), which with (13.40) give
+3. The relative-velocity relation (13.49) along $n$ **still holds**. Beer & Johnston prove this by applying impulse–momentum to $A$ during deformation and restitution, $m_A v_A - (\int P\,dt)\cos\theta = m_A u$ (13.52) and $m_A u - (\int R\,dt)\cos\theta = m_A v'_A$ (13.53), which with (13.40) give
 
 $$
 e = \frac{u_n - (v'_A)_n}{(v_A)_n - u_n} \tag{13.54}
@@ -902,6 +969,7 @@ identical in form to (13.41). The result extends to the case where both particle
 
 <StepRevealExample
   title="Ball rebounding from a frictionless wall"
+  source="Beer & Johnston 10e, Sample Problem 13.14"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-14.png"
   problem="A ball is thrown against a frictionless, vertical wall. Immediately before the ball strikes the wall, its velocity has a magnitude $v$ and forms an angle of $30^\circ$ with the horizontal. Knowing that $e = 0.90$, determine the magnitude and direction of the velocity of the ball as it rebounds from the wall."
   steps={[
@@ -915,6 +983,7 @@ identical in form to (13.41). The result extends to the case where both particle
 
 <StepRevealExample
   title="Oblique impact of two identical balls"
+  source="Beer & Johnston 10e, Sample Problem 13.15"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-15.png"
   problem="The magnitude and direction of the velocities of two identical frictionless balls before they strike each other are as shown: $v_A = 30\,\text{ft/s}$ at $30^\circ$ above the line of centers (moving right), $v_B = 40\,\text{ft/s}$ at $60^\circ$ with the line of centers (moving left and up). Assuming $e = 0.90$, determine the magnitude and direction of the velocity of each ball after the impact."
   steps={[
@@ -930,6 +999,7 @@ identical in form to (13.41). The result extends to the case where both particle
 
 <StepRevealExample
   title="Ball striking a ball hanging from a cord"
+  source="Beer & Johnston 10e, Sample Problem 13.16"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-16.png"
   problem="Ball $B$ is hanging from an inextensible cord $BC$. An identical ball $A$ is released from rest when it is just touching the cord and acquires a velocity $v_0$ before striking ball $B$. Assuming perfectly elastic impact ($e = 1$) and no friction, determine the velocity of each ball immediately after impact."
   steps={[
@@ -958,7 +1028,7 @@ There are now three methods: $\sum\mathbf{F} = m\mathbf{a}$, work and energy, an
 
 </RuleBox>
 
-**Two-pendulum example).** Pendulum $A$ released from rest at $A_1$ strikes pendulum $B$ at rest; find the angle $\theta$ through which $B$ swings:
+**Two-pendulum example.** Pendulum $A$ released from rest at $A_1$ strikes pendulum $B$ at rest; find the angle $\theta$ through which $B$ swings:
 
 1. $A_1 \to A_2$: conservation of energy gives $(v_A)_2$.
 2. Impact: conservation of total momentum and $(v_B)_3 - (v_A)_3 = e[(v_A)_2 - 0]$ give $(v_A)_3$ and $(v_B)_3$.
@@ -971,6 +1041,7 @@ There are now three methods: $\sum\mathbf{F} = m\mathbf{a}$, work and energy, an
 
 <StepRevealExample
   title="Block dropped onto a spring-scale pan"
+  source="Beer & Johnston 10e, Sample Problem 13.17"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-sp-13-17.png"
   problem="A $30\text{-kg}$ block is dropped from a height of $2\,\text{m}$ onto the $10\text{-kg}$ pan of a spring scale. Assuming the impact to be perfectly plastic, determine the maximum deflection of the pan. The constant of the spring is $k = 20\,\text{kN/m}$."
   steps={[
@@ -986,6 +1057,7 @@ There are now three methods: $\sum\mathbf{F} = m\mathbf{a}$, work and energy, an
 
 <StepRevealExample
   title="Drop-hammer pile driver"
+  source="Beer & Johnston 10e, Prob. 13.147"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-p13-147.png"
   problem="The $650\text{-kg}$ hammer of a drop-hammer pile driver falls from a height of $1.2\,\text{m}$ onto the top of a $140\text{-kg}$ pile, driving it $110\,\text{mm}$ into the ground. Assuming perfectly plastic impact ($e = 0$), determine the average resistance of the ground to penetration."
   steps={[
@@ -999,6 +1071,7 @@ There are now three methods: $\sum\mathbf{F} = m\mathbf{a}$, work and energy, an
 
 <StepRevealExample
   title="Sphere dropped onto a spring-supported plate"
+  source="Beer & Johnston 10e, Prob. 13.179"
   figure="/diagrams/get-207/work-energy-and-impulse-momentum-p13-179.png"
   problem="A $0.5\text{-kg}$ sphere $A$ is dropped from a height of $0.6\,\text{m}$ onto a $1.0\text{-kg}$ plate $B$, which is supported by a nested set of springs and is initially at rest. Knowing that the coefficient of restitution between the sphere and the plate is $e = 0.8$, determine (a) the height $h$ reached by the sphere after rebound, (b) the constant $k$ of the single spring equivalent to the given set if the maximum deflection of the plate is observed to be equal to $3h$."
   steps={[
@@ -1014,6 +1087,7 @@ There are now three methods: $\sum\mathbf{F} = m\mathbf{a}$, work and energy, an
 
 <ExerciseSet
   title="Energy and Momentum Combined"
+  source="Beer & Johnston 10e, Ch. 13 (§13.15)"
   items={[
     { q: "A $0.5\\text{-kg}$ sphere $A$ is dropped from a height of $0.6\\,\\text{m}$ onto a $1.0\\text{-kg}$ plate $B$ supported by a set of springs equivalent to a single spring of constant $k = 900\\,\\text{N/m}$. Determine (a) the value of the coefficient of restitution for which the rebound height $h$ of the sphere is maximum, (b) the corresponding value of $h$, (c) the corresponding maximum deflection of the plate.", a: "(a) $1.000$; (b) $0.0667\\,\\text{m}$; (c) $0.0762\\,\\text{m}$", figure: "/diagrams/get-207/work-energy-and-impulse-momentum-p13-179.png" }
   ]}
@@ -1040,7 +1114,7 @@ There are now three methods: $\sum\mathbf{F} = m\mathbf{a}$, work and energy, an
 
 ## Summary of Formulas
 
-<RuleBox kind="formula" title="Key Equations">
+<RuleBox kind="formula" title="Key Equations (Beer & Johnston 10e, Ch. 13)">
 
 | Quantity / principle | Formula | Eq. |
 |---|---|---|

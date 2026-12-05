@@ -3,6 +3,7 @@
 
 import { useEffect, useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { isLowPowerDevice } from '@/lib/use-low-power';
 
 type Variant = 'linear' | 'flow' | 'conic';
 
@@ -82,7 +83,9 @@ export default function GradientText({
     const root = rootRef.current;
     if (!root) return undefined;
 
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const reduce =
+      (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false) || isLowPowerDevice();
+    if (reduce) return undefined;
     const state = { time: 0, inside: false, visible: true, x: 0.5, y: 0.5, px: 0.5, py: 0.5, vx: 0, vy: 0, pull: 0 };
     let raf = 0;
     let last = 0;

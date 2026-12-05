@@ -4,6 +4,7 @@ import { ArrowUpRight, BarChart3, ClipboardCheck, FolderOpen, type LucideIcon } 
 import Link from "next/link";
 import { useIsDark } from "@/components/landing/reactbits-showcase";
 import PixelCard from "@/components/reactbits/pixel-card";
+import { useRichEffects } from "@/lib/use-low-power";
 
 interface QuickAction {
   href: string;
@@ -21,6 +22,7 @@ const DARK_PIXELS = ["#431407", "#7C2D12", "#C2410C", "#FB923C"];
  */
 export function QuickActions({ weakCount }: { weakCount: number }) {
   const isDark = useIsDark();
+  const richEffects = useRichEffects();
 
   const actions: QuickAction[] = [
     {
@@ -50,6 +52,38 @@ export function QuickActions({ weakCount }: { weakCount: number }) {
     <section aria-label="Quick actions" className="grid gap-3 sm:grid-cols-3">
       {actions.map((action) => {
         const Icon = action.icon;
+        const inner = (
+          <Link
+            href={action.href}
+            className="group/qa pressable flex min-h-[104px] flex-col justify-between rounded-[20px] p-4 outline-offset-[-2px]"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--accent)]">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <ArrowUpRight
+                className="h-4 w-4 text-[var(--text-muted)] transition-transform duration-200 ease-[var(--ease-out)] group-hover/qa:-translate-y-0.5 group-hover/qa:translate-x-0.5 group-hover/qa:text-[var(--accent)]"
+                aria-hidden="true"
+              />
+            </div>
+            <div className="mt-3">
+              <p className="text-sm font-semibold text-[var(--text-primary)]">{action.title}</p>
+              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{action.body}</p>
+            </div>
+          </Link>
+        );
+
+        if (!richEffects) {
+          return (
+            <div
+              key={action.href}
+              className="hover-lift rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+            >
+              {inner}
+            </div>
+          );
+        }
+
         return (
           <PixelCard
             key={action.href}
@@ -64,24 +98,7 @@ export function QuickActions({ weakCount }: { weakCount: number }) {
             className="!place-items-stretch border border-[var(--border-hairline)]"
             style={{ width: "100%", height: "auto", background: "var(--bg-surface)", boxShadow: "none" }}
           >
-            <Link
-              href={action.href}
-              className="group/qa flex min-h-[104px] flex-col justify-between rounded-[20px] p-4 outline-offset-[-2px]"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--accent)]">
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <ArrowUpRight
-                  className="h-4 w-4 text-[var(--text-muted)] transition-transform duration-200 ease-[var(--ease-out)] group-hover/qa:-translate-y-0.5 group-hover/qa:translate-x-0.5 group-hover/qa:text-[var(--accent)]"
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="mt-3">
-                <p className="text-sm font-semibold text-[var(--text-primary)]">{action.title}</p>
-                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{action.body}</p>
-              </div>
-            </Link>
+            {inner}
           </PixelCard>
         );
       })}

@@ -2,494 +2,942 @@
   "topicSlug": "kinetics-force-and-acceleration",
   "questions": [
     {
-      "key": "hibbeler-f13-1",
+      "key": "beer-12-4",
       "type": "mcq",
-      "prompt": "The motor winds in the cable with a constant acceleration, such that the 20-kg crate moves a distance $s = 6\\,\\text{m}$ in $3\\,\\text{s}$, starting from rest. Determine the tension developed in the cable. The coefficient of kinetic friction between the crate and the plane is $\\mu_k = 0.3$.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-1.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–1",
-      "solution": "$$s = \\tfrac{1}{2}a t^2:\\quad 6 = \\tfrac{1}{2}a(3)^2 \\Rightarrow a = 1.333\\,\\text{m/s}^2$$\n$$\\Sigma F_y = 0:\\quad N_A - 20(9.81)\\cos 30^\\circ = 0 \\Rightarrow N_A = 169.91\\,\\text{N}$$\n$$\\Sigma F_x = ma_x:\\quad T - 20(9.81)\\sin 30^\\circ - 0.3(169.91) = 20(1.333) \\Rightarrow T = 176\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–1.*",
-      "difficulty": "medium",
+      "prompt": "A spring scale $A$ and an equal-arm lever scale $B$ are fastened to the roof of an elevator, and identical packages are attached to both scales. Knowing that when the elevator moves downward with an acceleration of $1\\text{ m/s}^2$, the spring scale indicates a load of $60\\text{ N}$, determine (a) the weight of each package and (b) the load indicated by the spring scale and the mass needed to balance the lever scale when the elevator moves upward with an acceleration of $1\\text{ m/s}^2$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.4",
+      "solution": "(a) When the elevator accelerates downward ($a = 1\\text{ m/s}^2\\downarrow$), apply $+\\downarrow\\sum F_y = ma$ to the package on spring scale $A$:\n$$mg - T = ma \\implies m(9.81 - 1) = 60 \\implies m = \\frac{60}{8.81} = 6.810\\text{ kg}$$\nThus the weight of the package is $W = mg = (6.810)(9.81) = 66.8\\text{ N}$.\n(b) When accelerating upward ($a = 1\\text{ m/s}^2\\uparrow$), apply $+\\uparrow\\sum F_y = ma$:\n$$T' - mg = ma \\implies T' = m(g + a) = 6.810(9.81 + 1) = 73.6\\text{ N}$$\nBecause the equal-arm lever scale compares two masses experiencing the exact same effective gravity $(g + a)$, the balancing mass equals the true mass of the package: $m = 6.81\\text{ kg}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.4.*",
+      "difficulty": "easy",
       "tags": [
-        "equations-of-motion",
-        "rectangular"
+        "newtons-second-law",
+        "elevator",
+        "mass-and-weight"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$T = 149\\,\\text{N}$",
-          "correct": false
+          "text": "(a) $W = 66.8\\text{ N}$, (b) spring scale $= 73.6\\text{ N}$, balancing mass $= 6.81\\text{ kg}$",
+          "correct": true
         },
         {
           "label": "B",
-          "text": "$T = 125\\,\\text{N}$",
+          "text": "(a) $W = 54.4\\text{ N}$, (b) spring scale $= 60.0\\text{ N}$, balancing mass $= 5.55\\text{ kg}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$T = 176\\,\\text{N}$",
+          "text": "(a) $W = 66.8\\text{ N}$, (b) spring scale $= 73.6\\text{ N}$, balancing mass $= 7.50\\text{ kg}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $W = 66.8\\text{ N}$, (b) spring scale $= 60.0\\text{ N}$, balancing mass $= 6.81\\text{ kg}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-4.png"
+    },
+    {
+      "key": "beer-12-7",
+      "type": "mcq",
+      "prompt": "The acceleration of a package sliding down the $30^\\circ$ incline at point $A$ is $3\\text{ m/s}^2$. Assuming that the coefficient of kinetic friction $\\mu_k$ is the same for both sections of the chute, determine the acceleration of the package at point $B$ where the slope is $15^\\circ$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.7",
+      "solution": "For a block sliding down an incline of angle $\\theta$, $\\sum F_\\perp = 0 \\implies N = mg\\cos\\theta$ and $\\sum F_\\parallel = ma \\implies a = g(\\sin\\theta - \\mu_k\\cos\\theta)$.\nAt point $A$ ($\\theta = 30^\\circ$, $a_A = 3\\text{ m/s}^2$):\n$$3 = 9.81(\\sin 30^\\circ - \\mu_k\\cos 30^\\circ) \\implies \\mu_k = \\frac{0.5 - 3/9.81}{\\cos 30^\\circ} = 0.2242$$\nAt point $B$ ($\\theta = 15^\\circ$):\n$$a_B = 9.81(\\sin 15^\\circ - 0.2242\\cos 15^\\circ) = 9.81(0.2588 - 0.2166) = +0.414\\text{ m/s}^2 \\searrow 15^\\circ$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.7.*",
+      "difficulty": "easy",
+      "tags": [
+        "newtons-second-law",
+        "inclined-plane",
+        "kinetic-friction"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$1.500\\text{ m/s}^2 \\searrow 15^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$0.414\\text{ m/s}^2 \\searrow 15^\\circ$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$0.414\\text{ m/s}^2 \\nwarrow 15^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$0.640\\text{ m/s}^2 \\searrow 15^\\circ$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-7.png"
+    },
+    {
+      "key": "beer-12-11",
+      "type": "mcq",
+      "prompt": "The coefficients of friction between the load and the flatbed trailer shown are $\\mu_s = 0.40$ and $\\mu_k = 0.30$. Knowing that the speed of the rig is $72\\text{ km/h}$, determine the shortest distance in which the rig can be brought to a stop on a level road without the load shifting.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.11",
+      "solution": "Convert the initial speed: $v_0 = 72\\text{ km/h} = 20\\text{ m/s}$.\nFor the load not to shift, static friction governs: $F_{\\max} = \\mu_s N = \\mu_s mg$.\nBy Newton's second law on the load:\n$$a_{\\max} = \\frac{F_{\\max}}{m} = \\mu_s g = 0.40(9.81) = 3.924\\text{ m/s}^2$$\nThe shortest stopping distance is:\n$$d = \\frac{v_0^2}{2a_{\\max}} = \\frac{20^2}{2(3.924)} = 51.0\\text{ m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.11.*",
+      "difficulty": "easy",
+      "tags": [
+        "newtons-second-law",
+        "static-friction",
+        "rectilinear-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$68.0\\text{ m}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$38.2\\text{ m}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$51.0\\text{ m}$",
           "correct": true
         },
         {
           "label": "D",
-          "text": "$T = 225\\,\\text{N}$",
+          "text": "$102.0\\text{ m}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-11.png"
+    },
+    {
+      "key": "beer-12-36",
+      "type": "mcq",
+      "prompt": "A $450\\text{-g}$ tetherball $A$ attached to a $1.8\\text{-m}$ cord moves in a horizontal circular path at a constant speed of $4\\text{ m/s}$. Determine (a) the angle $\\theta$ that the cord forms with the vertical pole $BC$ and (b) the tension in the cord.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.36",
+      "solution": "The horizontal circle has radius $\\rho = L\\sin\\theta = 1.8\\sin\\theta$. Write the equations of motion for the ball ($m = 0.450\\text{ kg}$):\n$$+\\uparrow\\sum F_y = 0: \\quad T\\cos\\theta = mg$$\n$$\\sum F_n = m\\frac{v^2}{\\rho}: \\quad T\\sin\\theta = \\frac{mv^2}{L\\sin\\theta}$$\nDividing the second equation by the first eliminates $T$ and $m$:\n$$\\frac{\\sin^2\\theta}{\\cos\\theta} = \\frac{v^2}{gL} = \\frac{4^2}{(9.81)(1.8)} = 0.9061$$\nReplacing $\\sin^2\\theta = 1 - \\cos^2\\theta$:\n$$\\cos^2\\theta + 0.9061\\cos\\theta - 1 = 0 \\implies \\cos\\theta = \\frac{-0.9061 + \\sqrt{0.9061^2 + 4}}{2} = 0.6448$$\n(a) $\\theta = \\cos^{-1}(0.6448) = 49.9^\\circ$.\n(b) $T = \\dfrac{mg}{\\cos\\theta} = \\dfrac{0.450(9.81)}{0.6448} = 6.85\\text{ N}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.36.*",
+      "difficulty": "easy",
+      "tags": [
+        "normal-tangential",
+        "conical-pendulum",
+        "circular-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $\\theta = 42.2^\\circ$, (b) $T = 5.96\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $\\theta = 49.9^\\circ$, (b) $T = 5.77\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $\\theta = 60.4^\\circ$, (b) $T = 8.93\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $\\theta = 49.9^\\circ$, (b) $T = 6.85\\text{ N}$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-36.png"
+    },
+    {
+      "key": "beer-12-37",
+      "type": "mcq",
+      "prompt": "During a hammer thrower's practice swings, the $7.1\\text{-kg}$ head $A$ of the hammer revolves at a constant speed $v$ in a horizontal circle of radius $\\rho = 0.93\\text{ m}$ with the wire $BC$ inclined at $\\theta = 60^\\circ$ above the horizontal. Determine (a) the tension in wire $BC$ and (b) the speed $v$ of the hammer's head.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.37",
+      "solution": "Draw the FBD of the $7.1\\text{-kg}$ head ($W = 7.1 \\times 9.81 = 69.65\\text{ N}$). The wire makes $60^\\circ$ with the horizontal:\n(a) $+\\uparrow\\sum F_y = 0$: $T\\sin 60^\\circ - mg = 0 \\implies T = \\dfrac{69.65}{\\sin 60^\\circ} = 80.4\\text{ N}$.\n(b) $\\sum F_n = m\\dfrac{v^2}{\\rho}$: $T\\cos 60^\\circ = \\dfrac{mv^2}{\\rho} \\implies \\dfrac{mg}{\\tan 60^\\circ} = \\dfrac{mv^2}{\\rho}$:\n$$v = \\sqrt{\\frac{g\\rho}{\\tan 60^\\circ}} = \\sqrt{\\frac{9.81(0.93)}{\\sqrt{3}}} = 2.30\\text{ m/s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.37.*",
+      "difficulty": "easy",
+      "tags": [
+        "normal-tangential",
+        "circular-motion",
+        "conical-pendulum"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $T = 80.4\\text{ N}$, (b) $v = 2.30\\text{ m/s}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $T = 139.3\\text{ N}$, (b) $v = 3.98\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $T = 80.4\\text{ N}$, (b) $v = 3.98\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $T = 69.7\\text{ N}$, (b) $v = 2.30\\text{ m/s}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-37.png"
+    },
+    {
+      "key": "beer-12-9",
+      "type": "mcq",
+      "prompt": "If an automobile's braking distance from $90\\text{ km/h}$ is $45\\text{ m}$ on level pavement, determine the braking distance from $90\\text{ km/h}$ when the car is (a) going up a $5^\\circ$ incline and (b) going down a $3\\%$ grade. Assume the braking force is independent of the grade.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.9",
+      "solution": "Initial speed $v_0 = 90\\text{ km/h} = 25\\text{ m/s}$. On level pavement, the constant braking force produces deceleration:\n$$a_b = \\frac{F_b}{m} = \\frac{v_0^2}{2d_0} = \\frac{25^2}{2(45)} = 6.944\\text{ m/s}^2$$\n(a) Going up a $5^\\circ$ incline, gravity assists deceleration:\n$$a_a = a_b + g\\sin 5^\\circ = 6.944 + 9.81(0.08716) = 7.799\\text{ m/s}^2 \\implies d_a = \\frac{25^2}{2(7.799)} = 40.1\\text{ m}$$\n(b) Going down a $3\\%$ grade ($\\tan\\theta = 0.03 \\implies \\sin\\theta = 0.02999$), gravity opposes deceleration:\n$$a_b' = a_b - g\\sin\\theta = 6.944 - 9.81(0.02999) = 6.650\\text{ m/s}^2 \\implies d_b = \\frac{25^2}{2(6.650)} = 47.0\\text{ m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.9.*",
+      "difficulty": "medium",
+      "tags": [
+        "newtons-second-law",
+        "inclined-plane",
+        "rectilinear-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $38.4\\text{ m}$, (b) $49.1\\text{ m}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $40.1\\text{ m}$, (b) $47.0\\text{ m}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $47.0\\text{ m}$, (b) $40.1\\text{ m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $41.8\\text{ m}$, (b) $46.4\\text{ m}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f13-2",
+      "key": "beer-12-12",
       "type": "mcq",
-      "prompt": "If motor $M$ exerts a force of $F = (10t^2 + 100)\\,\\text{N}$ on the cable, where $t$ is in seconds, determine the velocity of the 25-kg crate when $t = 4\\,\\text{s}$. The coefficients of static and kinetic friction between the crate and the plane are $\\mu_s = 0.3$ and $\\mu_k = 0.25$, respectively. The crate is initially at rest.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-2.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–2",
-      "solution": "$N_A = 245.25\\,\\text{N}$ and $(F_f)_{max} = 0.3(245.25) = 73.6\\,\\text{N} < 100\\,\\text{N}$, so the crate moves as soon as $F$ is applied.\n$$10t^2 + 100 - 0.25(245.25) = 25a \\Rightarrow a = (0.4t^2 + 1.5475)\\,\\text{m/s}^2$$\n$$v = \\int_0^4 (0.4t^2 + 1.5475)\\,dt = 14.7\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–2.*",
+      "prompt": "A light train made up of two cars is traveling to the left at $90\\text{ km/h}$ when the brakes are applied to both cars. Car $A$ (front) has a mass of $25\\text{ Mg}$ and car $B$ (rear) has a mass of $20\\text{ Mg}$, and the braking force is $30\\text{ kN}$ on each car. Determine (a) the distance traveled by the train before it comes to a stop and (b) the force in the coupling between the cars while the train is slowing down.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.12",
+      "solution": "Convert initial speed: $v_0 = 90\\text{ km/h} = 25\\text{ m/s}$.\n(a) Treat both cars together ($m_{\\text{tot}} = 45\\text{ Mg}$, total braking force $= 60\\text{ kN}$ to the right):\n$$a = \\frac{60\\times 10^3}{45\\times 10^3} = 1.333\\text{ m/s}^2\\rightarrow$$\nStopping distance:\n$$d = \\frac{v_0^2}{2a} = \\frac{25^2}{2(1.3333)} = 234\\text{ m}$$\n(b) Isolate rear car $B$ ($m_B = 20\\text{ Mg}$) with braking force $30\\text{ kN}\\rightarrow$ and assumed coupling tension $F_C\\leftarrow$:\n$$\\xrightarrow{+}\\sum F_x = m_B a: \\quad 30 - F_C = 20(1.3333) = 26.67\\text{ kN} \\implies F_C = +3.33\\text{ kN}\\; (\\text{tension})$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.12.*",
       "difficulty": "medium",
       "tags": [
-        "equations-of-motion",
-        "variable-force"
+        "newtons-second-law",
+        "connected-bodies",
+        "rectilinear-motion"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v = 14.7\\,\\text{m/s}$",
-          "correct": true
+          "text": "(a) $234\\text{ m}$, (b) $3.33\\text{ kN}$ (compression)",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$v = 8.53\\,\\text{m/s}$",
+          "text": "(a) $469\\text{ m}$, (b) $3.33\\text{ kN}$ (tension)",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$v = 12.3\\,\\text{m/s}$",
+          "text": "(a) $234\\text{ m}$, (b) $3.33\\text{ kN}$ (tension)",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $234\\text{ m}$, (b) $6.67\\text{ kN}$ (tension)",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-12.png"
+    },
+    {
+      "key": "beer-12-16",
+      "type": "mcq",
+      "prompt": "Boxes $A$ ($100\\text{ lb}$) and $B$ ($80\\text{ lb}$, positioned just uphill of $A$) are at rest on a $15^\\circ$ inclined conveyor belt. The belt is suddenly started in an upward direction so that slipping occurs between the belt and both boxes. Knowing that $(\\mu_k)_A = 0.30$ and $(\\mu_k)_B = 0.32$, determine the initial acceleration of each box.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.16",
+      "solution": "Because the belt moves upward relative to both boxes, kinetic friction pulls each box *up* the $15^\\circ$ incline. Assuming they separate (no contact force between them):\n$$a = g(\\mu_k\\cos 15^\\circ - \\sin 15^\\circ)$$\nFor box $A$ ($\\mu_{kA} = 0.30$):\n$$a_A = 32.2(0.30\\cos 15^\\circ - \\sin 15^\\circ) = 32.2(0.2898 - 0.2588) = 0.997\\text{ ft/s}^2 \\nearrow 15^\\circ$$\nFor box $B$ ($\\mu_{kB} = 0.32$):\n$$a_B = 32.2(0.32\\cos 15^\\circ - \\sin 15^\\circ) = 32.2(0.3091 - 0.2588) = 1.619\\text{ ft/s}^2 \\nearrow 15^\\circ$$\nSince $B$ is uphill of $A$ and $a_B > a_A$, box $B$ pulls away from box $A$ immediately, confirming zero contact force between them.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.16.*",
+      "difficulty": "medium",
+      "tags": [
+        "newtons-second-law",
+        "inclined-plane",
+        "kinetic-friction"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$a_A = 1.273\\text{ ft/s}^2 \\nearrow 15^\\circ,\\; a_B = 1.273\\text{ ft/s}^2 \\nearrow 15^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$a_A = 1.619\\text{ ft/s}^2 \\nearrow 15^\\circ,\\; a_B = 0.997\\text{ ft/s}^2 \\nearrow 15^\\circ$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$a_A = 0.997\\text{ ft/s}^2 \\swarrow 15^\\circ,\\; a_B = 1.619\\text{ ft/s}^2 \\swarrow 15^\\circ$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$v = 22.9\\,\\text{m/s}$",
+          "text": "$a_A = 0.997\\text{ ft/s}^2 \\nearrow 15^\\circ,\\; a_B = 1.619\\text{ ft/s}^2 \\nearrow 15^\\circ$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-16.png"
+    },
+    {
+      "key": "beer-12-18",
+      "type": "mcq",
+      "prompt": "Block $A$ ($40\\text{ kg}$) rests on a $25^\\circ$ incline and supports block $B$ ($8\\text{ kg}$) on its top face parallel to the incline; the two blocks are joined by the pulley-cable arrangement shown, with $P = 0$. The coefficients of friction between all surfaces of contact are $\\mu_s = 0.20$ and $\\mu_k = 0.15$. Determine (a) the acceleration of block $B$ and (b) the tension in the cord.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.18",
+      "solution": "Measure $s_A$ and $s_B$ down-right along the $25^\\circ$ incline from the fixed left wall. Tracing the cable: two segments of length $s_A$ run between the wall pulley and $A$, and one segment of length $(s_B - s_A)$ runs from $A$'s top pulley to $B$:\n$$2s_A + (s_B - s_A) = \\text{const} \\implies s_A + s_B = \\text{const} \\implies a_A\\searrow = a_B\\nwarrow = a$$\nNormal forces: $N_B = m_B g\\cos 25^\\circ = 8(9.81)(0.9063) = 71.13\\text{ N}$, and $N_A = (m_A + m_B)g\\cos 25^\\circ = 48(9.81)(0.9063) = 426.76\\text{ N}$.\nWith $A$ sliding down-right and $B$ sliding up-left, kinetic friction on $B$ acts down-right ($F_B = 0.15 N_B = 10.67\\text{ N}$); by action–reaction, $F_B$ acts up-left on $A$, along with floor friction $F_A = 0.15 N_A = 64.01\\text{ N}$ up-left. Note the net cord pull on ($A$ + its pulleys) is $2T - T = T$ up-left.\n- Block $B$ (up-left positive): $T - m_B g\\sin 25^\\circ - F_B = m_B a \\implies T - 33.17 - 10.67 = 8a$.\n- Block $A$ (down-right positive): $m_A g\\sin 25^\\circ - T - F_B - F_A = m_A a \\implies 165.84 - T - 10.67 - 64.01 = 40a$.\nAdding the two equations eliminates $T$:\n$$47.32 = 48a \\implies a = 0.986\\text{ m/s}^2\\quad (\\mathbf{a}_B = 0.986\\text{ m/s}^2 \\nwarrow 25^\\circ)$$\nThen $T = 43.84 + 8(0.9858) = 51.7\\text{ N}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.18.*",
+      "difficulty": "medium",
+      "tags": [
+        "newtons-second-law",
+        "connected-bodies",
+        "kinetic-friction",
+        "pulley-systems"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $a_B = 0.986\\text{ m/s}^2 \\nwarrow 25^\\circ$, (b) $T = 51.7\\text{ N}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $a_B = 1.641\\text{ m/s}^2 \\nwarrow 25^\\circ$, (b) $T = 57.0\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $a_B = 0.986\\text{ m/s}^2 \\searrow 25^\\circ$, (b) $T = 51.7\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $a_B = 1.209\\text{ m/s}^2 \\nwarrow 25^\\circ$, (b) $T = 53.5\\text{ N}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-18.png"
+    },
+    {
+      "key": "beer-12-24",
+      "type": "mcq",
+      "prompt": "An airplane has a mass of $25\\text{ Mg}$ and its engines develop a constant total thrust of $40\\text{ kN}$ during take-off. If the aerodynamic drag exerted on the plane has magnitude $D = 2.25v^2$ (with $v$ in $\\text{m/s}$ and $D$ in newtons), and the plane becomes airborne from rest at $240\\text{ km/h}$, determine the length of runway required for take-off.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.24",
+      "solution": "Convert take-off speed: $v_f = 240\\text{ km/h} = 66.67\\text{ m/s}$.\nBy Newton's second law with $a = v\\,\\frac{dv}{dx}$:\n$$m v\\frac{dv}{dx} = T - c v^2 \\implies dx = \\frac{m v\\,dv}{T - c v^2}$$\nIntegrate from $v = 0$ to $v_f = 66.67\\text{ m/s}$ ($m = 25\\times 10^3\\text{ kg}$, $T = 40\\times 10^3\\text{ N}$, $c = 2.25\\text{ N}\\cdot\\text{s}^2/\\text{m}^2$):\n$$x = -\\frac{m}{2c}\\ln\\!\\left(1 - \\frac{c v_f^2}{T}\\right) = -\\frac{25\\times 10^3}{4.5}\\ln\\!\\left(1 - \\frac{2.25(66.67)^2}{40\\times 10^3}\\right) = -5556\\ln(0.7500) = 1598\\text{ m} = 1.598\\text{ km}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.24.*",
+      "difficulty": "medium",
+      "tags": [
+        "newtons-second-law",
+        "variable-force",
+        "drag",
+        "integration"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$1.389\\text{ km}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$1.598\\text{ km}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "$1.912\\text{ km}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$3.20\\text{ km}$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f13-3",
+      "key": "beer-12-28",
       "type": "mcq",
-      "prompt": "A spring of stiffness $k = 500\\,\\text{N/m}$ is mounted against the 10-kg block. If the block is subjected to the force of $F = 500\\,\\text{N}$, determine its velocity at $s = 0.5\\,\\text{m}$. When $s = 0$, the block is at rest and the spring is uncompressed. The contact surface is smooth.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-3.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–3",
-      "solution": "$$\\Sigma F_x = ma_x:\\quad \\tfrac{4}{5}(500) - 500s = 10a \\Rightarrow a = (40 - 50s)\\,\\text{m/s}^2$$\n$$\\int_0^v v\\,dv = \\int_0^{0.5} (40 - 50s)\\,ds \\Rightarrow \\frac{v^2}{2} = 40(0.5) - 25(0.5)^2 = 13.75 \\Rightarrow v = 5.24\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–3.*",
+      "prompt": "Block $A$ has a mass of $10\\text{ kg}$, and blocks $B$ and $C$ have masses of $5\\text{ kg}$ each. Knowing that the blocks start from rest and that block $B$ moves downward through $3\\text{ m}$ in $2\\text{ s}$ under a constant downward force $\\mathbf{P}$, determine (a) the magnitude of $\\mathbf{P}$ and (b) the tension in cord $AD$. Neglect pulley masses and friction.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.28",
+      "solution": "From constant-acceleration kinematics on $B$: $3 = \\frac{1}{2}a_B(2)^2 \\implies a_B = 1.50\\text{ m/s}^2\\downarrow$.\nMeasure $y_A, y_B, y_C, y_D$ positive downward from the ceiling:\n- Upper cord $AD$: $y_A + y_D = \\text{const} \\implies a_D = -a_A$.\n- Lower cord $BC$: $(y_B - y_D) + (y_C - y_D) = \\text{const} \\implies a_B + a_C = 2a_D = -2a_A$.\nLet $T_2$ be the tension in cord $BC$; for massless pulley $D$, $T_{AD} = 2T_2$.\nEquations of motion (downward positive):\n- Block $A$: $10g - 2T_2 = 10a_A \\implies a_A = g - 0.2T_2$.\n- Block $C$: $5g - T_2 = 5a_C \\implies a_C = g - 0.2T_2$.\nSubstitute $a_A, a_C$ and $a_B = 1.5$ into $a_B + a_C = -2a_A$:\n$$1.5 + (g - 0.2T_2) = -2(g - 0.2T_2) \\implies 0.6T_2 = 1.5 + 3(9.81) = 30.93 \\implies T_2 = 51.55\\text{ N}$$\n(b) $T_{AD} = 2T_2 = 103.1\\text{ N}$.\n(a) For block $B$: $5g + P - T_2 = 5a_B \\implies P = 5(1.5) + 51.55 - 49.05 = 10.00\\text{ N}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.28.*",
       "difficulty": "medium",
       "tags": [
-        "equations-of-motion",
-        "springs"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$v = 6.32\\,\\text{m/s}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$v = 3.71\\,\\text{m/s}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$v = 5.24\\,\\text{m/s}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$v = 7.07\\,\\text{m/s}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f13-4",
-      "type": "mcq",
-      "prompt": "The 2-Mg car is being towed by a winch. If the winch exerts a force of $T = 100(s + 1)\\,\\text{N}$ on the cable, where $s$ is the displacement of the car in meters, determine the speed of the car when $s = 10\\,\\text{m}$, starting from rest. Neglect rolling resistance of the car.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-4.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–4",
-      "solution": "$$100(s + 1) = 2000a \\Rightarrow a = 0.05(s + 1)\\,\\text{m/s}^2$$\n$$\\int_0^v v\\,dv = \\int_0^{10} 0.05(s + 1)\\,ds \\Rightarrow \\frac{v^2}{2} = 0.05(50 + 10) = 3 \\Rightarrow v = 2.45\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–4.*",
-      "difficulty": "medium",
-      "tags": [
-        "equations-of-motion",
-        "variable-force"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$v = 1.73\\,\\text{m/s}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$v = 3.32\\,\\text{m/s}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$v = 6.00\\,\\text{m/s}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$v = 2.45\\,\\text{m/s}$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f13-5",
-      "type": "mcq",
-      "prompt": "The spring has a stiffness $k = 200\\,\\text{N/m}$ and is unstretched when the 25-kg block is at $A$. Determine the acceleration of the block when $s = 0.4\\,\\text{m}$. The contact surface between the block and the plane is smooth.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-5.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–5",
-      "solution": "At $s = 0.4\\,\\text{m}$ the spring length is $\\sqrt{0.3^2 + 0.4^2} = 0.5\\,\\text{m}$, so $F_{sp} = 200(0.5 - 0.3) = 40\\,\\text{N}$, acting at $\\theta = \\tan^{-1}(0.3/0.4) = 36.87^\\circ$ below the horizontal.\n$$\\Sigma F_x = ma_x:\\quad 100 - 40\\cos 36.87^\\circ = 25a \\Rightarrow a = 2.72\\,\\text{m/s}^2$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–5.*",
-      "difficulty": "medium",
-      "tags": [
-        "equations-of-motion",
-        "springs"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$a = 2.72\\,\\text{m/s}^2$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$a = 4.00\\,\\text{m/s}^2$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$a = 0.80\\,\\text{m/s}^2$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$a = 3.04\\,\\text{m/s}^2$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f13-6",
-      "type": "mcq",
-      "prompt": "Block $B$ rests upon a smooth surface. If the coefficients of static and kinetic friction between $A$ and $B$ are $\\mu_s = 0.4$ and $\\mu_k = 0.3$, respectively, determine the acceleration of each block if $P = 6\\,\\text{lb}$.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-6.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–6",
-      "solution": "Assume the blocks move together (total weight 70 lb):\n$$6 = \\frac{70}{32.2}a \\Rightarrow a = 2.76\\,\\text{ft/s}^2$$\nCheck block $A$: $6 - F = \\frac{20}{32.2}(2.76) \\Rightarrow F = 4.29\\,\\text{lb} < 0.4(20) = 8\\,\\text{lb}$, so there is no slipping: $a_A = a_B = 2.76\\,\\text{ft/s}^2$.\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–6.*",
-      "difficulty": "medium",
-      "tags": [
-        "equations-of-motion",
+        "newtons-second-law",
+        "pulley-systems",
         "connected-bodies"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$a_A = a_B = 2.76\\,\\text{ft/s}^2$",
-          "correct": true
+          "text": "(a) $P = 7.50\\text{ N}$, (b) $T_{AD} = 98.1\\text{ N}$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$a_A = 9.66\\,\\text{ft/s}^2$, $a_B = 0$",
+          "text": "(a) $P = 10.00\\text{ N}$, (b) $T_{AD} = 51.5\\text{ N}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$a_A = 3.86\\,\\text{ft/s}^2$, $a_B = 2.58\\,\\text{ft/s}^2$",
-          "correct": false
+          "text": "(a) $P = 10.00\\text{ N}$, (b) $T_{AD} = 103.1\\text{ N}$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$a_A = a_B = 3.86\\,\\text{ft/s}^2$",
+          "text": "(a) $P = 15.00\\text{ N}$, (b) $T_{AD} = 108.1\\text{ N}$",
           "correct": false
         }
-      ]
-    },
-    {
-      "key": "hibbeler-f13-7",
-      "type": "mcq",
-      "prompt": "The block rests at a distance of $2\\,\\text{m}$ from the center of the platform. If the coefficient of static friction between the block and the platform is $\\mu_s = 0.3$, determine the maximum speed which the block can attain before it begins to slip. Assume the angular motion of the disk is slowly increasing.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-7.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–7",
-      "solution": "Friction supplies the centripetal force: $\\Sigma F_n = m\\dfrac{v^2}{\\rho}$:\n$$0.3m(9.81) = m\\frac{v^2}{2} \\Rightarrow v = 2.43\\,\\text{m/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–7.*",
-      "difficulty": "easy",
-      "tags": [
-        "equations-of-motion",
-        "normal-tangential"
       ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$v = 2.43\\,\\text{m/s}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$v = 5.89\\,\\text{m/s}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$v = 1.72\\,\\text{m/s}$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$v = 7.67\\,\\text{m/s}$",
-          "correct": false
-        }
-      ]
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-28.png"
     },
     {
-      "key": "hibbeler-f13-8",
+      "key": "beer-12-30",
       "type": "mcq",
-      "prompt": "Determine the maximum speed that the jeep can travel over the crest of the hill and not lose contact with the road.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-8.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–8",
-      "solution": "At the point of losing contact $N = 0$, so the weight alone provides $ma_n$:\n$$+\\downarrow\\;m(32.2) = m\\frac{v^2}{250} \\Rightarrow v = 89.7\\,\\text{ft/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–8.*",
-      "difficulty": "easy",
-      "tags": [
-        "equations-of-motion",
-        "normal-tangential"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$v = 127\\,\\text{ft/s}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$v = 63.4\\,\\text{ft/s}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$v = 89.7\\,\\text{ft/s}$",
-          "correct": true
-        },
-        {
-          "label": "D",
-          "text": "$v = 8050\\,\\text{ft/s}$",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f13-9",
-      "type": "mcq",
-      "prompt": "A pilot weighs $150\\,\\text{lb}$ and is traveling at a constant speed of $120\\,\\text{ft/s}$. Determine the normal force he exerts on the seat of the plane when he is upside down at $A$. The loop has a radius of curvature of $400\\,\\text{ft}$.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-9.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–9",
-      "solution": "At the top of the loop both the weight and the seat force act downward, toward the centre:\n$$+\\downarrow\\;150 + N_p = \\frac{150}{32.2}\\left(\\frac{120^2}{400}\\right) \\Rightarrow N_p = 17.7\\,\\text{lb}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–9.*",
-      "difficulty": "easy",
-      "tags": [
-        "equations-of-motion",
-        "normal-tangential"
-      ],
-      "options": [
-        {
-          "label": "A",
-          "text": "$N_p = 168\\,\\text{lb}$",
-          "correct": false
-        },
-        {
-          "label": "B",
-          "text": "$N_p = 318\\,\\text{lb}$",
-          "correct": false
-        },
-        {
-          "label": "C",
-          "text": "$N_p = 0$",
-          "correct": false
-        },
-        {
-          "label": "D",
-          "text": "$N_p = 17.7\\,\\text{lb}$",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "key": "hibbeler-f13-10",
-      "type": "mcq",
-      "prompt": "The sports car is traveling along a $30^\\circ$ banked road having a radius of curvature of $\\rho = 500\\,\\text{ft}$. If the coefficient of static friction between the tires and the road is $\\mu_s = 0.2$, determine the maximum safe speed so no slipping occurs. Neglect the size of the car.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-10.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–10",
-      "solution": "At the maximum speed friction acts down the slope:\n$$\\Sigma F_n = ma_n:\\quad N_C\\sin 30^\\circ + 0.2N_C\\cos 30^\\circ = m\\frac{v^2}{500}$$\n$$\\Sigma F_b = 0:\\quad N_C\\cos 30^\\circ - 0.2N_C\\sin 30^\\circ - m(32.2) = 0$$\nDividing: $v^2 = 500(32.2)\\dfrac{0.5 + 0.1732}{0.8660 - 0.1} \\Rightarrow v = 119\\,\\text{ft/s}$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–10.*",
+      "prompt": "The coefficients of friction between blocks $A$ ($5\\text{ kg}$) and $C$ ($10\\text{ kg}$) and the horizontal surfaces are $\\mu_s = 0.24$ and $\\mu_k = 0.20$. Block $B$ ($10\\text{ kg}$) hangs from the movable pulley as shown. Determine (a) the tension in the cord and (b) the acceleration of each block when released from rest.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.30",
+      "solution": "Measure $x_A$ right, $x_C$ left, and $y_B$ down: cable constraint gives $2y_B - x_A - x_C = \\text{const} \\implies 2a_B = a_A + a_C$.\nCheck static limits: $F_{sA,\\max} = 0.24(5g) = 11.8\\text{ N}$, $F_{sC,\\max} = 0.24(10g) = 23.5\\text{ N}$. If the system were at rest, $T = \\frac{1}{2}(10g) = 49.1\\text{ N}$, exceeding both limits, so both $A$ and $C$ slide.\nEquations of motion (kinetic friction $\\mu_k = 0.20$):\n- Block $A$: $T - 0.20(5g) = 5a_A \\implies a_A = 0.2T - 0.2g$.\n- Block $C$: $T - 0.20(10g) = 10a_C \\implies a_C = 0.1T - 0.2g$.\n- Block $B$: $10g - 2T = 10a_B \\implies a_B = g - 0.2T$.\nSubstitute into $2a_B = a_A + a_C$:\n$$2g - 0.4T = 0.3T - 0.4g \\implies 0.7T = 2.4g = 23.544 \\implies T = 33.6\\text{ N}$$\nThen $a_A = 0.2(33.63) - 1.962 = 4.76\\text{ m/s}^2\\rightarrow$, $a_B = 9.81 - 0.2(33.63) = 3.08\\text{ m/s}^2\\downarrow$, and $a_C = 0.1(33.63) - 1.962 = 1.401\\text{ m/s}^2\\leftarrow$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.30.*",
       "difficulty": "medium",
       "tags": [
-        "equations-of-motion",
-        "banked-curve"
+        "newtons-second-law",
+        "pulley-systems",
+        "kinetic-friction",
+        "connected-bodies"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$v = 96.4\\,\\text{ft/s}$",
+          "text": "(a) $T = 49.1\\text{ N}$, (b) $a_A = 7.85\\text{ m/s}^2\\rightarrow,\\; a_B = 0,\\; a_C = 2.94\\text{ m/s}^2\\leftarrow$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$v = 80.1\\,\\text{ft/s}$",
+          "text": "(a) $T = 33.6\\text{ N}$, (b) $a_A = 4.76\\text{ m/s}^2\\rightarrow,\\; a_B = 6.16\\text{ m/s}^2\\downarrow,\\; a_C = 1.401\\text{ m/s}^2\\leftarrow$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$v = 141\\,\\text{ft/s}$",
+          "text": "(a) $T = 39.2\\text{ N}$, (b) $a_A = 5.89\\text{ m/s}^2\\rightarrow,\\; a_B = 1.962\\text{ m/s}^2\\downarrow,\\; a_C = 1.962\\text{ m/s}^2\\leftarrow$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$v = 119\\,\\text{ft/s}$",
+          "text": "(a) $T = 33.6\\text{ N}$, (b) $a_A = 4.76\\text{ m/s}^2\\rightarrow,\\; a_B = 3.08\\text{ m/s}^2\\downarrow,\\; a_C = 1.401\\text{ m/s}^2\\leftarrow$",
           "correct": true
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-30.png"
     },
     {
-      "key": "hibbeler-f13-11",
+      "key": "beer-12-39",
       "type": "mcq",
-      "prompt": "If the 10-kg ball has a velocity of $3\\,\\text{m/s}$ when it is at the position $A$, along the vertical path, determine the tension in the cord and the increase in the speed of the ball at this position.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-11.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–11",
-      "solution": "$$\\Sigma F_t = ma_t:\\quad 10(9.81)\\cos 45^\\circ = 10a_t \\Rightarrow a_t = 6.94\\,\\text{m/s}^2$$\n$$\\Sigma F_n = ma_n:\\quad T - 10(9.81)\\sin 45^\\circ = 10\\frac{3^2}{2} \\Rightarrow T = 114\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–11.*",
+      "prompt": "Two wires $AC$ (at $30^\\circ$ to the vertical) and $BC$ (at $45^\\circ$ to the vertical) are tied at $C$ to a $5\\text{-kg}$ sphere that revolves at a constant speed $v$ in a horizontal circle of radius $1.6\\text{ m}$. Determine the range of values of $v$ for which both wires remain taut.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.39",
+      "solution": "Write the equations of motion for the sphere in horizontal circular motion ($\\rho = 1.6\\text{ m}$):\n$$+\\uparrow\\sum F_y = 0: \\quad T_{AC}\\cos 30^\\circ + T_{BC}\\cos 45^\\circ = mg$$\n$$\\sum F_n = m\\frac{v^2}{\\rho}: \\quad T_{AC}\\sin 30^\\circ + T_{BC}\\sin 45^\\circ = \\frac{mv^2}{\\rho}$$\n- Lower limit ($T_{BC} = 0$, wire $BC$ about to go slack): dividing gives $\\tan 30^\\circ = \\dfrac{v_{\\min}^2}{g\\rho}$:\n  $$v_{\\min} = \\sqrt{(9.81)(1.6)\\tan 30^\\circ} = 3.01\\text{ m/s}$$\n- Upper limit ($T_{AC} = 0$, wire $AC$ about to go slack): dividing gives $\\tan 45^\\circ = \\dfrac{v_{\\max}^2}{g\\rho}$:\n  $$v_{\\max} = \\sqrt{(9.81)(1.6)\\tan 45^\\circ} = 3.96\\text{ m/s}$$\nThus both wires remain taut for $3.01\\text{ m/s} \\le v \\le 3.96\\text{ m/s}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.39.*",
       "difficulty": "medium",
       "tags": [
-        "equations-of-motion",
-        "normal-tangential"
+        "normal-tangential",
+        "circular-motion",
+        "tension-bounds"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$T = 114\\,\\text{N}$, $a_t = 6.94\\,\\text{m/s}^2$",
+          "text": "$3.01\\text{ m/s} \\le v \\le 3.96\\text{ m/s}$",
           "correct": true
         },
         {
           "label": "B",
-          "text": "$T = 69.4\\,\\text{N}$, $a_t = 6.94\\,\\text{m/s}^2$",
+          "text": "$3.01\\text{ m/s} \\le v \\le 5.21\\text{ m/s}$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$T = 114\\,\\text{N}$, $a_t = 9.81\\,\\text{m/s}^2$",
+          "text": "$2.54\\text{ m/s} \\le v \\le 3.96\\text{ m/s}$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$T = 45.0\\,\\text{N}$, $a_t = 4.50\\,\\text{m/s}^2$",
+          "text": "$3.47\\text{ m/s} \\le v \\le 4.91\\text{ m/s}$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-39.png"
     },
     {
-      "key": "hibbeler-f13-12",
+      "key": "beer-12-49",
       "type": "mcq",
-      "prompt": "The motorcycle has a mass of $0.5\\,\\text{Mg}$ and a negligible size. It passes point $A$ traveling with a speed of $15\\,\\text{m/s}$, which is increasing at a constant rate of $1.5\\,\\text{m/s}^2$. Determine the resultant frictional force exerted by the road on the tires at this instant.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-12.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–12",
-      "solution": "$$F_n = m\\frac{v^2}{\\rho} = 500\\frac{15^2}{200} = 562.5\\,\\text{N},\\qquad F_t = ma_t = 500(1.5) = 750\\,\\text{N}$$\n$$F = \\sqrt{562.5^2 + 750^2} = 938\\,\\text{N}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–12.*",
+      "prompt": "A series of small $0.5\\text{-kg}$ packages are discharged from a horizontal conveyor belt moving at $1\\text{ m/s}$ around a circular drum of radius $250\\text{ mm}$. Knowing that $\\mu_s = 0.4$ between each package and the belt, determine (a) the normal force exerted by the belt on a package just after it passes top point $A$ ($\\theta = 0$) and (b) the angle $\\theta$ defining point $B$ where the packages first slip relative to the belt.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.49",
+      "solution": "At speed $v = 1\\text{ m/s}$ on radius $\\rho = 0.25\\text{ m}$, $a_n = v^2/\\rho = 1^2/0.25 = 4.00\\text{ m/s}^2$ inward, while before slipping $a_t = 0$.\n(a) Just past $A$ ($\\theta = 0$):\n$$\\sum F_n = ma_n: \\quad mg - N = m\\frac{v^2}{\\rho} \\implies N = 0.5(9.81 - 4.00) = 2.91\\text{ N}$$\n(b) At angle $\\theta$ prior to slip ($a_t = 0$):\n$$\\sum F_t = 0 \\implies F = mg\\sin\\theta, \\qquad \\sum F_n = ma_n \\implies N = m\\!\\left(g\\cos\\theta - \\frac{v^2}{\\rho}\\right)$$\nAt impending slip, $F = \\mu_s N$:\n$$9.81\\sin\\theta = 0.4(9.81\\cos\\theta - 4.00) \\implies 9.81\\sin\\theta - 3.924\\cos\\theta = -1.600$$\nSolving numerically gives $\\theta = 13.09^\\circ$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.49.*",
       "difficulty": "medium",
       "tags": [
-        "equations-of-motion",
-        "normal-tangential"
+        "normal-tangential",
+        "circular-motion",
+        "static-friction"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F = 938\\,\\text{N}$",
-          "correct": true
-        },
-        {
-          "label": "B",
-          "text": "$F = 750\\,\\text{N}$",
+          "text": "(a) $N = 4.91\\text{ N}$, (b) $\\theta = 21.8^\\circ$",
           "correct": false
         },
         {
+          "label": "B",
+          "text": "(a) $N = 2.91\\text{ N}$, (b) $\\theta = 13.09^\\circ$",
+          "correct": true
+        },
+        {
           "label": "C",
-          "text": "$F = 563\\,\\text{N}$",
+          "text": "(a) $N = 6.91\\text{ N}$, (b) $\\theta = 13.09^\\circ$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F = 1313\\,\\text{N}$",
+          "text": "(a) $N = 2.91\\text{ N}$, (b) $\\theta = 21.8^\\circ$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-49.png"
+    },
+    {
+      "key": "beer-12-51",
+      "type": "mcq",
+      "prompt": "A carnival ride rotates about vertical axis $O$ so that a rider reclining on a frictionless roller platform $A$ moves in a horizontal circle at speed $v_0$. The conical wall is inclined at $70^\\circ$ to the horizontal, has base radius $5\\text{ m}$, and the rider's center of mass sits $1.5\\text{ m}$ up the $70^\\circ$ wall from the base edge. A mechanical stop prevents the platform from rolling down. Determine (a) the speed $v_0$ at which the platform begins to roll upward and (b) the normal force experienced by an $80\\text{-kg}$ rider at this speed.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.51",
+      "solution": "Horizontal circular path radius of platform $A$:\n$$\\rho = 5 + 1.5\\cos 70^\\circ = 5.513\\text{ m}$$\nAt the instant the platform begins to roll upward, the stop force drops to zero and the only forces are $W = mg$ downward and the normal force $N$ perpendicular to the $70^\\circ$ wall (i.e., $70^\\circ$ from the vertical, pointing inward and upward):\n$$+\\uparrow\\sum F_y = 0: \\quad N\\cos 70^\\circ = mg$$\n$$\\sum F_n = m\\frac{v_0^2}{\\rho}: \\quad N\\sin 70^\\circ = m\\frac{v_0^2}{\\rho}$$\n(a) Dividing the two equations:\n$$v_0 = \\sqrt{g\\rho\\tan 70^\\circ} = \\sqrt{(9.81)(5.513)\\tan 70^\\circ} = 12.19\\text{ m/s}$$\n(b) For an $80\\text{-kg}$ rider:\n$$N = \\frac{mg}{\\cos 70^\\circ} = \\frac{80(9.81)}{\\cos 70^\\circ} = 2295 \\approx 2290\\text{ N}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.51.*",
+      "difficulty": "medium",
+      "tags": [
+        "normal-tangential",
+        "banked-surface",
+        "circular-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $v_0 = 11.61\\text{ m/s}$, (b) $N = 2290\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $v_0 = 12.19\\text{ m/s}$, (b) $N = 835\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $v_0 = 12.19\\text{ m/s}$, (b) $N = 2290\\text{ N}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $v_0 = 4.44\\text{ m/s}$, (b) $N = 2290\\text{ N}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-51.png"
+    },
+    {
+      "key": "beer-12-55",
+      "type": "mcq",
+      "prompt": "A $3\\text{-kg}$ block is at rest relative to a parabolic dish defined by $y = r^2 / 4$ (in meters) that rotates at a constant rate about a vertical axis. Knowing that $\\mu_s = 0.5$ and that the block sits at radius $r = 2\\text{ m}$, determine the maximum allowable speed $v$ of the block without slipping.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.55",
+      "solution": "At $r = 2\\text{ m}$, the slope of the parabolic surface is:\n$$\\tan\\theta = \\left.\\frac{dy}{dr}\\right|_{r=2} = \\left.\\frac{r}{2}\\right|_{r=2} = 1 \\implies \\theta = 45^\\circ$$\nAt the maximum speed, impending slip is *up* the dish, so friction $F = \\mu_s N$ acts *down* the slope (inward and downward):\n$$+\\uparrow\\sum F_y = 0: \\quad N\\cos 45^\\circ - \\mu_s N\\sin 45^\\circ = mg$$\n$$\\sum F_n = m\\frac{v^2}{r}: \\quad N\\sin 45^\\circ + \\mu_s N\\cos 45^\\circ = m\\frac{v^2}{r}$$\nDividing the second equation by the first:\n$$\\frac{v^2}{gr} = \\frac{\\tan 45^\\circ + \\mu_s}{1 - \\mu_s\\tan 45^\\circ} = \\frac{1 + 0.5}{1 - 0.5} = 3$$\n$$v = \\sqrt{3gr} = \\sqrt{3(9.81)(2)} = 7.67\\text{ m/s}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.55.*",
+      "difficulty": "medium",
+      "tags": [
+        "normal-tangential",
+        "static-friction",
+        "circular-motion"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "$4.43\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "$5.42\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "$6.26\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "$7.67\\text{ m/s}$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-55.png"
+    },
+    {
+      "key": "beer-12-69",
+      "type": "mcq",
+      "prompt": "Horizontal rod $OA$ rotates about a vertical shaft according to $\\dot\\theta = 10t$ ($\\text{rad/s}$, $t$ in seconds). A $250\\text{-g}$ collar $B$ is held at $r = 0.5\\text{ m}$ by a cord with a breaking strength of $18\\text{ N}$. Neglecting friction, determine, immediately after the cord breaks, (a) the relative acceleration of the collar with respect to the rod and (b) the magnitude of the horizontal force exerted on the collar by the rod.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.69",
+      "solution": "Given $\\dot\\theta = 10t$, the angular acceleration is constant: $\\ddot\\theta = 10\\text{ rad/s}^2$.\nJust before the cord breaks, $r = 0.5\\text{ m}$ and $\\dot{r} = \\ddot{r} = 0$, so:\n$$\\sum F_r = m(\\ddot{r} - r\\dot\\theta^2) \\implies -18 = -(0.250)(0.5)\\dot\\theta^2 \\implies \\dot\\theta^2 = 144\\text{ rad}^2/\\text{s}^2$$\nImmediately after the cord breaks, the radial force vanishes ($\\sum F_r = 0$) while $r = 0.5\\text{ m}$, $\\dot{r} = 0$, $\\dot\\theta = 12\\text{ rad/s}$, and $\\ddot\\theta = 10\\text{ rad/s}^2$:\n(a) $\\sum F_r = 0 = m(\\ddot{r} - r\\dot\\theta^2) \\implies \\ddot{r} = r\\dot\\theta^2 = (0.5)(144) = 72.0\\text{ m/s}^2$ radially outward.\n(b) $\\sum F_\\theta = F_{\\text{rod}} = m(r\\ddot\\theta + 2\\dot{r}\\dot\\theta) = 0.250[(0.5)(10) + 0] = 1.250\\text{ N}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.69.*",
+      "difficulty": "medium",
+      "tags": [
+        "radial-transverse",
+        "polar-coordinates",
+        "newtons-second-law"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $72.0\\text{ m/s}^2$ radially outward, (b) $1.250\\text{ N}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $72.0\\text{ m/s}^2$ radially inward, (b) $1.250\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $36.0\\text{ m/s}^2$ radially outward, (b) $1.250\\text{ N}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $72.0\\text{ m/s}^2$ radially outward, (b) $2.50\\text{ N}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-69.png"
+    },
+    {
+      "key": "beer-12-85",
+      "type": "mcq",
+      "prompt": "A $500\\text{-kg}$ spacecraft is placed into a circular orbit about the earth ($R_E = 6370\\text{ km}$) at an altitude of $4500\\text{ km}$ and is then transferred to a circular orbit about the moon ($M_m = 0.01230 M_E$, $R_m = 1737\\text{ km}$). Determine (a) the gravitational force on the spacecraft while orbiting the earth, (b) the required orbit radius about the moon if the two orbits have equal periodic times, and (c) the acceleration of gravity at the moon's surface.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.85",
+      "solution": "Use $GM_E = gR_E^2 = (9.81)(6.37\\times 10^6)^2 = 3.981\\times 10^{14}\\text{ m}^3/\\text{s}^2$.\n(a) Earth orbit radius $r_E = 6370 + 4500 = 10{,}870\\text{ km} = 10.87\\times 10^6\\text{ m}$:\n$$F = \\frac{GM_E m}{r_E^2} = \\frac{(3.981\\times 10^{14})(500)}{(10.87\\times 10^6)^2} = 1684\\text{ N}$$\n(b) For a circular orbit, $\\tau = 2\\pi\\sqrt{r^3/(GM)}$. Equal periods require $r_m^3 / (GM_m) = r_E^3 / (GM_E)$:\n$$r_m = r_E\\left(\\frac{M_m}{M_E}\\right)^{1/3} = 10{,}870\\,(0.01230)^{1/3} = 2509 \\approx 2510\\text{ km}$$\n(c) Surface gravity of the moon ($GM_m = 0.01230\\,GM_E$, using $GM_E = 3.98\\times 10^{14}$):\n$$g_m = \\frac{GM_m}{R_m^2} = \\frac{0.01230(3.98\\times 10^{14})}{(1.737\\times 10^6)^2} \\approx 1.620\\text{ m/s}^2$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.85.*",
+      "difficulty": "medium",
+      "tags": [
+        "gravitation",
+        "orbital-mechanics",
+        "circular-orbit"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $1684\\text{ N}$, (b) $1206\\text{ km}$, (c) $1.620\\text{ m/s}^2$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $1684\\text{ N}$, (b) $2510\\text{ km}$, (c) $1.620\\text{ m/s}^2$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $4905\\text{ N}$, (b) $2510\\text{ km}$, (c) $1.620\\text{ m/s}^2$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $1684\\text{ N}$, (b) $2510\\text{ km}$, (c) $2.45\\text{ m/s}^2$",
           "correct": false
         }
       ]
     },
     {
-      "key": "hibbeler-f13-13",
+      "key": "beer-12-34",
       "type": "mcq",
-      "prompt": "Determine the constant angular velocity $\\dot{\\theta}$ of the vertical shaft of the amusement ride if $\\phi = 45^\\circ$. Neglect the mass of the cables and the size of the passengers.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-13.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–13",
-      "solution": "The passenger moves on a circle of radius $r = 1.5 + 8\\sin 45^\\circ = 7.157\\,\\text{m}$, so $a_r = -r\\dot{\\theta}^2 = -7.157\\dot{\\theta}^2$.\n$$\\Sigma F_z = 0:\\quad T\\cos 45^\\circ - m(9.81) = 0 \\Rightarrow T = 13.87m$$\n$$\\Sigma F_r = ma_r:\\quad -(13.87m)\\sin 45^\\circ = m(-7.157\\dot{\\theta}^2) \\Rightarrow \\dot{\\theta} = 1.17\\,\\text{rad/s}$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–13.*",
+      "prompt": "The $15\\text{-kg}$ block $B$ is supported by the $25\\text{-kg}$ wedge $A$ (inclined at $25^\\circ$) and is attached to a cord that passes over a pulley mounted on $A$ and is pulled horizontally to the left with a $225\\text{-N}$ force. Neglecting all friction, determine (a) the acceleration of wedge $A$ and (b) the acceleration of block $B$ relative to wedge $A$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.34",
+      "solution": "Let $a_A$ be positive to the left and $a_{B/A}$ be positive up-left along the $25^\\circ$ incline. Then $\\mathbf{a}_B = \\mathbf{a}_A + \\mathbf{a}_{B/A}$ has horizontal component (leftward) $a_{Bx} = a_A + a_{B/A}\\cos 25^\\circ$ and component along the $25^\\circ$ slope (up-left) $a_{B\\parallel} = a_{B/A} + a_A\\cos 25^\\circ$.\n1. Combined system $(A + B)$ horizontally (left positive, frictionless floor):\n$$(m_A + m_B)a_A + m_B a_{B/A}\\cos 25^\\circ = 225 \\implies 40a_A + 13.595\\,a_{B/A} = 225$$\n2. Block $B$ along the incline (up-left positive):\n$$225 - m_B g\\sin 25^\\circ = m_B(a_{B/A} + a_A\\cos 25^\\circ) \\implies 13.595\\,a_A + 15a_{B/A} = 225 - 62.19 = 162.81$$\nSolving the $2\\times 2$ linear system:\n$$a_A = 2.80\\text{ m/s}^2\\leftarrow, \\qquad a_{B/A} = 8.32\\text{ m/s}^2 \\nwarrow 25^\\circ$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.34.*",
       "difficulty": "hard",
       "tags": [
-        "equations-of-motion",
-        "cylindrical"
+        "newtons-second-law",
+        "relative-acceleration",
+        "moving-wedge"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$\\dot{\\theta} = 1.17\\,\\text{rad/s}$",
-          "correct": true
+          "text": "(a) $a_A = 5.63\\text{ m/s}^2\\leftarrow$, (b) $a_{B/A} = 10.85\\text{ m/s}^2 \\nwarrow 25^\\circ$",
+          "correct": false
         },
         {
           "label": "B",
-          "text": "$\\dot{\\theta} = 2.56\\,\\text{rad/s}$",
+          "text": "(a) $a_A = 2.80\\text{ m/s}^2\\rightarrow$, (b) $a_{B/A} = 8.32\\text{ m/s}^2 \\nwarrow 25^\\circ$",
           "correct": false
         },
         {
           "label": "C",
-          "text": "$\\dot{\\theta} = 1.37\\,\\text{rad/s}$",
-          "correct": false
+          "text": "(a) $a_A = 2.80\\text{ m/s}^2\\leftarrow$, (b) $a_{B/A} = 8.32\\text{ m/s}^2 \\nwarrow 25^\\circ$",
+          "correct": true
         },
         {
           "label": "D",
-          "text": "$\\dot{\\theta} = 0.843\\,\\text{rad/s}$",
+          "text": "(a) $a_A = 3.45\\text{ m/s}^2\\leftarrow$, (b) $a_{B/A} = 6.40\\text{ m/s}^2 \\nwarrow 25^\\circ$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-34.png"
     },
     {
-      "key": "hibbeler-f13-16",
+      "key": "beer-12-50",
       "type": "mcq",
-      "prompt": "The 0.2-kg pin $P$ is constrained to move in the smooth curved slot, which is defined by the lemniscate $r = (0.6\\cos 2\\theta)\\,\\text{m}$. Its motion is controlled by the rotation of the slotted arm $OA$, which has a constant clockwise angular velocity of $\\dot{\\theta} = -3\\,\\text{rad/s}$. Determine the force arm $OA$ exerts on the pin $P$ when $\\theta = 0^\\circ$. Motion is in the vertical plane.",
-      "image": "/diagrams/get-207/kinetics-force-and-acceleration-hibbeler-f13-16.png",
-      "source": "Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–16",
-      "solution": "At $\\theta = 0$: $r = 0.6\\,\\text{m}$, $\\dot{r} = -1.2\\sin 2\\theta\\,\\dot{\\theta} = 0$, $\\ddot{\\theta} = 0$.\n$$a_\\theta = r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta} = 0$$\nThe arm force $F$ acts perpendicular to the arm ($\\theta$ direction, vertical here), along with the weight:\n$$\\Sigma F_\\theta = ma_\\theta:\\quad F - 0.2(9.81) = 0 \\Rightarrow F = 1.96\\,\\text{N}\\ \\uparrow$$\n\n*Source: Hibbeler, Engineering Mechanics: Statics & Dynamics, 14th ed., Prob. F13–16.*",
+      "prompt": "A $54\\text{-kg}$ pilot flies a jet trainer through a half-vertical loop of $1200\\text{-m}$ radius while the speed decreases at a constant tangential rate. Knowing that the pilot's apparent weights (normal seat forces) at bottom point $A$ and top point $C$ are $1680\\text{ N}$ and $350\\text{ N}$, respectively, determine the total force exerted on her by the seat at mid-height point $B$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.50",
+      "solution": "Pilot weight $W = 54(9.81) = 529.7\\text{ N}$.\nAt bottom $A$: $N_A - W = m\\frac{v_A^2}{\\rho} \\implies m\\frac{v_A^2}{\\rho} = 1680 - 529.7 = 1150.3\\text{ N}$.\nAt top $C$ (inverted, seat pushes down): $N_C + W = m\\frac{v_C^2}{\\rho} \\implies m\\frac{v_C^2}{\\rho} = 350 + 529.7 = 879.7\\text{ N}$.\nBecause $a_t$ is constant, $v^2$ varies linearly with arc length $s$. Since $B$ is halfway along the semicircle ($s = \\frac{1}{2}\\pi\\rho$):\n$$F_{nB} = m\\frac{v_B^2}{\\rho} = \\frac{1}{2}\\left(m\\frac{v_A^2}{\\rho} + m\\frac{v_C^2}{\\rho}\\right) = \\frac{1150.3 + 879.7}{2} = 1015.0\\text{ N}\\leftarrow$$\nOver the full semicircle $\\Delta s = \\pi\\rho$: $v_C^2 - v_A^2 = 2a_t(\\pi\\rho)$, so:\n$$ma_t = \\frac{m(v_C^2 - v_A^2)/\\rho}{2\\pi} = \\frac{879.7 - 1150.3}{2\\pi} = -43.06\\text{ N}$$\nAt $B$ (moving vertically upward), $+\\uparrow\\sum F_t = ma_t \\implies F_{tB} - W = ma_t$:\n$$F_{tB} = 529.7 - 43.06 = 486.7\\text{ N}\\uparrow$$\nResultant force of the seat on the pilot:\n$$R = \\sqrt{1015.0^2 + 486.7^2} = 1126\\text{ N}, \\qquad \\theta = \\tan^{-1}\\!\\left(\\frac{486.7}{1015.0}\\right) = 25.6^\\circ\\;(\\nwarrow)$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.50.*",
       "difficulty": "hard",
       "tags": [
-        "equations-of-motion",
-        "cylindrical"
+        "normal-tangential",
+        "vertical-loop",
+        "curvilinear-motion"
       ],
       "options": [
         {
           "label": "A",
-          "text": "$F = 5.40\\,\\text{N}$ (upward)",
+          "text": "$1015\\text{ N} \\leftarrow$",
           "correct": false
         },
         {
           "label": "B",
-          "text": "$F = 1.96\\,\\text{N}$ (upward)",
-          "correct": true
+          "text": "$1126\\text{ N} \\swarrow 25.6^\\circ$",
+          "correct": false
         },
         {
           "label": "C",
-          "text": "$F = 0$",
+          "text": "$1145\\text{ N} \\nwarrow 27.6^\\circ$",
           "correct": false
         },
         {
           "label": "D",
-          "text": "$F = 7.36\\,\\text{N}$ (upward)",
+          "text": "$1126\\text{ N} \\nwarrow 25.6^\\circ$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-50.png"
+    },
+    {
+      "key": "beer-12-71",
+      "type": "mcq",
+      "prompt": "Blocks $A$ ($20\\text{ kg}$, on a frictionless horizontal table) and $B$ ($25\\text{ kg}$, hanging vertically) are connected by a cord over a small frictionless pulley and released from rest when $r = 0.8\\text{ m}$ and $\\theta = 30^\\circ$. Determine (a) the initial tension in the cable, (b) the initial acceleration of block $A$, and (c) the initial acceleration of block $B$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.71",
+      "solution": "At release from rest, $\\dot{r} = \\dot\\theta = 0$. The cable constraint $r + y_B = \\text{const}$ gives $\\ddot{r} = -a_B$ (with $a_B$ downward).\nBecause $A$ moves horizontally along $y = r\\sin\\theta = \\text{const}$, differentiating twice at $\\dot{r} = \\dot\\theta = 0$ gives:\n$$\\ddot{r}\\sin\\theta + r\\ddot\\theta\\cos\\theta = 0 \\implies r\\ddot\\theta = -\\ddot{r}\\tan\\theta$$\nThe horizontal acceleration of $A$ to the right ($x = r\\cos\\theta$ decreasing) is:\n$$a_A = -\\ddot{x} = -\\ddot{r}\\cos\\theta + r\\ddot\\theta\\sin\\theta = -\\ddot{r}\\left(\\cos\\theta + \\frac{\\sin^2\\theta}{\\cos\\theta}\\right) = \\frac{-\\ddot{r}}{\\cos\\theta} = \\frac{a_B}{\\cos 30^\\circ}$$\nEquations of motion:\n- Block $A$: $T\\cos 30^\\circ = 20a_A = \\dfrac{20a_B}{\\cos 30^\\circ} \\implies T = \\dfrac{20a_B}{\\cos^2 30^\\circ}$.\n- Block $B$: $25g - T = 25a_B \\implies 25(9.81) = \\left(25 + \\frac{20}{0.75}\\right)a_B = 51.67a_B \\implies a_B = 4.75\\text{ m/s}^2\\downarrow$.\nThen $a_A = \\dfrac{4.747}{\\cos 30^\\circ} = 5.48\\text{ m/s}^2\\rightarrow$ and $T = 25(9.81 - 4.747) = 126.6\\text{ N}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.71.*",
+      "difficulty": "hard",
+      "tags": [
+        "radial-transverse",
+        "dependent-motion",
+        "newtons-second-law"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $T = 126.6\\text{ N}$, (b) $a_A = 5.48\\text{ m/s}^2\\rightarrow$, (c) $a_B = 4.75\\text{ m/s}^2\\downarrow$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $T = 116.5\\text{ N}$, (b) $a_A = 5.04\\text{ m/s}^2\\rightarrow$, (c) $a_B = 5.15\\text{ m/s}^2\\downarrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $T = 109.0\\text{ N}$, (b) $a_A = 4.72\\text{ m/s}^2\\rightarrow$, (c) $a_B = 5.45\\text{ m/s}^2\\downarrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $T = 126.6\\text{ N}$, (b) $a_A = 4.75\\text{ m/s}^2\\rightarrow$, (c) $a_B = 5.48\\text{ m/s}^2\\downarrow$",
           "correct": false
         }
-      ]
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-71.png"
+    },
+    {
+      "key": "beer-12-100",
+      "type": "mcq",
+      "prompt": "As a space probe approaching the planet Venus on a parabolic trajectory reaches its point of closest approach $A$ at an altitude of $280\\text{ km}$, its speed is decreased to insert it into a circular orbit. Knowing that the mass and radius of Venus are $4.87\\times 10^{24}\\text{ kg}$ and $6052\\text{ km}$, respectively ($G = 66.73\\times 10^{-12}\\text{ m}^3/\\text{kg}\\cdot\\text{s}^2$), determine (a) the velocity of the probe as it approaches $A$ and (b) the decrease in speed required for circular orbit insertion.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.100",
+      "solution": "Compute $GM_V = (66.73\\times 10^{-12})(4.87\\times 10^{24}) = 3.250\\times 10^{14}\\text{ m}^3/\\text{s}^2$ and the closest-approach radius:\n$$r_A = 6052 + 280 = 6332\\text{ km} = 6.332\\times 10^6\\text{ m}$$\n(a) On a parabolic trajectory ($\\varepsilon = 1$), the speed at $A$ equals the escape velocity:\n$$v_A = \\sqrt{\\frac{2GM_V}{r_A}} = \\sqrt{\\frac{2(3.250\\times 10^{14})}{6.332\\times 10^6}} = 10.13\\times 10^3\\text{ m/s} = 10.13\\text{ km/s}$$\n(b) Required circular orbit speed at $r_A$:\n$$v_{\\text{circ}} = \\sqrt{\\frac{GM_V}{r_A}} = \\frac{v_A}{\\sqrt{2}} = 7.16\\text{ km/s}$$\nRequired speed reduction: $\\Delta v = 10.13 - 7.16 = 2.97\\text{ km/s}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.100.*",
+      "difficulty": "hard",
+      "tags": [
+        "orbital-mechanics",
+        "escape-velocity",
+        "gravitation"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $v_A = 10.36\\text{ km/s}$, (b) $\\Delta v = 3.04\\text{ km/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $v_A = 10.13\\text{ km/s}$, (b) $\\Delta v = 2.97\\text{ km/s}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $v_A = 7.16\\text{ km/s}$, (b) $\\Delta v = 2.97\\text{ km/s}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $v_A = 10.13\\text{ km/s}$, (b) $\\Delta v = 5.06\\text{ km/s}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-100.png"
+    },
+    {
+      "key": "beer-12-104",
+      "type": "mcq",
+      "prompt": "At main engine cutoff, the space shuttle *Discovery* was in an elliptic orbit around the earth ($R = 6370\\text{ km}$) with minimum altitude $60\\text{ km}$ at $A$ and maximum altitude $500\\text{ km}$ at $B$. At point $B$, the shuttle fired its engines to enter a circular orbit of altitude $500\\text{ km}$. Determine (a) the speed $v_0$ of the shuttle at $A$ and (b) the speed increase $\\Delta v$ required at $B$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.104",
+      "solution": "Orbit radii from Earth's center: $r_A = 6370 + 60 = 6.43\\times 10^6\\text{ m}$, $r_B = 6370 + 500 = 6.87\\times 10^6\\text{ m}$, with $GM = gR^2 = 3.981\\times 10^{14}\\text{ m}^3/\\text{s}^2$.\nFrom the orbit equation $\\frac{1}{r} = \\frac{GM}{h^2} + C\\cos\\theta$ evaluated at $\\theta = 0$ ($r_A$) and $\\theta = 180^\\circ$ ($r_B$), adding gives $\\frac{1}{r_A} + \\frac{1}{r_B} = \\frac{2GM}{h^2}$:\n$$h = \\sqrt{\\frac{2GM\\,r_A r_B}{r_A + r_B}} = \\sqrt{\\frac{2(3.981\\times 10^{14})(6.43\\times 10^6)(6.87\\times 10^6)}{13.30\\times 10^6}} = 5.142\\times 10^{10}\\text{ m}^2/\\text{s}$$\n(a) At perigee $A$: $v_0 = \\dfrac{h}{r_A} = \\dfrac{5.142\\times 10^{10}}{6.43\\times 10^6} = 7997 \\approx 8.00\\times 10^3\\text{ m/s}$.\n(b) At apogee $B$, elliptic speed is $v_{B,\\text{ell}} = \\dfrac{h}{r_B} = 7485\\text{ m/s}$, while circular speed is $v_{B,\\text{circ}} = \\sqrt{\\dfrac{GM}{r_B}} = 7612\\text{ m/s}$.\nSpeed increase required: $\\Delta v = 7612 - 7485 = 127\\text{ m/s}$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.104.*",
+      "difficulty": "hard",
+      "tags": [
+        "orbital-mechanics",
+        "elliptic-orbit",
+        "transfer-orbit"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $v_0 = 7.87\\times 10^3\\text{ m/s}$, (b) $\\Delta v = 127\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $v_0 = 8.00\\times 10^3\\text{ m/s}$, (b) $\\Delta v = 254\\text{ m/s}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $v_0 = 8.00\\times 10^3\\text{ m/s}$, (b) $\\Delta v = 127\\text{ m/s}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "text": "(a) $v_0 = 8.13\\times 10^3\\text{ m/s}$, (b) $\\Delta v = 381\\text{ m/s}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-104.png"
+    },
+    {
+      "key": "beer-12-124",
+      "type": "mcq",
+      "prompt": "A $12\\text{-lb}$ block $B$ rests on the horizontal upper surface of a $30\\text{-lb}$ wedge $A$, which rests on a $30^\\circ$ inclined plane. Neglecting all friction, determine immediately after the system is released from rest (a) the acceleration of wedge $A$ and (b) the acceleration of block $B$ relative to wedge $A$.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.124",
+      "solution": "Because the top surface of $A$ is horizontal and frictionless, no horizontal force acts on $B$; hence $a_{Bx} = 0$, and $B$ accelerates straight downward!\nFrom $\\mathbf{a}_B = \\mathbf{a}_A + \\mathbf{a}_{B/A}$ (with $\\mathbf{a}_A$ down-left at $30^\\circ$ and $\\mathbf{a}_{B/A}$ horizontal right):\n$$a_{Bx} = -a_A\\cos 30^\\circ + a_{B/A} = 0 \\implies a_{B/A} = a_A\\cos 30^\\circ$$\n$$a_{By} = a_A\\sin 30^\\circ\\downarrow$$\n- Vertical equation for $B$: $W_B - N_1 = \\dfrac{W_B}{g}a_A\\sin 30^\\circ \\implies N_1 = W_B\\!\\left(1 - \\dfrac{a_A}{g}\\sin 30^\\circ\\right)$.\n- Along the $30^\\circ$ incline (down-left) for wedge $A$: $(W_A + N_1)\\sin 30^\\circ = \\dfrac{W_A}{g}a_A$.\nSubstituting $N_1$:\n$$(W_A + W_B)\\sin 30^\\circ = \\frac{a_A}{g}\\left(W_A + W_B\\sin^2 30^\\circ\\right)$$\n(a) $a_A = 32.2\\,\\dfrac{(30 + 12)(0.5)}{30 + 12(0.25)} = 32.2\\,\\dfrac{21}{33} = 20.5\\text{ ft/s}^2 \\swarrow 30^\\circ$.\n(b) $a_{B/A} = 20.49\\cos 30^\\circ = 17.75\\text{ ft/s}^2\\rightarrow$.\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.124.*",
+      "difficulty": "hard",
+      "tags": [
+        "newtons-second-law",
+        "moving-wedge",
+        "relative-acceleration",
+        "review-problem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $a_A = 16.10\\text{ ft/s}^2 \\swarrow 30^\\circ$, (b) $a_{B/A} = 13.94\\text{ ft/s}^2\\rightarrow$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $a_A = 20.5\\text{ ft/s}^2 \\swarrow 30^\\circ$, (b) $a_{B/A} = 10.25\\text{ ft/s}^2\\rightarrow$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $a_A = 22.5\\text{ ft/s}^2 \\swarrow 30^\\circ$, (b) $a_{B/A} = 19.52\\text{ ft/s}^2\\rightarrow$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $a_A = 20.5\\text{ ft/s}^2 \\swarrow 30^\\circ$, (b) $a_{B/A} = 17.75\\text{ ft/s}^2\\rightarrow$",
+          "correct": true
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-124.png"
+    },
+    {
+      "key": "beer-12-128",
+      "type": "mcq",
+      "prompt": "A small $200\\text{-g}$ collar $C$ can slide on a semicircular rod of radius $r = 600\\text{ mm}$ that rotates about the vertical diameter $AB$ at a constant rate $\\omega = 6\\text{ rad/s}$. Determine the minimum required coefficient of static friction $\\mu_s$ so that the collar does not slide, and indicate the direction of impending motion, when (a) $\\theta = 90^\\circ$, (b) $\\theta = 75^\\circ$, and (c) $\\theta = 45^\\circ$ (where $\\theta$ is measured up from bottom radius $OA$).",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.128",
+      "solution": "The collar moves in a horizontal circle of radius $\\rho = r\\sin\\theta$, so its centripetal acceleration is $a_n = \\omega^2 r\\sin\\theta = (36)(0.6)\\sin\\theta = 21.6\\sin\\theta\\text{ m/s}^2$ directed horizontally inward.\nResolve along the inward radial direction of the hoop (toward $O$) and tangent direction (upward along the hoop):\n- Inward radial: $N - mg\\cos\\theta = m a_n\\sin\\theta \\implies \\dfrac{N}{m} = g\\cos\\theta + \\omega^2 r\\sin^2\\theta$.\n- Tangential (upward along hoop, assuming friction $F$ acts upward): $F - mg\\sin\\theta = -m a_n\\cos\\theta \\implies \\dfrac{F}{m} = \\sin\\theta(g - \\omega^2 r\\cos\\theta)$.\n(If $F > 0$, friction acts up and impending slip is *down*; if $F < 0$, impending slip is *up*.)\n- (a) $\\theta = 90^\\circ$: $N/m = 21.6$, $F/m = +9.81 \\implies \\mu_s = 9.81/21.6 = 0.454$ (impending motion **down**).\n- (b) $\\theta = 75^\\circ$: $N/m = 2.539 + 20.153 = 22.69$, $F/m = 0.9659(9.81 - 5.590) = +4.076 \\implies \\mu_s = 0.1796$ (impending motion **down**).\n- (c) $\\theta = 45^\\circ$: $N/m = 6.937 + 10.80 = 17.74$, $F/m = 0.7071(9.81 - 15.27) = -3.863 \\implies \\mu_s = 0.218$ (impending motion **up**).\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.128.*",
+      "difficulty": "hard",
+      "tags": [
+        "normal-tangential",
+        "static-friction",
+        "circular-motion",
+        "review-problem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $0.454$ (down), (b) $0.1796$ (down), (c) $0.218$ (up)",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "text": "(a) $0.454$ (down), (b) $0.1796$ (up), (c) $0.218$ (up)",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "text": "(a) $0.454$ (up), (b) $0.1796$ (up), (c) $0.218$ (down)",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $0.272$ (down), (b) $0.1796$ (down), (c) $0.454$ (up)",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-128.png"
+    },
+    {
+      "key": "beer-12-129",
+      "type": "mcq",
+      "prompt": "Telemetry records the polar coordinates of a $200\\text{-kg}$ roller-coaster cart passing overhead as $r = 25\\text{ m}$, $\\dot{r} = -10\\text{ m/s}$, $\\ddot{r} = -2\\text{ m/s}^2$, $\\theta = 90^\\circ$, $\\dot\\theta = -0.4\\text{ rad/s}$, and $\\ddot\\theta = -0.32\\text{ rad/s}^2$. Neglecting friction, determine at this instant (a) the normal force between the cart and the track and (b) the radius of curvature $\\rho$ of the track.",
+      "source": "Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.129",
+      "solution": "At $\\theta = 90^\\circ$, $\\mathbf{e}_r = +\\mathbf{j}$ (upward) and $\\mathbf{e}_\\theta = -\\mathbf{i}$ (leftward).\nVelocity:\n$$\\mathbf{v} = \\dot{r}\\mathbf{e}_r + r\\dot\\theta\\mathbf{e}_\\theta = (-10)\\mathbf{j} + (25)(-0.4)(-\\mathbf{i}) = 10\\mathbf{i} - 10\\mathbf{j}\\text{ m/s}$$\nThus $v = 10\\sqrt{2}\\text{ m/s}$ ($v^2 = 200\\text{ m}^2/\\text{s}^2$), directed $45^\\circ$ below the $+x$ axis.\nAcceleration:\n$$a_r = \\ddot{r} - r\\dot\\theta^2 = -2 - 25(-0.4)^2 = -6\\text{ m/s}^2 \\implies a_y = -6\\text{ m/s}^2$$\n$$a_\\theta = r\\ddot\\theta + 2\\dot{r}\\dot\\theta = 25(-0.32) + 2(-10)(-0.4) = -8 + 8 = 0 \\implies a_x = 0$$\nResolve $\\mathbf{a} = -6\\mathbf{j}$ perpendicular to $\\mathbf{v}$ (normal direction pointing down-left at $45^\\circ$):\n$$a_n = 6\\cos 45^\\circ = \\frac{6}{\\sqrt{2}} = 4.243\\text{ m/s}^2$$\n(a) Equation of motion normal to the track (inward/down-left positive):\n$$mg\\cos 45^\\circ - N = m a_n \\implies N = 200(9.81 - 6)\\cos 45^\\circ = 539\\text{ N}$$\n(b) Radius of curvature:\n$$\\rho = \\frac{v^2}{a_n} = \\frac{200}{6/\\sqrt{2}} = 47.1\\text{ m}$$\n\n*Source: Beer, Johnston, Mazurek & Cornwell, Vector Mechanics for Engineers, 10th ed., Prob. 12.129.*",
+      "difficulty": "hard",
+      "tags": [
+        "radial-transverse",
+        "normal-tangential",
+        "review-problem"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "text": "(a) $N = 1387\\text{ N}$, (b) $\\rho = 33.3\\text{ m}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "text": "(a) $N = 539\\text{ N}$, (b) $\\rho = 47.1\\text{ m}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "text": "(a) $N = 539\\text{ N}$, (b) $\\rho = 33.3\\text{ m}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "text": "(a) $N = 762\\text{ N}$, (b) $\\rho = 47.1\\text{ m}$",
+          "correct": false
+        }
+      ],
+      "image": "/diagrams/get-207/kinetics-force-and-acceleration-beer-p12-129.png"
     }
   ]
 }

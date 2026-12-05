@@ -180,7 +180,7 @@ export default function ProfilePage() {
               type="button"
               onClick={() => fileRef.current?.click()}
               disabled={photoBusy !== null}
-              className="cursor-pointer font-medium text-[var(--accent)] underline-offset-4 hover:underline disabled:cursor-wait disabled:opacity-60"
+              className="inline-flex min-h-[40px] cursor-pointer items-center font-medium text-[var(--accent)] underline-offset-4 hover:underline disabled:cursor-wait disabled:opacity-60"
             >
               {photoBusy === "upload" ? "Uploading…" : user.avatar_url ? "Change photo" : "Add photo"}
             </button>

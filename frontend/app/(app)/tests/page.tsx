@@ -256,7 +256,7 @@ export default function TestsHubPage() {
                   </button>
                   <Link
                     href={`/courses/${course.slug}/mock-exam`}
-                    className="text-sm text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
+                    className="inline-flex min-h-[40px] items-center px-2 text-sm text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
                   >
                     Custom
                   </Link>
@@ -299,7 +299,7 @@ export default function TestsHubPage() {
                   </div>
                   <Link
                     href={`/courses/${course.slug}`}
-                    className="text-xs font-medium text-[var(--accent)] hover:underline"
+                    className="inline-flex min-h-[40px] items-center text-xs font-medium text-[var(--accent)] hover:underline"
                   >
                     Course overview →
                   </Link>

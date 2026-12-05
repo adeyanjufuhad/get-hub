@@ -278,7 +278,7 @@ export default function DashboardPage() {
               <div className="min-w-0 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5 sm:p-3">
                 <p className="truncate text-xs text-[var(--text-muted)]">Accuracy</p>
                 <p className="tabular mt-1 font-mono text-sm font-semibold text-[var(--accent)] sm:text-base">
-                  <Counter value={accuracyPct} suffix="%" />
+                  {data.summary.total_attempts > 0 ? <Counter value={accuracyPct} suffix="%" /> : <span title="Answer a question to see your accuracy">–</span>}
                 </p>
               </div>
             </div>
@@ -288,7 +288,7 @@ export default function DashboardPage() {
             <span className="text-[var(--text-secondary)]">
               290+ graded practice questions ready
             </span>
-            <Link href="/progress" className="font-medium text-[var(--accent)] hover:underline">
+            <Link href="/progress" className="inline-flex min-h-[44px] items-center px-1 font-medium text-[var(--accent)] hover:underline">
               Analytics →
             </Link>
           </div>
@@ -376,7 +376,7 @@ export default function DashboardPage() {
                           <Link
                             key={folio.id}
                             href={`/courses/${course.slug}/${folio.slug}`}
-                            className="pressable flex items-center justify-between gap-2 rounded-[12px] px-2.5 py-1.5 text-xs hover:bg-[var(--bg-subtle)]"
+                            className="pressable flex min-h-[44px] items-center justify-between gap-2 rounded-[12px] px-2.5 py-1.5 text-sm hover:bg-[var(--bg-subtle)]"
                           >
                             <span className="min-w-0 truncate font-medium text-[var(--text-primary)]">
                               <span
@@ -395,7 +395,7 @@ export default function DashboardPage() {
                       {folios.length > 5 && (
                         <Link
                           href={`/courses/${course.slug}`}
-                          className="block rounded-[12px] px-2.5 py-1 text-xs font-medium text-[var(--accent)] hover:bg-[var(--bg-subtle)]"
+                          className="flex min-h-[44px] items-center rounded-[12px] px-2.5 py-1 text-xs font-medium text-[var(--accent)] hover:bg-[var(--bg-subtle)]"
                         >
                           +{folios.length - 5} more topics
                         </Link>

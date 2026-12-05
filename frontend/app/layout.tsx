@@ -4,7 +4,7 @@ import { Providers } from "@/components/providers";
 import { InstallPrompt } from "@/components/pwa/install-prompt";
 import { PresenceBeacon } from "@/components/pwa/presence-beacon";
 import { ServiceWorkerRegistration } from "@/components/pwa/service-worker";
-import { APP_NAME, APP_TAGLINE } from "@/lib/config";
+import { APP_NAME, APP_TAGLINE, BUILT_BY } from "@/lib/config";
 import "./globals.css";
 
 // Geist is a variable font, so every weight (100–900) ships in one file.
@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   },
   description: APP_TAGLINE,
   applicationName: APP_NAME,
+  authors: [{ name: BUILT_BY }],
+  creator: BUILT_BY,
   appleWebApp: {
     capable: true,
     title: APP_NAME,

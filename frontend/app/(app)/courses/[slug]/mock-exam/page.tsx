@@ -59,7 +59,7 @@ export default function MockExamLauncherPage() {
         </Link>
         <Link
           href="/tests"
-          className="text-xs font-medium text-[var(--accent)] hover:underline"
+          className="inline-flex min-h-[40px] items-center text-xs font-medium text-[var(--accent)] hover:underline"
         >
           All tests and drills →
         </Link>

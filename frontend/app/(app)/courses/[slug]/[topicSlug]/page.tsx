@@ -17,7 +17,7 @@ import {
   StepRevealExample,
   TopicActionBar,
 } from "@/components/mdx/topic-components";
-import { BookReader } from "@/components/notes/book-reader";
+import { NotesReader } from "@/components/notes/notes-reader";
 import { Badge } from "@/components/ui/badge";
 import { MathText } from "@/components/ui/math-text";
 import { cn } from "@/lib/cn";
@@ -79,10 +79,8 @@ export default async function TopicReaderPage({
   const headings = listTopicHeadings(content);
   const totalFolios = String(Math.max(1, topicList.length)).padStart(2, "0");
 
-  const sectionCount = headings.filter((h) => h.level === 3).length;
-
-  const cover = (
-    <>
+    const cover = (
+    <div key="cover">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[var(--border-hairline)] pb-3.5 sm:pb-4">
         <div className="flex flex-wrap items-center gap-2.5">
           <Badge variant="accent" className="tabular font-mono">
@@ -114,7 +112,7 @@ export default async function TopicReaderPage({
           </ul>
         </div>
       )}
-    </>
+    </div>
   );
 
   const notes = (
@@ -141,7 +139,7 @@ export default async function TopicReaderPage({
   );
 
   const scrollTop = (
-    <>
+    <div data-reader-top>
       {/* Top Breadcrumb + Quick Actions */}
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <Link
@@ -207,32 +205,11 @@ export default async function TopicReaderPage({
           </div>
         </nav>
       )}
-    </>
+    </div>
   );
 
-  const scrollToc =
-    sectionCount >= 4 ? (
-      <details className="mb-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80 p-3.5 sm:p-4">
-        <summary className="cursor-pointer text-xs font-semibold text-[var(--accent)]">
-          In this topic · {sectionCount} sections
-        </summary>
-        <ol className="mt-3 grid gap-1 text-xs sm:grid-cols-2">
-          {headings.map((h) => (
-            <li key={h.id} className={h.level === 2 ? "sm:col-span-2 mt-1.5 font-semibold" : "pl-2"}>
-              <a
-                href={`#${h.id}`}
-                className="inline-flex min-h-[28px] items-center text-[var(--text-secondary)] hover:text-[var(--accent)]"
-              >
-                <MathText text={h.text} />
-              </a>
-            </li>
-          ))}
-        </ol>
-      </details>
-    ) : null;
-
   const scrollSheetFooter = (
-    <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--paper-bg)] px-4 py-3 font-mono text-xs text-[var(--text-muted)] sm:px-10">
+    <footer key="sheet-footer" className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--paper-bg)] px-4 py-3 font-mono text-xs text-[var(--text-muted)] sm:px-10">
       <span className="tabular">
         {frontmatter.courseCode} · Topic {folioNumber} of {totalFolios}
       </span>
@@ -242,7 +219,7 @@ export default async function TopicReaderPage({
 
   const scrollAfter =
     prevTopic || nextTopic ? (
-      <nav aria-label="Topic pagination" className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <nav key="pagination" aria-label="Topic pagination" className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {prevTopic ? (
           <Link
             href={`/courses/${slug}/${prevTopic.slug}`}
@@ -277,21 +254,17 @@ export default async function TopicReaderPage({
 
   return (
     <article className="mx-auto max-w-4xl">
-      <BookReader
+      {scrollTop}
+      <NotesReader
+        key={frontmatter.topicId}
         topicId={frontmatter.topicId}
-        courseCode={frontmatter.courseCode}
-        courseHref={`/courses/${slug}`}
-        title={frontmatter.title}
         readMins={readMins}
         headings={headings}
         cover={cover}
-        body={notes}
-        endMatter={<TopicActionBar topicId={frontmatter.topicId} courseSlug={slug} />}
-        nextTopic={nextTopic ? { href: `/courses/${slug}/${nextTopic.slug}`, title: nextTopic.title } : null}
-        scrollTop={scrollTop}
-        scrollToc={scrollToc}
-        scrollSheetFooter={scrollSheetFooter}
-        scrollAfter={scrollAfter}
+        body={<div key="notes">{notes}</div>}
+        sheetFooter={scrollSheetFooter}
+        endMatter={<TopicActionBar key="topic-actions" topicId={frontmatter.topicId} courseSlug={slug} readMins={readMins} />}
+        after={scrollAfter}
       />
     </article>
   );

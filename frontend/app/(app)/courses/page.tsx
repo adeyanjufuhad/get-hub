@@ -48,7 +48,7 @@ export default function CoursesIndexPage() {
         </div>
         <Link
           href="/tests"
-          className="text-sm font-medium text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
+          className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
         >
           Go to the test center →
         </Link>
@@ -148,7 +148,7 @@ export default function CoursesIndexPage() {
                     </Link>
                     <Link
                       href={`/courses/${course.slug}/mock-exam`}
-                      className="text-sm text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
+                      className="inline-flex min-h-[44px] items-center px-1 text-sm text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
                     >
                       Timed exam
                     </Link>

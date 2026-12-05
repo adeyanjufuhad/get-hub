@@ -166,7 +166,7 @@ function AnswerChoices({
       <p className="!mb-2 text-xs font-semibold text-[var(--text-primary)]">
         {finished ? "Answer" : "Work it out, then choose the answer"}
       </p>
-      <div className="grid gap-2">
+      <div className="grid grid-cols-1 gap-2">
         {options.map((opt, i) => {
           const isRight = i === correctIndex;
           const isWrong = wrong.includes(i);
@@ -179,7 +179,7 @@ function AnswerChoices({
               disabled={finished || isWrong}
               aria-pressed={showRight || isWrong}
               className={cn(
-                "pressable flex min-h-[48px] w-full items-center gap-3 rounded-[12px] border px-3 py-2.5 text-left text-sm transition-colors",
+                "pressable flex min-h-[48px] w-full min-w-0 items-center gap-3 rounded-[12px] border px-3 py-2.5 text-left text-sm transition-colors",
                 showRight
                   ? "border-[var(--success)] bg-[var(--success-soft)] font-semibold text-[var(--text-primary)]"
                   : isWrong

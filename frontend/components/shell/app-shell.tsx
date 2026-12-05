@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Home,
   LogOut,
+  MessageCircle,
   Shield,
 } from "lucide-react";
 import Link from "next/link";
@@ -13,19 +14,21 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useAuth } from "@/components/providers";
-import { GlassTabBar } from "@/components/shell/glass-tab-bar";
+import { BottomTabBar } from "@/components/shell/bottom-tab-bar";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
-import { APP_NAME, normalizeDepartment } from "@/lib/config";
+import { APP_NAME, BUILT_BY, CREDIT_LINE, normalizeDepartment } from "@/lib/config";
 
 interface NavItem {
   href: string;
   label: string;
   icon: typeof Home;
   adminOnly?: boolean;
+  /** Shown in the desktop sidebar only, to keep the phone tab bar to four tabs. */
+  desktopOnly?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -33,6 +36,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/courses", label: "Notes", icon: BookOpen },
   { href: "/tests", label: "Tests", icon: ClipboardCheck },
   { href: "/progress", label: "Progress", icon: BarChart3 },
+  { href: "/feedback", label: "Feedback", icon: MessageCircle, desktopOnly: true },
   { href: "/admin", label: "Admin", icon: Shield, adminOnly: true },
 ];
 
@@ -84,6 +88,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   const visibleItems = NAV_ITEMS.filter((item) => !item.adminOnly || user?.role === "admin");
+  const tabItems = visibleItems.filter((item) => !item.desktopOnly);
 
   async function handleLogout() {
     try {
@@ -220,9 +225,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main Content Area */}
-      <div className="min-w-0 md:pl-[70px]">
+      <div data-app-content className="min-w-0 md:pl-[70px]">
         {/* Mobile & Tablet Top Bar */}
-        <header className="translucent-chrome safe-top sticky top-0 z-20 border-b border-[var(--border-hairline)]/80 bg-[var(--bg-canvas)]/92 backdrop-blur-md">
+        <header data-app-header className="translucent-chrome safe-top sticky top-0 z-20 border-b border-[var(--border-hairline)]/80 bg-[var(--bg-canvas)] md:bg-[var(--bg-canvas)]/92 md:backdrop-blur-md">
           <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-3.5 sm:px-6">
             <Link
               href={user ? "/dashboard" : "/"}
@@ -285,19 +290,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           className="mx-auto min-w-0 max-w-5xl px-3.5 pb-28 pt-4 outline-none sm:px-6 md:pb-12 md:pt-7"
         >
           {children}
+          <footer className="mt-12 flex flex-col items-center gap-1.5 border-t border-[var(--border-hairline)] pt-5 text-center text-xs text-[var(--text-muted)]">
+            <p title={`by ${BUILT_BY}`}>
+              Courtesy of the{" "}
+              <span className="font-semibold text-[var(--text-secondary)]">{CREDIT_LINE}</span>
+            </p>
+            <Link
+              href="/feedback"
+              className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-[var(--accent)] hover:underline"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              Complaints &amp; commendations
+            </Link>
+          </footer>
         </main>
       </div>
 
-      {/* Floating liquid-glass tab bar (phones and small tablets) */}
+      {/* Floating frosted-glass tab bar (phones and small tablets). */}
       <nav
         data-app-nav
         aria-label="Mobile navigation"
         className="safe-bottom pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-3 md:hidden"
       >
         <div className="pointer-events-auto w-full max-w-[420px]">
-          <GlassTabBar
-            tabs={visibleItems}
-            activeIndex={visibleItems.findIndex((item) => isNavItemActive(item.href, pathname))}
+          <BottomTabBar
+            tabs={tabItems}
+            activeIndex={tabItems.findIndex((item) => isNavItemActive(item.href, pathname))}
           />
         </div>
       </nav>

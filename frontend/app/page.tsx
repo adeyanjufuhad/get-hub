@@ -27,7 +27,7 @@ import { LogoLoop } from "@/components/reactbits/logo-loop";
 import { Magnet } from "@/components/reactbits/magnet";
 import { SpotlightCard } from "@/components/reactbits/spotlight-card";
 import { Badge } from "@/components/ui/badge";
-import { APP_INSTITUTION, APP_NAME } from "@/lib/config";
+import { APP_INSTITUTION, APP_NAME, BUILT_BY, CREDIT_LINE } from "@/lib/config";
 
 const OAU_DEPT_LOOP = [
   { code: "CSC", name: "Computer" },
@@ -340,11 +340,11 @@ export default function LandingPage() {
               <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#FAF9F5]">
                 Study Notes
               </h3>
-              <ul className="mt-3 space-y-2 text-xs">
+              <ul className="mt-2 space-y-0.5 text-xs">
                 <li>
                   <Link
                     href="/courses/get-205/fluid-properties-and-hydrostatics"
-                    className="hover:text-[#FAF9F5]"
+                    className="inline-flex min-h-[36px] items-center hover:text-[#FAF9F5]"
                   >
                     <span translate="no">GET 205</span> · Fluid Mechanics
                   </Link>
@@ -352,7 +352,7 @@ export default function LandingPage() {
                 <li>
                   <Link
                     href="/courses/get-207/force-vectors"
-                    className="hover:text-[#FAF9F5]"
+                    className="inline-flex min-h-[36px] items-center hover:text-[#FAF9F5]"
                   >
                     <span translate="no">GET 207</span> · Applied Mechanics
                   </Link>
@@ -360,7 +360,7 @@ export default function LandingPage() {
                 <li>
                   <Link
                     href="/courses/get-209/limits-and-continuity"
-                    className="hover:text-[#FAF9F5]"
+                    className="inline-flex min-h-[36px] items-center hover:text-[#FAF9F5]"
                   >
                     <span translate="no">GET 209</span> · Engineering Maths I
                   </Link>
@@ -372,15 +372,20 @@ export default function LandingPage() {
               <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#FAF9F5]">
                 Platform
               </h3>
-              <ul className="mt-3 space-y-2 text-xs">
+              <ul className="mt-2 space-y-0.5 text-xs">
                 <li>
-                  <Link href="/tests" className="hover:text-[#FAF9F5]">
+                  <Link href="/tests" className="inline-flex min-h-[36px] items-center hover:text-[#FAF9F5]">
                     Test Center
                   </Link>
                 </li>
                 <li>
-                  <Link href="/progress" className="hover:text-[#FAF9F5]">
+                  <Link href="/progress" className="inline-flex min-h-[36px] items-center hover:text-[#FAF9F5]">
                     Study Progress
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/feedback" className="inline-flex min-h-[36px] items-center hover:text-[#FAF9F5]">
+                    Complaints &amp; Feedback
                   </Link>
                 </li>
               </ul>
@@ -390,14 +395,14 @@ export default function LandingPage() {
               <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#FAF9F5]">
                 Student Access
               </h3>
-              <ul className="mt-3 space-y-2 text-xs">
+              <ul className="mt-2 space-y-0.5 text-xs">
                 <li>
-                  <Link href="/signup" className="hover:text-[#FAF9F5]">
+                  <Link href="/signup" className="inline-flex min-h-[36px] items-center hover:text-[#FAF9F5]">
                     Create account
                   </Link>
                 </li>
                 <li>
-                  <Link href="/login" className="hover:text-[#FAF9F5]">
+                  <Link href="/login" className="inline-flex min-h-[36px] items-center hover:text-[#FAF9F5]">
                     Log in
                   </Link>
                 </li>
@@ -408,6 +413,9 @@ export default function LandingPage() {
           <div className="mt-10 flex flex-col justify-between gap-2 border-t border-white/10 pt-6 text-xs sm:flex-row sm:items-center">
             <p>
               © {new Date().getFullYear()} <span translate="no">{APP_NAME}</span> · Built for OAU 200L Engineering.
+            </p>
+            <p title={`by ${BUILT_BY}`}>
+              Courtesy of the <span className="font-semibold text-[#FAF9F5]">{CREDIT_LINE}</span>
             </p>
             <p className="font-mono text-[11px]">
               OAU Faculty of Technology · GET 205 · GET 207 · GET 209

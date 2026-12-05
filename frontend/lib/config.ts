@@ -10,6 +10,15 @@ export const APP_TAGLINE = "Built for OAU 200L Engineering. Clear notes, real pr
 export const APP_SEMESTER = coursesManifest.semester;
 export const APP_INSTITUTION = coursesManifest.institution;
 
+/** Where complaints and commendations go: WhatsApp, in international format (0704 929 4736). */
+/** Credit line shown in the footers. */
+export const CREDIT_LINE = "Computer Engineering Department, 2025/2026 session";
+/** Builder credit: kept out of sight (page metadata and the footer credit's hover tooltip). */
+export const BUILT_BY = "Adeyanju Fuhad / Computer Engineering Dept";
+
+export const FEEDBACK_WHATSAPP_NUMBER = "2347049294736";
+export const FEEDBACK_WHATSAPP_DISPLAY = "0704 929 4736";
+
 export interface CourseConfig {
   readonly code: string;
   readonly slug: string;
